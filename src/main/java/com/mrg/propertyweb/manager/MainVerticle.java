@@ -1,0 +1,134 @@
+package com.mrg.propertyweb.manager;
+
+import com.mrg.propertyweb.dbmanager.DBManager;
+import com.mrg.propertyweb.dbmanager.DatabaseConfig;
+import com.mrg.propertyweb.vertx.util.VerticleDeployHelper;
+import io.vertx.core.AbstractVerticle;
+import io.vertx.core.AsyncResult;
+import io.vertx.core.CompositeFuture;
+import io.vertx.core.DeploymentOptions;
+import io.vertx.core.Future;
+import io.vertx.core.Handler;
+import io.vertx.core.Promise;
+import io.vertx.core.Vertx;
+import io.vertx.core.VertxOptions;
+import io.vertx.core.json.JsonObject;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+public class MainVerticle extends AbstractVerticle {
+
+    private final Logger logger = LogManager.getLogger(this.getClass().getName());
+
+    /**
+     *
+     * @param promise
+     */
+    @Override
+    public void start(Promise<Void> promise) {
+        logger.debug("Starting MainVerticle.....");
+
+        logger.debug("Starting MainVerticle.....");
+        configureDb(config(), res -> {
+
+            if (res.succeeded()) {
+                deployVerticles(promise);
+                logger.debug("Deploy verticles succeeded.....");
+            } else {
+                logger.debug(res.cause().getMessage());
+            }
+
+        });
+
+    }
+
+    private void deployVerticles(Promise<Void> promise) {
+
+        VertxOptions vertxOptions = new VertxOptions();
+        vertxOptions.setBlockedThreadCheckIntervalUnit(TimeUnit.MINUTES);
+        vertxOptions.setBlockedThreadCheckInterval(10);
+        vertx = Vertx.vertx(vertxOptions);
+
+        DeploymentOptions options = new DeploymentOptions().setConfig(config());
+        DeploymentOptions options2 = new DeploymentOptions().setConfig(config()).setWorker(true).setInstances(10);
+        DeploymentOptions options3 = new DeploymentOptions().setConfig(config()).setWorker(true).setInstances(1);
+        List<Future> list = new ArrayList<>();
+
+        list.add(VerticleDeployHelper.deployHelper(
+                vertx,
+                options,
+                RestVerticle.class.getName()
+        ));
+        list.add(VerticleDeployHelper.deployHelper(
+                vertx,
+                options2,
+                AccountVerticle.class.getName()
+        ));
+         list.add(VerticleDeployHelper.deployHelper(
+                vertx,
+                options2,
+                PersonVerticle.class.getName()
+        ));
+        CompositeFuture.all(list)
+                .onComplete(
+                        result -> {
+                            if (result.succeeded()) {
+                                logger.info("Verticle deployment successfull.");
+                                promise.complete();
+                            } else {
+                                logger.error("Verticle deployment failed.");
+                                promise.fail(result.cause());
+
+                            }
+                        }
+                );
+    }
+
+    @Override
+    public void stop() {
+        logger.debug("Stop succeeded ");
+    }
+
+    private void configureDb(
+            JsonObject config,
+            Handler<AsyncResult<Void>> future
+    ) {
+
+        vertx.executeBlocking(
+                executeBlockingFuture -> {
+                    try {
+
+                        String dbName = config.getString("db_name", "propertyweb");//vsperdev,vsperqaranga,neo4j 
+                        String dbUrl = config.getString("db_url", "bolt://localhost:7687");//dev
+                        String dbAccountname = config.getString("db_accountname", "neo4j");
+                        String dbPassword = config.getString("db_password", "password");//dev
+
+                        DatabaseConfig dbConfig = new DatabaseConfig();
+                        dbConfig.setDb(dbName);
+                        dbConfig.setPass(dbPassword);
+                        dbConfig.setUrl(dbUrl);
+                        dbConfig.setAccount(dbAccountname);
+
+                        DBManager.getInstance().configure(dbConfig);
+                        executeBlockingFuture.complete();
+                        //db config end
+
+                    } catch (Exception ex) {
+                        logger.error("Database configuring exceptions.");
+                        executeBlockingFuture.fail(ex);
+                    }
+                },
+                res -> {
+                    if (res.failed()) {
+                        future.handle(Future.failedFuture(res.cause()));
+                    } else {
+                        future.handle(Future.succeededFuture());
+                    }
+                }
+        );
+    }
+
+}

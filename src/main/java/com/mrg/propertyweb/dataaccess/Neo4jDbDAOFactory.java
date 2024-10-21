@@ -1,0 +1,32 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mrg.propertyweb.dataaccess;
+
+import com.mrg.propertyweb.dbmanager.IDbFactory;
+
+/**
+ *
+ * @author suranga
+ */
+public class Neo4jDbDAOFactory implements IDAOFactory {
+
+    IDbFactory dbFactory;
+
+    public Neo4jDbDAOFactory(IDbFactory db) {
+        dbFactory = db;
+    }
+
+    @Override
+    public IDAOAccount getAccountDAO() {
+        return new DAOAccount(dbFactory);
+    }
+
+    @Override
+    public IDAOPerson getPersonDAO() {
+        return new DAOPerson(dbFactory);
+    }
+
+}

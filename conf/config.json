@@ -1,0 +1,7 @@
+{
+    "db_url": "",
+    "db_name": "",
+    "db_username": "",
+    "db_password": "",
+    "http.port": 8082
+}
