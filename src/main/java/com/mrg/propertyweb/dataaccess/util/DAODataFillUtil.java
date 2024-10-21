@@ -9,6 +9,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.mrg.propertyweb.dataobject.DOPerson;
 import com.mrg.propertyweb.dataobject.DOAccount;
+import com.mrg.propertyweb.dataobject.DOProperty;
 import org.neo4j.driver.Value;
 
 /**
@@ -40,6 +41,16 @@ public class DAODataFillUtil {
         person.setPhoneNumber(vData.get("phoneNumber").asString());
         person.setCreatedAt(vData.get("createdAt").asInt());
         return person;
+    }
+
+    public static DOProperty getProperty(Value vData) {
+        DOProperty property = new DOProperty();
+        property.setPropertyId(vData.get("propertyId").asString());
+        property.setType(vData.get("type").asString());
+        property.setDescription(vData.get("description").asString());
+        property.setLocation(vData.get("location").asString());
+        property.setCreatedAt(vData.get("createdAt").asInt());
+        return property;
     }
 
 }

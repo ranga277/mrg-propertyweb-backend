@@ -67,10 +67,15 @@ public class MainVerticle extends AbstractVerticle {
                 options2,
                 AccountVerticle.class.getName()
         ));
-         list.add(VerticleDeployHelper.deployHelper(
+        list.add(VerticleDeployHelper.deployHelper(
                 vertx,
                 options2,
                 PersonVerticle.class.getName()
+        ));
+        list.add(VerticleDeployHelper.deployHelper(
+                vertx,
+                options2,
+                PropertyVerticle.class.getName()
         ));
         CompositeFuture.all(list)
                 .onComplete(

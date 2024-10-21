@@ -62,7 +62,10 @@ public class RestVerticle extends AbstractVerticle {
         PersonHandler personHandler = new PersonHandler(vertx, router);
         router.route().subRouter(personHandler.getSubRouter());
 
-        String discoveryAnounceAddress = config().getString("discovery.address", "base-services");
+        PropertyHandler propertyHandler = new PropertyHandler(vertx, router);
+        router.route().subRouter(propertyHandler.getSubRouter());
+
+        String discoveryAnounceAddress = config().getString("discovery.address", "propertyweb-services");
         String discoveryName = config().getString("discovery.name", "base");
         //init service discovery instance
         discovery = ServiceDiscovery.create(vertx,
@@ -77,9 +80,9 @@ public class RestVerticle extends AbstractVerticle {
         vertx.createHttpServer().requestHandler(router).listen(port, http -> {
             if (http.succeeded()) {
                 startPromise.complete();
-                String serviceName = "base";
+                String serviceName = "propertyweb";
                 String serviceRoot = "/";
-                String apiName = "base";
+                String apiName = "propertyweb";
                 publishHttpEndpoint(serviceHost, port, serviceName, serviceRoot, apiName);
             } else {
                 startPromise.fail(http.cause());

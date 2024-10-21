@@ -12,6 +12,8 @@ package com.mrg.propertyweb.dataaccess;
 public interface IDAOFactory {
 
     public IDAOAccount getAccountDAO();
-    
-     public IDAOPerson getPersonDAO();
+
+    public IDAOPerson getPersonDAO();
+
+    public IDAOProperty getPropertyDAO();
 }
