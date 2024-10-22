@@ -51,7 +51,9 @@ public class DAOHouse implements IDAOHouse {
             String id = UUID.randomUUID().toString();
 
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:House {pid:'" + id + "', pType:'" + house.getpType() + "', status:'" + DataUtil.STATUS_NEW + "', description:'" + house.getDescription() + "',location:'" + house.getLocation() + "',roomCount:" + house.getRoomCount() + ", createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } ) RETURN a";
+            
+            String queryString = "CREATE (h:House {pid:'" + id + "', pType:'" + house.getpType() + "', status:'" + DataUtil.STATUS_NEW + "', description:'" + house.getDescription() + "',location:'" + house.getLocation() + "',roomCount:" + house.getRoomCount() + ", createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } )"
+                    + " -[:HAS_PROPERTY]->(p:Property  {pid:'" + id + "', pType:'" + house.getpType() + "'} )";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
