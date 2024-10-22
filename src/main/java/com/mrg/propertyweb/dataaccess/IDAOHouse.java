@@ -17,9 +17,9 @@ import java.util.List;
  */
 public interface IDAOHouse {
 
-    public String create(DOHouse property) throws CustomException;
+    public String create(DOHouse house) throws CustomException;
 
-    public void update(DOHouse property) throws CustomException;
+    public void update(DOHouse house) throws CustomException;
 
     public DOHouse get(String pid) throws CustomException;
 

@@ -64,10 +64,10 @@ public class HouseManager implements IHouseManager {
             switch (type) {
                 case "SELL_HOUSE":
                 case "LET_HOUSE":
-                case "SELL_APARTMENT":
-                case "LET_APARTMENT":
-                case "LET_COMMERCIAL_PROPERTY":
-                case "SELL_LAND":
+                //case "SELL_APARTMENT":
+                //case "LET_APARTMENT":
+                //case "LET_COMMERCIAL_PROPERTY":
+                //case "SELL_LAND":
                     break;
                 default:
                     throw new InvalidInputException("Invalid property type . type : " + type);
@@ -121,21 +121,6 @@ public class HouseManager implements IHouseManager {
 
             if (!daoHouse.isExistsById(pid)) {
                 throw new DoesNotExistException("Pid does not exist. pid : " + pid);
-            }
-            String type = InputValidatorUtil.validateStringProperty("pType", house.getpType().toUpperCase());
-            house.setpType(type);
-
-            switch (type) {
-                case "SELL_HOUSE":
-                case "LET_HOUSE":
-                case "SELL_APARTMENT":
-                case "LET_APARTMENT":
-                case "LET_COMMERCIAL_PROPERTY":
-                case "SELL_LAND":
-                    break;
-                default:
-                    throw new InvalidInputException("Invalid property type . type : " + type);
-
             }
 
             String description = InputValidatorUtil.fillDefaultPropertyValues(house.getDescription());
