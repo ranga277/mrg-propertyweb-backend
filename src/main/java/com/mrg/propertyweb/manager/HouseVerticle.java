@@ -10,8 +10,8 @@ import com.mrg.propertyweb.dataobject.DOListRequest;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.exceptions.UnknownException;
-import com.mrg.propertyweb.base.PropertyManager;
-import com.mrg.propertyweb.dataobject.DOProperty;
+import com.mrg.propertyweb.base.HouseManager;
+import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dbmanager.DBManager;
@@ -28,17 +28,17 @@ import org.apache.logging.log4j.Logger;
  *
  * @author Suranga
  */
-public class PropertyVerticle extends AbstractVerticle {
+public class HouseVerticle extends AbstractVerticle {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
-    final String EB_ADDRESS = "mrg.propertyweb.property";
-    PropertyManager propertyManager;
+    final String EB_ADDRESS = "mrg.propertyweb.house";
+    HouseManager houseManager;
     Gson gson = new Gson();
 
     @Override
     public void start(Promise<Void> startPromise) throws Exception {
 
-        propertyManager = new PropertyManager(DBManager.getInstance().getFactory());
+        houseManager = new HouseManager(DBManager.getInstance().getFactory());
         vertx.eventBus().consumer(EB_ADDRESS, (message) -> {
             Object result = null;
             try {
@@ -72,27 +72,23 @@ public class PropertyVerticle extends AbstractVerticle {
         try {
             switch (method) {
 
-                case "property.create":
-                    result = propertyCreate(req.getJsonObject("data"));
+                case "house.create":
+                    result = houseCreate(req.getJsonObject("data"));
                     break;
-                case "property.update":
-                    result = propertyUpdate(req.getJsonObject("data"));
+                case "house.update":
+                    result = houseUpdate(req.getJsonObject("data"));
                     break;
-                case "property.delete":
-                    result = propertyDelete(req.getJsonObject("data"));
+                case "house.delete":
+                    result = houseDelete(req.getJsonObject("data"));
                     break;
-                case "property.remove":
-                    result
-                            = (req.getJsonObject("data"));
+                case "house.get":
+                    result = houseGet(req.getJsonObject("data"));
                     break;
-                case "property.get":
-                    result = propertyGet(req.getJsonObject("data"));
+                case "house.count":
+                    result = houseCount(req.getJsonObject("data"));
                     break;
-                case "property.count":
-                    result = propertyCount(req.getJsonObject("data"));
-                    break;
-                case "property.list":
-                    result = propertyList(req.getJsonObject("data"));
+                case "house.list":
+                    result = houseList(req.getJsonObject("data"));
                     break;
 
                 default:
@@ -106,50 +102,39 @@ public class PropertyVerticle extends AbstractVerticle {
         return result;
     }
 
-    private JsonObject propertyCreate(JsonObject request) throws CustomException {
-        DOProperty property = gson.fromJson(request.encode(), DOProperty.class);
-        DOProperty result = propertyManager.create(property);
+    private JsonObject houseCreate(JsonObject request) throws CustomException {
+        DOHouse house = gson.fromJson(request.encode(), DOHouse.class);
+        DOHouse result = houseManager.create(house);
         return new JsonObject(gson.toJson(result));
     }
 
-    private JsonObject propertyUpdate(JsonObject request) throws CustomException {
-        DOProperty updateRequest = gson.fromJson(request.encode(), DOProperty.class);
-        DOProperty property = propertyManager.update(updateRequest);
-        JsonObject result = new JsonObject(gson.toJson(property));
-        if (result.containsKey("cognitoPropertyname")) {
-            result.remove("cognitoPropertyname");
-        }
+    private JsonObject houseUpdate(JsonObject request) throws CustomException {
+        DOHouse updateRequest = gson.fromJson(request.encode(), DOHouse.class);
+        DOHouse house = houseManager.update(updateRequest);
+        JsonObject result = new JsonObject(gson.toJson(house));
         return result;
     }
 
-    private JsonObject propertyDelete(JsonObject request) throws CustomException {
-        boolean result = propertyManager.delete(request.getString("propertyId"));
+    private JsonObject houseDelete(JsonObject request) throws CustomException {
+        houseManager.delete(request.getString("pid"));
         return new JsonObject();
     }
 
-    private JsonObject propertyRemove(JsonObject request) throws CustomException {
-        boolean result = propertyManager.remove(request.getString("propertyId"));
-        return new JsonObject();
-    }
-
-    private JsonObject propertyGet(JsonObject request) throws CustomException {
-        DOProperty property = propertyManager.get(request.getString("propertyId"));
-        JsonObject result = new JsonObject(gson.toJson(property));
-        if (result.containsKey("cognitoPropertyname")) {
-            result.remove("cognitoPropertyname");
-        }
+    private JsonObject houseGet(JsonObject request) throws CustomException {
+        DOHouse house = houseManager.get(request.getString("pid"));
+        JsonObject result = new JsonObject(gson.toJson(house));
         return result;
     }
 
-    private JsonObject propertyCount(JsonObject request) throws CustomException {
+    private JsonObject houseCount(JsonObject request) throws CustomException {
         DOCountRequest countRequest = gson.fromJson(request.encode(), DOCountRequest.class);
-        DOListCountResult result = propertyManager.count(countRequest.getFilterData(), countRequest.isDeleted());
+        DOListCountResult result = houseManager.count(countRequest.getFilterData());
         return new JsonObject(gson.toJson(result));
     }
 
-    private JsonArray propertyList(JsonObject request) throws CustomException {
+    private JsonArray houseList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
-        ArrayList<DOProperty> result = propertyManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending(), listRequest.isDeleted());
+        ArrayList<DOHouse> result = houseManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
     }
 

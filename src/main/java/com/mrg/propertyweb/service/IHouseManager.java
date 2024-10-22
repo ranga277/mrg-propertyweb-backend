@@ -6,7 +6,7 @@
 package com.mrg.propertyweb.service;
 
 import com.mrg.propertyweb.exceptions.CustomException;
-import com.mrg.propertyweb.dataobject.DOProperty;
+import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import java.util.ArrayList;
@@ -16,77 +16,65 @@ import java.util.List;
  *
  * @author Suranga
  */
-public interface IPropertyManager {
+public interface IHouseManager {
 
     /**
-     * Create Property
+     * Create house
      *
-     * @param property
+     * @param house
      * @return property details
      * @throws CustomException
      */
-    public DOProperty create(DOProperty property) throws CustomException;
+    public DOHouse create(DOHouse house) throws CustomException;
 
     /**
-     * Update Property
+     * Update house
      *
-     * @param property
+     * @param house
      * @return property details
      * @throws CustomException
      */
-    public DOProperty update(DOProperty property) throws CustomException;
+    public DOHouse update(DOHouse house) throws CustomException;
 
     /**
-     * get Property details
+     * get House details
      *
      * @param propertyId
      * @return property details
      * @throws CustomException
      */
-    public DOProperty get(String propertyId) throws CustomException;
+    public DOHouse get(String propertyId) throws CustomException;
 
     /**
-     * delete property
+     * delete house
      *
-     * @param propertyId
+     * @param pid
      * @return true/false deleted or not
      * @throws CustomException
      */
-    public boolean delete(String propertyId) throws CustomException;
+    public boolean delete(String pid) throws CustomException;
 
     /**
-     *
-     * remove property
-     *
-     * @param propertyId
-     * @return true/false removed or not
-     * @throws CustomException
-     */
-    public boolean remove(String propertyId) throws CustomException;
-
-    /**
-     * get property list
+     * get house list
      *
      * @param skip
      * @param limit
      * @param filterData
      * @param orderFields
      * @param isDescending
-     * @param deleted
      * @return property list
      * @throws CustomException
      */
-    public ArrayList<DOProperty> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException;
+    public ArrayList<DOHouse> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     /**
      *
-     * get property count
+     * get house count
      *
      * @param filterData
-     * @param deleted
      * @return property count
      * @throws CustomException
      */
-    public DOListCountResult count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException;
+    public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
 
 }

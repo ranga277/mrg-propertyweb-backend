@@ -9,7 +9,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.mrg.propertyweb.dataobject.DOPerson;
 import com.mrg.propertyweb.dataobject.DOAccount;
-import com.mrg.propertyweb.dataobject.DOProperty;
+import com.mrg.propertyweb.dataobject.DOHouse;
 import org.neo4j.driver.Value;
 
 /**
@@ -43,14 +43,17 @@ public class DAODataFillUtil {
         return person;
     }
 
-    public static DOProperty getProperty(Value vData) {
-        DOProperty property = new DOProperty();
-        property.setPropertyId(vData.get("propertyId").asString());
-        property.setType(vData.get("type").asString());
-        property.setDescription(vData.get("description").asString());
-        property.setLocation(vData.get("location").asString());
-        property.setCreatedAt(vData.get("createdAt").asInt());
-        return property;
+    public static DOHouse getHouse(Value vData) {
+        DOHouse house = new DOHouse();
+        house.setPid(vData.get("pid").asString());
+        house.setpType(vData.get("pType").asString());
+        house.setDescription(vData.get("description").asString());
+        house.setLocation(vData.get("location").asString());
+        house.setStatus(vData.get("status").asString());
+        house.setRoomCount(vData.get("roomCount").asInt());
+        house.setCreatedAt(vData.get("createdAt").asLong());
+        house.setUpdatedAt(vData.get("updatedAt").asLong());
+        return house;
     }
 
 }

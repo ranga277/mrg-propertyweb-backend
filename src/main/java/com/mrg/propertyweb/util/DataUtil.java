@@ -14,7 +14,8 @@ import io.vertx.core.Vertx;
 public class DataUtil {
 
     public static Vertx vertx;
-    public final static int MAX_TRY_SESSION_COUNT = 3;
+
+    public final static String STATUS_NEW = "NEW";
 
     public final static String ACCOUNT_TYPE_STAFF = "STAFF";
     public final static String ACCOUNT_TYPE_AGENT = "AGENT";

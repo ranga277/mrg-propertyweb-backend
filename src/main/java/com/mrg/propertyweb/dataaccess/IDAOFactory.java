@@ -15,5 +15,5 @@ public interface IDAOFactory {
 
     public IDAOPerson getPersonDAO();
 
-    public IDAOProperty getPropertyDAO();
+    public IDAOHouse getHouseDAO();
 }

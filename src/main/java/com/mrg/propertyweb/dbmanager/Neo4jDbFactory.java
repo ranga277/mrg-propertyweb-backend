@@ -15,10 +15,8 @@ import org.neo4j.driver.AuthTokens;
 import org.neo4j.driver.Config;
 import org.neo4j.driver.Driver;
 import org.neo4j.driver.GraphDatabase;
-import org.neo4j.driver.Result;
 import org.neo4j.driver.Session;
 import org.neo4j.driver.SessionConfig;
-import org.neo4j.driver.exceptions.SessionExpiredException;
 
 /**
  *
@@ -51,9 +49,11 @@ public class Neo4jDbFactory implements IDbFactory {
     @Override
     public void init() throws CustomException {
         try {
+            
             if (dbConfig == null) {
                 throw new InvalidInputException("Invalid database config");
             }
+            
             url = dbConfig.getUrl();
             account = dbConfig.getAccount();
             pass = dbConfig.getPass();
@@ -67,13 +67,14 @@ public class Neo4jDbFactory implements IDbFactory {
             mDriver = GraphDatabase.driver(url, AuthTokens.basic(account, pass), config);
             mDriver.verifyConnectivity();
 
+        } catch (CustomException ex) {
+            throw ex;
         } catch (Exception ex) {
             logger.error(ex.getMessage());
             throw new DatabaseException(ex.getMessage());
 
         }
     }
-
 
     /**
      * Close
@@ -90,57 +91,15 @@ public class Neo4jDbFactory implements IDbFactory {
         }
     }
 
-    private Session getSession(SessionConfig sessionConfig) throws SessionExpiredException {
-        Session session = null;
-        session = mDriver.session(sessionConfig);
-        try {
-
-            session.run("RETURN 1 AS n");
-        } catch (SessionExpiredException ex) {
-            sessionClose(session);
-            session = null;
-            logger.debug("catch session expired. we try to get new session");
-        }
-
-        return session;
-
-    }
-
-    private void sessionClose(Session session) {
-
-        try {
-            if (session != null) {
-                session.close();
-            }
-        } catch (Exception ex) {
-            logger.debug("session close error");
-            logger.error(ex.getMessage());
-
-        }
-    }
-
-    public Result executeRead(String queryString) throws CustomException {
-
-        try (Session session = mDriver.session(SessionConfig.forDatabase(db))) {
-            return session.executeRead(tx -> {
-                Result result = (Result) tx.run(queryString);
-                return result;
-            });
-        }
-    }
-
-    public Result executeWrite(String queryString) throws CustomException {
-
-        try (Session session = mDriver.session(SessionConfig.forDatabase(db))) {
-            return session.executeWrite(tx -> {
-                Result result = (Result) tx.run(queryString);
-                return result;
-            });
-        }
-    }
-
+    /**
+     * get Session
+     *
+     * @return
+     * @throws CustomException
+     */
     @Override
     public Session getSession() throws CustomException {
+        
         try {
             return mDriver.session(SessionConfig.forDatabase(db));
         } catch (Exception ex) {

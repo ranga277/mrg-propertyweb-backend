@@ -30,8 +30,8 @@ public class Neo4jDbDAOFactory implements IDAOFactory {
     }
 
     @Override
-    public IDAOProperty getPropertyDAO() {
-        return new DAOProperty(dbFactory);
+    public IDAOHouse getHouseDAO() {
+        return new DAOHouse(dbFactory);
     }
 
 }
