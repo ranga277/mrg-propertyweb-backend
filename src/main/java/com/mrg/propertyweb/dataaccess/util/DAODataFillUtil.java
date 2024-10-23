@@ -9,6 +9,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.mrg.propertyweb.dataobject.DOPerson;
 import com.mrg.propertyweb.dataobject.DOAccount;
+import com.mrg.propertyweb.dataobject.DOApartment;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOLand;
 import org.neo4j.driver.Value;
@@ -70,4 +71,16 @@ public class DAODataFillUtil {
         return land;
     }
 
+    public static DOApartment getApartment(Value vData) {
+        DOApartment apartment = new DOApartment();
+        apartment.setPid(vData.get("pid").asString());
+        apartment.setpType(vData.get("pType").asString());
+        apartment.setDescription(vData.get("description").asString());
+        apartment.setLocation(vData.get("location").asString());
+        apartment.setStatus(vData.get("status").asString());
+        apartment.setUnitNo(vData.get("unitNo").asInt());
+        apartment.setCreatedAt(vData.get("createdAt").asLong());
+        apartment.setUpdatedAt(vData.get("updatedAt").asLong());
+        return apartment;
+    }
 }

@@ -18,4 +18,6 @@ public interface IDAOFactory {
     public IDAOHouse getHouseDAO();
 
     public IDAOLand getLandDAO();
+
+    public IDAOApartment getApartmentDAO();
 }
