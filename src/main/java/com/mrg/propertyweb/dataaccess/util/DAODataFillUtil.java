@@ -10,6 +10,7 @@ import com.google.gson.JsonArray;
 import com.mrg.propertyweb.dataobject.DOPerson;
 import com.mrg.propertyweb.dataobject.DOAccount;
 import com.mrg.propertyweb.dataobject.DOApartment;
+import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOLand;
 import org.neo4j.driver.Value;
@@ -82,5 +83,19 @@ public class DAODataFillUtil {
         apartment.setCreatedAt(vData.get("createdAt").asLong());
         apartment.setUpdatedAt(vData.get("updatedAt").asLong());
         return apartment;
+    }
+
+    public static DOBuyer getBuyer(Value vData) {
+        DOBuyer buyer = new DOBuyer();
+        buyer.setId(vData.get("buyerId").asString());
+        buyer.setFullName(vData.get("fullName").asString());
+        buyer.setEmail(vData.get("email").asString());
+        buyer.setMobileNumber(vData.get("mobileNumber").asString());
+        buyer.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
+        buyer.setAddress(vData.get("address").asString());
+        buyer.setCity(vData.get("city").asString());
+        buyer.setCountry(vData.get("country").asString());
+        buyer.setCreatedAt(vData.get("createdAt").asInt());
+        return buyer;
     }
 }
