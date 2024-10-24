@@ -17,7 +17,6 @@ public class DOListRequest {
     private int limit;
     private int skip;
     boolean descending;
-    boolean deleted;
     ArrayList<DOPropertyFilter> filterData = new ArrayList<>();
     ArrayList<String> orderFields = new ArrayList<>();
 
@@ -43,14 +42,6 @@ public class DOListRequest {
 
     public void setDescending(boolean descending) {
         this.descending = descending;
-    }
-
-    public boolean isDeleted() {
-        return deleted;
-    }
-
-    public void setDeleted(boolean deleted) {
-        this.deleted = deleted;
     }
 
     public ArrayList<DOPropertyFilter> getFilterData() {

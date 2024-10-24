@@ -293,16 +293,15 @@ public class DAOAccount implements IDAOAccount {
      * @param filterData
      * @param orderFields
      * @param isDescending
-     * @param deleted
      * @return Account list
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOAccount> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException {
+    public ArrayList<DOAccount> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         try {
 
-            String label = deleted ? "AccountDeleted" : "Account";
+            String label = "Account";
             String queryString = "MATCH (a:" + label + ") ";
 
             String whereClause = "";
@@ -355,17 +354,16 @@ public class DAOAccount implements IDAOAccount {
      * Account count
      *
      * @param filterData
-     * @param deleted
      * @return Account count
      * @throws CustomException
      */
     @Override
-    public int count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException {
+    public int count(List<DOPropertyFilter> filterData) throws CustomException {
 
         try {
 
             String whereClause = "";
-            String label = deleted ? "AccountDeleted" : "Account";
+            String label = "Account";
             String queryString = "MATCH (a:" + label + ") ";
             if (filterData != null && filterData.size() > 0) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
@@ -454,33 +452,6 @@ public class DAOAccount implements IDAOAccount {
             throw new DatabaseException(ex.getMessage());
         }
 
-    }
-
-    @Override
-    public DOAccount getDeletedAccount(String accountId) throws CustomException {
-        try {
-
-            String queryString = "MATCH (a:AccountDeleted) WHERE a.accountId = '" + accountId + "' RETURN a";
-
-            try (Session session = dbFactory.getSession()) {
-                return session.executeRead(tx -> {
-                    DOAccount account = null;
-                    Result result = (Result) tx.run(queryString);
-                    while (result.hasNext()) {
-                        Value vData = result.next().fields().get(0).value();
-                        account = DAODataFillUtil.getAccount(vData);
-                        break;
-                    }
-                    return account;
-                });
-            }
-
-        } catch (CustomException ex) {
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new DatabaseException(ex.getMessage());
-        }
     }
 
 }

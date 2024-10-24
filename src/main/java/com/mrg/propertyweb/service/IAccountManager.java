@@ -90,22 +90,20 @@ public interface IAccountManager {
      * @param filterData
      * @param orderFields
      * @param isDescending
-     * @param deleted
      * @return account list
      * @throws CustomException
      */
-    public ArrayList<DOAccount> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException;
+    public ArrayList<DOAccount> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     /**
      *
      * get account count
      *
      * @param filterData
-     * @param deleted
      * @return account count
      * @throws CustomException
      */
-    public DOListCountResult count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException;
+    public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
 
     /**
      *

@@ -14,18 +14,8 @@ import java.util.ArrayList;
  */
 public class DOCountRequest {
 
-    boolean deleted;
     private ArrayList<DOPropertyFilter> filterData = new ArrayList<>();
 
-    public boolean isDeleted() {
-        return deleted;
-    }
-
-    public void setDeleted(boolean deleted) {
-        this.deleted = deleted;
-    }
-
-    
     public ArrayList<DOPropertyFilter> getFilterData() {
         return filterData;
     }

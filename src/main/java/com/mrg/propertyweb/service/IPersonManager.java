@@ -55,16 +55,6 @@ public interface IPersonManager {
     public boolean delete(String personId) throws CustomException;
 
     /**
-     *
-     * remove person
-     *
-     * @param personId
-     * @return true/false removed or not
-     * @throws CustomException
-     */
-    public boolean remove(String personId) throws CustomException;
-
-    /**
      * get person list
      *
      * @param skip
@@ -72,21 +62,19 @@ public interface IPersonManager {
      * @param filterData
      * @param orderFields
      * @param isDescending
-     * @param deleted
      * @return person list
      * @throws CustomException
      */
-    public ArrayList<DOPerson> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException;
+    public ArrayList<DOPerson> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     /**
      *
      * get person count
      *
      * @param filterData
-     * @param deleted
      * @return person count
      * @throws CustomException
      */
-    public DOListCountResult count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException;
+    public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
 
 }

@@ -325,17 +325,16 @@ public class DAOBuyer implements IDAOBuyer {
      * @param filterData
      * @param orderFields
      * @param isDescending
-     * @param deleted
      * @return Buyer list
      * @throws CustomException
      */
     @Override
     public ArrayList<DOBuyer> list(int skip, int limit, List<DOPropertyFilter> filterData,
-            ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException {
+            ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         try {
 
-            String label = deleted ? "BuyerDeleted" : "Buyer";
+            String label = "Buyer";
             String queryString = "MATCH (a:" + label + ") ";
 
             String whereClause = "";
@@ -388,17 +387,16 @@ public class DAOBuyer implements IDAOBuyer {
      * Buyer count
      *
      * @param filterData
-     * @param deleted
      * @return Buyer count
      * @throws CustomException
      */
     @Override
-    public int count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException {
+    public int count(List<DOPropertyFilter> filterData) throws CustomException {
 
         try {
 
             String whereClause = "";
-            String label = deleted ? "BuyerDeleted" : "Buyer";
+            String label = "Buyer";
             String queryString = "MATCH (a:" + label + ") ";
             if (filterData != null && filterData.size() > 0) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);

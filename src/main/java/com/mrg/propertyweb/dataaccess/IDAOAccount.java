@@ -25,8 +25,6 @@ public interface IDAOAccount {
 
     public DOAccount get(String accountId) throws CustomException;
 
-    public DOAccount getDeletedAccount(String accountId) throws CustomException;
-
     public void delete(String accountId) throws CustomException;
 
     public void activate(String accountId) throws CustomException;
@@ -37,9 +35,9 @@ public interface IDAOAccount {
 
     public boolean isAccountExistsByUsername(String username) throws CustomException;
 
-    public ArrayList<DOAccount> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException;
+    public ArrayList<DOAccount> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
-    public int count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException;
+    public int count(List<DOPropertyFilter> filterData) throws CustomException;
 
     public String getPasswordByUserName(String username) throws CustomException;
 

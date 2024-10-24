@@ -159,13 +159,13 @@ public class AccountVerticle extends AbstractVerticle {
 
     private JsonObject accountCount(JsonObject request) throws CustomException {
         DOCountRequest countRequest = gson.fromJson(request.encode(), DOCountRequest.class);
-        DOListCountResult result = accountManager.count(countRequest.getFilterData(), countRequest.isDeleted());
+        DOListCountResult result = accountManager.count(countRequest.getFilterData());
         return new JsonObject(gson.toJson(result));
     }
 
     private JsonArray accountList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
-        ArrayList<DOAccount> result = accountManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending(), listRequest.isDeleted());
+        ArrayList<DOAccount> result = accountManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
     }
 

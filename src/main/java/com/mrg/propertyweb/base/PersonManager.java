@@ -113,7 +113,7 @@ public class PersonManager implements IPersonManager {
         } catch (Exception ex) {
             logger.error(ex.getMessage());
             throw new UnknownException(ex.getMessage());
-        } 
+        }
     }
 
     /**
@@ -125,7 +125,7 @@ public class PersonManager implements IPersonManager {
      */
     @Override
     public DOPerson update(DOPerson person) throws CustomException {
-        
+
         daoPerson = daoFactory.getPersonDAO();
         try {
 
@@ -185,7 +185,7 @@ public class PersonManager implements IPersonManager {
         } catch (Exception ex) {
             logger.error(ex.getMessage());
             throw new UnknownException(ex.getMessage());
-        } 
+        }
     }
 
     /**
@@ -226,7 +226,7 @@ public class PersonManager implements IPersonManager {
      */
     @Override
     public boolean delete(String personId) throws CustomException {
-        
+
         daoPerson = daoFactory.getPersonDAO();
         try {
 
@@ -249,42 +249,6 @@ public class PersonManager implements IPersonManager {
     }
 
     /**
-     *
-     * remove person
-     *
-     * @param personId
-     * @return true/false removed or not
-     * @throws CustomException
-     */
-    @Override
-    public boolean remove(String personId) throws CustomException {
-        
-        daoPerson = daoFactory.getPersonDAO();
-
-        try {
-
-            personId = InputValidatorUtil.validateStringProperty("Person Id", personId);
-
-            DOPerson personResult = daoPerson.getDeletedPerson(personId);
-            if (personResult == null) {
-                throw new DoesNotExistException("Person Id does not exist. Person Id : " + personId);
-            }
-
-            boolean result = daoPerson.remove(personId);
-
-
-            return result;
-
-        } catch (CustomException ex) {
-            logger.error(ex.getMessage());
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new UnknownException(ex.getMessage());
-        }
-    }
-
-    /**
      * get person list
      *
      * @param skip
@@ -292,13 +256,12 @@ public class PersonManager implements IPersonManager {
      * @param filterData
      * @param orderFields
      * @param isDescending
-     * @param deleted
      * @return person list
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOPerson> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException {
-        
+    public ArrayList<DOPerson> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+
         daoPerson = daoFactory.getPersonDAO();
         try {
 
@@ -309,7 +272,7 @@ public class PersonManager implements IPersonManager {
                 limit = 20;
             }
 
-            return daoPerson.list(skip, limit, filterData, orderFields, isDescending, deleted);
+            return daoPerson.list(skip, limit, filterData, orderFields, isDescending);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -325,18 +288,17 @@ public class PersonManager implements IPersonManager {
      * get person count
      *
      * @param filterData
-     * @param deleted
      * @return person count
      * @throws CustomException
      */
     @Override
-    public DOListCountResult count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException {
-        
+    public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException {
+
         daoPerson = daoFactory.getPersonDAO();
         DOListCountResult countResult = new DOListCountResult();
         try {
 
-            countResult.setCount(daoPerson.count(filterData, deleted));
+            countResult.setCount(daoPerson.count(filterData));
 
             return countResult;
 

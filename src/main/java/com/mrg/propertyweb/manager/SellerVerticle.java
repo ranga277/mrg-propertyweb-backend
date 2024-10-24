@@ -146,13 +146,13 @@ public class SellerVerticle extends AbstractVerticle {
 
     private JsonObject sellerCount(JsonObject request) throws CustomException {
         DOCountRequest countRequest = gson.fromJson(request.encode(), DOCountRequest.class);
-        DOListCountResult result = sellerManager.count(countRequest.getFilterData(), countRequest.isDeleted());
+        DOListCountResult result = sellerManager.count(countRequest.getFilterData());
         return new JsonObject(gson.toJson(result));
     }
 
     private JsonArray sellerList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
-        ArrayList<DOSeller> result = sellerManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending(), listRequest.isDeleted());
+        ArrayList<DOSeller> result = sellerManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
     }
 

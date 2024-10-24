@@ -116,9 +116,6 @@ public class PersonVerticle extends AbstractVerticle {
         DOPerson updateRequest = gson.fromJson(request.encode(), DOPerson.class);
         DOPerson person = personManager.update(updateRequest);
         JsonObject result = new JsonObject(gson.toJson(person));
-        if (result.containsKey("cognitoPersonname")) {
-            result.remove("cognitoPersonname");
-        }
         return result;
     }
 
@@ -127,29 +124,21 @@ public class PersonVerticle extends AbstractVerticle {
         return new JsonObject();
     }
 
-    private JsonObject personRemove(JsonObject request) throws CustomException {
-        boolean result = personManager.remove(request.getString("personId"));
-        return new JsonObject();
-    }
-
     private JsonObject personGet(JsonObject request) throws CustomException {
         DOPerson person = personManager.get(request.getString("personId"));
         JsonObject result = new JsonObject(gson.toJson(person));
-        if (result.containsKey("cognitoPersonname")) {
-            result.remove("cognitoPersonname");
-        }
         return result;
     }
 
     private JsonObject personCount(JsonObject request) throws CustomException {
         DOCountRequest countRequest = gson.fromJson(request.encode(), DOCountRequest.class);
-        DOListCountResult result = personManager.count(countRequest.getFilterData(), countRequest.isDeleted());
+        DOListCountResult result = personManager.count(countRequest.getFilterData());
         return new JsonObject(gson.toJson(result));
     }
 
     private JsonArray personList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
-        ArrayList<DOPerson> result = personManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending(), listRequest.isDeleted());
+        ArrayList<DOPerson> result = personManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
     }
 

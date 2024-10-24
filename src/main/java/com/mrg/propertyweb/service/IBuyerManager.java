@@ -83,7 +83,7 @@ public interface IBuyerManager {
      * @return buyer list
      * @throws CustomException
      */
-    public ArrayList<DOBuyer> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException;
+    public ArrayList<DOBuyer> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     /**
      *
@@ -94,6 +94,6 @@ public interface IBuyerManager {
      * @return buyer count
      * @throws CustomException
      */
-    public DOListCountResult count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException;
+    public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
 
 }

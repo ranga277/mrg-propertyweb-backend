@@ -326,12 +326,11 @@ public class SellerManager implements ISellerManager {
      * @param filterData
      * @param orderFields
      * @param isDescending
-     * @param deleted
      * @return seller list
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOSeller> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException {
+    public ArrayList<DOSeller> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         daoSeller = daoFactory.getSellerDAO();
         try {
@@ -343,7 +342,7 @@ public class SellerManager implements ISellerManager {
                 limit = 20;
             }
 
-            return daoSeller.list(skip, limit, filterData, orderFields, isDescending, deleted);
+            return daoSeller.list(skip, limit, filterData, orderFields, isDescending);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -359,18 +358,17 @@ public class SellerManager implements ISellerManager {
      * get seller count
      *
      * @param filterData
-     * @param deleted
      * @return seller count
      * @throws CustomException
      */
     @Override
-    public DOListCountResult count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException {
+    public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException {
 
         daoSeller = daoFactory.getSellerDAO();
         DOListCountResult countResult = new DOListCountResult();
         try {
 
-            countResult.setCount(daoSeller.count(filterData, deleted));
+            countResult.setCount(daoSeller.count(filterData));
 
             return countResult;
 

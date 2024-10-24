@@ -1,0 +1,437 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mrg.propertyweb.dataaccess;
+
+import com.mrg.propertyweb.filters.DOPropertyFilter;
+import com.mrg.propertyweb.exceptions.CustomException;
+import com.mrg.propertyweb.exceptions.DatabaseException;
+import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dbmanager.IDbFactory;
+import com.mrg.propertyweb.filters.FilterUtil;
+import com.mrg.propertyweb.util.DataUtil;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.neo4j.driver.Result;
+import org.neo4j.driver.Session;
+import org.neo4j.driver.Value;
+
+/**
+ *
+ * @author Suranga
+ */
+public class DAOAgent implements IDAOAgent {
+
+    private final Logger logger = LogManager.getLogger(this.getClass().getName());
+    IDbFactory dbFactory;
+
+    DAOAgent(IDbFactory db) {
+        dbFactory = db;
+    }
+
+    /**
+     * Agent create
+     *
+     * @param agent
+     * @return id
+     * @throws CustomException
+     */
+    @Override
+    public String create(DOAgent agent) throws CustomException {
+
+        try {
+
+            String id = UUID.randomUUID().toString();
+
+            long currentTime = Instant.now().getEpochSecond();
+            String queryString = "CREATE (a:Agent {agentId:'" + id + "', fullName:'" + agent.getFullName() + "', email:'" + agent.getEmail() + "',mobileNumber:'" + agent.getMobileNumber()
+                    + "',whatsAppNumber:'" + agent.getWhatsAppNumber() + "',address:'" + agent.getAddress() + "',city:'" + agent.getCity() + "',country:'" + agent.getCountry() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+            return id;
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Agent update
+     *
+     * @param agent
+     * @throws CustomException
+     */
+    @Override
+    public void update(DOAgent agent) throws CustomException {
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            String queryString = "MATCH (a:Agent {agentId:'" + agent.getId() + "'}) SET a.fullName = '" + agent.getFullName() + "', a.mobileNumber = '" + agent.getMobileNumber()
+                    + "', a.email = '" + agent.getEmail() + "', a.updatedAt = " + currentTime + " RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Agent details get
+     *
+     * @param agentId
+     * @return Agent details
+     * @throws CustomException
+     */
+    @Override
+    public DOAgent get(String agentId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:Agent) WHERE a.agentId = '" + agentId + "' RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    DOAgent agent = null;
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        agent = DAODataFillUtil.getAgent(vData);
+                        break;
+                    }
+                    return agent;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void activate(String agentId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:Agent {agentId:'" + agentId + "'}) SET a.status = '" + DataUtil.STATUS_ACTIVE + "' RETURN a";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void deactivate(String agentId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:Agent {agentId:'" + agentId + "'}) SET a.status = '" + DataUtil.STATUS_INACTIVE + "' RETURN a";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Agent delete
+     *
+     * @param agentId
+     * @throws CustomException
+     */
+    @Override
+    public void delete(String agentId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:Agent {agentId:'" + agentId + "'}) SET a.status = '" + DataUtil.STATUS_DELETED + "' RETURN a";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Agent is exists by agentId
+     *
+     *
+     * @param agentId
+     * @return isExist or not
+     * @throws CustomException
+     */
+    @Override
+    public boolean isExistsById(String agentId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:Agent) WHERE a.agentId = '" + agentId + "' RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    public boolean isExists(String agentId) throws CustomException {
+
+        try {
+
+            String queryString = "MATCH (a:AgentDeleted) WHERE a.agentId = '" + agentId + "' RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+
+    }
+
+    /**
+     * Agent is exists by mobile number
+     *
+     * @param mobileNumber
+     * @return is exist or not
+     * @throws CustomException
+     */
+    @Override
+    public boolean isAgentExistsByMobileNumber(String mobileNumber) throws CustomException {
+
+        try {
+
+            String queryString = "MATCH (a:Agent {mobileNumber: '" + mobileNumber + "'} ) WHERE a:Agent RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+
+    }
+
+    /**
+     * Agent is exists by email
+     *
+     * @param email
+     * @return is exist or not
+     * @throws CustomException
+     */
+    @Override
+    public boolean isAgentExistsByEmail(String email) throws CustomException {
+
+        try {
+
+            String queryString = "MATCH (a:Agent {email: '" + email + "'} ) WHERE a:Agent RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+
+    }
+
+    /**
+     * Agent list
+     *
+     * @param skip
+     * @param limit
+     * @param filterData
+     * @param orderFields
+     * @param isDescending
+     * @param deleted
+     * @return Agent list
+     * @throws CustomException
+     */
+    @Override
+    public ArrayList<DOAgent> list(int skip, int limit, List<DOPropertyFilter> filterData,
+            ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+
+        try {
+
+            String label =  "Agent";
+            String queryString = "MATCH (a:" + label + ") ";
+
+            String whereClause = "";
+            if (filterData != null && filterData.size() > 0) {
+                whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
+            }
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " WHERE " + whereClause;
+            }
+            queryString = queryString + " RETURN a ";
+
+            if (orderFields != null && orderFields.size() > 0) {
+                String orderStr = String.join(",a.", orderFields);
+                queryString = queryString + "ORDER BY a." + orderStr;
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            } else {
+                queryString = queryString + "ORDER BY a.agentId";
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            }
+            queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<DOAgent> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        list.add(DAODataFillUtil.getAgent(vData));
+                    }
+                    return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Agent count
+     *
+     * @param filterData
+     * @param deleted
+     * @return Agent count
+     * @throws CustomException
+     */
+    @Override
+    public int count(List<DOPropertyFilter> filterData) throws CustomException {
+
+        try {
+
+            String whereClause = "";
+            String label = "Agent";
+            String queryString = "MATCH (a:" + label + ") ";
+            if (filterData != null && filterData.size() > 0) {
+                whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
+            }
+
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " WHERE " + whereClause;
+            }
+
+            queryString = queryString + " RETURN count(a) as count ";
+
+            try (Session session = dbFactory.getSession()) {
+
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    int count = 0;
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        count = vData.asInt();
+                        break;
+                    }
+                    return count;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+
+    }
+
+}

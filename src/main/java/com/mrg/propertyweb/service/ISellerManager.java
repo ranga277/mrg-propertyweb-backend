@@ -83,17 +83,16 @@ public interface ISellerManager {
      * @return seller list
      * @throws CustomException
      */
-    public ArrayList<DOSeller> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException;
+    public ArrayList<DOSeller> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     /**
      *
      * get seller count
      *
      * @param filterData
-     * @param deleted
      * @return seller count
      * @throws CustomException
      */
-    public DOListCountResult count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException;
+    public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
 
 }

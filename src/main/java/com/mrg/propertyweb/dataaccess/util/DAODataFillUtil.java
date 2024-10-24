@@ -9,6 +9,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.mrg.propertyweb.dataobject.DOPerson;
 import com.mrg.propertyweb.dataobject.DOAccount;
+import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOApartment;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOHouse;
@@ -117,5 +118,21 @@ public class DAODataFillUtil {
         seller.setCreatedAt(vData.get("createdAt").asLong());
         seller.setUpdatedAt(vData.get("updatedAt").asLong());
         return seller;
+    }
+
+    public static DOAgent getAgent(Value vData) {
+        DOAgent agent = new DOAgent();
+        agent.setId(vData.get("agentId").asString());
+        agent.setFullName(vData.get("fullName").asString());
+        agent.setEmail(vData.get("email").asString());
+        agent.setMobileNumber(vData.get("mobileNumber").asString());
+        agent.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
+        agent.setAddress(vData.get("address").asString());
+        agent.setCity(vData.get("city").asString());
+        agent.setCountry(vData.get("country").asString());
+        agent.setStatus(vData.get("status").asString());
+        agent.setCreatedAt(vData.get("createdAt").asLong());
+        agent.setUpdatedAt(vData.get("updatedAt").asLong());
+        return agent;
     }
 }

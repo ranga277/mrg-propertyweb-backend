@@ -35,8 +35,8 @@ public interface IDAOBuyer {
 
     public boolean isBuyerExistsByMobileNumber(String mobileNumber) throws CustomException;
 
-    public ArrayList<DOBuyer> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException;
+    public ArrayList<DOBuyer> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
-    public int count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException;
+    public int count(List<DOPropertyFilter> filterData) throws CustomException;
 
 }

@@ -24,4 +24,6 @@ public interface IDAOFactory {
     public IDAOBuyer getBuyerDAO();
 
     public IDAOSeller getSellerDAO();
+
+    public IDAOAgent getAgentDAO();
 }

@@ -131,40 +131,6 @@ public class DAOPerson implements IDAOPerson {
     }
 
     /**
-     * Person details get Deleted Person
-     *
-     * @param personId
-     * @return Person details
-     * @throws CustomException
-     */
-    @Override
-    public DOPerson getDeletedPerson(String personId) throws CustomException {
-        try {
-
-            String queryString = "MATCH (a:PersonDeleted) WHERE a.personId = '" + personId + "' RETURN a";
-
-            try (Session session = dbFactory.getSession()) {
-                return session.executeRead(tx -> {
-                    DOPerson person = null;
-                    Result result = (Result) tx.run(queryString);
-                    while (result.hasNext()) {
-                        Value vData = result.next().fields().get(0).value();
-                        person = DAODataFillUtil.getPerson(vData);
-                        break;
-                    }
-                    return person;
-                });
-            }
-
-        } catch (CustomException ex) {
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new DatabaseException(ex.getMessage());
-        }
-    }
-
-    /**
      * Person details get by phone number
      *
      * @param phoneNumber
@@ -396,17 +362,16 @@ public class DAOPerson implements IDAOPerson {
      * @param filterData
      * @param orderFields
      * @param isDescending
-     * @param deleted
      * @return Person list
      * @throws CustomException
      */
     @Override
     public ArrayList<DOPerson> list(int skip, int limit, List<DOPropertyFilter> filterData,
-            ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException {
+            ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         try {
 
-            String label = deleted ? "PersonDeleted" : "Person";
+            String label = "Person";
             String queryString = "MATCH (a:" + label + ") ";
 
             String whereClause = "";
@@ -459,17 +424,16 @@ public class DAOPerson implements IDAOPerson {
      * Person count
      *
      * @param filterData
-     * @param deleted
      * @return Person count
      * @throws CustomException
      */
     @Override
-    public int count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException {
+    public int count(List<DOPropertyFilter> filterData) throws CustomException {
 
         try {
 
             String whereClause = "";
-            String label = deleted ? "PersonDeleted" : "Person";
+            String label = "Person";
             String queryString = "MATCH (a:" + label + ") ";
             if (filterData != null && filterData.size() > 0) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);

@@ -97,6 +97,11 @@ public class MainVerticle extends AbstractVerticle {
                 options2,
                 SellerVerticle.class.getName()
         ));
+        list.add(VerticleDeployHelper.deployHelper(
+                vertx,
+                options2,
+                AgentVerticle.class.getName()
+        ));
         CompositeFuture.all(list)
                 .onComplete(
                         result -> {

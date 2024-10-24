@@ -23,8 +23,6 @@ public interface IDAOPerson {
 
     public DOPerson get(String personId) throws CustomException;
 
-    public DOPerson getDeletedPerson(String personId) throws CustomException;
-
     public DOPerson getByPhoneNumber(String phoneNumber) throws CustomException;
 
     public boolean delete(String personId) throws CustomException;
@@ -39,8 +37,8 @@ public interface IDAOPerson {
 
     public boolean isPersonExistsByPhoneNumber(String phoneNumber) throws CustomException;
 
-    public ArrayList<DOPerson> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException;
+    public ArrayList<DOPerson> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
-    public int count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException;
+    public int count(List<DOPropertyFilter> filterData) throws CustomException;
 
 }

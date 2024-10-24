@@ -382,12 +382,11 @@ public class AccountManager implements IAccountManager {
      * @param filterData
      * @param orderFields
      * @param isDescending
-     * @param deleted
      * @return account list
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOAccount> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException {
+    public ArrayList<DOAccount> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         daoAccount = daoFactory.getAccountDAO();
         try {
@@ -399,7 +398,7 @@ public class AccountManager implements IAccountManager {
                 limit = 20;
             }
 
-            return daoAccount.list(skip, limit, filterData, orderFields, isDescending, deleted);
+            return daoAccount.list(skip, limit, filterData, orderFields, isDescending);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -420,13 +419,13 @@ public class AccountManager implements IAccountManager {
      * @throws CustomException
      */
     @Override
-    public DOListCountResult count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException {
+    public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException {
 
         daoAccount = daoFactory.getAccountDAO();
         DOListCountResult countResult = new DOListCountResult();
         try {
 
-            countResult.setCount(daoAccount.count(filterData, deleted));
+            countResult.setCount(daoAccount.count(filterData));
 
             return countResult;
 
