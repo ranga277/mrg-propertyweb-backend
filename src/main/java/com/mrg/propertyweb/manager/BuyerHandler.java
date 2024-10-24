@@ -43,8 +43,9 @@ public class BuyerHandler {
         subRouter.post(mountPoint + "/").handler(this::handleCreateBuyer);
         subRouter.put(mountPoint + "/").handler(this::handleUpdateBuyer);
         subRouter.get(mountPoint + "/:buyerId").handler(this::handleGetBuyer);
+        subRouter.post(mountPoint + "/:buyerId/activate").handler(this::handleActivateBuyer);
+        subRouter.post(mountPoint + "/:buyerId/deactivate").handler(this::handleDeactivateBuyer);
         subRouter.delete(mountPoint + "/:buyerId").handler(this::handleDeleteBuyer);
-        subRouter.delete(mountPoint + "/:buyerId/remove").handler(this::handleRemoveBuyer);
         subRouter.post(mountPoint + "/list").handler(this::handleBuyerList);
         subRouter.post(mountPoint + "/count").handler(this::handleBuyerCount);
     }
@@ -112,17 +113,17 @@ public class BuyerHandler {
 
     }
 
-    private void handleDeleteBuyer(RoutingContext ctx) {
+    private void handleActivateBuyer(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String buyerId = ctx.request().getParam("buyerId");
         JsonObject reqObj = new JsonObject();
         reqObj.put("buyerId", buyerId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("buyer.delete", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer.activate", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
                 if (msgResult.getBoolean("success")) {
-                    response.setStatusCode(204).end();
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
                 } else {
                     ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
                 }
@@ -133,12 +134,33 @@ public class BuyerHandler {
 
     }
 
-    private void handleRemoveBuyer(RoutingContext ctx) {
+    private void handleDeactivateBuyer(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String buyerId = ctx.request().getParam("buyerId");
         JsonObject reqObj = new JsonObject();
         reqObj.put("buyerId", buyerId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("buyer.remove", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer.deactivate", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleDeleteBuyer(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String buyerId = ctx.request().getParam("buyerId");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("buyerId", buyerId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer.delete", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();

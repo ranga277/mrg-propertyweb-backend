@@ -46,23 +46,30 @@ public interface IBuyerManager {
     public DOBuyer get(String buyerId) throws CustomException;
 
     /**
+     * activate Buyer
+     *
+     * @param buyerId
+     * @return buyer details
+     * @throws CustomException
+     */
+    public DOBuyer activate(String buyerId) throws CustomException;
+
+    /**
+     * deactivate Buyer
+     *
+     * @param buyerId
+     * @return buyer details
+     * @throws CustomException
+     */
+    public DOBuyer deactivate(String buyerId) throws CustomException;
+
+    /**
      * delete buyer
      *
      * @param buyerId
-     * @return true/false deleted or not
      * @throws CustomException
      */
-    public boolean delete(String buyerId) throws CustomException;
-
-    /**
-     *
-     * remove buyer
-     *
-     * @param buyerId
-     * @return true/false removed or not
-     * @throws CustomException
-     */
-    public boolean remove(String buyerId) throws CustomException;
+    public void delete(String buyerId) throws CustomException;
 
     /**
      * get buyer list

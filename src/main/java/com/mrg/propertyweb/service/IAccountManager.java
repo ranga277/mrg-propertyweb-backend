@@ -91,10 +91,27 @@ public interface IAccountManager {
      */
     public DOListCountResult count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException;
 
+    /**
+     *
+     * @param accountLoginRequest
+     * @return
+     * @throws CustomException
+     */
     public DOAccountLoginResult accountLogin(DOAccountLoginRequest accountLoginRequest) throws CustomException;
 
+    /**
+     *
+     * @param accountId
+     * @throws CustomException
+     */
     public void accountLogout(String accountId) throws CustomException;
 
+    /**
+     *
+     * @param refreshToken
+     * @return
+     * @throws CustomException
+     */
     public DOAccountLoginResult accountRefresh(String refreshToken) throws CustomException;
 
 }

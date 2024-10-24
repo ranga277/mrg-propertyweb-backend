@@ -12,6 +12,7 @@ import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
+import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -51,7 +52,7 @@ public class DAOBuyer implements IDAOBuyer {
 
             long currentTime = Instant.now().getEpochSecond();
             String queryString = "CREATE (a:Buyer {buyerId:'" + id + "', fullName:'" + buyer.getFullName() + "', email:'" + buyer.getEmail() + "',mobileNumber:'" + buyer.getMobileNumber()
-                    + "',whatsAppNumber:'" + buyer.getWhatsAppNumber() + "',address:'" + buyer.getAddress() + "',city:'" + buyer.getCity() + "',country:'" + buyer.getCountry() + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+                    + "',whatsAppNumber:'" + buyer.getWhatsAppNumber() + "',address:'" + buyer.getAddress() + "',city:'" + buyer.getCity() + "',country:'" + buyer.getCountry() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -132,29 +133,14 @@ public class DAOBuyer implements IDAOBuyer {
         }
     }
 
-    /**
-     * Buyer details get Deleted Buyer
-     *
-     * @param buyerId
-     * @return Buyer details
-     * @throws CustomException
-     */
     @Override
-    public DOBuyer getDeletedBuyer(String buyerId) throws CustomException {
+    public void activate(String buyerId) throws CustomException {
         try {
-
-            String queryString = "MATCH (a:BuyerDeleted) WHERE a.buyerId = '" + buyerId + "' RETURN a";
-
+            String queryString = "MATCH (a:Buyer {buyerId:'" + buyerId + "'}) SET a.status = '" + DataUtil.STATUS_ACTIVE + "' RETURN a";
             try (Session session = dbFactory.getSession()) {
-                return session.executeRead(tx -> {
-                    DOBuyer buyer = null;
-                    Result result = (Result) tx.run(queryString);
-                    while (result.hasNext()) {
-                        Value vData = result.next().fields().get(0).value();
-                        buyer = DAODataFillUtil.getBuyer(vData);
-                        break;
-                    }
-                    return buyer;
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
                 });
             }
 
@@ -166,29 +152,14 @@ public class DAOBuyer implements IDAOBuyer {
         }
     }
 
-    /**
-     * Buyer details get by phone number
-     *
-     * @param phoneNumber
-     * @return Buyer details
-     * @throws CustomException
-     */
     @Override
-    public DOBuyer getByPhoneNumber(String phoneNumber) throws CustomException {
+    public void deactivate(String buyerId) throws CustomException {
         try {
-
-            String queryString = "MATCH (a:Buyer) WHERE a.phoneNumber = '" + phoneNumber + "' RETURN a";
-
+            String queryString = "MATCH (a:Buyer {buyerId:'" + buyerId + "'}) SET a.status = '" + DataUtil.STATUS_INACTIVE + "' RETURN a";
             try (Session session = dbFactory.getSession()) {
-                return session.executeRead(tx -> {
-                    DOBuyer buyer = null;
-                    Result result = (Result) tx.run(queryString);
-                    while (result.hasNext()) {
-                        Value vData = result.next().fields().get(0).value();
-                        buyer = DAODataFillUtil.getBuyer(vData);
-                        break;
-                    }
-                    return buyer;
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
                 });
             }
 
@@ -204,23 +175,18 @@ public class DAOBuyer implements IDAOBuyer {
      * Buyer delete
      *
      * @param buyerId
-     * @return deleted or not
      * @throws CustomException
      */
     @Override
-    public boolean delete(String buyerId) throws CustomException {
-        boolean isDeleted = false;
-
+    public void delete(String buyerId) throws CustomException {
         try {
-
-            String queryString = "match (a:Buyer {buyerId: '" + buyerId + "'}) set a :BuyerDeleted REMOVE a :Buyer RETURN a";
+            String queryString = "MATCH (a:Buyer {buyerId:'" + buyerId + "'}) SET a.status = '" + DataUtil.STATUS_DELETED + "' RETURN a";
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
                     return null;
                 });
             }
-            isDeleted = true;
 
         } catch (CustomException ex) {
             throw ex;
@@ -228,37 +194,6 @@ public class DAOBuyer implements IDAOBuyer {
             logger.error(ex.getMessage());
             throw new DatabaseException(ex.getMessage());
         }
-        return isDeleted;
-    }
-
-    /**
-     * Buyer remove
-     *
-     * @param buyerId
-     * @return
-     * @throws CustomException
-     */
-    @Override
-    public boolean remove(String buyerId) throws CustomException {
-        boolean isDeleted = false;
-
-        try {
-            String queryString = "match (a:BuyerDeleted {buyerId: '" + buyerId + "'}) DELETE a";
-            try (Session session = dbFactory.getSession()) {
-                session.executeWrite(tx -> {
-                    tx.run(queryString);
-                    return null;
-                });
-            }
-            isDeleted = true;
-
-        } catch (CustomException ex) {
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new DatabaseException(ex.getMessage());
-        }
-        return isDeleted;
     }
 
     /**
@@ -291,15 +226,7 @@ public class DAOBuyer implements IDAOBuyer {
         }
     }
 
-    /**
-     * Deleted Buyer is exists by buyerId
-     *
-     * @param buyerId
-     * @return isExist or not
-     * @throws CustomException
-     */
-    @Override
-    public boolean isExistsByDeletedId(String buyerId) throws CustomException {
+    public boolean isExists(String buyerId) throws CustomException {
 
         try {
 
@@ -325,18 +252,18 @@ public class DAOBuyer implements IDAOBuyer {
     }
 
     /**
-     * Buyer is exists by phone number
+     * Buyer is exists by mobile number
      *
-     * @param phone
+     * @param mobileNumber
      * @return is exist or not
      * @throws CustomException
      */
     @Override
-    public boolean isBuyerExistsByPhoneNumber(String phone) throws CustomException {
+    public boolean isBuyerExistsByMobileNumber(String mobileNumber) throws CustomException {
 
         try {
 
-            String queryString = "MATCH (a:Buyer {phoneNumber: '" + phone + "'} ) WHERE a:Buyer OR a:BuyerDeleted RETURN a";
+            String queryString = "MATCH (a:Buyer {mobileNumber: '" + mobileNumber + "'} ) WHERE a:Buyer RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
@@ -369,7 +296,7 @@ public class DAOBuyer implements IDAOBuyer {
 
         try {
 
-            String queryString = "MATCH (a:Buyer {email: '" + email + "'} ) WHERE a:Buyer OR a:BuyerDeleted RETURN a";
+            String queryString = "MATCH (a:Buyer {email: '" + email + "'} ) WHERE a:Buyer RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
@@ -506,4 +433,5 @@ public class DAOBuyer implements IDAOBuyer {
         }
 
     }
+
 }

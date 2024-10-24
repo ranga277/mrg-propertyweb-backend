@@ -31,7 +31,7 @@ public class DAODataFillUtil {
         String rolesString = vData.get("roles").asString();
         JsonArray roles = gson.fromJson(rolesString, JsonArray.class);
         account.setRoles(roles);
-        account.setCreatedAt(vData.get("createdAt").asInt());
+        account.setCreatedAt(vData.get("createdAt").asLong());
         return account;
     }
 
@@ -42,7 +42,7 @@ public class DAODataFillUtil {
         person.setFullName(vData.get("fullName").asString());
         person.setEmail(vData.get("email").asString());
         person.setPhoneNumber(vData.get("phoneNumber").asString());
-        person.setCreatedAt(vData.get("createdAt").asInt());
+        person.setCreatedAt(vData.get("createdAt").asLong());
         return person;
     }
 
@@ -95,7 +95,9 @@ public class DAODataFillUtil {
         buyer.setAddress(vData.get("address").asString());
         buyer.setCity(vData.get("city").asString());
         buyer.setCountry(vData.get("country").asString());
-        buyer.setCreatedAt(vData.get("createdAt").asInt());
+        buyer.setStatus(vData.get("status").asString());
+        buyer.setCreatedAt(vData.get("createdAt").asLong());
+        buyer.setUpdatedAt(vData.get("updatedAt").asLong());
         return buyer;
     }
 }

@@ -23,21 +23,17 @@ public interface IDAOBuyer {
 
     public DOBuyer get(String buyerId) throws CustomException;
 
-    public DOBuyer getDeletedBuyer(String buyerId) throws CustomException;
+    public void activate(String buyerId) throws CustomException;
 
-    public DOBuyer getByPhoneNumber(String phoneNumber) throws CustomException;
+    public void deactivate(String buyerId) throws CustomException;
 
-    public boolean delete(String buyerId) throws CustomException;
-
-    public boolean remove(String buyerId) throws CustomException;
+    public void delete(String buyerId) throws CustomException;
 
     public boolean isExistsById(String buyerId) throws CustomException;
 
-    public boolean isExistsByDeletedId(String buyerId) throws CustomException;
-
     public boolean isBuyerExistsByEmail(String email) throws CustomException;
 
-    public boolean isBuyerExistsByPhoneNumber(String phoneNumber) throws CustomException;
+    public boolean isBuyerExistsByMobileNumber(String mobileNumber) throws CustomException;
 
     public ArrayList<DOBuyer> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException;
 

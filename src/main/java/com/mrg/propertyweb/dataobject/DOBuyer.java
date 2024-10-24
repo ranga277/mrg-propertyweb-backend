@@ -19,6 +19,7 @@ public class DOBuyer {
     private String address;
     private String city;
     private String country;
+    private String status;
     private long createdAt;
     private long updatedAt;
 
@@ -84,6 +85,14 @@ public class DOBuyer {
 
     public void setCountry(String country) {
         this.country = country;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public long getCreatedAt() {

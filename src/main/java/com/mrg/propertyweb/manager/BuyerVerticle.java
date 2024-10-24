@@ -78,15 +78,17 @@ public class BuyerVerticle extends AbstractVerticle {
                 case "buyer.update":
                     result = buyerUpdate(req.getJsonObject("data"));
                     break;
-                case "buyer.delete":
-                    result = buyerDelete(req.getJsonObject("data"));
-                    break;
-                case "buyer.remove":
-                    result
-                            = (req.getJsonObject("data"));
-                    break;
                 case "buyer.get":
                     result = buyerGet(req.getJsonObject("data"));
+                    break;
+                case "buyer.activate":
+                    result = buyerActivate(req.getJsonObject("data"));
+                    break;
+                case "buyer.deactivate":
+                    result = buyerDeactivate(req.getJsonObject("data"));
+                    break;
+                case "buyer.delete":
+                    result = buyerDelete(req.getJsonObject("data"));
                     break;
                 case "buyer.count":
                     result = buyerCount(req.getJsonObject("data"));
@@ -116,29 +118,30 @@ public class BuyerVerticle extends AbstractVerticle {
         DOBuyer updateRequest = gson.fromJson(request.encode(), DOBuyer.class);
         DOBuyer buyer = buyerManager.update(updateRequest);
         JsonObject result = new JsonObject(gson.toJson(buyer));
-        if (result.containsKey("cognitoBuyername")) {
-            result.remove("cognitoBuyername");
-        }
         return result;
-    }
-
-    private JsonObject buyerDelete(JsonObject request) throws CustomException {
-        boolean result = buyerManager.delete(request.getString("buyerId"));
-        return new JsonObject();
-    }
-
-    private JsonObject buyerRemove(JsonObject request) throws CustomException {
-        boolean result = buyerManager.remove(request.getString("buyerId"));
-        return new JsonObject();
     }
 
     private JsonObject buyerGet(JsonObject request) throws CustomException {
         DOBuyer buyer = buyerManager.get(request.getString("buyerId"));
         JsonObject result = new JsonObject(gson.toJson(buyer));
-        if (result.containsKey("cognitoBuyername")) {
-            result.remove("cognitoBuyername");
-        }
         return result;
+    }
+
+    private JsonObject buyerActivate(JsonObject request) throws CustomException {
+        DOBuyer buyer = buyerManager.activate(request.getString("buyerId"));
+        JsonObject result = new JsonObject(gson.toJson(buyer));
+        return result;
+    }
+
+    private JsonObject buyerDeactivate(JsonObject request) throws CustomException {
+        DOBuyer buyer = buyerManager.deactivate(request.getString("buyerId"));
+        JsonObject result = new JsonObject(gson.toJson(buyer));
+        return result;
+    }
+
+    private JsonObject buyerDelete(JsonObject request) throws CustomException {
+        buyerManager.delete(request.getString("buyerId"));
+        return new JsonObject();
     }
 
     private JsonObject buyerCount(JsonObject request) throws CustomException {

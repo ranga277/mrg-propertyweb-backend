@@ -17,6 +17,7 @@ import com.mrg.propertyweb.service.IBuyerManager;
 import com.mrg.propertyweb.dataaccess.IDAOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.util.DataUtil;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -83,21 +84,16 @@ public class BuyerManager implements IBuyerManager {
             String country = InputValidatorUtil.validateStringProperty("Country", buyer.getCountry());
             buyer.setCountry(country);
 
-            if (!mobileNumber.isEmpty()) {
-                if (daoBuyer.isBuyerExistsByPhoneNumber(mobileNumber)) {
-                    throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
-                }
+            if (daoBuyer.isBuyerExistsByMobileNumber(mobileNumber)) {
+                throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
             }
 
-            if (!email.isEmpty()) {
-                if (!InputValidatorUtil.isValidEmail(email)) {
-                    throw new InvalidInputException("Invalid Email. Email : " + email);
-                }
+            if (!InputValidatorUtil.isValidEmail(email)) {
+                throw new InvalidInputException("Invalid Email. Email : " + email);
+            }
 
-                if (daoBuyer.isBuyerExistsByEmail(email)) {
-                    throw new AlreadyExistException("Email already exist. Email : " + email);
-                }
-
+            if (daoBuyer.isBuyerExistsByEmail(email)) {
+                throw new AlreadyExistException("Email already exist. Email : " + email);
             }
 
             String buyerId = daoBuyer.create(buyer);
@@ -135,7 +131,9 @@ public class BuyerManager implements IBuyerManager {
             String buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyer.getId());
             buyer.setId(buyerId);
 
-            if (!daoBuyer.isExistsById(buyerId)) {
+            DOBuyer buyerResult = daoBuyer.get(buyerId);
+
+            if (buyerResult == null) {
                 throw new DoesNotExistException("Buyer does not exist. Buyer Id : " + buyerId);
             }
 
@@ -152,25 +150,20 @@ public class BuyerManager implements IBuyerManager {
             String email = InputValidatorUtil.fillDefaultPropertyValues(buyer.getEmail());
             buyer.setEmail(email);
 
-            DOBuyer buyerResult = daoBuyer.get(buyer.getId());
-
             if (!buyerResult.getMobileNumber().equals(mobileNumber)) {
-                if (daoBuyer.isBuyerExistsByPhoneNumber(mobileNumber)) {
+                if (daoBuyer.isBuyerExistsByMobileNumber(mobileNumber)) {
                     throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
                 }
             }
 
-            if (!email.isEmpty()) {
+            if (!buyerResult.getEmail().equals(email)) {
                 if (!InputValidatorUtil.isValidEmail(email)) {
                     throw new InvalidInputException("Invalid Email. Email : " + email);
                 }
 
-                if (!buyerResult.getEmail().equals(email)) {
-                    if (daoBuyer.isBuyerExistsByEmail(email)) {
-                        throw new AlreadyExistException("Email already exist. Email : " + email);
-                    }
+                if (daoBuyer.isBuyerExistsByEmail(email)) {
+                    throw new AlreadyExistException("Email already exist. Email : " + email);
                 }
-
             }
 
             daoBuyer.update(buyer);
@@ -217,26 +210,35 @@ public class BuyerManager implements IBuyerManager {
     }
 
     /**
-     * delete buyer
+     * activate Buyer
      *
      * @param buyerId
-     * @return true/false deleted or not
+     * @return buyer details
      * @throws CustomException
      */
     @Override
-    public boolean delete(String buyerId) throws CustomException {
+    public DOBuyer activate(String buyerId) throws CustomException {
 
         daoBuyer = daoFactory.getBuyerDAO();
         try {
 
             buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyerId);
 
-            if (!daoBuyer.isExistsById(buyerId)) {
-                throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
-            }
-            boolean result = daoBuyer.delete(buyerId);
+            DOBuyer buyerResult = daoBuyer.get(buyerId);
 
-            return result;
+            if (buyerResult == null) {
+                throw new DoesNotExistException("Buyer does not exist. Buyer Id : " + buyerId);
+            }
+            if (buyerResult.getStatus().equals(DataUtil.STATUS_ACTIVE)) {
+                throw new AlreadyExistException("Buyer is already active. Buyer Id : " + buyerId);
+            }
+            if (buyerResult.getStatus().equals(DataUtil.STATUS_DELETED)) {
+                throw new DoesNotExistException("Buyer is already deleted. Buyer Id : " + buyerId);
+            }
+
+            daoBuyer.activate(buyerId);
+
+            return daoBuyer.get(buyerId);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -248,30 +250,64 @@ public class BuyerManager implements IBuyerManager {
     }
 
     /**
-     *
-     * remove buyer
+     * deactivate Buyer
      *
      * @param buyerId
-     * @return true/false removed or not
+     * @return buyer details
      * @throws CustomException
      */
     @Override
-    public boolean remove(String buyerId) throws CustomException {
+    public DOBuyer deactivate(String buyerId) throws CustomException {
 
         daoBuyer = daoFactory.getBuyerDAO();
-
         try {
 
             buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyerId);
 
-            DOBuyer buyerResult = daoBuyer.getDeletedBuyer(buyerId);
+            DOBuyer buyerResult = daoBuyer.get(buyerId);
+
             if (buyerResult == null) {
-                throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
+                throw new DoesNotExistException("Buyer does not exist. Buyer Id : " + buyerId);
+            }
+            if (buyerResult.getStatus().equals(DataUtil.STATUS_INACTIVE)) {
+                throw new AlreadyExistException("Buyer is already inactive. Buyer Id : " + buyerId);
+            }
+            if (buyerResult.getStatus().equals(DataUtil.STATUS_DELETED)) {
+                throw new DoesNotExistException("Buyer is already deleted. Buyer Id : " + buyerId);
             }
 
-            boolean result = daoBuyer.remove(buyerId);
+            daoBuyer.deactivate(buyerId);
 
-            return result;
+            return daoBuyer.get(buyerId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * delete buyer
+     *
+     * @param buyerId
+     * @return true/false deleted or not
+     * @throws CustomException
+     */
+    @Override
+    public void delete(String buyerId) throws CustomException {
+
+        daoBuyer = daoFactory.getBuyerDAO();
+        try {
+
+            buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyerId);
+
+            if (!daoBuyer.isExistsById(buyerId)) {
+                throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
+            }
+            daoBuyer.delete(buyerId);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
