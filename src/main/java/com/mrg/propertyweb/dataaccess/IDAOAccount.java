@@ -17,30 +17,32 @@ import java.util.List;
  */
 public interface IDAOAccount {
 
-    public void create( DOAccount account) throws CustomException;
+    public void create(DOAccount account) throws CustomException;
 
-    public void update( DOAccount account) throws CustomException;
+    public void updateRoles(DOAccount account) throws CustomException;
 
-    public DOAccount get( String accountId) throws CustomException;
+    public void changePassword(DOAccount account) throws CustomException;
 
-    public DOAccount getDeletedAccount( String accountId) throws CustomException;
+    public DOAccount get(String accountId) throws CustomException;
 
-    public boolean delete( String accountId) throws CustomException;
+    public DOAccount getDeletedAccount(String accountId) throws CustomException;
 
-    public boolean remove( String accountId) throws CustomException;
+    public void delete(String accountId) throws CustomException;
 
-    public boolean isExistsById( String accountId) throws CustomException;
+    public void activate(String accountId) throws CustomException;
 
-    public boolean isExistsByDeletedId( String accountId) throws CustomException;
+    public void deactivate(String accountId) throws CustomException;
 
-    public boolean isAccountExistsByUsername( String username) throws CustomException;
+    public boolean isExistsById(String accountId) throws CustomException;
 
-    public ArrayList<DOAccount> list( int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException;
+    public boolean isAccountExistsByUsername(String username) throws CustomException;
 
-    public int count( List<DOPropertyFilter> filterData, boolean deleted) throws CustomException;
+    public ArrayList<DOAccount> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException;
 
-    public String getPasswordByUserName( String username) throws CustomException;
+    public int count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException;
 
-    public DOAccount getAccountByUserName( String username) throws CustomException;
+    public String getPasswordByUserName(String username) throws CustomException;
+
+    public DOAccount getAccountByUserName(String username) throws CustomException;
 
 }

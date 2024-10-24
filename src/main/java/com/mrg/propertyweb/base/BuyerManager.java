@@ -293,7 +293,6 @@ public class BuyerManager implements IBuyerManager {
      * delete buyer
      *
      * @param buyerId
-     * @return true/false deleted or not
      * @throws CustomException
      */
     @Override

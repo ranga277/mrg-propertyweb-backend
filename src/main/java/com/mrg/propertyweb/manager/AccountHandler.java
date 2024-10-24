@@ -41,14 +41,16 @@ public class AccountHandler {
         subRouter = Router.router(vertx);
         subRouter.route().handler(BodyHandler.create());
         subRouter.post(mountPoint + "/").handler(this::handleCreateAccount);
-        subRouter.put(mountPoint + "/").handler(this::handleUpdateAccount);
+        subRouter.put(mountPoint + "/update_roles").handler(this::handleUpdateRolesAccount);
+        subRouter.put(mountPoint + "/change_password").handler(this::handleChangePasswordAccount);
         subRouter.get(mountPoint + "/:accountId").handler(this::handleGetAccount);
         subRouter.delete(mountPoint + "/:accountId").handler(this::handleDeleteAccount);
-        subRouter.delete(mountPoint + "/:accountId/remove").handler(this::handleRemoveAccount);
+        subRouter.post(mountPoint + "/:accountId/activate").handler(this::handleActivateAccount);
+        subRouter.post(mountPoint + "/:accountId/deactivate").handler(this::handleDeactivateBuyer);
         subRouter.post(mountPoint + "/list").handler(this::handleAccountList);
         subRouter.post(mountPoint + "/count").handler(this::handleAccountCount);
         subRouter.post(mountPoint + "/login").handler(this::initiateLogin);
-        subRouter.post(mountPoint + "/refresh").handler(this::handleRefresh);
+        subRouter.post(mountPoint + "/refresh_token").handler(this::handleRefreshToken);
     }
 
     public Router getSubRouter() {
@@ -74,10 +76,29 @@ public class AccountHandler {
 
     }
 
-    private void handleUpdateAccount(RoutingContext ctx) {
+    private void handleUpdateRolesAccount(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         JsonObject reqObj = ctx.body().asJsonObject();
-        JsonObject msg = EventBusMessageUtil.buildMessage("account.update", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("account.update_roles", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleChangePasswordAccount(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        JsonObject msg = EventBusMessageUtil.buildMessage("account.change_password", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
@@ -135,17 +156,38 @@ public class AccountHandler {
 
     }
 
-    private void handleRemoveAccount(RoutingContext ctx) {
+    private void handleActivateAccount(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String accountId = ctx.request().getParam("accountId");
         JsonObject reqObj = new JsonObject();
         reqObj.put("accountId", accountId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("account.remove", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("account.activate", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
                 if (msgResult.getBoolean("success")) {
-                    response.setStatusCode(204).end();
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleDeactivateBuyer(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String accountId = ctx.request().getParam("accountId");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("accountId", accountId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("account.deactivate", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
                 } else {
                     ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
                 }
@@ -216,10 +258,10 @@ public class AccountHandler {
 
     }
 
-    private void handleRefresh(RoutingContext ctx) {
+    private void handleRefreshToken(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         JsonObject reqObj = ctx.body().asJsonObject();
-        JsonObject msg = EventBusMessageUtil.buildMessage("account.refresh", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("account.refresh_token", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();

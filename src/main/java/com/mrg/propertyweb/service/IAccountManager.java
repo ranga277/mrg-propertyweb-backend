@@ -30,13 +30,22 @@ public interface IAccountManager {
     public DOAccount create(DOAccount account) throws CustomException;
 
     /**
-     * Update Account
+     * Update Roles
      *
      * @param account
      * @return account details
      * @throws CustomException
      */
-    public DOAccount update(DOAccount account) throws CustomException;
+    public DOAccount updateRoles(DOAccount account) throws CustomException;
+
+    /**
+     * change Password
+     *
+     * @param account
+     * @return account details
+     * @throws CustomException
+     */
+    public DOAccount changePassword(DOAccount account) throws CustomException;
 
     /**
      * get Account details
@@ -51,20 +60,27 @@ public interface IAccountManager {
      * delete account
      *
      * @param accountId
-     * @return true/false deleted or not
      * @throws CustomException
      */
-    public boolean delete(String accountId) throws CustomException;
+    public void delete(String accountId) throws CustomException;
 
     /**
-     *
-     * remove account
+     * activate account
      *
      * @param accountId
-     * @return true/false removed or not
+     * @return buyer details
      * @throws CustomException
      */
-    public boolean remove(String accountId) throws CustomException;
+    public DOAccount activate(String accountId) throws CustomException;
+
+    /**
+     * deactivate account
+     *
+     * @param accountId
+     * @return buyer details
+     * @throws CustomException
+     */
+    public DOAccount deactivate(String accountId) throws CustomException;
 
     /**
      * get account list
@@ -97,14 +113,14 @@ public interface IAccountManager {
      * @return
      * @throws CustomException
      */
-    public DOAccountLoginResult accountLogin(DOAccountLoginRequest accountLoginRequest) throws CustomException;
+    public DOAccountLoginResult login(DOAccountLoginRequest accountLoginRequest) throws CustomException;
 
     /**
      *
      * @param accountId
      * @throws CustomException
      */
-    public void accountLogout(String accountId) throws CustomException;
+    public void logout(String accountId) throws CustomException;
 
     /**
      *
@@ -112,6 +128,6 @@ public interface IAccountManager {
      * @return
      * @throws CustomException
      */
-    public DOAccountLoginResult accountRefresh(String refreshToken) throws CustomException;
+    public DOAccountLoginResult refreshToken(String refreshToken) throws CustomException;
 
 }

@@ -13,6 +13,7 @@ import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOAccount;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
+import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -48,9 +49,9 @@ public class DAOAccount implements IDAOAccount {
         try {
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "CREATE (a:Account {accountId:'" + account.getId() + "', type:'" + account.getType() + "', roles:'" + gson.toJson(account.getRoles()) + "', username:'" + account.getUsername() + "', password:'" + account.getPassword() + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+            String queryString = "CREATE (a:Account {accountId:'" + account.getId() + "', type:'" + account.getType() + "', roles:'" + gson.toJson(account.getRoles()) + "', username:'" + account.getUsername() + "', password:'" + account.getPassword() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
-            try ( Session session = dbFactory.getSession()) {
+            try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
                     return null;
@@ -72,14 +73,43 @@ public class DAOAccount implements IDAOAccount {
      * @throws CustomException
      */
     @Override
-    public void update(DOAccount account) throws CustomException {
+    public void updateRoles(DOAccount account) throws CustomException {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
 
             String queryString = "MATCH (a:Account {accountId:'" + account.getId() + "'}) SET  a.roles = '" + gson.toJson(account.getRoles()) + "', a.updatedAt = " + currentTime + " RETURN a";
 
-            try ( Session session = dbFactory.getSession()) {
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    /**
+     * change Password
+     *
+     * @param account
+     * @throws CustomException
+     */
+    @Override
+    public void changePassword(DOAccount account) throws CustomException {
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            String queryString = "MATCH (a:Account {accountId:'" + account.getId() + "'}) SET  a.username = '" + account.getUsername() + "', a.password = '" + account.getPassword() + "', a.updatedAt = " + currentTime + " RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
                     return null;
@@ -107,7 +137,7 @@ public class DAOAccount implements IDAOAccount {
 
             String queryString = "MATCH (a:Account) WHERE a.accountId = '" + accountId + "' RETURN a";
 
-            try ( Session session = dbFactory.getSession()) {
+            try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
                     DOAccount account = null;
                     Result result = (Result) tx.run(queryString);
@@ -128,27 +158,60 @@ public class DAOAccount implements IDAOAccount {
         }
     }
 
+    @Override
+    public void activate(String accountId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:Account {accountId:'" + accountId + "'}) SET a.status = '" + DataUtil.STATUS_ACTIVE + "' RETURN a";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void deactivate(String accountId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:Account {accountId:'" + accountId + "'}) SET a.status = '" + DataUtil.STATUS_INACTIVE + "' RETURN a";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
     /**
      * Account delete
      *
      * @param accountId
-     * @return deleted or not
      * @throws CustomException
      */
     @Override
-    public boolean delete(String accountId) throws CustomException {
-        boolean isDeleted = false;
-
+    public void delete(String accountId) throws CustomException {
         try {
-
-            String queryString = "match (a:Account {accountId: '" + accountId + "'}) set a :AccountDeleted REMOVE a :Account RETURN a";
-            try ( Session session = dbFactory.getSession()) {
+            String queryString = "MATCH (a:Account {accountId:'" + accountId + "'}) SET a.status = '" + DataUtil.STATUS_DELETED + "' RETURN a";
+            try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
-                    return true;
+                    return null;
                 });
             }
-            isDeleted = true;
 
         } catch (CustomException ex) {
             throw ex;
@@ -156,37 +219,6 @@ public class DAOAccount implements IDAOAccount {
             logger.error(ex.getMessage());
             throw new DatabaseException(ex.getMessage());
         }
-        return isDeleted;
-    }
-
-    /**
-     * Account remove
-     *
-     * @param accountId
-     * @return
-     * @throws CustomException
-     */
-    @Override
-    public boolean remove(String accountId) throws CustomException {
-        boolean isDeleted = false;
-
-        try {
-            String queryString = "match (a:AccountDeleted {accountId: '" + accountId + "'}) DELETE a";
-            try ( Session session = dbFactory.getSession()) {
-                session.executeWrite(tx -> {
-                    tx.run(queryString);
-                    return true;
-                });
-            }
-            isDeleted = true;
-
-        } catch (CustomException ex) {
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new DatabaseException(ex.getMessage());
-        }
-        return isDeleted;
     }
 
     /**
@@ -202,7 +234,7 @@ public class DAOAccount implements IDAOAccount {
         try {
             String queryString = "MATCH (a:Account) WHERE a.accountId = '" + accountId + "' RETURN a";
 
-            try ( Session session = dbFactory.getSession()) {
+            try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
                     Result result = (Result) tx.run(queryString);
                     while (result.hasNext()) {
@@ -219,38 +251,6 @@ public class DAOAccount implements IDAOAccount {
             throw new DatabaseException(ex.getMessage());
         }
 
-    }
-
-    /**
-     * Deleted Account is exists by accountId
-     *
-     * @param accountId
-     * @return isExist or not
-     * @throws CustomException
-     */
-    @Override
-    public boolean isExistsByDeletedId(String accountId) throws CustomException {
-
-        try {
-
-            String queryString = "MATCH (a:AccountDeleted) WHERE a.accountId = '" + accountId + "' RETURN a";
-
-            try ( Session session = dbFactory.getSession()) {
-                return session.executeRead(tx -> {
-                    Result result = (Result) tx.run(queryString);
-                    while (result.hasNext()) {
-                        return true;
-                    }
-                    return false;
-                });
-            }
-
-        } catch (CustomException ex) {
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new DatabaseException(ex.getMessage());
-        }
     }
 
     /**
@@ -267,7 +267,7 @@ public class DAOAccount implements IDAOAccount {
 
             String queryString = "MATCH (a:Account {username: '" + username + "'} ) WHERE a:Account OR a:AccountDeleted RETURN a";
 
-            try ( Session session = dbFactory.getSession()) {
+            try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
                     Result result = (Result) tx.run(queryString);
                     while (result.hasNext()) {
@@ -328,7 +328,7 @@ public class DAOAccount implements IDAOAccount {
             }
             queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
 
-            try ( Session session = dbFactory.getSession()) {
+            try (Session session = dbFactory.getSession()) {
 
                 ArrayList<DOAccount> list = new ArrayList<>();
                 final String sql = queryString;
@@ -377,7 +377,7 @@ public class DAOAccount implements IDAOAccount {
 
             queryString = queryString + " RETURN count(a) as count ";
 
-            try ( Session session = dbFactory.getSession()) {
+            try (Session session = dbFactory.getSession()) {
 
                 final String sql = queryString;
                 return session.executeRead(tx -> {
@@ -406,7 +406,7 @@ public class DAOAccount implements IDAOAccount {
 
             String queryString = "MATCH (a:Account) WHERE a.username = '" + username + "' RETURN a";
 
-            try ( Session session = dbFactory.getSession()) {
+            try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
                     String password = null;
                     Result result = (Result) tx.run(queryString);
@@ -434,7 +434,7 @@ public class DAOAccount implements IDAOAccount {
 
             String queryString = "MATCH (a:Account) WHERE a.username = '" + username + "' RETURN a";
 
-            try ( Session session = dbFactory.getSession()) {
+            try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
                     DOAccount account = null;
                     Result result = (Result) tx.run(queryString);
@@ -462,7 +462,7 @@ public class DAOAccount implements IDAOAccount {
 
             String queryString = "MATCH (a:AccountDeleted) WHERE a.accountId = '" + accountId + "' RETURN a";
 
-            try ( Session session = dbFactory.getSession()) {
+            try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
                     DOAccount account = null;
                     Result result = (Result) tx.run(queryString);

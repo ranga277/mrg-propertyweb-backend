@@ -18,6 +18,7 @@ public class DOAccount {
     private String username;
     private String password;
     private JsonArray roles;
+    private String status;
     private long createdAt;
     private long updatedAt;
 
@@ -59,6 +60,14 @@ public class DOAccount {
 
     public void setRoles(JsonArray roles) {
         this.roles = roles;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public long getCreatedAt() {

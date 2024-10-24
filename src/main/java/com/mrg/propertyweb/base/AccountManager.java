@@ -15,7 +15,8 @@ import com.mrg.propertyweb.dataaccess.IDAOFactory;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.service.IAccountManager;
 import com.mrg.propertyweb.dataaccess.IDAOAccount;
-import com.mrg.propertyweb.dataaccess.IDAOPerson;
+import com.mrg.propertyweb.dataaccess.IDAOBuyer;
+import com.mrg.propertyweb.dataaccess.IDAOSeller;
 import com.mrg.propertyweb.dataobject.DOAccount;
 import com.mrg.propertyweb.dataobject.DOAccountLoginRequest;
 import com.mrg.propertyweb.dataobject.DOAccountLoginResult;
@@ -61,7 +62,8 @@ public class AccountManager implements IAccountManager {
     public DOAccount create(DOAccount account) throws CustomException {
 
         daoAccount = daoFactory.getAccountDAO();
-        IDAOPerson daoPerson = daoFactory.getPersonDAO();
+        IDAOSeller daoSeller = daoFactory.getSellerDAO();
+        IDAOBuyer daoBuyer = daoFactory.getBuyerDAO();
         try {
 
             if (account == null) {
@@ -70,10 +72,6 @@ public class AccountManager implements IAccountManager {
 
             String accountId = InputValidatorUtil.validateStringProperty("Account Id", account.getId());
             account.setId(accountId);
-
-            if (!daoPerson.isExistsById(accountId)) {
-                throw new DoesNotExistException("Person does not exist. Person Id : " + accountId);
-            }
 
             if (daoAccount.isExistsById(account.getId())) {
                 throw new AlreadyExistException("Account id already exist. Account Id : " + account.getId());
@@ -86,10 +84,17 @@ public class AccountManager implements IAccountManager {
             account.setType(type);
 
             switch (type) {
-                case DataUtil.ACCOUNT_TYPE_AGENT:
-                case DataUtil.ACCOUNT_TYPE_STAFF:
+                //case DataUtil.ACCOUNT_TYPE_AGENT:
+                //case DataUtil.ACCOUNT_TYPE_STAFF:
                 case DataUtil.ACCOUNT_TYPE_SELLER:
+                    if (!daoSeller.isExistsById(accountId)) {
+                        throw new DoesNotExistException("Seller does not exist. Seller Id : " + accountId);
+                    }
+                    break;
                 case DataUtil.ACCOUNT_TYPE_BUYER:
+                    if (!daoBuyer.isExistsById(accountId)) {
+                        throw new DoesNotExistException("Buyer does not exist. Buyer Id : " + accountId);
+                    }
                     break;
                 default:
                     throw new InvalidInputException("Invalid account type . type : " + type);
@@ -132,14 +137,14 @@ public class AccountManager implements IAccountManager {
     }
 
     /**
-     * Update Account
+     * Update Roles
      *
      * @param account
      * @return account details
      * @throws CustomException
      */
     @Override
-    public DOAccount update(DOAccount account) throws CustomException {
+    public DOAccount updateRoles(DOAccount account) throws CustomException {
 
         daoAccount = daoFactory.getAccountDAO();
         try {
@@ -155,9 +160,6 @@ public class AccountManager implements IAccountManager {
                 throw new DoesNotExistException("Account does not exist. Account Id : " + account.getId());
             }
 
-            String username = InputValidatorUtil.validateStringProperty("Username", account.getUsername());
-            account.setUsername(username);
-
             JsonArray roles = account.getRoles();
             if (roles == null || roles.size() == 0) {
                 throw new InvalidInputException("Invalid role.");
@@ -171,7 +173,47 @@ public class AccountManager implements IAccountManager {
             }
             account.setRoles(roles);
 
+            daoAccount.updateRoles(account);
+
+            return daoAccount.get(accountId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * change Password
+     *
+     * @param account
+     * @return account details
+     * @throws CustomException
+     */
+    @Override
+    public DOAccount changePassword(DOAccount account) throws CustomException {
+
+        daoAccount = daoFactory.getAccountDAO();
+        try {
+
+            if (account == null) {
+                throw new InvalidInputException("Invalid input data");
+            }
+
+            String accountId = InputValidatorUtil.validateStringProperty("Account Id", account.getId());
+            account.setId(accountId);
+
+            if (!daoAccount.isExistsById(account.getId())) {
+                throw new DoesNotExistException("Account does not exist. Account Id : " + account.getId());
+            }
+
             DOAccount accountResult = daoAccount.get(account.getId());
+
+            String username = InputValidatorUtil.validateStringProperty("Username", account.getUsername());
+            account.setUsername(username);
 
             if (!accountResult.getUsername().equals(username)) {
                 if (daoAccount.isAccountExistsByUsername(username)) {
@@ -179,10 +221,12 @@ public class AccountManager implements IAccountManager {
                 }
             }
 
-            daoAccount.update(account);
-            DOAccount accountData = daoAccount.get(accountId);
+            String password = InputValidatorUtil.validateStringProperty("Password", account.getPassword());
+            account.setPassword(HashUtil.getSecurePassword(password));
 
-            return accountData;
+            daoAccount.changePassword(account);
+
+            return daoAccount.get(accountId);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -223,26 +267,35 @@ public class AccountManager implements IAccountManager {
     }
 
     /**
-     * delete account
+     * activate Account
      *
      * @param accountId
-     * @return true/false deleted or not
+     * @return account details
      * @throws CustomException
      */
     @Override
-    public boolean delete(String accountId) throws CustomException {
+    public DOAccount activate(String accountId) throws CustomException {
 
         daoAccount = daoFactory.getAccountDAO();
         try {
 
             accountId = InputValidatorUtil.validateStringProperty("Account Id", accountId);
 
-            if (!daoAccount.isExistsById(accountId)) {
-                throw new DoesNotExistException("Account Id does not exist. Account Id : " + accountId);
-            }
-            boolean result = daoAccount.delete(accountId);
+            DOAccount accountResult = daoAccount.get(accountId);
 
-            return result;
+            if (accountResult == null) {
+                throw new DoesNotExistException("Account does not exist. Account Id : " + accountId);
+            }
+            if (accountResult.getStatus().equals(DataUtil.STATUS_ACTIVE)) {
+                throw new AlreadyExistException("Account is already active. Account Id : " + accountId);
+            }
+            if (accountResult.getStatus().equals(DataUtil.STATUS_DELETED)) {
+                throw new DoesNotExistException("Account is already deleted. Account Id : " + accountId);
+            }
+
+            daoAccount.activate(accountId);
+
+            return daoAccount.get(accountId);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -254,30 +307,63 @@ public class AccountManager implements IAccountManager {
     }
 
     /**
-     *
-     * remove account
+     * deactivate Account
      *
      * @param accountId
-     * @return true/false removed or not
+     * @return account details
      * @throws CustomException
      */
     @Override
-    public boolean remove(String accountId) throws CustomException {
+    public DOAccount deactivate(String accountId) throws CustomException {
 
         daoAccount = daoFactory.getAccountDAO();
-
         try {
 
             accountId = InputValidatorUtil.validateStringProperty("Account Id", accountId);
 
-            DOAccount accountResult = daoAccount.getDeletedAccount(accountId);
+            DOAccount accountResult = daoAccount.get(accountId);
+
             if (accountResult == null) {
-                throw new DoesNotExistException("Account Id does not exist. Account Id : " + accountId);
+                throw new DoesNotExistException("Account does not exist. Account Id : " + accountId);
+            }
+            if (accountResult.getStatus().equals(DataUtil.STATUS_INACTIVE)) {
+                throw new AlreadyExistException("Account is already inactive. Account Id : " + accountId);
+            }
+            if (accountResult.getStatus().equals(DataUtil.STATUS_DELETED)) {
+                throw new DoesNotExistException("Account is already deleted. Account Id : " + accountId);
             }
 
-            boolean result = daoAccount.remove(accountId);
+            daoAccount.deactivate(accountId);
 
-            return result;
+            return daoAccount.get(accountId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * delete account
+     *
+     * @param accountId
+     * @throws CustomException
+     */
+    @Override
+    public void delete(String accountId) throws CustomException {
+
+        daoAccount = daoFactory.getAccountDAO();
+        try {
+
+            accountId = InputValidatorUtil.validateStringProperty("Account Id", accountId);
+
+            if (!daoAccount.isExistsById(accountId)) {
+                throw new DoesNotExistException("Account Id does not exist. Account Id : " + accountId);
+            }
+            daoAccount.delete(accountId);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -354,7 +440,7 @@ public class AccountManager implements IAccountManager {
     }
 
     @Override
-    public DOAccountLoginResult accountLogin(DOAccountLoginRequest loginRequest) throws CustomException {
+    public DOAccountLoginResult login(DOAccountLoginRequest loginRequest) throws CustomException {
 
         daoAccount = daoFactory.getAccountDAO();
         JwtTokenUtil jwtTokenUtil = new JwtTokenUtil();
@@ -392,7 +478,7 @@ public class AccountManager implements IAccountManager {
     }
 
     @Override
-    public DOAccountLoginResult accountRefresh(String refreshToken) throws CustomException {
+    public DOAccountLoginResult refreshToken(String refreshToken) throws CustomException {
 
         daoAccount = daoFactory.getAccountDAO();
         JwtTokenUtil jwtTokenUtil = new JwtTokenUtil();
@@ -426,7 +512,7 @@ public class AccountManager implements IAccountManager {
     }
 
     @Override
-    public void accountLogout(String accountId) throws CustomException {
+    public void logout(String accountId) throws CustomException {
 
     }
 }

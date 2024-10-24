@@ -77,14 +77,20 @@ public class AccountVerticle extends AbstractVerticle {
                 case "account.create":
                     result = accountCreate(req.getJsonObject("data"));
                     break;
-                case "account.update":
-                    result = accountUpdate(req.getJsonObject("data"));
+                case "account.update_roles":
+                    result = accountUpdateRoles(req.getJsonObject("data"));
+                    break;
+                case "account.change_password":
+                    result = accountChangePassword(req.getJsonObject("data"));
                     break;
                 case "account.delete":
                     result = accountDelete(req.getJsonObject("data"));
                     break;
-                case "account.remove":
-                    result = accountRemove(req.getJsonObject("data"));
+                case "account.activate":
+                    result = accountActivate(req.getJsonObject("data"));
+                    break;
+                case "account.deactivate":
+                    result = accountDeactivate(req.getJsonObject("data"));
                     break;
                 case "account.get":
                     result = accountGet(req.getJsonObject("data"));
@@ -98,8 +104,8 @@ public class AccountVerticle extends AbstractVerticle {
                 case "account.login":
                     result = accountLogin(req.getJsonObject("data"));
                     break;
-                case "account.refresh":
-                    result = accountRefresh(req.getJsonObject("data"));
+                case "account.refresh_token":
+                    result = accountRefreshToken(req.getJsonObject("data"));
                     break;
                 default:
                     throw new InvalidInputException("Invalid result");
@@ -116,21 +122,33 @@ public class AccountVerticle extends AbstractVerticle {
         return new JsonObject(gson.toJson(result));
     }
 
-    private JsonObject accountUpdate(JsonObject request) throws CustomException {
+    private JsonObject accountUpdateRoles(JsonObject request) throws CustomException {
         DOAccount updateRequest = gson.fromJson(request.encode(), DOAccount.class);
-        DOAccount account = accountManager.update(updateRequest);
+        DOAccount result = accountManager.updateRoles(updateRequest);
+        return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonObject accountChangePassword(JsonObject request) throws CustomException {
+        DOAccount changePasswordRequest = gson.fromJson(request.encode(), DOAccount.class);
+        DOAccount result = accountManager.changePassword(changePasswordRequest);
+        return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonObject accountDelete(JsonObject request) throws CustomException {
+        accountManager.delete(request.getString("accountId"));
+        return new JsonObject();
+    }
+
+    private JsonObject accountActivate(JsonObject request) throws CustomException {
+        DOAccount account = accountManager.activate(request.getString("accountId"));
         JsonObject result = new JsonObject(gson.toJson(account));
         return result;
     }
 
-    private JsonObject accountDelete(JsonObject request) throws CustomException {
-        boolean result = accountManager.delete(request.getString("accountId"));
-        return new JsonObject();
-    }
-
-    private JsonObject accountRemove(JsonObject request) throws CustomException {
-        boolean result = accountManager.remove(request.getString("accountId"));
-        return new JsonObject();
+    private JsonObject accountDeactivate(JsonObject request) throws CustomException {
+        DOAccount account = accountManager.deactivate(request.getString("accountId"));
+        JsonObject result = new JsonObject(gson.toJson(account));
+        return result;
     }
 
     private JsonObject accountGet(JsonObject request) throws CustomException {
@@ -153,12 +171,12 @@ public class AccountVerticle extends AbstractVerticle {
 
     private JsonObject accountLogin(JsonObject request) throws CustomException {
         DOAccountLoginRequest loginRequest = gson.fromJson(request.encode(), DOAccountLoginRequest.class);
-        DOAccountLoginResult result = accountManager.accountLogin(loginRequest);
+        DOAccountLoginResult result = accountManager.login(loginRequest);
         return new JsonObject(gson.toJson(result));
     }
 
-    private JsonObject accountRefresh(JsonObject request) throws CustomException {
-        DOAccountLoginResult result = accountManager.accountRefresh(request.getString("refreshToken"));
+    private JsonObject accountRefreshToken(JsonObject request) throws CustomException {
+        DOAccountLoginResult result = accountManager.refreshToken(request.getString("refreshToken"));
         return new JsonObject(gson.toJson(result));
     }
 

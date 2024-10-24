@@ -32,6 +32,7 @@ public class DAODataFillUtil {
         String rolesString = vData.get("roles").asString();
         JsonArray roles = gson.fromJson(rolesString, JsonArray.class);
         account.setRoles(roles);
+        account.setStatus(vData.get("status").asString());
         account.setCreatedAt(vData.get("createdAt").asLong());
         return account;
     }
