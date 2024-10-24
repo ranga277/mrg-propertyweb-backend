@@ -49,4 +49,9 @@ public class Neo4jDbDAOFactory implements IDAOFactory {
         return new DAOBuyer(dbFactory);
     }
 
+    @Override
+    public IDAOSeller getSellerDAO() {
+        return new DAOSeller(dbFactory);
+    }
+
 }

@@ -1,0 +1,386 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mrg.propertyweb.base;
+
+import com.mrg.propertyweb.filters.DOPropertyFilter;
+import com.mrg.propertyweb.exceptions.*;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import com.mrg.propertyweb.dataaccess.Neo4jDbDAOFactory;
+import com.mrg.propertyweb.util.InputValidatorUtil;
+import com.mrg.propertyweb.dataaccess.IDAOFactory;
+import com.mrg.propertyweb.dbmanager.IDbFactory;
+import com.mrg.propertyweb.service.ISellerManager;
+import com.mrg.propertyweb.dataaccess.IDAOSeller;
+import com.mrg.propertyweb.dataobject.DOSeller;
+import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.util.DataUtil;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ *
+ * @author Suranga
+ */
+public class SellerManager implements ISellerManager {
+
+    private final Logger logger = LogManager.getLogger(this.getClass().getName());
+
+    IDbFactory dbFactory;
+    IDAOFactory daoFactory;
+    IDAOSeller daoSeller;
+
+    /**
+     * Constructor
+     *
+     * @param db
+     * @since 1.0
+     */
+    public SellerManager(IDbFactory db) {
+        this.dbFactory = db;
+        daoFactory = new Neo4jDbDAOFactory(db);
+    }
+
+    /**
+     * Create Seller
+     *
+     * @param seller
+     * @return seller details
+     * @throws CustomException
+     */
+    @Override
+    public DOSeller create(DOSeller seller) throws CustomException {
+        daoSeller = daoFactory.getSellerDAO();
+        try {
+            //dbs.startTrananaction();
+            if (seller == null) {
+                throw new InvalidInputException("Invalid input data");
+            }
+
+            String fullName = InputValidatorUtil.validateStringProperty("Full Name", seller.getFullName());
+            seller.setFullName(fullName);
+
+            if (fullName.length() > 24) {
+                throw new InvalidInputException("Invalid Full Name. maximum character limit : " + 24);
+            }
+            String mobileNumber = InputValidatorUtil.validateStringProperty("Mobile Number", seller.getMobileNumber());
+            seller.setMobileNumber(mobileNumber);
+
+            String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", seller.getWhatsAppNumber());
+            seller.setWhatsAppNumber(whatsAppNumber);
+
+            String email = InputValidatorUtil.validateStringProperty("Email", seller.getEmail());
+            seller.setEmail(email);
+
+            String address = InputValidatorUtil.validateStringProperty("Address", seller.getAddress());
+            seller.setAddress(address);
+
+            String city = InputValidatorUtil.validateStringProperty("City", seller.getCity());
+            seller.setCity(city);
+
+            String country = InputValidatorUtil.validateStringProperty("Country", seller.getCountry());
+            seller.setCountry(country);
+
+            if (daoSeller.isSellerExistsByMobileNumber(mobileNumber)) {
+                throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
+            }
+
+            if (!InputValidatorUtil.isValidEmail(email)) {
+                throw new InvalidInputException("Invalid Email. Email : " + email);
+            }
+
+            if (daoSeller.isSellerExistsByEmail(email)) {
+                throw new AlreadyExistException("Email already exist. Email : " + email);
+            }
+
+            String sellerId = daoSeller.create(seller);
+
+            DOSeller sellerData = daoSeller.get(sellerId);
+
+            return sellerData;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Update Seller
+     *
+     * @param seller
+     * @return seller details
+     * @throws CustomException
+     */
+    @Override
+    public DOSeller update(DOSeller seller) throws CustomException {
+
+        daoSeller = daoFactory.getSellerDAO();
+        try {
+
+            if (seller == null) {
+                throw new InvalidInputException("Invalid input data");
+            }
+
+            String sellerId = InputValidatorUtil.validateStringProperty("Seller Id", seller.getId());
+            seller.setId(sellerId);
+
+            DOSeller sellerResult = daoSeller.get(sellerId);
+
+            if (sellerResult == null) {
+                throw new DoesNotExistException("Seller does not exist. Seller Id : " + sellerId);
+            }
+
+            String mobileNumber = InputValidatorUtil.fillDefaultPropertyValues(seller.getMobileNumber());
+            seller.setMobileNumber(mobileNumber);
+
+            String fullName = InputValidatorUtil.validateStringProperty("Full Name", seller.getFullName());
+            seller.setFullName(fullName);
+
+            if (fullName.length() > 24) {
+                throw new InvalidInputException("Invalid Full Name. maximum character limit : " + 24);
+            }
+
+            String email = InputValidatorUtil.fillDefaultPropertyValues(seller.getEmail());
+            seller.setEmail(email);
+
+            if (!sellerResult.getMobileNumber().equals(mobileNumber)) {
+                if (daoSeller.isSellerExistsByMobileNumber(mobileNumber)) {
+                    throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
+                }
+            }
+
+            if (!sellerResult.getEmail().equals(email)) {
+                if (!InputValidatorUtil.isValidEmail(email)) {
+                    throw new InvalidInputException("Invalid Email. Email : " + email);
+                }
+
+                if (daoSeller.isSellerExistsByEmail(email)) {
+                    throw new AlreadyExistException("Email already exist. Email : " + email);
+                }
+            }
+
+            daoSeller.update(seller);
+            DOSeller sellerData = daoSeller.get(sellerId);
+
+            return sellerData;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * get Seller details
+     *
+     * @param sellerId
+     * @return seller details
+     * @throws CustomException
+     */
+    @Override
+    public DOSeller get(String sellerId) throws CustomException {
+
+        daoSeller = daoFactory.getSellerDAO();
+        try {
+
+            sellerId = InputValidatorUtil.validateStringProperty("Seller Id", sellerId);
+
+            if (!daoSeller.isExistsById(sellerId)) {
+                throw new DoesNotExistException("Seller Id does not exist. Seller Id : " + sellerId);
+            }
+            return daoSeller.get(sellerId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * activate Seller
+     *
+     * @param sellerId
+     * @return seller details
+     * @throws CustomException
+     */
+    @Override
+    public DOSeller activate(String sellerId) throws CustomException {
+
+        daoSeller = daoFactory.getSellerDAO();
+        try {
+
+            sellerId = InputValidatorUtil.validateStringProperty("Seller Id", sellerId);
+
+            DOSeller sellerResult = daoSeller.get(sellerId);
+
+            if (sellerResult == null) {
+                throw new DoesNotExistException("Seller does not exist. Seller Id : " + sellerId);
+            }
+            if (sellerResult.getStatus().equals(DataUtil.STATUS_ACTIVE)) {
+                throw new AlreadyExistException("Seller is already active. Seller Id : " + sellerId);
+            }
+            if (sellerResult.getStatus().equals(DataUtil.STATUS_DELETED)) {
+                throw new DoesNotExistException("Seller is already deleted. Seller Id : " + sellerId);
+            }
+
+            daoSeller.activate(sellerId);
+
+            return daoSeller.get(sellerId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * deactivate Seller
+     *
+     * @param sellerId
+     * @return seller details
+     * @throws CustomException
+     */
+    @Override
+    public DOSeller deactivate(String sellerId) throws CustomException {
+
+        daoSeller = daoFactory.getSellerDAO();
+        try {
+
+            sellerId = InputValidatorUtil.validateStringProperty("Seller Id", sellerId);
+
+            DOSeller sellerResult = daoSeller.get(sellerId);
+
+            if (sellerResult == null) {
+                throw new DoesNotExistException("Seller does not exist. Seller Id : " + sellerId);
+            }
+            if (sellerResult.getStatus().equals(DataUtil.STATUS_INACTIVE)) {
+                throw new AlreadyExistException("Seller is already inactive. Seller Id : " + sellerId);
+            }
+            if (sellerResult.getStatus().equals(DataUtil.STATUS_DELETED)) {
+                throw new DoesNotExistException("Seller is already deleted. Seller Id : " + sellerId);
+            }
+
+            daoSeller.deactivate(sellerId);
+
+            return daoSeller.get(sellerId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * delete seller
+     *
+     * @param sellerId
+     * @return true/false deleted or not
+     * @throws CustomException
+     */
+    @Override
+    public void delete(String sellerId) throws CustomException {
+
+        daoSeller = daoFactory.getSellerDAO();
+        try {
+
+            sellerId = InputValidatorUtil.validateStringProperty("Seller Id", sellerId);
+
+            if (!daoSeller.isExistsById(sellerId)) {
+                throw new DoesNotExistException("Seller Id does not exist. Seller Id : " + sellerId);
+            }
+            daoSeller.delete(sellerId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * get seller list
+     *
+     * @param skip
+     * @param limit
+     * @param filterData
+     * @param orderFields
+     * @param isDescending
+     * @param deleted
+     * @return seller list
+     * @throws CustomException
+     */
+    @Override
+    public ArrayList<DOSeller> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending, boolean deleted) throws CustomException {
+
+        daoSeller = daoFactory.getSellerDAO();
+        try {
+
+            if (skip <= 0) {
+                skip = 0;
+            }
+            if (limit <= 0) {
+                limit = 20;
+            }
+
+            return daoSeller.list(skip, limit, filterData, orderFields, isDescending, deleted);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     *
+     * get seller count
+     *
+     * @param filterData
+     * @param deleted
+     * @return seller count
+     * @throws CustomException
+     */
+    @Override
+    public DOListCountResult count(List<DOPropertyFilter> filterData, boolean deleted) throws CustomException {
+
+        daoSeller = daoFactory.getSellerDAO();
+        DOListCountResult countResult = new DOListCountResult();
+        try {
+
+            countResult.setCount(daoSeller.count(filterData, deleted));
+
+            return countResult;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+}

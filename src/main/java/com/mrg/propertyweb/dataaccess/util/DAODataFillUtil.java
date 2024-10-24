@@ -13,6 +13,7 @@ import com.mrg.propertyweb.dataobject.DOApartment;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOLand;
+import com.mrg.propertyweb.dataobject.DOSeller;
 import org.neo4j.driver.Value;
 
 /**
@@ -99,5 +100,21 @@ public class DAODataFillUtil {
         buyer.setCreatedAt(vData.get("createdAt").asLong());
         buyer.setUpdatedAt(vData.get("updatedAt").asLong());
         return buyer;
+    }
+
+    public static DOSeller getSeller(Value vData) {
+        DOSeller seller = new DOSeller();
+        seller.setId(vData.get("sellerId").asString());
+        seller.setFullName(vData.get("fullName").asString());
+        seller.setEmail(vData.get("email").asString());
+        seller.setMobileNumber(vData.get("mobileNumber").asString());
+        seller.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
+        seller.setAddress(vData.get("address").asString());
+        seller.setCity(vData.get("city").asString());
+        seller.setCountry(vData.get("country").asString());
+        seller.setStatus(vData.get("status").asString());
+        seller.setCreatedAt(vData.get("createdAt").asLong());
+        seller.setUpdatedAt(vData.get("updatedAt").asLong());
+        return seller;
     }
 }
