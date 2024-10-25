@@ -70,7 +70,7 @@ public class MainVerticle extends AbstractVerticle {
         list.add(VerticleDeployHelper.deployHelper(
                 vertx,
                 options2,
-                PersonVerticle.class.getName()
+                DocumentVerticle.class.getName()
         ));
         list.add(VerticleDeployHelper.deployHelper(
                 vertx,

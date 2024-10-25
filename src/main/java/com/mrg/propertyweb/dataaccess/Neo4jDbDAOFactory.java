@@ -25,8 +25,8 @@ public class Neo4jDbDAOFactory implements IDAOFactory {
     }
 
     @Override
-    public IDAOPerson getPersonDAO() {
-        return new DAOPerson(dbFactory);
+    public IDAODocument getDocumentDAO() {
+        return new DAODocument(dbFactory);
     }
 
     @Override

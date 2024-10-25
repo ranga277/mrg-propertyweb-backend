@@ -21,17 +21,17 @@ import org.apache.logging.log4j.Logger;
  *
  * @author Suranga
  */
-public class PersonHandler {
+public class DocumentHandler {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
     Vertx vertx;
     Router router;
     Router subRouter;
-    String mountPoint = "/persons";
-    final String EB_ADDRESS = "mrg.propertyweb.person";
+    String mountPoint = "/documents";
+    final String EB_ADDRESS = "mrg.propertyweb.document";
     DeliveryOptions deliveryOptions;
 
-    public PersonHandler(Vertx vertx, Router router) {
+    public DocumentHandler(Vertx vertx, Router router) {
         this.vertx = vertx;
         this.router = router;
 
@@ -40,23 +40,23 @@ public class PersonHandler {
 
         subRouter = Router.router(vertx);
         subRouter.route().handler(BodyHandler.create());
-        subRouter.post(mountPoint + "/").handler(this::handleCreatePerson);
-        subRouter.put(mountPoint + "/").handler(this::handleUpdatePerson);
-        subRouter.get(mountPoint + "/:personId").handler(this::handleGetPerson);
-        subRouter.delete(mountPoint + "/:personId").handler(this::handleDeletePerson);
-        subRouter.delete(mountPoint + "/:personId/remove").handler(this::handleRemovePerson);
-        subRouter.post(mountPoint + "/list").handler(this::handlePersonList);
-        subRouter.post(mountPoint + "/count").handler(this::handlePersonCount);
+        subRouter.post(mountPoint + "/").handler(this::handleCreateDocument);
+        subRouter.put(mountPoint + "/:documentId/check").handler(this::handleCheckDocument);
+        subRouter.get(mountPoint + "/:documentId").handler(this::handleGetDocument);
+        subRouter.delete(mountPoint + "/:documentId").handler(this::handleDeleteDocument);
+        subRouter.delete(mountPoint + "/:documentId/remove").handler(this::handleRemoveDocument);
+        subRouter.post(mountPoint + "/list").handler(this::handleDocumentList);
+        subRouter.post(mountPoint + "/count").handler(this::handleDocumentCount);
     }
 
     public Router getSubRouter() {
         return subRouter;
     }
 
-    private void handleCreatePerson(RoutingContext ctx) {
+    private void handleCreateDocument(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         JsonObject reqObj = ctx.body().asJsonObject();
-        JsonObject msg = EventBusMessageUtil.buildMessage("person.create", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("document.create", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
@@ -72,10 +72,12 @@ public class PersonHandler {
 
     }
 
-    private void handleUpdatePerson(RoutingContext ctx) {
+    private void handleCheckDocument(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
-        JsonObject reqObj = ctx.body().asJsonObject();
-        JsonObject msg = EventBusMessageUtil.buildMessage("person.update", reqObj);
+        String documentId = ctx.request().getParam("documentId");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("documentId", documentId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("document.check", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
@@ -91,12 +93,12 @@ public class PersonHandler {
 
     }
 
-    private void handleGetPerson(RoutingContext ctx) {
+    private void handleGetDocument(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
-        String personId = ctx.request().getParam("personId");
+        String documentId = ctx.request().getParam("documentId");
         JsonObject reqObj = new JsonObject();
-        reqObj.put("personId", personId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("person.get", reqObj);
+        reqObj.put("documentId", documentId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("document.get", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
@@ -112,12 +114,12 @@ public class PersonHandler {
 
     }
 
-    private void handleDeletePerson(RoutingContext ctx) {
+    private void handleDeleteDocument(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
-        String personId = ctx.request().getParam("personId");
+        String documentId = ctx.request().getParam("documentId");
         JsonObject reqObj = new JsonObject();
-        reqObj.put("personId", personId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("person.delete", reqObj);
+        reqObj.put("documentId", documentId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("document.delete", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
@@ -133,12 +135,12 @@ public class PersonHandler {
 
     }
 
-    private void handleRemovePerson(RoutingContext ctx) {
+    private void handleRemoveDocument(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
-        String personId = ctx.request().getParam("personId");
+        String documentId = ctx.request().getParam("documentId");
         JsonObject reqObj = new JsonObject();
-        reqObj.put("personId", personId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("person.remove", reqObj);
+        reqObj.put("documentId", documentId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("document.remove", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
@@ -154,10 +156,10 @@ public class PersonHandler {
 
     }
 
-    private void handlePersonList(RoutingContext ctx) {
+    private void handleDocumentList(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         JsonObject reqObj = ctx.body().asJsonObject();
-        JsonObject msg = EventBusMessageUtil.buildMessage("person.list", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("document.list", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
@@ -173,10 +175,10 @@ public class PersonHandler {
         });
     }
 
-    private void handlePersonCount(RoutingContext ctx) {
+    private void handleDocumentCount(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         JsonObject reqObj = ctx.body().asJsonObject();
-        JsonObject msg = EventBusMessageUtil.buildMessage("person.count", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("document.count", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();

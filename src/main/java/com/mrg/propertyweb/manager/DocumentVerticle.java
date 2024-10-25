@@ -10,8 +10,8 @@ import com.mrg.propertyweb.dataobject.DOListRequest;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.exceptions.UnknownException;
-import com.mrg.propertyweb.base.PersonManager;
-import com.mrg.propertyweb.dataobject.DOPerson;
+import com.mrg.propertyweb.base.DocumentManager;
+import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dbmanager.DBManager;
@@ -28,17 +28,17 @@ import org.apache.logging.log4j.Logger;
  *
  * @author Suranga
  */
-public class PersonVerticle extends AbstractVerticle {
+public class DocumentVerticle extends AbstractVerticle {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
-    final String EB_ADDRESS = "mrg.propertyweb.person";
-    PersonManager personManager;
+    final String EB_ADDRESS = "mrg.propertyweb.document";
+    DocumentManager documentManager;
     Gson gson = new Gson();
 
     @Override
     public void start(Promise<Void> startPromise) throws Exception {
 
-        personManager = new PersonManager(DBManager.getInstance().getFactory());
+        documentManager = new DocumentManager(DBManager.getInstance().getFactory());
         vertx.eventBus().consumer(EB_ADDRESS, (message) -> {
             Object result = null;
             try {
@@ -72,27 +72,27 @@ public class PersonVerticle extends AbstractVerticle {
         try {
             switch (method) {
 
-                case "person.create":
-                    result = personCreate(req.getJsonObject("data"));
+                case "document.create":
+                    result = documentCreate(req.getJsonObject("data"));
                     break;
-                case "person.update":
-                    result = personUpdate(req.getJsonObject("data"));
+                case "document.check":
+                    result = documentCheck(req.getJsonObject("data"));
                     break;
-                case "person.delete":
-                    result = personDelete(req.getJsonObject("data"));
+                case "document.delete":
+                    result = documentDelete(req.getJsonObject("data"));
                     break;
-                case "person.remove":
+                case "document.remove":
                     result
                             = (req.getJsonObject("data"));
                     break;
-                case "person.get":
-                    result = personGet(req.getJsonObject("data"));
+                case "document.get":
+                    result = documentGet(req.getJsonObject("data"));
                     break;
-                case "person.count":
-                    result = personCount(req.getJsonObject("data"));
+                case "document.count":
+                    result = documentCount(req.getJsonObject("data"));
                     break;
-                case "person.list":
-                    result = personList(req.getJsonObject("data"));
+                case "document.list":
+                    result = documentList(req.getJsonObject("data"));
                     break;
 
                 default:
@@ -106,39 +106,38 @@ public class PersonVerticle extends AbstractVerticle {
         return result;
     }
 
-    private JsonObject personCreate(JsonObject request) throws CustomException {
-        DOPerson person = gson.fromJson(request.encode(), DOPerson.class);
-        DOPerson result = personManager.create(person);
+    private JsonObject documentCreate(JsonObject request) throws CustomException {
+        DODocument document = gson.fromJson(request.encode(), DODocument.class);
+        DODocument result = documentManager.create(document);
         return new JsonObject(gson.toJson(result));
     }
 
-    private JsonObject personUpdate(JsonObject request) throws CustomException {
-        DOPerson updateRequest = gson.fromJson(request.encode(), DOPerson.class);
-        DOPerson person = personManager.update(updateRequest);
-        JsonObject result = new JsonObject(gson.toJson(person));
+    private JsonObject documentCheck(JsonObject request) throws CustomException {
+        DODocument document = documentManager.check(request.getString("documentId"));
+        JsonObject result = new JsonObject(gson.toJson(document));
         return result;
     }
 
-    private JsonObject personDelete(JsonObject request) throws CustomException {
-        boolean result = personManager.delete(request.getString("personId"));
+    private JsonObject documentDelete(JsonObject request) throws CustomException {
+        documentManager.delete(request.getString("documentId"));
         return new JsonObject();
     }
 
-    private JsonObject personGet(JsonObject request) throws CustomException {
-        DOPerson person = personManager.get(request.getString("personId"));
-        JsonObject result = new JsonObject(gson.toJson(person));
+    private JsonObject documentGet(JsonObject request) throws CustomException {
+        DODocument document = documentManager.get(request.getString("documentId"));
+        JsonObject result = new JsonObject(gson.toJson(document));
         return result;
     }
 
-    private JsonObject personCount(JsonObject request) throws CustomException {
+    private JsonObject documentCount(JsonObject request) throws CustomException {
         DOCountRequest countRequest = gson.fromJson(request.encode(), DOCountRequest.class);
-        DOListCountResult result = personManager.count(countRequest.getFilterData());
+        DOListCountResult result = documentManager.count(countRequest.getFilterData());
         return new JsonObject(gson.toJson(result));
     }
 
-    private JsonArray personList(JsonObject request) throws CustomException {
+    private JsonArray documentList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
-        ArrayList<DOPerson> result = personManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
+        ArrayList<DODocument> result = documentManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
     }
 

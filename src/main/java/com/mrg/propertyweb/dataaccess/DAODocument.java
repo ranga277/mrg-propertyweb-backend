@@ -9,7 +9,7 @@ import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
-import com.mrg.propertyweb.dataobject.DOPerson;
+import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import java.time.Instant;
@@ -26,31 +26,31 @@ import org.neo4j.driver.Value;
  *
  * @author Suranga
  */
-public class DAOPerson implements IDAOPerson {
+public class DAODocument implements IDAODocument {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
     IDbFactory dbFactory;
 
-    DAOPerson(IDbFactory db) {
+    DAODocument(IDbFactory db) {
         dbFactory = db;
     }
 
     /**
-     * Person create
+     * Document create
      *
-     * @param person
+     * @param document
      * @return id
      * @throws CustomException
      */
     @Override
-    public String create(DOPerson person) throws CustomException {
+    public String create(DODocument document) throws CustomException {
 
         try {
 
             String id = UUID.randomUUID().toString();
 
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:Person {personId:'" + id + "', type:'" + person.getType() + "', fullName:'" + person.getFullName() + "',phoneNumber:'" + person.getPhoneNumber() + "',email:'" + person.getEmail() + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+            String queryString = "CREATE (a:Document {documentId:'" + id + "', referenceId:'" + document.getReferenceId() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',checked: false , createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -70,18 +70,18 @@ public class DAOPerson implements IDAOPerson {
     }
 
     /**
-     * Person update
+     * Document check
      *
-     * @param person
+     * @param documentId
      * @throws CustomException
      */
     @Override
-    public void update(DOPerson person) throws CustomException {
+    public void check(String documentId) throws CustomException {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Person {personId:'" + person.getPersonId() + "'}) SET a.fullName = '" + person.getFullName() + "', a.phoneNumber = '" + person.getPhoneNumber() + "', a.email = '" + person.getEmail() + "', a.updatedAt = " + currentTime + " RETURN a";
+            String queryString = "MATCH (a:Document {documentId:'" + documentId + "'}) SET a.checked = true , a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -99,27 +99,27 @@ public class DAOPerson implements IDAOPerson {
     }
 
     /**
-     * Person details get
+     * Document details get
      *
-     * @param personId
-     * @return Person details
+     * @param documentId
+     * @return Document details
      * @throws CustomException
      */
     @Override
-    public DOPerson get(String personId) throws CustomException {
+    public DODocument get(String documentId) throws CustomException {
         try {
-            String queryString = "MATCH (a:Person) WHERE a.personId = '" + personId + "' RETURN a";
+            String queryString = "MATCH (a:Document) WHERE a.documentId = '" + documentId + "' RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
-                    DOPerson person = null;
+                    DODocument document = null;
                     Result result = (Result) tx.run(queryString);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
-                        person = DAODataFillUtil.getPerson(vData);
+                        document = DAODataFillUtil.getDocument(vData);
                         break;
                     }
-                    return person;
+                    return document;
                 });
             }
         } catch (CustomException ex) {
@@ -131,28 +131,28 @@ public class DAOPerson implements IDAOPerson {
     }
 
     /**
-     * Person details get by phone number
+     * Document details get by reference Id
      *
-     * @param phoneNumber
-     * @return Person details
+     * @param referenceId
+     * @return Document details
      * @throws CustomException
      */
     @Override
-    public DOPerson getByPhoneNumber(String phoneNumber) throws CustomException {
+    public DODocument getByReferenceId(String referenceId) throws CustomException {
         try {
 
-            String queryString = "MATCH (a:Person) WHERE a.phoneNumber = '" + phoneNumber + "' RETURN a";
+            String queryString = "MATCH (a:Document) WHERE a.referenceId = '" + referenceId + "' RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
-                    DOPerson person = null;
+                    DODocument document = null;
                     Result result = (Result) tx.run(queryString);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
-                        person = DAODataFillUtil.getPerson(vData);
+                        document = DAODataFillUtil.getDocument(vData);
                         break;
                     }
-                    return person;
+                    return document;
                 });
             }
 
@@ -165,26 +165,23 @@ public class DAOPerson implements IDAOPerson {
     }
 
     /**
-     * Person delete
+     * Document delete
      *
-     * @param personId
-     * @return deleted or not
+     * @param documentId
      * @throws CustomException
      */
     @Override
-    public boolean delete(String personId) throws CustomException {
-        boolean isDeleted = false;
+    public void delete(String documentId) throws CustomException {
 
         try {
 
-            String queryString = "match (a:Person {personId: '" + personId + "'}) set a :PersonDeleted REMOVE a :Person RETURN a";
+            String queryString = "match (a:Document {documentId: '" + documentId + "'}) DELETE a";
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
                     return null;
                 });
             }
-            isDeleted = true;
 
         } catch (CustomException ex) {
             throw ex;
@@ -192,51 +189,20 @@ public class DAOPerson implements IDAOPerson {
             logger.error(ex.getMessage());
             throw new DatabaseException(ex.getMessage());
         }
-        return isDeleted;
     }
 
     /**
-     * Person remove
-     *
-     * @param personId
-     * @return
-     * @throws CustomException
-     */
-    @Override
-    public boolean remove(String personId) throws CustomException {
-        boolean isDeleted = false;
-
-        try {
-            String queryString = "match (a:PersonDeleted {personId: '" + personId + "'}) DELETE a";
-            try (Session session = dbFactory.getSession()) {
-                session.executeWrite(tx -> {
-                    tx.run(queryString);
-                    return null;
-                });
-            }
-            isDeleted = true;
-
-        } catch (CustomException ex) {
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new DatabaseException(ex.getMessage());
-        }
-        return isDeleted;
-    }
-
-    /**
-     * Person is exists by personId
+     * Document is exists by documentId
      *
      *
-     * @param personId
+     * @param documentId
      * @return isExist or not
      * @throws CustomException
      */
     @Override
-    public boolean isExistsById(String personId) throws CustomException {
+    public boolean isExistsById(String documentId) throws CustomException {
         try {
-            String queryString = "MATCH (a:Person) WHERE a.personId = '" + personId + "' RETURN a";
+            String queryString = "MATCH (a:Document) WHERE a.documentId = '" + documentId + "' RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
@@ -256,51 +222,18 @@ public class DAOPerson implements IDAOPerson {
     }
 
     /**
-     * Deleted Person is exists by personId
+     * Document is exists by referenceId
      *
-     * @param personId
-     * @return isExist or not
-     * @throws CustomException
-     */
-    @Override
-    public boolean isExistsByDeletedId(String personId) throws CustomException {
-
-        try {
-
-            String queryString = "MATCH (a:PersonDeleted) WHERE a.personId = '" + personId + "' RETURN a";
-
-            try (Session session = dbFactory.getSession()) {
-                return session.executeRead(tx -> {
-                    Result result = (Result) tx.run(queryString);
-                    while (result.hasNext()) {
-                        return true;
-                    }
-                    return false;
-                });
-            }
-
-        } catch (CustomException ex) {
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new DatabaseException(ex.getMessage());
-        }
-
-    }
-
-    /**
-     * Person is exists by phone number
-     *
-     * @param phone
+     * @param referenceId
      * @return is exist or not
      * @throws CustomException
      */
     @Override
-    public boolean isPersonExistsByPhoneNumber(String phone) throws CustomException {
+    public boolean isExistsByReferenceId(String referenceId) throws CustomException {
 
         try {
 
-            String queryString = "MATCH (a:Person {phoneNumber: '" + phone + "'} ) WHERE a:Person OR a:PersonDeleted RETURN a";
+            String queryString = "MATCH (a:Document {referenceId: '" + referenceId + "'} ) WHERE a:Document RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
@@ -322,56 +255,23 @@ public class DAOPerson implements IDAOPerson {
     }
 
     /**
-     * Person is exists by email
-     *
-     * @param email
-     * @return is exist or not
-     * @throws CustomException
-     */
-    @Override
-    public boolean isPersonExistsByEmail(String email) throws CustomException {
-
-        try {
-
-            String queryString = "MATCH (a:Person {email: '" + email + "'} ) WHERE a:Person OR a:PersonDeleted RETURN a";
-
-            try (Session session = dbFactory.getSession()) {
-                return session.executeRead(tx -> {
-                    Result result = (Result) tx.run(queryString);
-                    while (result.hasNext()) {
-                        return true;
-                    }
-                    return false;
-                });
-            }
-
-        } catch (CustomException ex) {
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new DatabaseException(ex.getMessage());
-        }
-
-    }
-
-    /**
-     * Person list
+     * Document list
      *
      * @param skip
      * @param limit
      * @param filterData
      * @param orderFields
      * @param isDescending
-     * @return Person list
+     * @return Document list
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOPerson> list(int skip, int limit, List<DOPropertyFilter> filterData,
+    public ArrayList<DODocument> list(int skip, int limit, List<DOPropertyFilter> filterData,
             ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         try {
 
-            String label = "Person";
+            String label = "Document";
             String queryString = "MATCH (a:" + label + ") ";
 
             String whereClause = "";
@@ -390,7 +290,7 @@ public class DAOPerson implements IDAOPerson {
                     queryString += " DESC";
                 }
             } else {
-                queryString = queryString + "ORDER BY a.personId";
+                queryString = queryString + "ORDER BY a.documentId";
                 if (isDescending) {
                     queryString += " DESC";
                 }
@@ -399,14 +299,14 @@ public class DAOPerson implements IDAOPerson {
 
             try (Session session = dbFactory.getSession()) {
 
-                ArrayList<DOPerson> list = new ArrayList<>();
+                ArrayList<DODocument> list = new ArrayList<>();
                 final String sql = queryString;
                 return session.executeRead(tx -> {
 
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
-                        list.add(DAODataFillUtil.getPerson(vData));
+                        list.add(DAODataFillUtil.getDocument(vData));
                     }
                     return list;
                 });
@@ -421,10 +321,10 @@ public class DAOPerson implements IDAOPerson {
     }
 
     /**
-     * Person count
+     * Document count
      *
      * @param filterData
-     * @return Person count
+     * @return Document count
      * @throws CustomException
      */
     @Override
@@ -433,7 +333,7 @@ public class DAOPerson implements IDAOPerson {
         try {
 
             String whereClause = "";
-            String label = "Person";
+            String label = "Document";
             String queryString = "MATCH (a:" + label + ") ";
             if (filterData != null && filterData.size() > 0) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);

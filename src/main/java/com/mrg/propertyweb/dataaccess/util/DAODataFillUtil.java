@@ -7,7 +7,7 @@ package com.mrg.propertyweb.dataaccess.util;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
-import com.mrg.propertyweb.dataobject.DOPerson;
+import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOAccount;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOApartment;
@@ -39,15 +39,16 @@ public class DAODataFillUtil {
         return account;
     }
 
-    public static DOPerson getPerson(Value vData) {
-        DOPerson person = new DOPerson();
-        person.setPersonId(vData.get("personId").asString());
-        person.setType(vData.get("type").asString());
-        person.setFullName(vData.get("fullName").asString());
-        person.setEmail(vData.get("email").asString());
-        person.setPhoneNumber(vData.get("phoneNumber").asString());
-        person.setCreatedAt(vData.get("createdAt").asLong());
-        return person;
+    public static DODocument getDocument(Value vData) {
+        DODocument document = new DODocument();
+        document.setDocumentId(vData.get("documentId").asString());
+        document.setReferenceId(vData.get("referenceId").asString());
+        document.setName(vData.get("name").asString());
+        document.setDescription(vData.get("description").asString());
+        document.setChecked(vData.get("checked").asBoolean());
+        document.setCreatedAt(vData.get("createdAt").asLong());
+        document.setUpdatedAt(vData.get("updatedAt").asLong());
+        return document;
     }
 
     public static DOHouse getHouse(Value vData) {

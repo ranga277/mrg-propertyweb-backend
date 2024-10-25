@@ -13,7 +13,7 @@ public interface IDAOFactory {
 
     public IDAOAccount getAccountDAO();
 
-    public IDAOPerson getPersonDAO();
+    public IDAODocument getDocumentDAO();
 
     public IDAOHouse getHouseDAO();
 

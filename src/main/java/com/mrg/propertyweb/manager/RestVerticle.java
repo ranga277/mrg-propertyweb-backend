@@ -59,8 +59,8 @@ public class RestVerticle extends AbstractVerticle {
         AccountHandler accountHandler = new AccountHandler(vertx, router);
         router.route().subRouter(accountHandler.getSubRouter());
 
-        PersonHandler personHandler = new PersonHandler(vertx, router);
-        router.route().subRouter(personHandler.getSubRouter());
+        DocumentHandler documentHandler = new DocumentHandler(vertx, router);
+        router.route().subRouter(documentHandler.getSubRouter());
 
         HouseHandler houseHandler = new HouseHandler(vertx, router);
         router.route().subRouter(houseHandler.getSubRouter());
