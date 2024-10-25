@@ -52,7 +52,7 @@ public class DAOAgent implements IDAOAgent {
 
             long currentTime = Instant.now().getEpochSecond();
             String queryString = "CREATE (a:Agent {agentId:'" + id + "', fullName:'" + agent.getFullName() + "', email:'" + agent.getEmail() + "',mobileNumber:'" + agent.getMobileNumber()
-                    + "',whatsAppNumber:'" + agent.getWhatsAppNumber() + "',address:'" + agent.getAddress() + "',city:'" + agent.getCity() + "',country:'" + agent.getCountry() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+                    + "',whatsAppNumber:'" + agent.getWhatsAppNumber() + "',address:'" + agent.getAddress() + "',idNumber:'" + agent.getIdNumber() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -84,7 +84,7 @@ public class DAOAgent implements IDAOAgent {
             long currentTime = Instant.now().getEpochSecond();
 
             String queryString = "MATCH (a:Agent {agentId:'" + agent.getId() + "'}) SET a.fullName = '" + agent.getFullName() + "', a.mobileNumber = '" + agent.getMobileNumber()
-                    + "', a.email = '" + agent.getEmail() + "', a.updatedAt = " + currentTime + " RETURN a";
+                    + "', a.email = '" + agent.getEmail() + "', a.idNumber = '" + agent.getIdNumber() + "', a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -259,7 +259,7 @@ public class DAOAgent implements IDAOAgent {
      * @throws CustomException
      */
     @Override
-    public boolean isAgentExistsByMobileNumber(String mobileNumber) throws CustomException {
+    public boolean isExistsByMobileNumber(String mobileNumber) throws CustomException {
 
         try {
 
@@ -292,11 +292,44 @@ public class DAOAgent implements IDAOAgent {
      * @throws CustomException
      */
     @Override
-    public boolean isAgentExistsByEmail(String email) throws CustomException {
+    public boolean isExistsByEmail(String email) throws CustomException {
 
         try {
 
             String queryString = "MATCH (a:Agent {email: '" + email + "'} ) WHERE a:Agent RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+
+    }
+
+    /**
+     * Agent is exists by Id Number
+     *
+     * @param idNumber
+     * @return is exist or not
+     * @throws CustomException
+     */
+    @Override
+    public boolean isExistsByIdNumber(String idNumber) throws CustomException {
+
+        try {
+
+            String queryString = "MATCH (a:Agent {idNumber: '" + idNumber + "'} ) WHERE a:Agent RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
@@ -325,7 +358,6 @@ public class DAOAgent implements IDAOAgent {
      * @param filterData
      * @param orderFields
      * @param isDescending
-     * @param deleted
      * @return Agent list
      * @throws CustomException
      */
@@ -335,7 +367,7 @@ public class DAOAgent implements IDAOAgent {
 
         try {
 
-            String label =  "Agent";
+            String label = "Agent";
             String queryString = "MATCH (a:" + label + ") ";
 
             String whereClause = "";
@@ -388,7 +420,6 @@ public class DAOAgent implements IDAOAgent {
      * Agent count
      *
      * @param filterData
-     * @param deleted
      * @return Agent count
      * @throws CustomException
      */

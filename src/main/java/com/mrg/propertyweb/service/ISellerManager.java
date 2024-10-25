@@ -79,7 +79,6 @@ public interface ISellerManager {
      * @param filterData
      * @param orderFields
      * @param isDescending
-     * @param deleted
      * @return seller list
      * @throws CustomException
      */

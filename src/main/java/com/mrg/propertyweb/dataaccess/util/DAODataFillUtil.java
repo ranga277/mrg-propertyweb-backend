@@ -128,8 +128,7 @@ public class DAODataFillUtil {
         agent.setMobileNumber(vData.get("mobileNumber").asString());
         agent.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
         agent.setAddress(vData.get("address").asString());
-        agent.setCity(vData.get("city").asString());
-        agent.setCountry(vData.get("country").asString());
+        agent.setIdNumber(vData.get("idNumber").asString());
         agent.setStatus(vData.get("status").asString());
         agent.setCreatedAt(vData.get("createdAt").asLong());
         agent.setUpdatedAt(vData.get("updatedAt").asLong());

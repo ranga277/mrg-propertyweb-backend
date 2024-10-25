@@ -78,13 +78,10 @@ public class AgentManager implements IAgentManager {
             String address = InputValidatorUtil.validateStringProperty("Address", agent.getAddress());
             agent.setAddress(address);
 
-            String city = InputValidatorUtil.validateStringProperty("City", agent.getCity());
-            agent.setCity(city);
+            String idNumber = InputValidatorUtil.validateStringProperty("Id Number", agent.getIdNumber());
+            agent.setIdNumber(idNumber);
 
-            String country = InputValidatorUtil.validateStringProperty("Country", agent.getCountry());
-            agent.setCountry(country);
-
-            if (daoAgent.isAgentExistsByMobileNumber(mobileNumber)) {
+            if (daoAgent.isExistsByMobileNumber(mobileNumber)) {
                 throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
             }
 
@@ -92,8 +89,12 @@ public class AgentManager implements IAgentManager {
                 throw new InvalidInputException("Invalid Email. Email : " + email);
             }
 
-            if (daoAgent.isAgentExistsByEmail(email)) {
+            if (daoAgent.isExistsByEmail(email)) {
                 throw new AlreadyExistException("Email already exist. Email : " + email);
+            }
+
+            if (daoAgent.isExistsByIdNumber(idNumber)) {
+                throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
             }
 
             String agentId = daoAgent.create(agent);
@@ -150,8 +151,11 @@ public class AgentManager implements IAgentManager {
             String email = InputValidatorUtil.fillDefaultPropertyValues(agent.getEmail());
             agent.setEmail(email);
 
+            String idNumber = InputValidatorUtil.validateStringProperty("Id Number", agent.getIdNumber());
+            agent.setIdNumber(idNumber);
+
             if (!agentResult.getMobileNumber().equals(mobileNumber)) {
-                if (daoAgent.isAgentExistsByMobileNumber(mobileNumber)) {
+                if (daoAgent.isExistsByMobileNumber(mobileNumber)) {
                     throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
                 }
             }
@@ -161,8 +165,14 @@ public class AgentManager implements IAgentManager {
                     throw new InvalidInputException("Invalid Email. Email : " + email);
                 }
 
-                if (daoAgent.isAgentExistsByEmail(email)) {
+                if (daoAgent.isExistsByEmail(email)) {
                     throw new AlreadyExistException("Email already exist. Email : " + email);
+                }
+            }
+
+            if (!agentResult.getIdNumber().equals(idNumber)) {
+                if (daoAgent.isExistsByIdNumber(idNumber)) {
+                    throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
                 }
             }
 
@@ -325,7 +335,6 @@ public class AgentManager implements IAgentManager {
      * @param filterData
      * @param orderFields
      * @param isDescending
-     * @param deleted
      * @return agent list
      * @throws CustomException
      */
@@ -358,7 +367,6 @@ public class AgentManager implements IAgentManager {
      * get agent count
      *
      * @param filterData
-     * @param deleted
      * @return agent count
      * @throws CustomException
      */

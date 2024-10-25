@@ -127,7 +127,7 @@ public class RestVerticle extends AbstractVerticle {
         try {
             JsonObject o = new JsonObject();
             o.put("time_stamp", Instant.now().getEpochSecond());
-            o.put("version", "1.0.0.15");
+            o.put("version", "1.0.0.0");
             HttpServerResponse response = ctx.response();
             response.putHeader("content-type", "application/json").end(o.encodePrettily());
 

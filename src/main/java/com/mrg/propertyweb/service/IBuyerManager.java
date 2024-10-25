@@ -79,7 +79,6 @@ public interface IBuyerManager {
      * @param filterData
      * @param orderFields
      * @param isDescending
-     * @param deleted
      * @return buyer list
      * @throws CustomException
      */
@@ -90,7 +89,6 @@ public interface IBuyerManager {
      * get buyer count
      *
      * @param filterData
-     * @param deleted
      * @return buyer count
      * @throws CustomException
      */

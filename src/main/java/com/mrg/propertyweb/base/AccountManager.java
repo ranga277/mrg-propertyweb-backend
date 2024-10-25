@@ -414,7 +414,6 @@ public class AccountManager implements IAccountManager {
      * get account count
      *
      * @param filterData
-     * @param deleted
      * @return account count
      * @throws CustomException
      */

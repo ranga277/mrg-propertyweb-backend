@@ -17,8 +17,7 @@ public class DOAgent {
     private String mobileNumber;
     private String whatsAppNumber;
     private String address;
-    private String city;
-    private String country;
+    private String idNumber;
     private String status;
     private long createdAt;
     private long updatedAt;
@@ -71,20 +70,12 @@ public class DOAgent {
         this.address = address;
     }
 
-    public String getCity() {
-        return city;
+    public String getIdNumber() {
+        return idNumber;
     }
 
-    public void setCity(String city) {
-        this.city = city;
-    }
-
-    public String getCountry() {
-        return country;
-    }
-
-    public void setCountry(String country) {
-        this.country = country;
+    public void setIdNumber(String idNumber) {
+        this.idNumber = idNumber;
     }
 
     public String getStatus() {

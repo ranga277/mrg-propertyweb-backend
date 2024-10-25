@@ -31,9 +31,11 @@ public interface IDAOAgent {
 
     public boolean isExistsById(String agentId) throws CustomException;
 
-    public boolean isAgentExistsByEmail(String email) throws CustomException;
+    public boolean isExistsByEmail(String email) throws CustomException;
 
-    public boolean isAgentExistsByMobileNumber(String mobileNumber) throws CustomException;
+    public boolean isExistsByMobileNumber(String mobileNumber) throws CustomException;
+
+    public boolean isExistsByIdNumber(String idNumber) throws CustomException;
 
     public ArrayList<DOAgent> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
