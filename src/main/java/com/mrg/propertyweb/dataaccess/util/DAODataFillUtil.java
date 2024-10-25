@@ -15,6 +15,7 @@ import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOLand;
 import com.mrg.propertyweb.dataobject.DOSeller;
+import com.mrg.propertyweb.dataobject.DOStaff;
 import org.neo4j.driver.Value;
 
 /**
@@ -133,5 +134,20 @@ public class DAODataFillUtil {
         agent.setCreatedAt(vData.get("createdAt").asLong());
         agent.setUpdatedAt(vData.get("updatedAt").asLong());
         return agent;
+    }
+
+    public static DOStaff getStaff(Value vData) {
+        DOStaff staff = new DOStaff();
+        staff.setId(vData.get("staffId").asString());
+        staff.setFullName(vData.get("fullName").asString());
+        staff.setEmail(vData.get("email").asString());
+        staff.setMobileNumber(vData.get("mobileNumber").asString());
+        staff.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
+        staff.setAddress(vData.get("address").asString());
+        staff.setIdNumber(vData.get("idNumber").asString());
+        staff.setStatus(vData.get("status").asString());
+        staff.setCreatedAt(vData.get("createdAt").asLong());
+        staff.setUpdatedAt(vData.get("updatedAt").asLong());
+        return staff;
     }
 }
