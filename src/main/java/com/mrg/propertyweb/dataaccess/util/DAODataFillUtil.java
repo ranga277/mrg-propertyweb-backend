@@ -111,11 +111,15 @@ public class DAODataFillUtil {
         seller.setId(vData.get("sellerId").asString());
         seller.setFullName(vData.get("fullName").asString());
         seller.setEmail(vData.get("email").asString());
-        seller.setMobileNumber(vData.get("mobileNumber").asString());
+        String contactNumbersString = vData.get("contactNumbers").asString();
+        JsonArray contactNumbers = gson.fromJson(contactNumbersString, JsonArray.class);
+        seller.setContactNumbers(contactNumbers);
         seller.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
         seller.setAddress(vData.get("address").asString());
-        seller.setCity(vData.get("city").asString());
-        seller.setCountry(vData.get("country").asString());
+        seller.setOverseasNumber(vData.get("overseasNumber").asString());
+        seller.setSecondEmail(vData.get("secondEmail").asString());
+        seller.setSourceType(vData.get("sourceType").asString());
+        seller.setDateOfAdvertisement(vData.get("dateOfAdvertisement").asLong());
         seller.setStatus(vData.get("status").asString());
         seller.setCreatedAt(vData.get("createdAt").asLong());
         seller.setUpdatedAt(vData.get("updatedAt").asLong());

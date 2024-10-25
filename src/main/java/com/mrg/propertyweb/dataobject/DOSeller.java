@@ -5,6 +5,8 @@
  */
 package com.mrg.propertyweb.dataobject;
 
+import com.google.gson.JsonArray;
+
 /**
  *
  * @author Suranga
@@ -14,11 +16,13 @@ public class DOSeller {
     private String id;
     private String fullName;
     private String email;
-    private String mobileNumber;
+    private JsonArray contactNumbers;
     private String whatsAppNumber;
     private String address;
-    private String city;
-    private String country;
+    private String overseasNumber;
+    private String secondEmail;
+    private String sourceType;
+    private long dateOfAdvertisement;
     private String status;
     private long createdAt;
     private long updatedAt;
@@ -47,12 +51,12 @@ public class DOSeller {
         this.email = email;
     }
 
-    public String getMobileNumber() {
-        return mobileNumber;
+    public JsonArray getContactNumbers() {
+        return contactNumbers;
     }
 
-    public void setMobileNumber(String mobileNumber) {
-        this.mobileNumber = mobileNumber;
+    public void setContactNumbers(JsonArray contactNumbers) {
+        this.contactNumbers = contactNumbers;
     }
 
     public String getWhatsAppNumber() {
@@ -71,20 +75,36 @@ public class DOSeller {
         this.address = address;
     }
 
-    public String getCity() {
-        return city;
+    public String getOverseasNumber() {
+        return overseasNumber;
     }
 
-    public void setCity(String city) {
-        this.city = city;
+    public void setOverseasNumber(String overseasNumber) {
+        this.overseasNumber = overseasNumber;
     }
 
-    public String getCountry() {
-        return country;
+    public String getSecondEmail() {
+        return secondEmail;
     }
 
-    public void setCountry(String country) {
-        this.country = country;
+    public void setSecondEmail(String secondEmail) {
+        this.secondEmail = secondEmail;
+    }
+
+    public String getSourceType() {
+        return sourceType;
+    }
+
+    public void setSourceType(String sourceType) {
+        this.sourceType = sourceType;
+    }
+
+    public long getDateOfAdvertisement() {
+        return dateOfAdvertisement;
+    }
+
+    public void setDateOfAdvertisement(long dateOfAdvertisement) {
+        this.dateOfAdvertisement = dateOfAdvertisement;
     }
 
     public String getStatus() {
@@ -111,4 +131,5 @@ public class DOSeller {
         this.updatedAt = updatedAt;
     }
 
+   
 }

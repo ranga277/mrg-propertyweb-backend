@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.google.gson.Gson;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
@@ -30,6 +31,7 @@ import org.neo4j.driver.Value;
 public class DAOSeller implements IDAOSeller {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
+    Gson gson = new Gson();
     IDbFactory dbFactory;
 
     DAOSeller(IDbFactory db) {
@@ -51,8 +53,8 @@ public class DAOSeller implements IDAOSeller {
             String id = UUID.randomUUID().toString();
 
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:Seller {sellerId:'" + id + "', fullName:'" + seller.getFullName() + "', email:'" + seller.getEmail() + "',mobileNumber:'" + seller.getMobileNumber()
-                    + "',whatsAppNumber:'" + seller.getWhatsAppNumber() + "',address:'" + seller.getAddress() + "',city:'" + seller.getCity() + "',country:'" + seller.getCountry() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+            String queryString = "CREATE (a:Seller {sellerId:'" + id + "', fullName:'" + seller.getFullName() + "', email:'" + seller.getEmail() + "',contactNumbers:'" + gson.toJson(seller.getContactNumbers())
+                    + "',whatsAppNumber:'" + seller.getWhatsAppNumber() + "',address:'" + seller.getAddress() + "',overseasNumber:'" + seller.getOverseasNumber() + "',secondEmail:'" + seller.getSecondEmail() + "',sourceType:'" + seller.getSourceType() + "', status:'" + DataUtil.STATUS_ACTIVE + "', dateOfAdvertisement : " + seller.getDateOfAdvertisement() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -83,8 +85,9 @@ public class DAOSeller implements IDAOSeller {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Seller {sellerId:'" + seller.getId() + "'}) SET a.fullName = '" + seller.getFullName() + "', a.mobileNumber = '" + seller.getMobileNumber()
-                    + "', a.email = '" + seller.getEmail() + "', a.updatedAt = " + currentTime + " RETURN a";
+            String queryString = "MATCH (a:Seller {sellerId:'" + seller.getId() + "'}) SET a.fullName = '" + seller.getFullName() + "', a.contactNumbers = '" + gson.toJson(seller.getContactNumbers())
+                    + "', a.email = '" + seller.getEmail() + "', a.whatsAppNumber = '" + seller.getWhatsAppNumber() + "', a.address = '" + seller.getAddress()
+                    + "', a.overseasNumber = '" + seller.getOverseasNumber() + "', a.secondEmail = '" + seller.getSecondEmail() + "', a.sourceType = '" + seller.getSourceType() + "', a.dateOfAdvertisement = " + seller.getDateOfAdvertisement() + ", a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {

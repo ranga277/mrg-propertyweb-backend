@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.base;
 
+import com.google.gson.JsonArray;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.*;
 import org.apache.logging.log4j.LogManager;
@@ -63,11 +64,14 @@ public class SellerManager implements ISellerManager {
             String fullName = InputValidatorUtil.validateStringProperty("Full Name", seller.getFullName());
             seller.setFullName(fullName);
 
-            if (fullName.length() > 24) {
-                throw new InvalidInputException("Invalid Full Name. maximum character limit : " + 24);
+            if (fullName.length() > 100) {
+                throw new InvalidInputException("Invalid Full Name. maximum character limit : " + 100);
             }
-            String mobileNumber = InputValidatorUtil.validateStringProperty("Mobile Number", seller.getMobileNumber());
-            seller.setMobileNumber(mobileNumber);
+
+            JsonArray contactNumbers = seller.getContactNumbers();
+            if (contactNumbers == null) {
+                contactNumbers = new JsonArray();
+            }
 
             String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", seller.getWhatsAppNumber());
             seller.setWhatsAppNumber(whatsAppNumber);
@@ -78,16 +82,18 @@ public class SellerManager implements ISellerManager {
             String address = InputValidatorUtil.validateStringProperty("Address", seller.getAddress());
             seller.setAddress(address);
 
-            String city = InputValidatorUtil.validateStringProperty("City", seller.getCity());
-            seller.setCity(city);
+            String overseasNumber = InputValidatorUtil.fillDefaultPropertyValues(seller.getOverseasNumber());
+            seller.setOverseasNumber(overseasNumber);
 
-            String country = InputValidatorUtil.validateStringProperty("Country", seller.getCountry());
-            seller.setCountry(country);
+            String secondEmail = InputValidatorUtil.fillDefaultPropertyValues(seller.getSecondEmail());
+            seller.setSecondEmail(secondEmail);
 
-            if (daoSeller.isSellerExistsByMobileNumber(mobileNumber)) {
-                throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
-            }
+            String sourceType = InputValidatorUtil.validateStringProperty("Source Type", seller.getSourceType());
+            seller.setSourceType(sourceType);
 
+            // if (daoSeller.isSellerExistsByMobileNumber(whatsAppNumber)) {
+            //    throw new AlreadyExistException("WhatsApp Number already exist. WhatsApp Number : " + whatsAppNumber);
+            //}
             if (!InputValidatorUtil.isValidEmail(email)) {
                 throw new InvalidInputException("Invalid Email. Email : " + email);
             }
@@ -137,24 +143,28 @@ public class SellerManager implements ISellerManager {
                 throw new DoesNotExistException("Seller does not exist. Seller Id : " + sellerId);
             }
 
-            String mobileNumber = InputValidatorUtil.fillDefaultPropertyValues(seller.getMobileNumber());
-            seller.setMobileNumber(mobileNumber);
-
-            String fullName = InputValidatorUtil.validateStringProperty("Full Name", seller.getFullName());
-            seller.setFullName(fullName);
-
-            if (fullName.length() > 24) {
-                throw new InvalidInputException("Invalid Full Name. maximum character limit : " + 24);
+            JsonArray contactNumbers = seller.getContactNumbers();
+            if (contactNumbers == null) {
+                contactNumbers = new JsonArray();
             }
 
-            String email = InputValidatorUtil.fillDefaultPropertyValues(seller.getEmail());
+            String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", seller.getWhatsAppNumber());
+            seller.setWhatsAppNumber(whatsAppNumber);
+
+            String email = InputValidatorUtil.validateStringProperty("Email", seller.getEmail());
             seller.setEmail(email);
 
-            if (!sellerResult.getMobileNumber().equals(mobileNumber)) {
-                if (daoSeller.isSellerExistsByMobileNumber(mobileNumber)) {
-                    throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
-                }
-            }
+            String address = InputValidatorUtil.validateStringProperty("Address", seller.getAddress());
+            seller.setAddress(address);
+
+            String overseasNumber = InputValidatorUtil.fillDefaultPropertyValues(seller.getOverseasNumber());
+            seller.setOverseasNumber(overseasNumber);
+
+            String secondEmail = InputValidatorUtil.fillDefaultPropertyValues(seller.getSecondEmail());
+            seller.setSecondEmail(secondEmail);
+
+            String sourceType = InputValidatorUtil.validateStringProperty("Source Type", seller.getSourceType());
+            seller.setSourceType(sourceType);
 
             if (!sellerResult.getEmail().equals(email)) {
                 if (!InputValidatorUtil.isValidEmail(email)) {
