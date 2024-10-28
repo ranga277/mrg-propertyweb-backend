@@ -7,6 +7,7 @@ package com.mrg.propertyweb.service;
 
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import java.util.ArrayList;
@@ -82,7 +83,7 @@ public interface IAgentManager {
      * @return agent list
      * @throws CustomException
      */
-    public ArrayList<DOAgent> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+    public ArrayList<DOAgentListItem> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     /**
      *

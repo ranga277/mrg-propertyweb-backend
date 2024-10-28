@@ -12,6 +12,7 @@ import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.exceptions.UnknownException;
 import com.mrg.propertyweb.base.AgentManager;
 import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dbmanager.DBManager;
@@ -152,7 +153,7 @@ public class AgentVerticle extends AbstractVerticle {
 
     private JsonArray agentList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
-        ArrayList<DOAgent> result = agentManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
+        ArrayList<DOAgentListItem> result = agentManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
     }
 

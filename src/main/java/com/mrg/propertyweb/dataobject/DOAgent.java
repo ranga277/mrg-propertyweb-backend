@@ -5,101 +5,21 @@
  */
 package com.mrg.propertyweb.dataobject;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author Suranga
  */
-public class DOAgent {
+public class DOAgent extends DOAgentListItem {
 
-    private String id;
-    private String fullName;
-    private String email;
-    private String mobileNumber;
-    private String whatsAppNumber;
-    private String address;
-    private String idNumber;
-    private String status;
-    private long createdAt;
-    private long updatedAt;
+    ArrayList<DOAllocateArea> allocateAreas = new ArrayList<>();
 
-    public String getId() {
-        return id;
+    public ArrayList<DOAllocateArea> getAllocateAreas() {
+        return allocateAreas;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public void setAllocateAreas(ArrayList<DOAllocateArea> allocateAreas) {
+        this.allocateAreas = allocateAreas;
     }
-
-    public String getFullName() {
-        return fullName;
-    }
-
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getMobileNumber() {
-        return mobileNumber;
-    }
-
-    public void setMobileNumber(String mobileNumber) {
-        this.mobileNumber = mobileNumber;
-    }
-
-    public String getWhatsAppNumber() {
-        return whatsAppNumber;
-    }
-
-    public void setWhatsAppNumber(String whatsAppNumber) {
-        this.whatsAppNumber = whatsAppNumber;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
-    public String getIdNumber() {
-        return idNumber;
-    }
-
-    public void setIdNumber(String idNumber) {
-        this.idNumber = idNumber;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    public long getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(long createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public long getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public void setUpdatedAt(long updatedAt) {
-        this.updatedAt = updatedAt;
-    }
-
 }

@@ -8,6 +8,7 @@ package com.mrg.propertyweb.dataaccess;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,7 +38,7 @@ public interface IDAOAgent {
 
     public boolean isExistsByIdNumber(String idNumber) throws CustomException;
 
-    public ArrayList<DOAgent> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+    public ArrayList<DOAgentListItem> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
 

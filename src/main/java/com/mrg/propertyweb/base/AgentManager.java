@@ -16,6 +16,8 @@ import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.service.IAgentManager;
 import com.mrg.propertyweb.dataaccess.IDAOAgent;
 import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dataobject.DOAgentListItem;
+import com.mrg.propertyweb.dataobject.DOAllocateArea;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.util.DataUtil;
 import java.util.ArrayList;
@@ -97,6 +99,25 @@ public class AgentManager implements IAgentManager {
                 throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
             }
 
+            ArrayList<DOAllocateArea> allocateAreas = agent.getAllocateAreas();
+
+            if (allocateAreas == null || allocateAreas.isEmpty()) {
+                throw new InvalidInputException("Invalid input data. Allocated Areas are Empty.");
+            }
+
+            for (DOAllocateArea allocateArea : allocateAreas) {
+
+                String district = InputValidatorUtil.validateStringProperty("District", allocateArea.getDistrict());
+                allocateArea.setDistrict(district);
+
+                String city = InputValidatorUtil.validateStringProperty("City", allocateArea.getCity());
+                allocateArea.setCity(city);
+
+                String area = InputValidatorUtil.validateStringProperty("Area", allocateArea.getArea());
+                allocateArea.setArea(area);
+
+            }
+
             String agentId = daoAgent.create(agent);
 
             DOAgent agentData = daoAgent.get(agentId);
@@ -174,6 +195,25 @@ public class AgentManager implements IAgentManager {
                 if (daoAgent.isExistsByIdNumber(idNumber)) {
                     throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
                 }
+            }
+            
+            ArrayList<DOAllocateArea> allocateAreas = agent.getAllocateAreas();
+            
+            if (allocateAreas == null || allocateAreas.isEmpty()) {
+                throw new InvalidInputException("Invalid input data. Allocated Areas are Empty.");
+            }
+
+            for (DOAllocateArea allocateArea : allocateAreas) {
+
+                String district = InputValidatorUtil.validateStringProperty("District", allocateArea.getDistrict());
+                allocateArea.setDistrict(district);
+
+                String city = InputValidatorUtil.validateStringProperty("City", allocateArea.getCity());
+                allocateArea.setCity(city);
+
+                String area = InputValidatorUtil.validateStringProperty("Area", allocateArea.getArea());
+                allocateArea.setArea(area);
+
             }
 
             daoAgent.update(agent);
@@ -339,7 +379,7 @@ public class AgentManager implements IAgentManager {
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOAgent> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+    public ArrayList<DOAgentListItem> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         daoAgent = daoFactory.getAgentDAO();
         try {

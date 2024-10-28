@@ -10,6 +10,8 @@ import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dataobject.DOAgentListItem;
+import com.mrg.propertyweb.dataobject.DOAllocateArea;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
@@ -59,6 +61,16 @@ public class DAOAgent implements IDAOAgent {
                     tx.run(queryString);
                     return null;
                 });
+
+                for (DOAllocateArea allocateArea : agent.getAllocateAreas()) {
+                    String allocateAreaId = UUID.randomUUID().toString();
+                    String sql = "MATCH (a:Agent {agentId: '" + id + "'}) CREATE (a)-[:ALLOCATE_AREA]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', district:'" + allocateArea.getDistrict() + "', city:'" + allocateArea.getCity()
+                            + "', area:'" + allocateArea.getArea() + "'} )";
+                    session.executeWrite(tx -> {
+                        tx.run(sql);
+                        return null;
+                    });
+                }
             }
 
             return id;
@@ -91,6 +103,21 @@ public class DAOAgent implements IDAOAgent {
                     tx.run(queryString);
                     return null;
                 });
+                String deleteQueryString = "MATCH (a:Agent {agentId: '" + agent.getId() + "'}) -[:ALLOCATE_AREA]-(z:AllocateArea) DETACH DELETE z";
+                session.executeWrite(tx -> {
+                    tx.run(deleteQueryString);
+                    return null;
+                });
+
+                for (DOAllocateArea allocateArea : agent.getAllocateAreas()) {
+                    String allocateAreaId = UUID.randomUUID().toString();
+                    String sql = "MATCH (a:Agent {agentId: '" + agent.getId() + "'}) CREATE (a)-[:ALLOCATE_AREA]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', district:'" + allocateArea.getDistrict() + "', city:'" + allocateArea.getCity()
+                            + "', area:'" + allocateArea.getArea() + "'} )";
+                    session.executeWrite(tx -> {
+                        tx.run(sql);
+                        return null;
+                    });
+                }
             }
 
         } catch (CustomException ex) {
@@ -122,6 +149,15 @@ public class DAOAgent implements IDAOAgent {
                         agent = DAODataFillUtil.getAgent(vData);
                         break;
                     }
+                    if (agent != null) {
+                        String queryString2 = "MATCH (a:Agent {agentId: '" + agentId + "'}) -[:ALLOCATE_AREA]-(z:AllocateArea) RETURN z";
+                        Result result2 = (Result) tx.run(queryString2);
+                        while (result2.hasNext()) {
+                            Value vData2 = result2.next().fields().get(0).value();
+                            agent.getAllocateAreas().add(DAODataFillUtil.getAllocateArea(vData2));
+                        }
+                    }
+
                     return agent;
                 });
             }
@@ -362,7 +398,7 @@ public class DAOAgent implements IDAOAgent {
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOAgent> list(int skip, int limit, List<DOPropertyFilter> filterData,
+    public ArrayList<DOAgentListItem> list(int skip, int limit, List<DOPropertyFilter> filterData,
             ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         try {
@@ -395,14 +431,14 @@ public class DAOAgent implements IDAOAgent {
 
             try (Session session = dbFactory.getSession()) {
 
-                ArrayList<DOAgent> list = new ArrayList<>();
+                ArrayList<DOAgentListItem> list = new ArrayList<>();
                 final String sql = queryString;
                 return session.executeRead(tx -> {
 
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
-                        list.add(DAODataFillUtil.getAgent(vData));
+                        list.add(DAODataFillUtil.getAgentListItem(vData));
                     }
                     return list;
                 });

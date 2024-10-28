@@ -10,6 +10,8 @@ import com.google.gson.JsonArray;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOAccount;
 import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dataobject.DOAgentListItem;
+import com.mrg.propertyweb.dataobject.DOAllocateArea;
 import com.mrg.propertyweb.dataobject.DOApartment;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOHouse;
@@ -154,5 +156,29 @@ public class DAODataFillUtil {
         staff.setCreatedAt(vData.get("createdAt").asLong());
         staff.setUpdatedAt(vData.get("updatedAt").asLong());
         return staff;
+    }
+
+    public static DOAgentListItem getAgentListItem(Value vData) {
+        DOAgentListItem agent = new DOAgentListItem();
+        agent.setId(vData.get("agentId").asString());
+        agent.setFullName(vData.get("fullName").asString());
+        agent.setEmail(vData.get("email").asString());
+        agent.setMobileNumber(vData.get("mobileNumber").asString());
+        agent.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
+        agent.setAddress(vData.get("address").asString());
+        agent.setIdNumber(vData.get("idNumber").asString());
+        agent.setStatus(vData.get("status").asString());
+        agent.setCreatedAt(vData.get("createdAt").asLong());
+        agent.setUpdatedAt(vData.get("updatedAt").asLong());
+        return agent;
+    }
+
+    public static DOAllocateArea getAllocateArea(Value vData) {
+        DOAllocateArea allocateArea = new DOAllocateArea();
+        allocateArea.setId(vData.get("allocateAreaId").asString());
+        allocateArea.setDistrict(vData.get("district").asString());
+        allocateArea.setCity(vData.get("city").asString());
+        allocateArea.setArea(vData.get("area").asString());
+        return allocateArea;
     }
 }
