@@ -40,10 +40,7 @@ public class FilterUtil {
                     break;
                 case CONTAINS:
                     if (!(pFilter.getValue() == null || pFilter.getValue().toString().isEmpty())) {
-                        //  pClause += " like '%" + pFilter.getValue() + "%' ";
-                        //p.name CONTAINS 'a'
-                        pClause += " CONTAINS '" + pFilter.getValue() + "' ";
-
+                        pClause = " lower(" + pClause + ") CONTAINS ('" + pFilter.getValue().toString().toLowerCase() + "') ";
                     } else {
                         pClause = null;
                     }
