@@ -17,6 +17,9 @@ import com.mrg.propertyweb.service.IDocumentManager;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.util.DataUtil;
+import com.mrg.propertyweb.util.FileUtil;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,11 +50,13 @@ public class DocumentManager implements IDocumentManager {
      * Create Document
      *
      * @param document
+     * @param uploadedFileName
+     * @param contentType
      * @return document details
      * @throws CustomException
      */
     @Override
-    public DODocument create(DODocument document) throws CustomException {
+    public DODocument create(DODocument document, String uploadedFileName, String contentType) throws CustomException {
         daoDocument = daoFactory.getDocumentDAO();
         try {
             //dbs.startTrananaction();
@@ -59,7 +64,7 @@ public class DocumentManager implements IDocumentManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String referenceId = InputValidatorUtil.validateStringProperty("Reference Id", document.getReferenceId());
+            String referenceId = InputValidatorUtil.fillDefaultPropertyValues(document.getReferenceId());
             document.setReferenceId(referenceId);
 
             String name = InputValidatorUtil.validateStringProperty("Name", document.getName());
@@ -68,7 +73,25 @@ public class DocumentManager implements IDocumentManager {
             String description = InputValidatorUtil.fillDefaultPropertyValues(document.getDescription());
             document.setDescription(description);
 
+            document.setReceived(false);
+
             String documentId = daoDocument.create(document);
+
+            if (uploadedFileName != null) {
+                uploadedFileName = InputValidatorUtil.validateStringProperty("Uploaded File Name", uploadedFileName);
+
+                contentType = InputValidatorUtil.validateStringProperty("Content Type", contentType);
+
+                if (!daoDocument.isExistsById(documentId)) {
+                    throw new DoesNotExistException("Document does not exist. Document Id : " + documentId);
+                }
+
+                File file = new File(uploadedFileName);
+                String[] contentTypeData = contentType.split("/");
+                String imageSource = DataUtil.MEDIA_BASE_PATH + "/" + documentId + "/" + documentId + "." + contentTypeData[1];
+                FileUtil.copyFile(file, imageSource);
+                daoDocument.receive(documentId);
+            }
 
             DODocument documentData = daoDocument.get(documentId);
 
@@ -84,14 +107,14 @@ public class DocumentManager implements IDocumentManager {
     }
 
     /**
-     * Check Document
+     * Accept Document
      *
-     * @param documentId check
-     * @return document details
+     * @param documentId
+     * @return
      * @throws CustomException
      */
     @Override
-    public DODocument check(String documentId) throws CustomException {
+    public DODocument accept(String documentId) throws CustomException {
 
         daoDocument = daoFactory.getDocumentDAO();
         try {
@@ -104,11 +127,15 @@ public class DocumentManager implements IDocumentManager {
 
             DODocument documentResult = daoDocument.get(documentId);
 
-            if (documentResult.isChecked()) {
-                throw new AlreadyExistException("Document already checked. Document Id : " + documentId);
+            if (!documentResult.isReceived()) {
+                throw new DoesNotExistException("Document does not received. Document Id : " + documentId);
             }
 
-            daoDocument.check(documentId);
+            if (documentResult.isAccepted()) {
+                throw new AlreadyExistException("Document already accepted. Document Id : " + documentId);
+            }
+
+            daoDocument.accept(documentId);
             DODocument documentData = daoDocument.get(documentId);
 
             return documentData;
@@ -232,6 +259,50 @@ public class DocumentManager implements IDocumentManager {
             countResult.setCount(daoDocument.count(filterData));
 
             return countResult;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     *
+     * Upload document
+     *
+     * @param documentId
+     * @param uploadedFileName
+     * @param contentType
+     * @return
+     * @throws CustomException
+     */
+    @Override
+    public DODocument upload(String documentId, String uploadedFileName, String contentType) throws CustomException {
+        daoDocument = daoFactory.getDocumentDAO();
+        try {
+
+            documentId = InputValidatorUtil.validateStringProperty("Document Id", documentId);
+
+            uploadedFileName = InputValidatorUtil.validateStringProperty("Uploaded File Name", uploadedFileName);
+
+            contentType = InputValidatorUtil.validateStringProperty("Content Type", contentType);
+
+            if (!daoDocument.isExistsById(documentId)) {
+                throw new DoesNotExistException("Document does not exist. Document Id : " + documentId);
+            }
+
+            File file = new File(uploadedFileName);
+            String[] contentTypeData = contentType.split("/");
+            String imageSource = DataUtil.MEDIA_BASE_PATH + "/" + documentId + "/" + documentId + "." + contentTypeData[1];
+            FileUtil.copyFile(file, imageSource);
+
+            daoDocument.receive(documentId);
+            DODocument documentData = daoDocument.get(documentId);
+
+            return documentData;
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

@@ -19,7 +19,7 @@ public interface IDAODocument {
 
     public String create(DODocument document) throws CustomException;
 
-    public void check(String documentId) throws CustomException;
+    public void accept(String documentId) throws CustomException;
 
     public DODocument get(String documentId) throws CustomException;
 
@@ -34,5 +34,7 @@ public interface IDAODocument {
     public ArrayList<DODocument> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
+
+    public void receive(String documentId) throws CustomException;
 
 }

@@ -5,15 +5,22 @@
  */
 package com.mrg.propertyweb.manager;
 
+import com.mrg.propertyweb.exceptions.CustomException;
+import com.mrg.propertyweb.exceptions.InvalidInputException;
+import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.EventBusMessageUtil;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.DeliveryOptions;
 import io.vertx.core.http.HttpServerResponse;
 import io.vertx.core.json.JsonObject;
+import io.vertx.ext.web.FileUpload;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
 import io.vertx.ext.web.handler.BodyHandler;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -41,12 +48,12 @@ public class DocumentHandler {
         subRouter = Router.router(vertx);
         subRouter.route().handler(BodyHandler.create());
         subRouter.post(mountPoint + "/").handler(this::handleCreateDocument);
-        subRouter.put(mountPoint + "/:documentId/check").handler(this::handleCheckDocument);
+        subRouter.put(mountPoint + "/:documentId/accept").handler(this::handleAcceptDocument);
         subRouter.get(mountPoint + "/:documentId").handler(this::handleGetDocument);
         subRouter.delete(mountPoint + "/:documentId").handler(this::handleDeleteDocument);
-        subRouter.delete(mountPoint + "/:documentId/remove").handler(this::handleRemoveDocument);
         subRouter.post(mountPoint + "/list").handler(this::handleDocumentList);
         subRouter.post(mountPoint + "/count").handler(this::handleDocumentCount);
+        subRouter.post(mountPoint + "/:documentId/upload").handler(this::handleDocumentUpload);
     }
 
     public Router getSubRouter() {
@@ -55,29 +62,96 @@ public class DocumentHandler {
 
     private void handleCreateDocument(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
-        JsonObject reqObj = ctx.body().asJsonObject();
-        JsonObject msg = EventBusMessageUtil.buildMessage("document.create", reqObj);
-        vertx.eventBus().request(EB_ADDRESS, msg, res -> {
-            if (res.succeeded()) {
-                JsonObject msgResult = (JsonObject) res.result().body();
-                if (msgResult.getBoolean("success")) {
-                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
-                } else {
-                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+        String uploadedFileName = null;
+        String contentType = null;
+        JsonObject reqObj = new JsonObject();
+        String referenceId = ctx.request().getParam("referenceId");
+        String name = ctx.request().getParam("name");
+        String description = ctx.request().getParam("description");
+        reqObj.put("referenceId", referenceId);
+        reqObj.put("name", name);
+        reqObj.put("description", description);
+        try {
+            if (!ctx.fileUploads().isEmpty()) {
+                //file uploaded
+                List<String> allowedTypes = new ArrayList<>();
+                String allowedTypesStr = DataUtil.ALLOWED_TYPES_STR;
+                logger.debug("Allowed Media Types: " + allowedTypesStr);
+                if (allowedTypesStr != null) {
+                    allowedTypesStr = allowedTypesStr.trim();
+                    if (!allowedTypesStr.isEmpty()) {
+                        try {
+                            allowedTypes = Arrays.asList(allowedTypesStr.split(","));
+                        } catch (Exception e) {
+                            logger.error("Invalid allwed type configuration");
+                            throw new InvalidInputException("Invalid allwed type configuration");
+                        }
+                    }
                 }
-            } else {
-                ErrorResponse.internalError(ctx, res.cause());
+                for (FileUpload f : ctx.fileUploads()) {
+                    logger.debug("File uploaded to tmp directory");
+                    uploadedFileName = f.uploadedFileName();
+                    contentType = f.contentType();
+                    String[] contentTypeData = contentType.split("/");
+                    logger.debug("Filename:" + f.fileName() + "  Size:" + f.size() + "  type:" + f.contentType());
+                    //check allowed file type                 
+                    if (!allowedTypes.contains(contentTypeData[1])) {
+                        logger.error("Invalid File type");
+                        throw new InvalidInputException("Invalid File type");
+                    }
+                }
+
+                if (uploadedFileName == null) {
+                    throw new InvalidInputException("Invalid Not Found");
+                }
+
+                reqObj.put("uploadedFileName", uploadedFileName);
+                reqObj.put("contentType", contentType);
+
             }
-        });
+            JsonObject msg = EventBusMessageUtil.buildMessage("document.create", reqObj);
+            final String fileName = uploadedFileName;
+            vertx.eventBus().request(EB_ADDRESS, msg, res -> {
+                if (res.succeeded()) {
+                    JsonObject msgResult = (JsonObject) res.result().body();
+                    if (msgResult.getBoolean("success")) {
+                        if (fileName != null) {
+                            cleanFile(ctx, fileName);
+                        }
+                        response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                    } else {
+                        if (fileName != null) {
+                            cleanFile(ctx, fileName);
+                        }
+                        ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                    }
+                } else {
+                    if (fileName != null) {
+                        cleanFile(ctx, fileName);
+                    }
+                    ErrorResponse.internalError(ctx, res.cause());
+                }
+            });
+
+        } catch (CustomException ex) {
+            if (uploadedFileName != null) {
+                cleanFile(ctx, uploadedFileName);
+            }
+            logger.error("Exception. Create->" + ex.getMessage());
+            ErrorResponse.errorResponse(ctx, ex);
+        } catch (Exception ex) {
+            logger.error("Exception. Create->" + ex.getMessage());
+            ErrorResponse.errorResponse(ctx, new InvalidInputException(ex.getMessage()));
+        }
 
     }
 
-    private void handleCheckDocument(RoutingContext ctx) {
+    private void handleAcceptDocument(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String documentId = ctx.request().getParam("documentId");
         JsonObject reqObj = new JsonObject();
         reqObj.put("documentId", documentId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("document.check", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("document.accept", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
@@ -135,27 +209,6 @@ public class DocumentHandler {
 
     }
 
-    private void handleRemoveDocument(RoutingContext ctx) {
-        HttpServerResponse response = ctx.response();
-        String documentId = ctx.request().getParam("documentId");
-        JsonObject reqObj = new JsonObject();
-        reqObj.put("documentId", documentId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("document.remove", reqObj);
-        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
-            if (res.succeeded()) {
-                JsonObject msgResult = (JsonObject) res.result().body();
-                if (msgResult.getBoolean("success")) {
-                    response.setStatusCode(204).end();
-                } else {
-                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
-                }
-            } else {
-                ErrorResponse.internalError(ctx, res.cause());
-            }
-        });
-
-    }
-
     private void handleDocumentList(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         JsonObject reqObj = ctx.body().asJsonObject();
@@ -192,5 +245,93 @@ public class DocumentHandler {
                 ErrorResponse.internalError(ctx, res.cause());
             }
         });
+    }
+
+    private void handleDocumentUpload(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String uploadedFileName = null;
+        String contentType = null;
+        try {
+            if (ctx.fileUploads().isEmpty()) {
+                ErrorResponse.internalError(ctx, new InvalidInputException("Invalid file. No file uploaded. Check the attached file."));
+            } else {
+                //file uploaded
+                List<String> allowedTypes = new ArrayList<>();
+                String allowedTypesStr = DataUtil.ALLOWED_TYPES_STR;
+                logger.debug("Allowed Media Types: " + allowedTypesStr);
+                if (allowedTypesStr != null) {
+                    allowedTypesStr = allowedTypesStr.trim();
+                    if (!allowedTypesStr.isEmpty()) {
+                        try {
+                            allowedTypes = Arrays.asList(allowedTypesStr.split(","));
+                        } catch (Exception e) {
+                            logger.error("Invalid allwed type configuration");
+                            throw new InvalidInputException("Invalid allwed type configuration");
+                        }
+                    }
+                }
+                for (FileUpload f : ctx.fileUploads()) {
+                    logger.debug("File uploaded to tmp directory");
+                    uploadedFileName = f.uploadedFileName();
+                    contentType = f.contentType();
+                    String[] contentTypeData = contentType.split("/");
+                    logger.debug("Filename:" + f.fileName() + "  Size:" + f.size() + "  type:" + f.contentType());
+                    //check allowed file type                 
+                    if (!allowedTypes.contains(contentTypeData[1])) {
+                        logger.error("Invalid File type");
+                        throw new InvalidInputException("Invalid File type");
+                    }
+                }
+
+                if (uploadedFileName == null) {
+                    throw new InvalidInputException("Invalid Not Found");
+                }
+
+                final String fileName = uploadedFileName;
+                String documentId = ctx.request().getParam("documentId");
+                JsonObject reqObj = new JsonObject();
+                reqObj.put("documentId", documentId);
+                reqObj.put("uploadedFileName", uploadedFileName);
+                reqObj.put("contentType", contentType);
+                JsonObject msg = EventBusMessageUtil.buildMessage("document.upload", reqObj);
+                vertx.eventBus().request(EB_ADDRESS, msg, res -> {
+                    if (res.succeeded()) {
+                        JsonObject msgResult = (JsonObject) res.result().body();
+                        if (msgResult.getBoolean("success")) {
+                            cleanFile(ctx, fileName);
+                            response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                        } else {
+                            cleanFile(ctx, fileName);
+                            ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                        }
+                    } else {
+                        cleanFile(ctx, fileName);
+                        ErrorResponse.internalError(ctx, res.cause());
+                    }
+                });
+
+            }
+        } catch (CustomException ex) {
+            cleanFile(ctx, uploadedFileName);
+            logger.error("Exception. Upload->" + ex.getMessage());
+            ErrorResponse.errorResponse(ctx, ex);
+        } catch (Exception ex) {
+            logger.error("Exception. Upload->" + ex.getMessage());
+            ErrorResponse.errorResponse(ctx, new InvalidInputException(ex.getMessage()));
+        }
+
+    }
+
+    private void cleanFile(RoutingContext ctx, String uploadedFileNameValue) {
+        if (uploadedFileNameValue != null) {
+            ctx.vertx().fileSystem().delete(uploadedFileNameValue, handleResult -> {
+                if (handleResult.succeeded()) {
+                    System.out.println("clean file......");
+                } else {
+                    System.out.println(handleResult.cause().getMessage());
+                    System.out.println("clean error......");
+                }
+            });
+        }
     }
 }

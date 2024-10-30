@@ -75,15 +75,11 @@ public class DocumentVerticle extends AbstractVerticle {
                 case "document.create":
                     result = documentCreate(req.getJsonObject("data"));
                     break;
-                case "document.check":
-                    result = documentCheck(req.getJsonObject("data"));
+                case "document.accept":
+                    result = documentAccept(req.getJsonObject("data"));
                     break;
                 case "document.delete":
                     result = documentDelete(req.getJsonObject("data"));
-                    break;
-                case "document.remove":
-                    result
-                            = (req.getJsonObject("data"));
                     break;
                 case "document.get":
                     result = documentGet(req.getJsonObject("data"));
@@ -93,6 +89,9 @@ public class DocumentVerticle extends AbstractVerticle {
                     break;
                 case "document.list":
                     result = documentList(req.getJsonObject("data"));
+                    break;
+                case "document.upload":
+                    result = documentUpload(req.getJsonObject("data"));
                     break;
 
                 default:
@@ -108,12 +107,12 @@ public class DocumentVerticle extends AbstractVerticle {
 
     private JsonObject documentCreate(JsonObject request) throws CustomException {
         DODocument document = gson.fromJson(request.encode(), DODocument.class);
-        DODocument result = documentManager.create(document);
+        DODocument result = documentManager.create(document, request.getString("uploadedFileName"), request.getString("contentType"));
         return new JsonObject(gson.toJson(result));
     }
 
-    private JsonObject documentCheck(JsonObject request) throws CustomException {
-        DODocument document = documentManager.check(request.getString("documentId"));
+    private JsonObject documentAccept(JsonObject request) throws CustomException {
+        DODocument document = documentManager.accept(request.getString("documentId"));
         JsonObject result = new JsonObject(gson.toJson(document));
         return result;
     }
@@ -139,6 +138,11 @@ public class DocumentVerticle extends AbstractVerticle {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DODocument> result = documentManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject documentUpload(JsonObject request) throws CustomException {
+        DODocument result = documentManager.upload(request.getString("documentId"), request.getString("uploadedFileName"), request.getString("contentType"));
+        return new JsonObject(gson.toJson(result));
     }
 
 }

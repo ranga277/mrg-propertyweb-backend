@@ -15,7 +15,8 @@ public class DODocument {
     private String referenceId;
     private String name;
     private String description;
-    private boolean checked;
+    private boolean accepted;
+    private boolean received;
     private long createdAt;
     private long updatedAt;
 
@@ -51,12 +52,20 @@ public class DODocument {
         this.description = description;
     }
 
-    public boolean isChecked() {
-        return checked;
+    public boolean isAccepted() {
+        return accepted;
     }
 
-    public void setChecked(boolean checked) {
-        this.checked = checked;
+    public void setAccepted(boolean accepted) {
+        this.accepted = accepted;
+    }
+
+    public boolean isReceived() {
+        return received;
+    }
+
+    public void setReceived(boolean received) {
+        this.received = received;
     }
 
     public long getCreatedAt() {

@@ -50,7 +50,7 @@ public class DAODocument implements IDAODocument {
             String id = UUID.randomUUID().toString();
 
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:Document {documentId:'" + id + "', referenceId:'" + document.getReferenceId() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',checked: false , createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+            String queryString = "CREATE (a:Document {documentId:'" + id + "', referenceId:'" + document.getReferenceId() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',accepted: false ,received:" + document.isReceived() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -70,18 +70,18 @@ public class DAODocument implements IDAODocument {
     }
 
     /**
-     * Document check
+     * Document accept
      *
      * @param documentId
      * @throws CustomException
      */
     @Override
-    public void check(String documentId) throws CustomException {
+    public void accept(String documentId) throws CustomException {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Document {documentId:'" + documentId + "'}) SET a.checked = true , a.updatedAt = " + currentTime + " RETURN a";
+            String queryString = "MATCH (a:Document {documentId:'" + documentId + "'}) SET a.accepted = true , a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -368,4 +368,34 @@ public class DAODocument implements IDAODocument {
         }
 
     }
+    
+     /**
+     * Document receive
+     *
+     * @param documentId
+     * @throws CustomException
+     */
+    @Override
+    public void receive(String documentId) throws CustomException {
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            String queryString = "MATCH (a:Document {documentId:'" + documentId + "'}) SET a.received = true , a.updatedAt = " + currentTime + " RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
 }

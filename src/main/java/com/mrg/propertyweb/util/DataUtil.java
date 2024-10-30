@@ -32,4 +32,9 @@ public class DataUtil {
     public final static String USER_ROLE_BUYER = "BUYER";
     public final static String USER_ROLE_SELLER = "SELLER";
 
+    public static String ALLOWED_TYPES_STR = "";
+    public static String MEDIA_BASE_PATH = "";
+    public final static String MEDIA_TYPE_FILE = "file";
+    public final static String MEDIA_TYPE_URL = "url";
+
 }

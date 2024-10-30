@@ -1,11 +1,14 @@
 package com.mrg.propertyweb.manager;
 
+import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.exceptions.ServerFailedException;
+import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.vertx.util.ResponseBuilderUtil;
 import io.vertx.core.AbstractVerticle;
 import io.vertx.core.Promise;
 import io.vertx.core.http.HttpMethod;
 import io.vertx.core.http.HttpServerResponse;
+import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
@@ -18,6 +21,7 @@ import io.vertx.servicediscovery.Record;
 import io.vertx.servicediscovery.ServiceDiscovery;
 import io.vertx.servicediscovery.ServiceDiscoveryOptions;
 import io.vertx.servicediscovery.types.HttpEndpoint;
+import java.io.File;
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
@@ -55,6 +59,7 @@ public class RestVerticle extends AbstractVerticle {
 
         router.route("/*").handler(StaticHandler.create());
         router.get("/health").handler(this::handleHealth);
+        router.get("/media").handler(this::getMedia);
 
         AccountHandler accountHandler = new AccountHandler(vertx, router);
         router.route().subRouter(accountHandler.getSubRouter());
@@ -133,6 +138,78 @@ public class RestVerticle extends AbstractVerticle {
             o.put("version", "1.0.0.0");
             HttpServerResponse response = ctx.response();
             response.putHeader("content-type", "application/json").end(o.encodePrettily());
+
+        } catch (Exception e) {
+            ServerFailedException ex = new ServerFailedException(e.getMessage());
+            ctx.response().setStatusCode(400)
+                    .putHeader("content-type", "application/json")
+                    .end(ResponseBuilderUtil.getFaultResponseContent(ex).encode());
+        }
+    }
+
+    private void getMedia(RoutingContext ctx) {
+        try {
+            String mediaId = ctx.request().getParam("mediaId");
+
+            if (mediaId == null) {
+                throw new InvalidInputException("Invalid media id");
+            }
+            String type = ctx.request().getParam("type");
+            if (type == null) {
+                type = DataUtil.MEDIA_TYPE_FILE;
+            }
+            if (!type.toLowerCase().equals(DataUtil.MEDIA_TYPE_URL) && !type.toLowerCase().equals(DataUtil.MEDIA_TYPE_FILE)) {
+                throw new InvalidInputException("Invalid return type");
+            }
+
+            String mediaPath = DataUtil.MEDIA_BASE_PATH + "/" + mediaId;
+            File filePath = new File(mediaPath);
+            if (filePath.isDirectory()) {
+                File[] files = filePath.listFiles();
+
+                if (files != null && files.length > 0) {
+
+                    if (files.length > 1) {
+                        HttpServerResponse response = ctx.response();
+                        JsonObject result = new JsonObject();
+                        JsonArray urls = new JsonArray();
+                        for (File file : files) {
+                            urls.add(file.getAbsolutePath());
+                        }
+                        result.put("mediaUrls", urls);
+                        response.putHeader("content-type", "application/json").end(result.encodePrettily());
+
+                    } else {
+                        File file = files[0];
+                        if (file.isFile()) {
+                            HttpServerResponse response = ctx.response();
+                            if (type.equals(DataUtil.MEDIA_TYPE_URL)) {
+                                JsonObject result = new JsonObject();
+                                result.put("mediaUrl", file.getAbsolutePath());
+                                response.putHeader("content-type", "application/json").end(result.encodePrettily());
+                            } else {
+                                response.sendFile(file.getAbsolutePath());
+                            }
+
+                        } else {
+                            ServerFailedException ex = new ServerFailedException("file not found");
+                            ctx.response().setStatusCode(400)
+                                    .putHeader("content-type", "application/json")
+                                    .end(ResponseBuilderUtil.getFaultResponseContent(ex).encode());
+                        }
+                    }
+                } else {
+                    ServerFailedException ex = new ServerFailedException("file not found");
+                    ctx.response().setStatusCode(400)
+                            .putHeader("content-type", "application/json")
+                            .end(ResponseBuilderUtil.getFaultResponseContent(ex).encode());
+                }
+            } else {
+                ServerFailedException ex = new ServerFailedException("file not found");
+                ctx.response().setStatusCode(400)
+                        .putHeader("content-type", "application/json")
+                        .end(ResponseBuilderUtil.getFaultResponseContent(ex).encode());
+            }
 
         } catch (Exception e) {
             ServerFailedException ex = new ServerFailedException(e.getMessage());

@@ -22,19 +22,21 @@ public interface IDocumentManager {
      * Create Document
      *
      * @param document
+     * @param uploadedFileName
+     * @param contentType
      * @return document details
      * @throws CustomException
      */
-    public DODocument create(DODocument document) throws CustomException;
+    public DODocument create(DODocument document, String uploadedFileName, String contentType) throws CustomException;
 
     /**
-     * Check Document
+     * Accept Document
      *
-     * @param documentId check
+     * @param documentId accept
      * @return document details
      * @throws CustomException
      */
-    public DODocument check(String documentId) throws CustomException;
+    public DODocument accept(String documentId) throws CustomException;
 
     /**
      * get Document details
@@ -75,5 +77,15 @@ public interface IDocumentManager {
      * @throws CustomException
      */
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
+
+    /**
+     *
+     * @param documentId
+     * @param uploadedFileName
+     * @param contentType
+     * @return
+     * @throws CustomException
+     */
+    public DODocument upload(String documentId, String uploadedFileName, String contentType) throws CustomException;
 
 }
