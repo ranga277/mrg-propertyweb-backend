@@ -26,9 +26,26 @@ public class FileUtil {
     public static void deleteFile(String filePath) {
         try {
             File file = new File(filePath);
-            file.delete();
+            if (file.exists()) {
+                if (file.isDirectory()) {
+                    deleteContents(file);
+                }
+                file.delete();
+            }
         } catch (Exception e) {
             throw e;
+        }
+    }
+
+    public static void deleteContents(File folder) {
+        File[] files = folder.listFiles();
+        if (files != null) {
+            for (File file : files) {
+                if (file.isDirectory()) {
+                    deleteContents(file);
+                }
+                file.delete();
+            }
         }
     }
 }

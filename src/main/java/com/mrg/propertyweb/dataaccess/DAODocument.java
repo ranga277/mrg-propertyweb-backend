@@ -47,10 +47,8 @@ public class DAODocument implements IDAODocument {
 
         try {
 
-            String id = UUID.randomUUID().toString();
-
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:Document {documentId:'" + id + "', referenceId:'" + document.getReferenceId() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',accepted: false ,received:" + document.isReceived() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+            String queryString = "CREATE (a:Document {documentId:'" + document.getDocumentId() + "', referenceId:'" + document.getReferenceId() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',accepted: false ,received:" + document.isReceived() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -59,7 +57,7 @@ public class DAODocument implements IDAODocument {
                 });
             }
 
-            return id;
+            return document.getDocumentId();
 
         } catch (CustomException ex) {
             throw ex;
@@ -175,7 +173,7 @@ public class DAODocument implements IDAODocument {
 
         try {
 
-            String queryString = "match (a:Document {documentId: '" + documentId + "'}) DELETE a";
+            String queryString = "MATCH (a:Document {documentId: '" + documentId + "'}) DETACH DELETE a";
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
@@ -368,8 +366,8 @@ public class DAODocument implements IDAODocument {
         }
 
     }
-    
-     /**
+
+    /**
      * Document receive
      *
      * @param documentId
