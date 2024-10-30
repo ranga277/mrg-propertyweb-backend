@@ -138,8 +138,16 @@ public class MainVerticle extends AbstractVerticle {
 
                         String dbName = config.getString("db_name", "propertyweb");//vsperdev,vsperqaranga,neo4j 
                         String dbUrl = config.getString("db_url", "bolt://localhost:7687");//dev
+                        //String dbUrl = config.getString("db_url", "neo4j://localhost:7687");//dev
                         String dbAccountname = config.getString("db_accountname", "neo4j");
                         String dbPassword = config.getString("db_password", "password");//dev
+                        
+                        
+                        
+//                        String dbName = config.getString("db_name", "neo4j");//vsperdev,vsperqaranga,neo4j 
+//                        String dbUrl = config.getString("db_url", "bolt://13.64.227.156:7687");//dev
+//                        String dbAccountname = config.getString("db_accountname", "neo4j");
+//                        String dbPassword = config.getString("db_password", "Mrg2024@#");//dev
 
                         DatabaseConfig dbConfig = new DatabaseConfig();
                         dbConfig.setDb(dbName);

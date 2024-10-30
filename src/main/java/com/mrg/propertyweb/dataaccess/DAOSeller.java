@@ -53,8 +53,10 @@ public class DAOSeller implements IDAOSeller {
             String id = UUID.randomUUID().toString();
 
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:Seller {sellerId:'" + id + "', fullName:'" + seller.getFullName() + "', email:'" + seller.getEmail() + "',contactNumbers:'" + gson.toJson(seller.getContactNumbers())
-                    + "',whatsAppNumber:'" + seller.getWhatsAppNumber() + "',address:'" + seller.getAddress() + "',overseasNumber:'" + seller.getOverseasNumber() + "',secondEmail:'" + seller.getSecondEmail() + "',sourceType:'" + seller.getSourceType() + "', status:'" + DataUtil.STATUS_ACTIVE + "', dateOfAdvertisement : " + seller.getDateOfAdvertisement() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+            String queryString = "CREATE (a:Seller {sellerId:'" + id + "', fullName:'" + seller.getFullName() + "', primaryContactNumber:'" + seller.getPrimaryContactNumber() + "', email:'" + seller.getEmail() + "',contactNumbers:'" + gson.toJson(seller.getContactNumbers())
+                    + "',whatsAppNumber:'" + seller.getWhatsAppNumber() + "',address:'" + seller.getAddress() + "',overseasNumber:'" + seller.getOverseasNumber() + "',secondEmail:'" + seller.getSecondEmail() + "',sourceType:'" + seller.getSourceType()
+                    + "', note:'" + seller.getNote() + "', remark:'" + seller.getRemark() + "', absoluteOwnerName:'" + seller.getAbsoluteOwnerName() + "', status:'" + DataUtil.STATUS_ACTIVE + "', dateOfAdvertisement : " + seller.getDateOfAdvertisement()
+                    + ", directContact : " + seller.isDirectContact() + ", absoluteOwner : " + seller.isAbsoluteOwner() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -85,9 +87,11 @@ public class DAOSeller implements IDAOSeller {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Seller {sellerId:'" + seller.getId() + "'}) SET a.fullName = '" + seller.getFullName() + "', a.contactNumbers = '" + gson.toJson(seller.getContactNumbers())
+            String queryString = "MATCH (a:Seller {sellerId:'" + seller.getId() + "'}) SET a.fullName = '" + seller.getFullName() + "', a.primaryContactNumber = '" + seller.getPrimaryContactNumber() + "', a.contactNumbers = '" + gson.toJson(seller.getContactNumbers())
                     + "', a.email = '" + seller.getEmail() + "', a.whatsAppNumber = '" + seller.getWhatsAppNumber() + "', a.address = '" + seller.getAddress()
-                    + "', a.overseasNumber = '" + seller.getOverseasNumber() + "', a.secondEmail = '" + seller.getSecondEmail() + "', a.sourceType = '" + seller.getSourceType() + "', a.dateOfAdvertisement = " + seller.getDateOfAdvertisement() + ", a.updatedAt = " + currentTime + " RETURN a";
+                    + "', a.overseasNumber = '" + seller.getOverseasNumber() + "', a.secondEmail = '" + seller.getSecondEmail() + "', a.sourceType = '" + seller.getSourceType()
+                    + "', a.note = '" + seller.getNote() + "', a.remark = '" + seller.getRemark() + "', a.absoluteOwnerName = '" + seller.getAbsoluteOwnerName() + "', a.dateOfAdvertisement = " + seller.getDateOfAdvertisement()
+                    + ", a.directContact = " + seller.isDirectContact() + ", a.absoluteOwner = " + seller.isAbsoluteOwner() + ", a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -257,16 +261,16 @@ public class DAOSeller implements IDAOSeller {
     /**
      * Seller is exists by mobile number
      *
-     * @param mobileNumber
+     * @param primaryContactNumber
      * @return is exist or not
      * @throws CustomException
      */
     @Override
-    public boolean isSellerExistsByMobileNumber(String mobileNumber) throws CustomException {
+    public boolean isSellerExistsByMobileNumber(String primaryContactNumber) throws CustomException {
 
         try {
 
-            String queryString = "MATCH (a:Seller {mobileNumber: '" + mobileNumber + "'} ) WHERE a:Seller RETURN a";
+            String queryString = "MATCH (a:Seller {primaryContactNumber: '" + primaryContactNumber + "'} ) WHERE a:Seller RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {

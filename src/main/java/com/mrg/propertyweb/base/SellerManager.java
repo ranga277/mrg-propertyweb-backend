@@ -68,6 +68,13 @@ public class SellerManager implements ISellerManager {
                 throw new InvalidInputException("Invalid Full Name. maximum character limit : " + 100);
             }
 
+            String primaryContactNumber = InputValidatorUtil.validateStringProperty("Primary Contact Number", seller.getPrimaryContactNumber());
+            seller.setPrimaryContactNumber(primaryContactNumber);
+
+            if (daoSeller.isSellerExistsByMobileNumber(primaryContactNumber)) {
+                throw new AlreadyExistException("Primary Contact Number already exist. Primary Contact Number : " + primaryContactNumber);
+            }
+
             JsonArray contactNumbers = seller.getContactNumbers();
             if (contactNumbers == null) {
                 contactNumbers = new JsonArray();
@@ -88,12 +95,6 @@ public class SellerManager implements ISellerManager {
             String secondEmail = InputValidatorUtil.fillDefaultPropertyValues(seller.getSecondEmail());
             seller.setSecondEmail(secondEmail);
 
-            String sourceType = InputValidatorUtil.validateStringProperty("Source Type", seller.getSourceType());
-            seller.setSourceType(sourceType);
-
-            // if (daoSeller.isSellerExistsByMobileNumber(whatsAppNumber)) {
-            //    throw new AlreadyExistException("WhatsApp Number already exist. WhatsApp Number : " + whatsAppNumber);
-            //}
             if (!InputValidatorUtil.isValidEmail(email)) {
                 throw new InvalidInputException("Invalid Email. Email : " + email);
             }
@@ -101,6 +102,24 @@ public class SellerManager implements ISellerManager {
             if (daoSeller.isSellerExistsByEmail(email)) {
                 throw new AlreadyExistException("Email already exist. Email : " + email);
             }
+
+            boolean isAbsoluteOwner = seller.isAbsoluteOwner();
+            if (!isAbsoluteOwner) {
+                String absoluteOwner = InputValidatorUtil.validateStringProperty("Absolute Owner Name", seller.getAbsoluteOwnerName());
+                seller.setAbsoluteOwnerName(absoluteOwner);
+            }
+
+            boolean directContact = seller.isDirectContact();
+            if (!directContact) {
+                String sourceType = InputValidatorUtil.validateStringProperty("Source Type", seller.getSourceType());
+                seller.setSourceType(sourceType);
+            }
+
+            String note = InputValidatorUtil.fillDefaultPropertyValues(seller.getNote());
+            seller.setNote(note);
+
+            String remark = InputValidatorUtil.fillDefaultPropertyValues(seller.getRemark());
+            seller.setRemark(remark);
 
             String sellerId = daoSeller.create(seller);
 
@@ -148,6 +167,9 @@ public class SellerManager implements ISellerManager {
                 contactNumbers = new JsonArray();
             }
 
+            String primaryContactNumber = InputValidatorUtil.validateStringProperty("Primary Contact Number", seller.getPrimaryContactNumber());
+            seller.setPrimaryContactNumber(primaryContactNumber);
+
             String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", seller.getWhatsAppNumber());
             seller.setWhatsAppNumber(whatsAppNumber);
 
@@ -163,8 +185,11 @@ public class SellerManager implements ISellerManager {
             String secondEmail = InputValidatorUtil.fillDefaultPropertyValues(seller.getSecondEmail());
             seller.setSecondEmail(secondEmail);
 
-            String sourceType = InputValidatorUtil.validateStringProperty("Source Type", seller.getSourceType());
-            seller.setSourceType(sourceType);
+            if (!sellerResult.getPrimaryContactNumber().equals(primaryContactNumber)) {
+                if (daoSeller.isSellerExistsByMobileNumber(primaryContactNumber)) {
+                    throw new AlreadyExistException("Primary Contact Number already exist. Primary Contact Number : " + primaryContactNumber);
+                }
+            }
 
             if (!sellerResult.getEmail().equals(email)) {
                 if (!InputValidatorUtil.isValidEmail(email)) {
@@ -175,6 +200,24 @@ public class SellerManager implements ISellerManager {
                     throw new AlreadyExistException("Email already exist. Email : " + email);
                 }
             }
+
+            boolean isAbsoluteOwner = seller.isAbsoluteOwner();
+            if (!isAbsoluteOwner) {
+                String absoluteOwner = InputValidatorUtil.validateStringProperty("Absolute Owner Name", seller.getAbsoluteOwnerName());
+                seller.setAbsoluteOwnerName(absoluteOwner);
+            }
+
+            boolean directContact = seller.isDirectContact();
+            if (!directContact) {
+                String sourceType = InputValidatorUtil.validateStringProperty("Source Type", seller.getSourceType());
+                seller.setSourceType(sourceType);
+            }
+
+            String note = InputValidatorUtil.fillDefaultPropertyValues(seller.getNote());
+            seller.setNote(note);
+
+            String remark = InputValidatorUtil.fillDefaultPropertyValues(seller.getRemark());
+            seller.setRemark(remark);
 
             daoSeller.update(seller);
             DOSeller sellerData = daoSeller.get(sellerId);

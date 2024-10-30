@@ -16,6 +16,7 @@ public class DOSeller {
     private String id;
     private String fullName;
     private String email;
+    private String primaryContactNumber;
     private JsonArray contactNumbers;
     private String whatsAppNumber;
     private String address;
@@ -23,6 +24,11 @@ public class DOSeller {
     private String secondEmail;
     private String sourceType;
     private long dateOfAdvertisement;
+    private boolean directContact;
+    private String note;
+    private String remark;
+    private String absoluteOwnerName;
+    private boolean absoluteOwner;
     private String status;
     private long createdAt;
     private long updatedAt;
@@ -49,6 +55,14 @@ public class DOSeller {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getPrimaryContactNumber() {
+        return primaryContactNumber;
+    }
+
+    public void setPrimaryContactNumber(String primaryContactNumber) {
+        this.primaryContactNumber = primaryContactNumber;
     }
 
     public JsonArray getContactNumbers() {
@@ -107,6 +121,46 @@ public class DOSeller {
         this.dateOfAdvertisement = dateOfAdvertisement;
     }
 
+    public boolean isDirectContact() {
+        return directContact;
+    }
+
+    public void setDirectContact(boolean directContact) {
+        this.directContact = directContact;
+    }
+
+    public String getNote() {
+        return note;
+    }
+
+    public void setNote(String note) {
+        this.note = note;
+    }
+
+    public String getRemark() {
+        return remark;
+    }
+
+    public void setRemark(String remark) {
+        this.remark = remark;
+    }
+
+    public String getAbsoluteOwnerName() {
+        return absoluteOwnerName;
+    }
+
+    public void setAbsoluteOwnerName(String absoluteOwnerName) {
+        this.absoluteOwnerName = absoluteOwnerName;
+    }
+
+    public boolean isAbsoluteOwner() {
+        return absoluteOwner;
+    }
+
+    public void setAbsoluteOwner(boolean absoluteOwner) {
+        this.absoluteOwner = absoluteOwner;
+    }
+
     public String getStatus() {
         return status;
     }
@@ -131,5 +185,7 @@ public class DOSeller {
         this.updatedAt = updatedAt;
     }
 
-   
+
+    
+
 }

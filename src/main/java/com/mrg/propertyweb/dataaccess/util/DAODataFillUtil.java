@@ -113,6 +113,7 @@ public class DAODataFillUtil {
         seller.setId(vData.get("sellerId").asString());
         seller.setFullName(vData.get("fullName").asString());
         seller.setEmail(vData.get("email").asString());
+        seller.setPrimaryContactNumber(vData.get("primaryContactNumber").asString());
         String contactNumbersString = vData.get("contactNumbers").asString();
         JsonArray contactNumbers = gson.fromJson(contactNumbersString, JsonArray.class);
         seller.setContactNumbers(contactNumbers);
@@ -122,6 +123,11 @@ public class DAODataFillUtil {
         seller.setSecondEmail(vData.get("secondEmail").asString());
         seller.setSourceType(vData.get("sourceType").asString());
         seller.setDateOfAdvertisement(vData.get("dateOfAdvertisement").asLong());
+        seller.setDirectContact(vData.get("directContact").asBoolean());
+        seller.setNote(vData.get("note").asString());
+        seller.setRemark(vData.get("remark").asString());
+        seller.setAbsoluteOwner(vData.get("absoluteOwner").asBoolean());
+        seller.setAbsoluteOwnerName(vData.get("absoluteOwnerName").asString());
         seller.setStatus(vData.get("status").asString());
         seller.setCreatedAt(vData.get("createdAt").asLong());
         seller.setUpdatedAt(vData.get("updatedAt").asLong());
