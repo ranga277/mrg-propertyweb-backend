@@ -59,6 +59,14 @@ public class DAOBuyer implements IDAOBuyer {
                     tx.run(queryString);
                     return null;
                 });
+
+                for (String documentId : buyer.getDocumentIds()) {
+                    String sqlDocument = "MATCH (a:Buyer {buyerId: '" + id + "'}),(d:Document {documentId: '" + documentId + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                    session.executeWrite(tx -> {
+                        tx.run(sqlDocument);
+                        return null;
+                    });
+                }
             }
 
             return id;
@@ -91,6 +99,21 @@ public class DAOBuyer implements IDAOBuyer {
                     tx.run(queryString);
                     return null;
                 });
+
+                String deleteQueryDocument = "MATCH (a:Buyer {buyerId: '" + buyer.getId() + "'}) -[r:HAS_DOCUMENT]-(d:Document) DELETE r";
+                session.executeWrite(tx -> {
+                    tx.run(deleteQueryDocument);
+                    return null;
+                });
+
+                for (String documentId : buyer.getDocumentIds()) {
+                    String sqlDocument = "MATCH (a:Buyer {buyerId: '" + buyer.getId() + "'}),(d:Document {documentId: '" + documentId + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                    session.executeWrite(tx -> {
+                        tx.run(sqlDocument);
+                        return null;
+                    });
+                }
+
             }
 
         } catch (CustomException ex) {
@@ -122,6 +145,17 @@ public class DAOBuyer implements IDAOBuyer {
                         buyer = DAODataFillUtil.getBuyer(vData);
                         break;
                     }
+
+                    if (buyer != null) {
+
+                        String queryString3 = "MATCH (a:Buyer {buyerId: '" + buyerId + "'}) -[:HAS_DOCUMENT]-(d:Document) RETURN d";
+                        Result result3 = (Result) tx.run(queryString3);
+                        while (result3.hasNext()) {
+                            Value vData3 = result3.next().fields().get(0).value();
+                            buyer.getDocumentIds().add(vData3.get("documentId").asString());
+                        }
+                    }
+
                     return buyer;
                 });
             }

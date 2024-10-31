@@ -15,6 +15,7 @@ import com.mrg.propertyweb.dataaccess.IDAOFactory;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.service.IBuyerManager;
 import com.mrg.propertyweb.dataaccess.IDAOBuyer;
+import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.util.DataUtil;
@@ -53,9 +54,10 @@ public class BuyerManager implements IBuyerManager {
      */
     @Override
     public DOBuyer create(DOBuyer buyer) throws CustomException {
+
         daoBuyer = daoFactory.getBuyerDAO();
+        IDAODocument daoDocument = daoFactory.getDocumentDAO();
         try {
-            //dbs.startTrananaction();
             if (buyer == null) {
                 throw new InvalidInputException("Invalid input data");
             }
@@ -96,6 +98,16 @@ public class BuyerManager implements IBuyerManager {
                 throw new AlreadyExistException("Email already exist. Email : " + email);
             }
 
+            ArrayList<String> documentIds = buyer.getDocumentIds();
+            if (documentIds == null || documentIds.isEmpty()) {
+                throw new InvalidInputException("Invalid input data. document ids are Empty.");
+            }
+            for (String documentId : documentIds) {
+                if (!daoDocument.isExistsById(documentId)) {
+                    throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                }
+            }
+
             String buyerId = daoBuyer.create(buyer);
 
             DOBuyer buyerData = daoBuyer.get(buyerId);
@@ -122,6 +134,7 @@ public class BuyerManager implements IBuyerManager {
     public DOBuyer update(DOBuyer buyer) throws CustomException {
 
         daoBuyer = daoFactory.getBuyerDAO();
+        IDAODocument daoDocument = daoFactory.getDocumentDAO();
         try {
 
             if (buyer == null) {
@@ -163,6 +176,16 @@ public class BuyerManager implements IBuyerManager {
 
                 if (daoBuyer.isBuyerExistsByEmail(email)) {
                     throw new AlreadyExistException("Email already exist. Email : " + email);
+                }
+            }
+
+            ArrayList<String> documentIds = buyer.getDocumentIds();
+            if (documentIds == null || documentIds.isEmpty()) {
+                throw new InvalidInputException("Invalid input data. document ids are Empty.");
+            }
+            for (String documentId : documentIds) {
+                if (!daoDocument.isExistsById(documentId)) {
+                    throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
                 }
             }
 

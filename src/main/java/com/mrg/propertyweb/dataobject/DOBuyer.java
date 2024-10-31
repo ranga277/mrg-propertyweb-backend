@@ -5,6 +5,8 @@
  */
 package com.mrg.propertyweb.dataobject;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author Suranga
@@ -22,6 +24,7 @@ public class DOBuyer {
     private String status;
     private long createdAt;
     private long updatedAt;
+    ArrayList<String> documentIds = new ArrayList<>();
 
     public String getId() {
         return id;
@@ -109,6 +112,14 @@ public class DOBuyer {
 
     public void setUpdatedAt(long updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public ArrayList<String> getDocumentIds() {
+        return documentIds;
+    }
+
+    public void setDocumentIds(ArrayList<String> documentIds) {
+        this.documentIds = documentIds;
     }
 
 }

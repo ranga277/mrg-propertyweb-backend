@@ -64,10 +64,18 @@ public class DAOAgent implements IDAOAgent {
 
                 for (DOAllocateArea allocateArea : agent.getAllocateAreas()) {
                     String allocateAreaId = UUID.randomUUID().toString();
-                    String sql = "MATCH (a:Agent {agentId: '" + id + "'}) CREATE (a)-[:ALLOCATE_AREA]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', district:'" + allocateArea.getDistrict() + "', city:'" + allocateArea.getCity()
+                    String sqlAllocateArea = "MATCH (a:Agent {agentId: '" + id + "'}) CREATE (a)-[:ALLOCATE_AREA]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', district:'" + allocateArea.getDistrict() + "', city:'" + allocateArea.getCity()
                             + "', area:'" + allocateArea.getArea() + "'} )";
                     session.executeWrite(tx -> {
-                        tx.run(sql);
+                        tx.run(sqlAllocateArea);
+                        return null;
+                    });
+                }
+
+                for (String documentId : agent.getDocumentIds()) {
+                    String sqlDocument = "MATCH (a:Agent {agentId: '" + id + "'}),(d:Document {documentId: '" + documentId + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                    session.executeWrite(tx -> {
+                        tx.run(sqlDocument);
                         return null;
                     });
                 }
@@ -118,6 +126,20 @@ public class DAOAgent implements IDAOAgent {
                         return null;
                     });
                 }
+
+                String deleteQueryDocument = "MATCH (a:Agent {agentId: '" + agent.getId() + "'}) -[r:HAS_DOCUMENT]-(d:Document) DELETE r";
+                session.executeWrite(tx -> {
+                    tx.run(deleteQueryDocument);
+                    return null;
+                });
+
+                for (String documentId : agent.getDocumentIds()) {
+                    String sqlDocument = "MATCH (a:Agent {agentId: '" + agent.getId() + "'}),(d:Document {documentId: '" + documentId + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                    session.executeWrite(tx -> {
+                        tx.run(sqlDocument);
+                        return null;
+                    });
+                }
             }
 
         } catch (CustomException ex) {
@@ -155,6 +177,13 @@ public class DAOAgent implements IDAOAgent {
                         while (result2.hasNext()) {
                             Value vData2 = result2.next().fields().get(0).value();
                             agent.getAllocateAreas().add(DAODataFillUtil.getAllocateArea(vData2));
+                        }
+
+                        String queryString3 = "MATCH (a:Agent {agentId: '" + agentId + "'}) -[:HAS_DOCUMENT]-(d:Document) RETURN d";
+                        Result result3 = (Result) tx.run(queryString3);
+                        while (result3.hasNext()) {
+                            Value vData3 = result3.next().fields().get(0).value();
+                            agent.getDocumentIds().add(vData3.get("documentId").asString());
                         }
                     }
 

@@ -15,6 +15,7 @@ import com.mrg.propertyweb.dataaccess.IDAOFactory;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.service.IAgentManager;
 import com.mrg.propertyweb.dataaccess.IDAOAgent;
+import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DOAllocateArea;
@@ -56,6 +57,8 @@ public class AgentManager implements IAgentManager {
     @Override
     public DOAgent create(DOAgent agent) throws CustomException {
         daoAgent = daoFactory.getAgentDAO();
+        IDAODocument daoDocument = daoFactory.getDocumentDAO();
+
         try {
             //dbs.startTrananaction();
             if (agent == null) {
@@ -118,6 +121,16 @@ public class AgentManager implements IAgentManager {
 
             }
 
+            ArrayList<String> documentIds = agent.getDocumentIds();
+            if (documentIds == null || documentIds.isEmpty()) {
+                throw new InvalidInputException("Invalid input data. document ids are Empty.");
+            }
+            for (String documentId : documentIds) {
+                if (!daoDocument.isExistsById(documentId)) {
+                    throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                }
+            }
+
             String agentId = daoAgent.create(agent);
 
             DOAgent agentData = daoAgent.get(agentId);
@@ -144,6 +157,7 @@ public class AgentManager implements IAgentManager {
     public DOAgent update(DOAgent agent) throws CustomException {
 
         daoAgent = daoFactory.getAgentDAO();
+        IDAODocument daoDocument = daoFactory.getDocumentDAO();
         try {
 
             if (agent == null) {
@@ -196,9 +210,9 @@ public class AgentManager implements IAgentManager {
                     throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
                 }
             }
-            
+
             ArrayList<DOAllocateArea> allocateAreas = agent.getAllocateAreas();
-            
+
             if (allocateAreas == null || allocateAreas.isEmpty()) {
                 throw new InvalidInputException("Invalid input data. Allocated Areas are Empty.");
             }
@@ -214,6 +228,16 @@ public class AgentManager implements IAgentManager {
                 String area = InputValidatorUtil.validateStringProperty("Area", allocateArea.getArea());
                 allocateArea.setArea(area);
 
+            }
+
+            ArrayList<String> documentIds = agent.getDocumentIds();
+            if (documentIds == null || documentIds.isEmpty()) {
+                throw new InvalidInputException("Invalid input data. document ids are Empty.");
+            }
+            for (String documentId : documentIds) {
+                if (!daoDocument.isExistsById(documentId)) {
+                    throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                }
             }
 
             daoAgent.update(agent);
