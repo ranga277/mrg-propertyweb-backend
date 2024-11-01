@@ -1,0 +1,36 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mrg.propertyweb.dataaccess;
+
+import com.mrg.propertyweb.filters.DOPropertyFilter;
+import com.mrg.propertyweb.exceptions.CustomException;
+import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ *
+ * @author Yohan
+ */
+public interface IDAOCommunicationTrail {
+
+    public String create(DOCommunicationTrail communicationTrail) throws CustomException;
+
+    public void update(DOCommunicationTrail communicationTrail) throws CustomException;
+
+    public DOCommunicationTrail get(String CommunicationTrailId) throws CustomException;
+
+    public boolean delete(String CommunicationTrailId) throws CustomException;
+
+    public boolean isExistsById(String CommunicationTrailId) throws CustomException;
+
+    public ArrayList<DOCommunicationTrail> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+
+    public int count(List<DOPropertyFilter> filterData) throws CustomException;
+
+    public boolean isPropertyExistsById(String pid) throws CustomException;
+
+}

@@ -28,4 +28,7 @@ public interface IDAOFactory {
     public IDAOAgent getAgentDAO();
 
     public IDAOStaff getStaffDAO();
+
+    public IDAOCommunicationTrail getCommunicationTrailDAO();
+
 }

@@ -15,6 +15,7 @@ import com.mrg.propertyweb.dataobject.DOAllocateArea;
 import com.mrg.propertyweb.dataobject.DOApartment;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
+import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOLand;
 import com.mrg.propertyweb.dataobject.DOSeller;
@@ -233,5 +234,16 @@ public class DAODataFillUtil {
         allocateArea.setCity(vData.get("city").asString());
         allocateArea.setArea(vData.get("area").asString());
         return allocateArea;
+    }
+
+    public static DOCommunicationTrail getCommunicationTrail(Value vData) {
+        DOCommunicationTrail communicationTrail = new DOCommunicationTrail();
+        communicationTrail.setCommunicationTrailId(vData.get("communicationTrailId").asString());
+        communicationTrail.setAction(vData.get("action").asString());
+        communicationTrail.setType(vData.get("type").asString());
+        communicationTrail.setText(vData.get("text").asString());
+        communicationTrail.setCreatedAt(vData.get("createdAt").asLong());
+        communicationTrail.setUpdatedAt(vData.get("updatedAt").asLong());
+        return communicationTrail;
     }
 }

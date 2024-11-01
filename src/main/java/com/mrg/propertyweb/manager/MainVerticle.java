@@ -108,6 +108,11 @@ public class MainVerticle extends AbstractVerticle {
                 options2,
                 StaffVerticle.class.getName()
         ));
+        list.add(VerticleDeployHelper.deployHelper(
+                vertx,
+                options2,
+                CommunicationTrailVerticle.class.getName()
+        ));
         CompositeFuture.all(list)
                 .onComplete(
                         result -> {
@@ -142,14 +147,11 @@ public class MainVerticle extends AbstractVerticle {
                         //String dbUrl = config.getString("db_url", "neo4j://localhost:7687");//dev
                         String dbAccountname = config.getString("db_accountname", "neo4j");
                         String dbPassword = config.getString("db_password", "password");//dev
-                        
-                        
-                        
+
 //                        String dbName = config.getString("db_name", "neo4j");//vsperdev,vsperqaranga,neo4j 
 //                        String dbUrl = config.getString("db_url", "bolt://13.64.227.156:7687");//dev
 //                        String dbAccountname = config.getString("db_accountname", "neo4j");
 //                        String dbPassword = config.getString("db_password", "Mrg2024@#");//dev
-
                         DataUtil.ALLOWED_TYPES_STR = config.getString("allowed_types_str", "jpg,jpeg,png,webp,pdf,wav,mp3,mp4,mkv,avi");
                         DataUtil.MEDIA_BASE_PATH = config.getString("media_base_path", "D:\\spk\\propertyweb");
 

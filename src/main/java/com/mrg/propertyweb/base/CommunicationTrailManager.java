@@ -1,0 +1,285 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mrg.propertyweb.base;
+
+import com.mrg.propertyweb.filters.DOPropertyFilter;
+import com.mrg.propertyweb.exceptions.*;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import com.mrg.propertyweb.dataaccess.Neo4jDbDAOFactory;
+import com.mrg.propertyweb.util.InputValidatorUtil;
+import com.mrg.propertyweb.dataaccess.IDAOFactory;
+import com.mrg.propertyweb.dbmanager.IDbFactory;
+import com.mrg.propertyweb.service.ICommunicationTrailManager;
+import com.mrg.propertyweb.dataaccess.IDAOCommunicationTrail;
+import com.mrg.propertyweb.dataaccess.IDAODocument;
+import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
+import com.mrg.propertyweb.dataobject.DODocument;
+import com.mrg.propertyweb.dataobject.DOListCountResult;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ *
+ * @author Yohan
+ */
+public class CommunicationTrailManager implements ICommunicationTrailManager {
+
+    private final Logger logger = LogManager.getLogger(this.getClass().getName());
+
+    IDAOFactory daoFactory;
+    IDAOCommunicationTrail daoCommunicationTrail;
+
+    /**
+     * Constructor
+     *
+     * @param db
+     * @since 1.0
+     */
+    public CommunicationTrailManager(IDbFactory db) {
+        daoFactory = new Neo4jDbDAOFactory(db);
+    }
+
+    /**
+     * Create Communication Trail
+     *
+     * @param communicationTrail
+     * @return communicationTrail details
+     * @throws CustomException
+     */
+    @Override
+    public DOCommunicationTrail create(DOCommunicationTrail communicationTrail) throws CustomException {
+        daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
+        IDAODocument daoDocument = daoFactory.getDocumentDAO();
+        try {
+            if (communicationTrail == null) {
+                throw new InvalidInputException("Invalid input data");
+            }
+
+            String propertyId = InputValidatorUtil.validateStringProperty("Property Id", communicationTrail.getPropertyId());
+            communicationTrail.setPropertyId(propertyId);
+
+            String action = InputValidatorUtil.validateStringProperty("Action", communicationTrail.getAction());
+            communicationTrail.setAction(action);
+
+            String type = InputValidatorUtil.validateStringProperty("Type", communicationTrail.getType());
+            communicationTrail.setType(type);
+
+            String text = InputValidatorUtil.fillDefaultPropertyValues(communicationTrail.getText());
+            communicationTrail.setText(text);
+
+            if (!daoCommunicationTrail.isPropertyExistsById(propertyId)) {
+                throw new DoesNotExistException("Property does not exist. Property Id : " + propertyId);
+            }
+
+            ArrayList<DODocument> documents = communicationTrail.getDocuments();
+            if (documents != null && !documents.isEmpty()) {
+                for (DODocument document : documents) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    if (!daoDocument.isExistsById(documentId)) {
+                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                    }
+                }
+            }
+
+            String communicationTrailId = daoCommunicationTrail.create(communicationTrail);
+
+            DOCommunicationTrail communicationTrailData = daoCommunicationTrail.get(communicationTrailId);
+
+            return communicationTrailData;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Update Communication Trail
+     *
+     * @param communicationTrail
+     * @return communicationTrail details
+     * @throws CustomException
+     */
+    @Override
+    public DOCommunicationTrail update(DOCommunicationTrail communicationTrail) throws CustomException {
+
+        daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
+        IDAODocument daoDocument = daoFactory.getDocumentDAO();
+        try {
+
+            if (communicationTrail == null) {
+                throw new InvalidInputException("Invalid input data");
+            }
+
+            String communicationTrailId = InputValidatorUtil.validateStringProperty("Communication Trail Id", communicationTrail.getCommunicationTrailId());
+            communicationTrail.setCommunicationTrailId(communicationTrailId);
+
+            String action = InputValidatorUtil.validateStringProperty("Action", communicationTrail.getAction());
+            communicationTrail.setAction(action);
+
+            String type = InputValidatorUtil.validateStringProperty("Type", communicationTrail.getType());
+            communicationTrail.setType(type);
+
+            String text = InputValidatorUtil.fillDefaultPropertyValues(communicationTrail.getText());
+            communicationTrail.setText(text);
+
+            if (!daoCommunicationTrail.isExistsById(communicationTrailId)) {
+                throw new DoesNotExistException("Communication Trail Id does not exist. Communication Trail Id : " + communicationTrailId);
+            }
+
+            ArrayList<DODocument> documents = communicationTrail.getDocuments();
+            if (documents != null && !documents.isEmpty()) {
+                for (DODocument document : documents) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    if (!daoDocument.isExistsById(documentId)) {
+                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                    }
+                }
+            }
+
+            daoCommunicationTrail.update(communicationTrail);
+            DOCommunicationTrail communicationTrailData = daoCommunicationTrail.get(communicationTrailId);
+
+            return communicationTrailData;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * get Communication Trail details
+     *
+     * @param communicationTrailId
+     * @return communicationTrail details
+     * @throws CustomException
+     */
+    @Override
+    public DOCommunicationTrail get(String communicationTrailId) throws CustomException {
+
+        daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
+        try {
+
+            communicationTrailId = InputValidatorUtil.validateStringProperty("Communication Trail Id", communicationTrailId);
+
+            if (!daoCommunicationTrail.isExistsById(communicationTrailId)) {
+                throw new DoesNotExistException("Communication Trail Id does not exist. Communication Trail Id : " + communicationTrailId);
+            }
+            return daoCommunicationTrail.get(communicationTrailId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * delete Communication Trail
+     *
+     * @param communicationTrailId
+     * @throws CustomException
+     */
+    @Override
+    public void delete(String communicationTrailId) throws CustomException {
+
+        daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
+        try {
+
+            communicationTrailId = InputValidatorUtil.validateStringProperty("Communication Trail Id", communicationTrailId);
+
+            if (!daoCommunicationTrail.isExistsById(communicationTrailId)) {
+                throw new DoesNotExistException("Communication Trail Id does not exist. Communication Trail Id : " + communicationTrailId);
+            }
+            daoCommunicationTrail.delete(communicationTrailId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * get Communication Trail list
+     *
+     * @param skip
+     * @param limit
+     * @param filterData
+     * @param orderFields
+     * @param isDescending
+     * @return communicationTrail list
+     * @throws CustomException
+     */
+    @Override
+    public ArrayList<DOCommunicationTrail> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+
+        daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
+        try {
+
+            if (skip <= 0) {
+                skip = 0;
+            }
+            if (limit <= 0) {
+                limit = 20;
+            }
+
+            return daoCommunicationTrail.list(skip, limit, filterData, orderFields, isDescending);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     *
+     * get Communication Trail count
+     *
+     * @param filterData
+     * @return communicationTrail count
+     * @throws CustomException
+     */
+    @Override
+    public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException {
+
+        daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
+        DOListCountResult countResult = new DOListCountResult();
+        try {
+
+            countResult.setCount(daoCommunicationTrail.count(filterData));
+
+            return countResult;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+}

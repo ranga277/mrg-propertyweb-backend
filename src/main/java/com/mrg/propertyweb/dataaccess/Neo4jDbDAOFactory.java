@@ -63,4 +63,10 @@ public class Neo4jDbDAOFactory implements IDAOFactory {
     public IDAOStaff getStaffDAO() {
         return new DAOStaff(dbFactory);
     }
+
+    @Override
+    public IDAOCommunicationTrail getCommunicationTrailDAO() {
+        return new DAOCommunicationTrail(dbFactory);
+    }
+
 }

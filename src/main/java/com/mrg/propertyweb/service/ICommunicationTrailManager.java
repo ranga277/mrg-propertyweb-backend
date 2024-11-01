@@ -1,0 +1,79 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mrg.propertyweb.service;
+
+import com.mrg.propertyweb.exceptions.CustomException;
+import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
+import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.filters.DOPropertyFilter;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ *
+ * @author Yohan
+ */
+public interface ICommunicationTrailManager {
+
+    /**
+     * Create Communication Trail
+     *
+     * @param communicationTrail
+     * @return Communication Trail details
+     * @throws CustomException
+     */
+    public DOCommunicationTrail create(DOCommunicationTrail communicationTrail) throws CustomException;
+
+    /**
+     * Update Communication Trail
+     *
+     * @param communicationTrail
+     * @return CommunicationTrail details
+     * @throws CustomException
+     */
+    public DOCommunicationTrail update(DOCommunicationTrail communicationTrail) throws CustomException;
+
+    /**
+     * get Communication Trail details
+     *
+     * @param communicationTrailId
+     * @return CommunicationTrail details
+     * @throws CustomException
+     */
+    public DOCommunicationTrail get(String communicationTrailId) throws CustomException;
+
+    /**
+     * delete Communication Trail
+     *
+     * @param communicationTrailId
+     * @throws CustomException
+     */
+    public void delete(String communicationTrailId) throws CustomException;
+
+    /**
+     * get Communication Trail list
+     *
+     * @param skip
+     * @param limit
+     * @param filterData
+     * @param orderFields
+     * @param isDescending
+     * @return CommunicationTrail list
+     * @throws CustomException
+     */
+    public ArrayList<DOCommunicationTrail> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+
+    /**
+     *
+     * get CommunicationTrail count
+     *
+     * @param filterData
+     * @return CommunicationTrail count
+     * @throws CustomException
+     */
+    public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
+
+}
