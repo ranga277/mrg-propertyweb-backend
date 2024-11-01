@@ -15,8 +15,10 @@ public class DODocument {
     private String referenceId;
     private String name;
     private String description;
+    private String type;
     private boolean accepted;
     private boolean received;
+    private int sortIndex;
     private long createdAt;
     private long updatedAt;
 
@@ -52,6 +54,14 @@ public class DODocument {
         this.description = description;
     }
 
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
     public boolean isAccepted() {
         return accepted;
     }
@@ -82,6 +92,14 @@ public class DODocument {
 
     public void setUpdatedAt(long updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public int getSortIndex() {
+        return sortIndex;
+    }
+
+    public void setSortIndex(int sortIndex) {
+        this.sortIndex = sortIndex;
     }
 
 }

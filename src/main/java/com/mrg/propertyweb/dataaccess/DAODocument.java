@@ -15,7 +15,6 @@ import com.mrg.propertyweb.filters.FilterUtil;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.neo4j.driver.Result;
@@ -48,7 +47,7 @@ public class DAODocument implements IDAODocument {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:Document {documentId:'" + document.getDocumentId() + "', referenceId:'" + document.getReferenceId() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',accepted: false ,received:" + document.isReceived() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+            String queryString = "CREATE (a:Document {documentId:'" + document.getDocumentId() + "', referenceId:'" + document.getReferenceId() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',type:'" + document.getType() + "',accepted: false ,received:" + document.isReceived() +",sortIndex:"+document.getSortIndex()+ ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {

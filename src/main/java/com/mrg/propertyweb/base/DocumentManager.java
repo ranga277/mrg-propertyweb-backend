@@ -68,6 +68,9 @@ public class DocumentManager implements IDocumentManager {
             String referenceId = InputValidatorUtil.fillDefaultPropertyValues(document.getReferenceId());
             document.setReferenceId(referenceId);
             
+            String type = InputValidatorUtil.validateStringProperty("Type", document.getType());
+            document.setType(type);
+            
             String name = InputValidatorUtil.fillDefaultPropertyValues(document.getName());
             document.setName(name);
             

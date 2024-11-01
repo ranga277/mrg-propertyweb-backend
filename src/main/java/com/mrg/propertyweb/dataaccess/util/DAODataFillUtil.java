@@ -46,9 +46,11 @@ public class DAODataFillUtil {
         document.setDocumentId(vData.get("documentId").asString());
         document.setReferenceId(vData.get("referenceId").asString());
         document.setName(vData.get("name").asString());
+        document.setType(vData.get("type").asString());
         document.setDescription(vData.get("description").asString());
         document.setReceived(vData.get("received").asBoolean());
         document.setAccepted(vData.get("accepted").asBoolean());
+        document.setSortIndex(vData.get("sortIndex").asInt());
         document.setCreatedAt(vData.get("createdAt").asLong());
         document.setUpdatedAt(vData.get("updatedAt").asLong());
         return document;

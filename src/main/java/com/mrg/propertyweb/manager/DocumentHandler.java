@@ -68,9 +68,17 @@ public class DocumentHandler {
         String referenceId = ctx.request().getParam("referenceId");
         String name = ctx.request().getParam("name");
         String description = ctx.request().getParam("description");
+        String type = ctx.request().getParam("type");
+        String sortIndexStr = ctx.request().getParam("sortIndex");
+        int sortIndex = 0;
+        if (sortIndexStr != null && !sortIndexStr.isEmpty()) {
+            sortIndex = Integer.parseInt(sortIndexStr);
+        }
         reqObj.put("referenceId", referenceId);
         reqObj.put("name", name);
         reqObj.put("description", description);
+        reqObj.put("type", type);
+        reqObj.put("sortIndex", sortIndex);
         try {
             if (!ctx.fileUploads().isEmpty()) {
                 //file uploaded
