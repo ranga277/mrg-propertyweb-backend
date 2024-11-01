@@ -93,7 +93,7 @@ public class DAOBuyer implements IDAOBuyer {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Buyer {buyerId:'" + buyer.getId() + "'}) SET a.fullName = '" + buyer.getFullName() + "', a.mobileNumber = '" + buyer.getMobileNumber() + "', a.address = '" + buyer.getAddress() + "', a.city = '" + buyer.getCity() + "', a.country = '" + buyer.getCountry()
+            String queryString = "MATCH (a:Buyer {buyerId:'" + buyer.getBuyerId() + "'}) SET a.fullName = '" + buyer.getFullName() + "', a.mobileNumber = '" + buyer.getMobileNumber() + "', a.address = '" + buyer.getAddress() + "', a.city = '" + buyer.getCity() + "', a.country = '" + buyer.getCountry()
                     + "', a.email = '" + buyer.getEmail() + "', a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
@@ -102,14 +102,14 @@ public class DAOBuyer implements IDAOBuyer {
                     return null;
                 });
 
-                String deleteQueryDocument = "MATCH (a:Buyer {buyerId: '" + buyer.getId() + "'}) -[r:HAS_DOCUMENT]-(d:Document) DELETE r";
+                String deleteQueryDocument = "MATCH (a:Buyer {buyerId: '" + buyer.getBuyerId() + "'}) -[r:HAS_DOCUMENT]-(d:Document) DELETE r";
                 session.executeWrite(tx -> {
                     tx.run(deleteQueryDocument);
                     return null;
                 });
 
                 for (DODocument document : buyer.getDocuments()) {
-                    String sqlDocument = "MATCH (a:Buyer {buyerId: '" + buyer.getId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                    String sqlDocument = "MATCH (a:Buyer {buyerId: '" + buyer.getBuyerId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
                     session.executeWrite(tx -> {
                         tx.run(sqlDocument);
                         return null;

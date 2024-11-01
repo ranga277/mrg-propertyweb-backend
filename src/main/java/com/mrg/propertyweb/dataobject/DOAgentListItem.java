@@ -11,7 +11,7 @@ package com.mrg.propertyweb.dataobject;
  */
 public class DOAgentListItem {
 
-    private String id;
+    private String agentId;
     private String fullName;
     private String email;
     private String mobileNumber;
@@ -22,12 +22,12 @@ public class DOAgentListItem {
     private long createdAt;
     private long updatedAt;
 
-    public String getId() {
-        return id;
+    public String getAgentId() {
+        return agentId;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public void setAgentId(String agentId) {
+        this.agentId = agentId;
     }
 
     public String getFullName() {

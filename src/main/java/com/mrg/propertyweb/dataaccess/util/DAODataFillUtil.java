@@ -99,7 +99,7 @@ public class DAODataFillUtil {
 
     public static DOBuyer getBuyer(Value vData) {
         DOBuyer buyer = new DOBuyer();
-        buyer.setId(vData.get("buyerId").asString());
+        buyer.setBuyerId(vData.get("buyerId").asString());
         buyer.setFullName(vData.get("fullName").asString());
         buyer.setEmail(vData.get("email").asString());
         buyer.setMobileNumber(vData.get("mobileNumber").asString());
@@ -115,7 +115,7 @@ public class DAODataFillUtil {
 
     public static DOBuyerListItem getBuyerListItem(Value vData) {
         DOBuyerListItem buyer = new DOBuyerListItem();
-        buyer.setId(vData.get("buyerId").asString());
+        buyer.setBuyerId(vData.get("buyerId").asString());
         buyer.setFullName(vData.get("fullName").asString());
         buyer.setEmail(vData.get("email").asString());
         buyer.setMobileNumber(vData.get("mobileNumber").asString());
@@ -183,7 +183,7 @@ public class DAODataFillUtil {
 
     public static DOAgent getAgent(Value vData) {
         DOAgent agent = new DOAgent();
-        agent.setId(vData.get("agentId").asString());
+        agent.setAgentId(vData.get("agentId").asString());
         agent.setFullName(vData.get("fullName").asString());
         agent.setEmail(vData.get("email").asString());
         agent.setMobileNumber(vData.get("mobileNumber").asString());
@@ -213,7 +213,7 @@ public class DAODataFillUtil {
 
     public static DOAgentListItem getAgentListItem(Value vData) {
         DOAgentListItem agent = new DOAgentListItem();
-        agent.setId(vData.get("agentId").asString());
+        agent.setAgentId(vData.get("agentId").asString());
         agent.setFullName(vData.get("fullName").asString());
         agent.setEmail(vData.get("email").asString());
         agent.setMobileNumber(vData.get("mobileNumber").asString());

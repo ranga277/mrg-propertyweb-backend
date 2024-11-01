@@ -145,8 +145,8 @@ public class BuyerManager implements IBuyerManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyer.getId());
-            buyer.setId(buyerId);
+            String buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyer.getBuyerId());
+            buyer.setBuyerId(buyerId);
 
             DOBuyer buyerResult = daoBuyer.get(buyerId);
 

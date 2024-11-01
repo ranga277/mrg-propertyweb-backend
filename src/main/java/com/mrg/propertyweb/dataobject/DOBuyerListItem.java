@@ -11,7 +11,7 @@ package com.mrg.propertyweb.dataobject;
  */
 public class DOBuyerListItem {
 
-    private String id;
+    private String buyerId;
     private String fullName;
     private String email;
     private String mobileNumber;
@@ -23,12 +23,12 @@ public class DOBuyerListItem {
     private long createdAt;
     private long updatedAt;
 
-    public String getId() {
-        return id;
+    public String getBuyerId() {
+        return buyerId;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public void setBuyerId(String buyerId) {
+        this.buyerId = buyerId;
     }
 
     public String getFullName() {

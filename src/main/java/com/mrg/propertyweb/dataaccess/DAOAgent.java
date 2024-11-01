@@ -104,7 +104,7 @@ public class DAOAgent implements IDAOAgent {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Agent {agentId:'" + agent.getId() + "'}) SET a.fullName = '" + agent.getFullName() + "', a.mobileNumber = '" + agent.getMobileNumber()
+            String queryString = "MATCH (a:Agent {agentId:'" + agent.getAgentId() + "'}) SET a.fullName = '" + agent.getFullName() + "', a.mobileNumber = '" + agent.getMobileNumber()
                     + "', a.email = '" + agent.getEmail() + "', a.idNumber = '" + agent.getIdNumber() + "', a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
@@ -112,7 +112,7 @@ public class DAOAgent implements IDAOAgent {
                     tx.run(queryString);
                     return null;
                 });
-                String deleteQueryString = "MATCH (a:Agent {agentId: '" + agent.getId() + "'}) -[:ALLOCATE_AREA]-(z:AllocateArea) DETACH DELETE z";
+                String deleteQueryString = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}) -[:ALLOCATE_AREA]-(z:AllocateArea) DETACH DELETE z";
                 session.executeWrite(tx -> {
                     tx.run(deleteQueryString);
                     return null;
@@ -120,7 +120,7 @@ public class DAOAgent implements IDAOAgent {
 
                 for (DOAllocateArea allocateArea : agent.getAllocateAreas()) {
                     String allocateAreaId = UUID.randomUUID().toString();
-                    String sql = "MATCH (a:Agent {agentId: '" + agent.getId() + "'}) CREATE (a)-[:ALLOCATE_AREA]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', district:'" + allocateArea.getDistrict() + "', city:'" + allocateArea.getCity()
+                    String sql = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}) CREATE (a)-[:ALLOCATE_AREA]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', district:'" + allocateArea.getDistrict() + "', city:'" + allocateArea.getCity()
                             + "', area:'" + allocateArea.getArea() + "'} )";
                     session.executeWrite(tx -> {
                         tx.run(sql);
@@ -128,14 +128,14 @@ public class DAOAgent implements IDAOAgent {
                     });
                 }
 
-                String deleteQueryDocument = "MATCH (a:Agent {agentId: '" + agent.getId() + "'}) -[r:HAS_DOCUMENT]-(d:Document) DELETE r";
+                String deleteQueryDocument = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}) -[r:HAS_DOCUMENT]-(d:Document) DELETE r";
                 session.executeWrite(tx -> {
                     tx.run(deleteQueryDocument);
                     return null;
                 });
 
                 for (DODocument document : agent.getDocuments()) {
-                    String sqlDocument = "MATCH (a:Agent {agentId: '" + agent.getId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                    String sqlDocument = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
                     session.executeWrite(tx -> {
                         tx.run(sqlDocument);
                         return null;

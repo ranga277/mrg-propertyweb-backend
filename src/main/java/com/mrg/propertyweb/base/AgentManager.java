@@ -167,8 +167,8 @@ public class AgentManager implements IAgentManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String agentId = InputValidatorUtil.validateStringProperty("Agent Id", agent.getId());
-            agent.setId(agentId);
+            String agentId = InputValidatorUtil.validateStringProperty("Agent Id", agent.getAgentId());
+            agent.setAgentId(agentId);
 
             DOAgent agentResult = daoAgent.get(agentId);
 
