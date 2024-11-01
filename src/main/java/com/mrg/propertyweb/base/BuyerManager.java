@@ -17,6 +17,8 @@ import com.mrg.propertyweb.service.IBuyerManager;
 import com.mrg.propertyweb.dataaccess.IDAOBuyer;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataobject.DOBuyer;
+import com.mrg.propertyweb.dataobject.DOBuyerListItem;
+import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.util.DataUtil;
 import java.util.ArrayList;
@@ -30,7 +32,6 @@ public class BuyerManager implements IBuyerManager {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
 
-    IDbFactory dbFactory;
     IDAOFactory daoFactory;
     IDAOBuyer daoBuyer;
 
@@ -41,7 +42,6 @@ public class BuyerManager implements IBuyerManager {
      * @since 1.0
      */
     public BuyerManager(IDbFactory db) {
-        this.dbFactory = db;
         daoFactory = new Neo4jDbDAOFactory(db);
     }
 
@@ -98,13 +98,17 @@ public class BuyerManager implements IBuyerManager {
                 throw new AlreadyExistException("Email already exist. Email : " + email);
             }
 
-            ArrayList<String> documentIds = buyer.getDocumentIds();
-            if (documentIds == null || documentIds.isEmpty()) {
+            ArrayList<DODocument> documents = buyer.getDocuments();
+            if (documents == null || documents.isEmpty()) {
                 throw new InvalidInputException("Invalid input data. document ids are Empty.");
-            }
-            for (String documentId : documentIds) {
-                if (!daoDocument.isExistsById(documentId)) {
-                    throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+            } else {
+                for (DODocument document : documents) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    if (!daoDocument.isExistsById(documentId)) {
+                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                    }
                 }
             }
 
@@ -179,13 +183,17 @@ public class BuyerManager implements IBuyerManager {
                 }
             }
 
-            ArrayList<String> documentIds = buyer.getDocumentIds();
-            if (documentIds == null || documentIds.isEmpty()) {
+            ArrayList<DODocument> documents = buyer.getDocuments();
+            if (documents == null || documents.isEmpty()) {
                 throw new InvalidInputException("Invalid input data. document ids are Empty.");
-            }
-            for (String documentId : documentIds) {
-                if (!daoDocument.isExistsById(documentId)) {
-                    throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+            } else {
+                for (DODocument document : documents) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    if (!daoDocument.isExistsById(documentId)) {
+                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                    }
                 }
             }
 
@@ -352,7 +360,7 @@ public class BuyerManager implements IBuyerManager {
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOBuyer> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+    public ArrayList<DOBuyerListItem> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         daoBuyer = daoFactory.getBuyerDAO();
         try {

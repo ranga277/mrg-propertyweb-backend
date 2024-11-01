@@ -8,6 +8,7 @@ package com.mrg.propertyweb.service;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOSellerListItem;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import java.util.ArrayList;
 import java.util.List;
@@ -82,7 +83,7 @@ public interface ISellerManager {
      * @return seller list
      * @throws CustomException
      */
-    public ArrayList<DOSeller> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+    public ArrayList<DOSellerListItem> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     /**
      *

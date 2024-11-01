@@ -10,7 +10,9 @@ import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOSeller;
+import com.mrg.propertyweb.dataobject.DOSellerListItem;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
@@ -53,16 +55,25 @@ public class DAOSeller implements IDAOSeller {
             String id = UUID.randomUUID().toString();
 
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:Seller {sellerId:'" + id + "', fullName:'" + seller.getFullName() + "', primaryContactNumber:'" + seller.getPrimaryContactNumber() + "', email:'" + seller.getEmail() + "',contactNumbers:'" + gson.toJson(seller.getContactNumbers())
-                    + "',whatsAppNumber:'" + seller.getWhatsAppNumber() + "',address:'" + seller.getAddress() + "',overseasNumber:'" + seller.getOverseasNumber() + "',secondEmail:'" + seller.getSecondEmail() + "',sourceType:'" + seller.getSourceType()
-                    + "', note:'" + seller.getNote() + "', remark:'" + seller.getRemark() + "', absoluteOwnerName:'" + seller.getAbsoluteOwnerName() + "', status:'" + DataUtil.STATUS_ACTIVE + "', dateOfAdvertisement : " + seller.getDateOfAdvertisement()
-                    + ", directContact : " + seller.isDirectContact() + ", absoluteOwner : " + seller.isAbsoluteOwner() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+            String queryString = "CREATE (a:Seller {sellerId:'" + id + "', fullName:'" + seller.getFullName() + "', primaryContactNumber:'" + seller.getPrimaryContactNumber() + "', email:'" + seller.getEmail() + "',otherContactNumbers:'" + gson.toJson(seller.getOtherContactNumbers())
+                    + "',whatsAppNumber:'" + seller.getWhatsAppNumber() + "',address:'" + seller.getAddress() + "',city:'" + seller.getCity() + "',country:'" + seller.getCountry() + "',overseasNumber:'" + seller.getOverseasNumber() + "',secondEmail:'" + seller.getSecondEmail() + "',sourceType:'" + seller.getSourceType()
+                    + "', note:'" + seller.getNote() + "', remark:'" + seller.getRemark() + "', status:'" + DataUtil.STATUS_ACTIVE + "', dateOfAdvertisement : " + seller.getDateOfAdvertisement()
+                    + ", directContact : " + seller.isDirectContact() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
                     return null;
                 });
+
+                for (DODocument document : seller.getDocuments()) {
+                    String sqlDocument = "MATCH (a:Seller {sellerId: '" + id + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                    session.executeWrite(tx -> {
+                        tx.run(sqlDocument);
+                        return null;
+                    });
+                }
+
             }
 
             return id;
@@ -87,17 +98,32 @@ public class DAOSeller implements IDAOSeller {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Seller {sellerId:'" + seller.getId() + "'}) SET a.fullName = '" + seller.getFullName() + "', a.primaryContactNumber = '" + seller.getPrimaryContactNumber() + "', a.contactNumbers = '" + gson.toJson(seller.getContactNumbers())
-                    + "', a.email = '" + seller.getEmail() + "', a.whatsAppNumber = '" + seller.getWhatsAppNumber() + "', a.address = '" + seller.getAddress()
+            String queryString = "MATCH (a:Seller {sellerId:'" + seller.getSellerId() + "'}) SET a.fullName = '" + seller.getFullName() + "', a.primaryContactNumber = '" + seller.getPrimaryContactNumber() + "', a.otherContactNumbers = '" + gson.toJson(seller.getOtherContactNumbers())
+                    + "', a.email = '" + seller.getEmail() + "', a.whatsAppNumber = '" + seller.getWhatsAppNumber() + "', a.address = '" + seller.getAddress() + "', a.city = '" + seller.getCity() + "', a.country = '" + seller.getCountry()
                     + "', a.overseasNumber = '" + seller.getOverseasNumber() + "', a.secondEmail = '" + seller.getSecondEmail() + "', a.sourceType = '" + seller.getSourceType()
-                    + "', a.note = '" + seller.getNote() + "', a.remark = '" + seller.getRemark() + "', a.absoluteOwnerName = '" + seller.getAbsoluteOwnerName() + "', a.dateOfAdvertisement = " + seller.getDateOfAdvertisement()
-                    + ", a.directContact = " + seller.isDirectContact() + ", a.absoluteOwner = " + seller.isAbsoluteOwner() + ", a.updatedAt = " + currentTime + " RETURN a";
+                    + "', a.note = '" + seller.getNote() + "', a.remark = '" + seller.getRemark() + "', a.dateOfAdvertisement = " + seller.getDateOfAdvertisement()
+                    + ", a.directContact = " + seller.isDirectContact() + ", a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
                     return null;
                 });
+
+                String deleteQueryDocument = "MATCH (a:Seller {sellerId: '" + seller.getSellerId() + "'}) -[r:HAS_DOCUMENT]-(d:Document) DELETE r";
+                session.executeWrite(tx -> {
+                    tx.run(deleteQueryDocument);
+                    return null;
+                });
+
+                for (DODocument document : seller.getDocuments()) {
+                    String sqlDocument = "MATCH (a:Seller {sellerId: '" + seller.getSellerId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                    session.executeWrite(tx -> {
+                        tx.run(sqlDocument);
+                        return null;
+                    });
+                }
+
             }
 
         } catch (CustomException ex) {
@@ -129,6 +155,17 @@ public class DAOSeller implements IDAOSeller {
                         seller = DAODataFillUtil.getSeller(vData);
                         break;
                     }
+
+                    if (seller != null) {
+                        String queryString2 = "MATCH (s:Seller {sellerId: '" + sellerId + "'}) -[:HAS_DOCUMENT]-(d:Document) RETURN d";
+                        Result result2 = (Result) tx.run(queryString2);
+                        while (result2.hasNext()) {
+                            Value vData2 = result2.next().fields().get(0).value();
+                            seller.getDocuments().add(DAODataFillUtil.getDocument(vData2));
+                        }
+
+                    }
+
                     return seller;
                 });
             }
@@ -336,7 +373,7 @@ public class DAOSeller implements IDAOSeller {
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOSeller> list(int skip, int limit, List<DOPropertyFilter> filterData,
+    public ArrayList<DOSellerListItem> list(int skip, int limit, List<DOPropertyFilter> filterData,
             ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         try {
@@ -345,7 +382,7 @@ public class DAOSeller implements IDAOSeller {
             String queryString = "MATCH (a:" + label + ") ";
 
             String whereClause = "";
-            if (filterData != null && filterData.size() > 0) {
+            if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
             if (!whereClause.isEmpty()) {
@@ -353,7 +390,7 @@ public class DAOSeller implements IDAOSeller {
             }
             queryString = queryString + " RETURN a ";
 
-            if (orderFields != null && orderFields.size() > 0) {
+            if (orderFields != null && !orderFields.isEmpty()) {
                 String orderStr = String.join(",a.", orderFields);
                 queryString = queryString + "ORDER BY a." + orderStr;
                 if (isDescending) {
@@ -369,14 +406,13 @@ public class DAOSeller implements IDAOSeller {
 
             try (Session session = dbFactory.getSession()) {
 
-                ArrayList<DOSeller> list = new ArrayList<>();
+                ArrayList<DOSellerListItem> list = new ArrayList<>();
                 final String sql = queryString;
                 return session.executeRead(tx -> {
-
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
-                        list.add(DAODataFillUtil.getSeller(vData));
+                        list.add(DAODataFillUtil.getSellerListItem(vData));
                     }
                     return list;
                 });
@@ -405,7 +441,7 @@ public class DAOSeller implements IDAOSeller {
             String whereClause = "";
             String label = "Seller";
             String queryString = "MATCH (a:" + label + ") ";
-            if (filterData != null && filterData.size() > 0) {
+            if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
 

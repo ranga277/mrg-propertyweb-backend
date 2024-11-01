@@ -12,6 +12,7 @@ import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DOAllocateArea;
+import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
@@ -72,8 +73,8 @@ public class DAOAgent implements IDAOAgent {
                     });
                 }
 
-                for (String documentId : agent.getDocumentIds()) {
-                    String sqlDocument = "MATCH (a:Agent {agentId: '" + id + "'}),(d:Document {documentId: '" + documentId + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                for (DODocument document : agent.getDocuments()) {
+                    String sqlDocument = "MATCH (a:Agent {agentId: '" + id + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
                     session.executeWrite(tx -> {
                         tx.run(sqlDocument);
                         return null;
@@ -133,8 +134,8 @@ public class DAOAgent implements IDAOAgent {
                     return null;
                 });
 
-                for (String documentId : agent.getDocumentIds()) {
-                    String sqlDocument = "MATCH (a:Agent {agentId: '" + agent.getId() + "'}),(d:Document {documentId: '" + documentId + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                for (DODocument document : agent.getDocuments()) {
+                    String sqlDocument = "MATCH (a:Agent {agentId: '" + agent.getId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
                     session.executeWrite(tx -> {
                         tx.run(sqlDocument);
                         return null;
@@ -183,7 +184,7 @@ public class DAOAgent implements IDAOAgent {
                         Result result3 = (Result) tx.run(queryString3);
                         while (result3.hasNext()) {
                             Value vData3 = result3.next().fields().get(0).value();
-                            agent.getDocumentIds().add(vData3.get("documentId").asString());
+                            agent.getDocuments().add(DAODataFillUtil.getDocument(vData3));
                         }
                     }
 

@@ -8,6 +8,7 @@ package com.mrg.propertyweb.dataaccess;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOSeller;
+import com.mrg.propertyweb.dataobject.DOSellerListItem;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,7 +36,7 @@ public interface IDAOSeller {
 
     public boolean isSellerExistsByMobileNumber(String mobileNumber) throws CustomException;
 
-    public ArrayList<DOSeller> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+    public ArrayList<DOSellerListItem> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
 

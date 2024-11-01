@@ -6,6 +6,7 @@
 package com.mrg.propertyweb.base;
 
 import com.google.gson.JsonArray;
+import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.*;
 import org.apache.logging.log4j.LogManager;
@@ -16,8 +17,10 @@ import com.mrg.propertyweb.dataaccess.IDAOFactory;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.service.ISellerManager;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
+import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOSellerListItem;
 import com.mrg.propertyweb.util.DataUtil;
 import java.util.ArrayList;
 import java.util.List;
@@ -55,6 +58,7 @@ public class SellerManager implements ISellerManager {
     @Override
     public DOSeller create(DOSeller seller) throws CustomException {
         daoSeller = daoFactory.getSellerDAO();
+        IDAODocument daoDocument = daoFactory.getDocumentDAO();
         try {
             //dbs.startTrananaction();
             if (seller == null) {
@@ -75,7 +79,7 @@ public class SellerManager implements ISellerManager {
                 throw new AlreadyExistException("Primary Contact Number already exist. Primary Contact Number : " + primaryContactNumber);
             }
 
-            JsonArray contactNumbers = seller.getContactNumbers();
+            JsonArray contactNumbers = seller.getOtherContactNumbers();
             if (contactNumbers == null) {
                 contactNumbers = new JsonArray();
             }
@@ -103,12 +107,6 @@ public class SellerManager implements ISellerManager {
                 throw new AlreadyExistException("Email already exist. Email : " + email);
             }
 
-            boolean isAbsoluteOwner = seller.isAbsoluteOwner();
-            if (!isAbsoluteOwner) {
-                String absoluteOwner = InputValidatorUtil.validateStringProperty("Absolute Owner Name", seller.getAbsoluteOwnerName());
-                seller.setAbsoluteOwnerName(absoluteOwner);
-            }
-
             boolean directContact = seller.isDirectContact();
             if (!directContact) {
                 String sourceType = InputValidatorUtil.validateStringProperty("Source Type", seller.getSourceType());
@@ -120,6 +118,20 @@ public class SellerManager implements ISellerManager {
 
             String remark = InputValidatorUtil.fillDefaultPropertyValues(seller.getRemark());
             seller.setRemark(remark);
+
+            ArrayList<DODocument> documents = seller.getDocuments();
+            if (documents == null || documents.isEmpty()) {
+                //throw new InvalidInputException("Invalid input data. document ids are Empty.");
+            } else {
+                for (DODocument document : documents) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    if (!daoDocument.isExistsById(documentId)) {
+                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                    }
+                }
+            }
 
             String sellerId = daoSeller.create(seller);
 
@@ -147,14 +159,15 @@ public class SellerManager implements ISellerManager {
     public DOSeller update(DOSeller seller) throws CustomException {
 
         daoSeller = daoFactory.getSellerDAO();
+        IDAODocument daoDocument = daoFactory.getDocumentDAO();
         try {
 
             if (seller == null) {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String sellerId = InputValidatorUtil.validateStringProperty("Seller Id", seller.getId());
-            seller.setId(sellerId);
+            String sellerId = InputValidatorUtil.validateStringProperty("Seller Id", seller.getSellerId());
+            seller.setSellerId(sellerId);
 
             DOSeller sellerResult = daoSeller.get(sellerId);
 
@@ -162,7 +175,7 @@ public class SellerManager implements ISellerManager {
                 throw new DoesNotExistException("Seller does not exist. Seller Id : " + sellerId);
             }
 
-            JsonArray contactNumbers = seller.getContactNumbers();
+            JsonArray contactNumbers = seller.getOtherContactNumbers();
             if (contactNumbers == null) {
                 contactNumbers = new JsonArray();
             }
@@ -201,12 +214,6 @@ public class SellerManager implements ISellerManager {
                 }
             }
 
-            boolean isAbsoluteOwner = seller.isAbsoluteOwner();
-            if (!isAbsoluteOwner) {
-                String absoluteOwner = InputValidatorUtil.validateStringProperty("Absolute Owner Name", seller.getAbsoluteOwnerName());
-                seller.setAbsoluteOwnerName(absoluteOwner);
-            }
-
             boolean directContact = seller.isDirectContact();
             if (!directContact) {
                 String sourceType = InputValidatorUtil.validateStringProperty("Source Type", seller.getSourceType());
@@ -218,6 +225,20 @@ public class SellerManager implements ISellerManager {
 
             String remark = InputValidatorUtil.fillDefaultPropertyValues(seller.getRemark());
             seller.setRemark(remark);
+
+            ArrayList<DODocument> documents = seller.getDocuments();
+            if (documents == null || documents.isEmpty()) {
+                //throw new InvalidInputException("Invalid input data. document ids are Empty.");
+            } else {
+                for (DODocument document : documents) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    if (!daoDocument.isExistsById(documentId)) {
+                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                    }
+                }
+            }
 
             daoSeller.update(seller);
             DOSeller sellerData = daoSeller.get(sellerId);
@@ -346,7 +367,6 @@ public class SellerManager implements ISellerManager {
      * delete seller
      *
      * @param sellerId
-     * @return true/false deleted or not
      * @throws CustomException
      */
     @Override
@@ -383,7 +403,7 @@ public class SellerManager implements ISellerManager {
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOSeller> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+    public ArrayList<DOSellerListItem> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         daoSeller = daoFactory.getSellerDAO();
         try {

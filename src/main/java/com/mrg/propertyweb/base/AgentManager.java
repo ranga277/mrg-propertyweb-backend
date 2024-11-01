@@ -19,6 +19,7 @@ import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DOAllocateArea;
+import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.util.DataUtil;
 import java.util.ArrayList;
@@ -32,7 +33,6 @@ public class AgentManager implements IAgentManager {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
 
-    IDbFactory dbFactory;
     IDAOFactory daoFactory;
     IDAOAgent daoAgent;
 
@@ -43,7 +43,6 @@ public class AgentManager implements IAgentManager {
      * @since 1.0
      */
     public AgentManager(IDbFactory db) {
-        this.dbFactory = db;
         daoFactory = new Neo4jDbDAOFactory(db);
     }
 
@@ -121,13 +120,17 @@ public class AgentManager implements IAgentManager {
 
             }
 
-            ArrayList<String> documentIds = agent.getDocumentIds();
-            if (documentIds == null || documentIds.isEmpty()) {
+            ArrayList<DODocument> documents = agent.getDocuments();
+            if (documents == null || documents.isEmpty()) {
                 throw new InvalidInputException("Invalid input data. document ids are Empty.");
-            }
-            for (String documentId : documentIds) {
-                if (!daoDocument.isExistsById(documentId)) {
-                    throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+            } else {
+                for (DODocument document : documents) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    if (!daoDocument.isExistsById(documentId)) {
+                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                    }
                 }
             }
 
@@ -230,16 +233,19 @@ public class AgentManager implements IAgentManager {
 
             }
 
-            ArrayList<String> documentIds = agent.getDocumentIds();
-            if (documentIds == null || documentIds.isEmpty()) {
+            ArrayList<DODocument> documents = agent.getDocuments();
+            if (documents == null || documents.isEmpty()) {
                 throw new InvalidInputException("Invalid input data. document ids are Empty.");
-            }
-            for (String documentId : documentIds) {
-                if (!daoDocument.isExistsById(documentId)) {
-                    throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+            } else {
+                for (DODocument document : documents) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    if (!daoDocument.isExistsById(documentId)) {
+                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                    }
                 }
             }
-
             daoAgent.update(agent);
             DOAgent agentData = daoAgent.get(agentId);
 

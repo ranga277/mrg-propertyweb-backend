@@ -14,9 +14,11 @@ import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DOAllocateArea;
 import com.mrg.propertyweb.dataobject.DOApartment;
 import com.mrg.propertyweb.dataobject.DOBuyer;
+import com.mrg.propertyweb.dataobject.DOBuyerListItem;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOLand;
 import com.mrg.propertyweb.dataobject.DOSeller;
+import com.mrg.propertyweb.dataobject.DOSellerListItem;
 import com.mrg.propertyweb.dataobject.DOStaff;
 import org.neo4j.driver.Value;
 
@@ -111,17 +113,35 @@ public class DAODataFillUtil {
         return buyer;
     }
 
+    public static DOBuyerListItem getBuyerListItem(Value vData) {
+        DOBuyerListItem buyer = new DOBuyerListItem();
+        buyer.setId(vData.get("buyerId").asString());
+        buyer.setFullName(vData.get("fullName").asString());
+        buyer.setEmail(vData.get("email").asString());
+        buyer.setMobileNumber(vData.get("mobileNumber").asString());
+        buyer.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
+        buyer.setAddress(vData.get("address").asString());
+        buyer.setCity(vData.get("city").asString());
+        buyer.setCountry(vData.get("country").asString());
+        buyer.setStatus(vData.get("status").asString());
+        buyer.setCreatedAt(vData.get("createdAt").asLong());
+        buyer.setUpdatedAt(vData.get("updatedAt").asLong());
+        return buyer;
+    }
+
     public static DOSeller getSeller(Value vData) {
         DOSeller seller = new DOSeller();
-        seller.setId(vData.get("sellerId").asString());
+        seller.setSellerId(vData.get("sellerId").asString());
         seller.setFullName(vData.get("fullName").asString());
         seller.setEmail(vData.get("email").asString());
         seller.setPrimaryContactNumber(vData.get("primaryContactNumber").asString());
-        String contactNumbersString = vData.get("contactNumbers").asString();
-        JsonArray contactNumbers = gson.fromJson(contactNumbersString, JsonArray.class);
-        seller.setContactNumbers(contactNumbers);
+        String otherContactNumbersString = vData.get("otherContactNumbers").asString();
+        JsonArray contactNumbers = gson.fromJson(otherContactNumbersString, JsonArray.class);
+        seller.setOtherContactNumbers(contactNumbers);
         seller.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
         seller.setAddress(vData.get("address").asString());
+        seller.setCity(vData.get("city").asString());
+        seller.setCountry(vData.get("country").asString());
         seller.setOverseasNumber(vData.get("overseasNumber").asString());
         seller.setSecondEmail(vData.get("secondEmail").asString());
         seller.setSourceType(vData.get("sourceType").asString());
@@ -129,8 +149,32 @@ public class DAODataFillUtil {
         seller.setDirectContact(vData.get("directContact").asBoolean());
         seller.setNote(vData.get("note").asString());
         seller.setRemark(vData.get("remark").asString());
-        seller.setAbsoluteOwner(vData.get("absoluteOwner").asBoolean());
-        seller.setAbsoluteOwnerName(vData.get("absoluteOwnerName").asString());
+        seller.setStatus(vData.get("status").asString());
+        seller.setCreatedAt(vData.get("createdAt").asLong());
+        seller.setUpdatedAt(vData.get("updatedAt").asLong());
+        return seller;
+    }
+
+    public static DOSellerListItem getSellerListItem(Value vData) {
+        DOSellerListItem seller = new DOSellerListItem();
+        seller.setSellerId(vData.get("sellerId").asString());
+        seller.setFullName(vData.get("fullName").asString());
+        seller.setEmail(vData.get("email").asString());
+        seller.setPrimaryContactNumber(vData.get("primaryContactNumber").asString());
+        String otherContactNumbersString = vData.get("otherContactNumbers").asString();
+        JsonArray contactNumbers = gson.fromJson(otherContactNumbersString, JsonArray.class);
+        seller.setOtherContactNumbers(contactNumbers);
+        seller.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
+        seller.setAddress(vData.get("address").asString());
+        seller.setCity(vData.get("city").asString());
+        seller.setCountry(vData.get("country").asString());
+        seller.setOverseasNumber(vData.get("overseasNumber").asString());
+        seller.setSecondEmail(vData.get("secondEmail").asString());
+        seller.setSourceType(vData.get("sourceType").asString());
+        seller.setDateOfAdvertisement(vData.get("dateOfAdvertisement").asLong());
+        seller.setDirectContact(vData.get("directContact").asBoolean());
+        seller.setNote(vData.get("note").asString());
+        seller.setRemark(vData.get("remark").asString());
         seller.setStatus(vData.get("status").asString());
         seller.setCreatedAt(vData.get("createdAt").asLong());
         seller.setUpdatedAt(vData.get("updatedAt").asLong());

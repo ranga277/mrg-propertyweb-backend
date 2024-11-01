@@ -14,7 +14,15 @@ import java.util.ArrayList;
 public class DOAgent extends DOAgentListItem {
 
     ArrayList<DOAllocateArea> allocateAreas = new ArrayList<>();
-    ArrayList<String> documentIds = new ArrayList<>();
+    ArrayList<DODocument> documents = new ArrayList<>();
+
+    public ArrayList<DODocument> getDocuments() {
+        return documents;
+    }
+
+    public void setDocuments(ArrayList<DODocument> documents) {
+        this.documents = documents;
+    }
 
     public ArrayList<DOAllocateArea> getAllocateAreas() {
         return allocateAreas;
@@ -22,14 +30,6 @@ public class DOAgent extends DOAgentListItem {
 
     public void setAllocateAreas(ArrayList<DOAllocateArea> allocateAreas) {
         this.allocateAreas = allocateAreas;
-    }
-
-    public ArrayList<String> getDocumentIds() {
-        return documentIds;
-    }
-
-    public void setDocumentIds(ArrayList<String> documentIds) {
-        this.documentIds = documentIds;
     }
 
 }

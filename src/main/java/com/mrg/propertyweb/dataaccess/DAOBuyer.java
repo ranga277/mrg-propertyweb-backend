@@ -10,6 +10,8 @@ import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOBuyer;
+import com.mrg.propertyweb.dataobject.DOBuyerListItem;
+import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
@@ -60,8 +62,8 @@ public class DAOBuyer implements IDAOBuyer {
                     return null;
                 });
 
-                for (String documentId : buyer.getDocumentIds()) {
-                    String sqlDocument = "MATCH (a:Buyer {buyerId: '" + id + "'}),(d:Document {documentId: '" + documentId + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                for (DODocument document : buyer.getDocuments()) {
+                    String sqlDocument = "MATCH (a:Buyer {buyerId: '" + id + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
                     session.executeWrite(tx -> {
                         tx.run(sqlDocument);
                         return null;
@@ -91,7 +93,7 @@ public class DAOBuyer implements IDAOBuyer {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Buyer {buyerId:'" + buyer.getId() + "'}) SET a.fullName = '" + buyer.getFullName() + "', a.mobileNumber = '" + buyer.getMobileNumber()
+            String queryString = "MATCH (a:Buyer {buyerId:'" + buyer.getId() + "'}) SET a.fullName = '" + buyer.getFullName() + "', a.mobileNumber = '" + buyer.getMobileNumber() + "', a.address = '" + buyer.getAddress() + "', a.city = '" + buyer.getCity() + "', a.country = '" + buyer.getCountry()
                     + "', a.email = '" + buyer.getEmail() + "', a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
@@ -106,8 +108,8 @@ public class DAOBuyer implements IDAOBuyer {
                     return null;
                 });
 
-                for (String documentId : buyer.getDocumentIds()) {
-                    String sqlDocument = "MATCH (a:Buyer {buyerId: '" + buyer.getId() + "'}),(d:Document {documentId: '" + documentId + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                for (DODocument document : buyer.getDocuments()) {
+                    String sqlDocument = "MATCH (a:Buyer {buyerId: '" + buyer.getId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
                     session.executeWrite(tx -> {
                         tx.run(sqlDocument);
                         return null;
@@ -148,11 +150,11 @@ public class DAOBuyer implements IDAOBuyer {
 
                     if (buyer != null) {
 
-                        String queryString3 = "MATCH (a:Buyer {buyerId: '" + buyerId + "'}) -[:HAS_DOCUMENT]-(d:Document) RETURN d";
-                        Result result3 = (Result) tx.run(queryString3);
-                        while (result3.hasNext()) {
-                            Value vData3 = result3.next().fields().get(0).value();
-                            buyer.getDocumentIds().add(vData3.get("documentId").asString());
+                        String queryString2 = "MATCH (a:Buyer {buyerId: '" + buyerId + "'}) -[:HAS_DOCUMENT]-(d:Document) RETURN d";
+                        Result result2 = (Result) tx.run(queryString2);
+                        while (result2.hasNext()) {
+                            Value vData2 = result2.next().fields().get(0).value();
+                            buyer.getDocuments().add(DAODataFillUtil.getDocument(vData2));
                         }
                     }
 
@@ -363,7 +365,7 @@ public class DAOBuyer implements IDAOBuyer {
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOBuyer> list(int skip, int limit, List<DOPropertyFilter> filterData,
+    public ArrayList<DOBuyerListItem> list(int skip, int limit, List<DOPropertyFilter> filterData,
             ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         try {
@@ -372,7 +374,7 @@ public class DAOBuyer implements IDAOBuyer {
             String queryString = "MATCH (a:" + label + ") ";
 
             String whereClause = "";
-            if (filterData != null && filterData.size() > 0) {
+            if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
             if (!whereClause.isEmpty()) {
@@ -380,7 +382,7 @@ public class DAOBuyer implements IDAOBuyer {
             }
             queryString = queryString + " RETURN a ";
 
-            if (orderFields != null && orderFields.size() > 0) {
+            if (orderFields != null && !orderFields.isEmpty()) {
                 String orderStr = String.join(",a.", orderFields);
                 queryString = queryString + "ORDER BY a." + orderStr;
                 if (isDescending) {
@@ -396,14 +398,14 @@ public class DAOBuyer implements IDAOBuyer {
 
             try (Session session = dbFactory.getSession()) {
 
-                ArrayList<DOBuyer> list = new ArrayList<>();
+                ArrayList<DOBuyerListItem> list = new ArrayList<>();
                 final String sql = queryString;
                 return session.executeRead(tx -> {
 
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
-                        list.add(DAODataFillUtil.getBuyer(vData));
+                        list.add(DAODataFillUtil.getBuyerListItem(vData));
                     }
                     return list;
                 });
