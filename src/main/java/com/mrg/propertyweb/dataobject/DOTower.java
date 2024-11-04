@@ -14,7 +14,7 @@ public class DOTower {
     private String name;
     private int noOfFloors;
     private int unitsPerFloor;
-    private int noOfelevators;
+    private int noOfElevators;
 
     public String getName() {
         return name;
@@ -40,12 +40,14 @@ public class DOTower {
         this.unitsPerFloor = unitsPerFloor;
     }
 
-    public int getNoOfelevators() {
-        return noOfelevators;
+    public int getNoOfElevators() {
+        return noOfElevators;
     }
 
-    public void setNoOfelevators(int noOfelevators) {
-        this.noOfelevators = noOfelevators;
+    public void setNoOfElevators(int noOfElevators) {
+        this.noOfElevators = noOfElevators;
     }
+
+   
 
 }

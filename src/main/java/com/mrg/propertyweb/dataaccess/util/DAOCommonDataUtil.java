@@ -18,4 +18,7 @@ public class DAOCommonDataUtil {
     public final static String R_BUS_STOP = "R_BUS_STOP";
     public final static String R_RAILWAY_STATION = "R_RAILWAY_STATION";
     public final static String R_METRO_STATION = "R_METRO_STATION";
+
+    public final static String R_TOWER = "R_TOWER";
+
 }

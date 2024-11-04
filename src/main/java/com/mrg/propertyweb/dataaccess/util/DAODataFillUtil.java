@@ -25,6 +25,7 @@ import com.mrg.propertyweb.dataobject.DOProject;
 import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOSellerListItem;
 import com.mrg.propertyweb.dataobject.DOStaff;
+import com.mrg.propertyweb.dataobject.DOTower;
 import org.neo4j.driver.Value;
 
 /**
@@ -309,5 +310,14 @@ public class DAODataFillUtil {
         distance.setName(vData.get("name").asString());
         distance.setDistance(vData.get("distance").asDouble());
         return distance;
+    }
+
+    public static DOTower getTower(Value vData) {
+        DOTower tower = new DOTower();
+        tower.setName(vData.get("name").asString());
+        tower.setNoOfFloors(vData.get("noOfFloors").asInt());
+        tower.setUnitsPerFloor(vData.get("unitsPerFloor").asInt());
+        tower.setNoOfElevators(vData.get("noOfElevators").asInt());
+        return tower;
     }
 }
