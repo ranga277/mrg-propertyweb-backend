@@ -5,12 +5,14 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOApartmentProject;
 import com.mrg.propertyweb.dataobject.DOApartmentProjectListItem;
+import com.mrg.propertyweb.dataobject.DODistance;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
@@ -53,11 +55,19 @@ public class DAOApartmentProject implements IDAOApartmentProject {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "CREATE (h:ApartmentProject {projectId:'" + id + "', type:'" + project.getType() + "', status:'" + DataUtil.STATUS_NEW + "', name:'" + project.getName() + "',company:'" + project.getCompany()
+            String qString = "CREATE (ap:ApartmentProject {projectId:'" + id + "', type:'" + project.getType() + "', status:'" + DataUtil.STATUS_NEW + "', name:'" + project.getName() + "',company:'" + project.getCompany()
                     + "',address:'" + project.getAddress() + "',contractor:'" + project.getContractor() + "',additionalNotes:'" + project.getAdditionalNotes() + "',standByGenerator:'" + project.getStandByGenerator()
                     + "',locationLatitude:" + project.getLocationLatitude() + ",locationLongitude:" + project.getLocationLongitude() + ", createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } )"
-                    + " -[:HAS_PROJECT]->(p:Project  {projectId:'" + id + "', type:'" + project.getType() + "'} )";
+                    + " -[:" + DAOCommonDataUtil.R_PROJECT + "]->(p:Project  {projectId:'" + id + "', type:'" + project.getType() + "'} )";
 
+            if (!project.getLandmarks().isEmpty()) {
+                for (DODistance landmark : project.getLandmarks()) {
+                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_LANDMARK + "]->(:Distance  {name:'" + landmark.getName() + "', distance:" + landmark.getDistance() + "} )";
+                }
+            }
+
+            final String queryString = qString;
+            System.out.println(queryString);
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
@@ -116,7 +126,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
     @Override
     public DOApartmentProject get(String projectId) throws CustomException {
         try {
-            String queryString = "MATCH (a:ApartmentProject) WHERE a.projectId = '" + projectId + "' RETURN a";
+            String queryString = "MATCH (ap:ApartmentProject) WHERE ap.projectId = '" + projectId + "' RETURN ap";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
@@ -126,6 +136,16 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                         Value vData = result.next().fields().get(0).value();
                         project = DAODataFillUtil.getApartmentProject(vData);
                         break;
+                    }
+
+                    if (project != null) {
+                        String landmarkQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d:Distance) RETURN d";
+                        result = (Result) tx.run(landmarkQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            project.getLandmarks().add(DAODataFillUtil.getDistance(vData));
+                        }
+
                     }
                     return project;
                 });

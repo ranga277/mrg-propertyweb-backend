@@ -18,6 +18,7 @@ import com.mrg.propertyweb.dataobject.DOApartmentProjectListItem;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
+import com.mrg.propertyweb.dataobject.DODistance;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOLand;
 import com.mrg.propertyweb.dataobject.DOProject;
@@ -301,5 +302,12 @@ public class DAODataFillUtil {
         project.setContractor(vData.get("contractor").asString());
 
         return project;
+    }
+
+    public static DODistance getDistance(Value vData) {
+        DODistance distance = new DODistance();
+        distance.setName(vData.get("name").asString());
+        distance.setDistance(vData.get("distance").asDouble());
+        return distance;
     }
 }

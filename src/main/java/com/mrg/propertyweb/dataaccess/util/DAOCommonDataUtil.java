@@ -1,0 +1,21 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mrg.propertyweb.dataaccess.util;
+
+/**
+ *
+ * @author USER
+ */
+public class DAOCommonDataUtil {
+
+    public final static String R_PROJECT = "R_PROJECT";
+
+    public final static String R_LANDMARK = "R_LANDMARK";
+    public final static String R_TOWN = "R_TOWN";
+    public final static String R_BUS_STOP = "R_BUS_STOP";
+    public final static String R_RAILWAY_STATION = "R_RAILWAY_STATION";
+    public final static String R_METRO_STATION = "R_METRO_STATION";
+}

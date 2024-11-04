@@ -12,9 +12,7 @@ package com.mrg.propertyweb.dataobject;
 public class DODistance {
 
     private String name;
-    private int noOfFloors;
-    private int unitsPerFloor;
-    private int noOfelevators;
+    private double distance;
 
     public String getName() {
         return name;
@@ -24,28 +22,12 @@ public class DODistance {
         this.name = name;
     }
 
-    public int getNoOfFloors() {
-        return noOfFloors;
+    public double getDistance() {
+        return distance;
     }
 
-    public void setNoOfFloors(int noOfFloors) {
-        this.noOfFloors = noOfFloors;
-    }
-
-    public int getUnitsPerFloor() {
-        return unitsPerFloor;
-    }
-
-    public void setUnitsPerFloor(int unitsPerFloor) {
-        this.unitsPerFloor = unitsPerFloor;
-    }
-
-    public int getNoOfelevators() {
-        return noOfelevators;
-    }
-
-    public void setNoOfelevators(int noOfelevators) {
-        this.noOfelevators = noOfelevators;
+    public void setDistance(double distance) {
+        this.distance = distance;
     }
 
 }
