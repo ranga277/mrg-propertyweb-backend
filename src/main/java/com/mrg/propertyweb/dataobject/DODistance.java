@@ -1,0 +1,51 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mrg.propertyweb.dataobject;
+
+/**
+ *
+ * @author suranga
+ */
+public class DODistance {
+
+    private String name;
+    private int noOfFloors;
+    private int unitsPerFloor;
+    private int noOfelevators;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getNoOfFloors() {
+        return noOfFloors;
+    }
+
+    public void setNoOfFloors(int noOfFloors) {
+        this.noOfFloors = noOfFloors;
+    }
+
+    public int getUnitsPerFloor() {
+        return unitsPerFloor;
+    }
+
+    public void setUnitsPerFloor(int unitsPerFloor) {
+        this.unitsPerFloor = unitsPerFloor;
+    }
+
+    public int getNoOfelevators() {
+        return noOfelevators;
+    }
+
+    public void setNoOfelevators(int noOfelevators) {
+        this.noOfelevators = noOfelevators;
+    }
+
+}

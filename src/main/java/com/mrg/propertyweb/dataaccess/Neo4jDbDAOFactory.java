@@ -69,4 +69,14 @@ public class Neo4jDbDAOFactory implements IDAOFactory {
         return new DAOCommunicationTrail(dbFactory);
     }
 
+    @Override
+    public IDAOProject getProjectDAO() {
+        return new DAOProject(dbFactory);
+    }
+
+    @Override
+    public IDAOApartmentProject getApartmentProjectDAO() {
+        return new DAOApartmentProject(dbFactory);
+    }
+
 }

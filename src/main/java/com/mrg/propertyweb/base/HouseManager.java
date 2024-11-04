@@ -28,7 +28,6 @@ public class HouseManager implements IHouseManager {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
 
-    IDbFactory dbFactory;
     IDAOFactory daoFactory;
     IDAOHouse daoHouse;
 
@@ -39,7 +38,6 @@ public class HouseManager implements IHouseManager {
      * @since 1.0
      */
     public HouseManager(IDbFactory db) {
-        this.dbFactory = db;
         daoFactory = new Neo4jDbDAOFactory(db);
     }
 

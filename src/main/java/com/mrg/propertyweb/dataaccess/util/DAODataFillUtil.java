@@ -13,11 +13,14 @@ import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DOAllocateArea;
 import com.mrg.propertyweb.dataobject.DOApartment;
+import com.mrg.propertyweb.dataobject.DOApartmentProject;
+import com.mrg.propertyweb.dataobject.DOApartmentProjectListItem;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOLand;
+import com.mrg.propertyweb.dataobject.DOProject;
 import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOSellerListItem;
 import com.mrg.propertyweb.dataobject.DOStaff;
@@ -245,5 +248,58 @@ public class DAODataFillUtil {
         communicationTrail.setCreatedAt(vData.get("createdAt").asLong());
         communicationTrail.setUpdatedAt(vData.get("updatedAt").asLong());
         return communicationTrail;
+    }
+
+    public static DOProject getProject(Value vData) {
+        DOProject project = new DOProject();
+        project.setProjectId(vData.get("projectId").asString());
+        project.setType(vData.get("type").asString());
+        project.setCompany(vData.get("company").asString());
+        project.setAddress(vData.get("address").asString());
+        project.setName(vData.get("name").asString());
+        project.setLocationLatitude(vData.get("locationLatitude").asDouble());
+        project.setLocationLongitude(vData.get("locationLongitude").asDouble());
+        project.setStatus(vData.get("status").asString());
+        project.setCreatedAt(vData.get("createdAt").asLong());
+        project.setUpdatedAt(vData.get("updatedAt").asLong());
+        return project;
+    }
+
+    public static DOApartmentProject getApartmentProject(Value vData) {
+        DOApartmentProject project = new DOApartmentProject();
+        project.setProjectId(vData.get("projectId").asString());
+        project.setType(vData.get("type").asString());
+        project.setCompany(vData.get("company").asString());
+        project.setAddress(vData.get("address").asString());
+        project.setName(vData.get("name").asString());
+        project.setLocationLatitude(vData.get("locationLatitude").asDouble());
+        project.setLocationLongitude(vData.get("locationLongitude").asDouble());
+        project.setStatus(vData.get("status").asString());
+        project.setCreatedAt(vData.get("createdAt").asLong());
+        project.setUpdatedAt(vData.get("updatedAt").asLong());
+
+        project.setContractor(vData.get("contractor").asString());
+        project.setAdditionalNotes(vData.get("additionalNotes").asString());
+        project.setStandByGenerator(vData.get("standByGenerator").asString());
+
+        return project;
+    }
+
+    public static DOApartmentProjectListItem getApartmentProjectListItem(Value vData) {
+        DOApartmentProjectListItem project = new DOApartmentProjectListItem();
+        project.setProjectId(vData.get("projectId").asString());
+        project.setType(vData.get("type").asString());
+        project.setCompany(vData.get("company").asString());
+        project.setAddress(vData.get("address").asString());
+        project.setName(vData.get("name").asString());
+        project.setLocationLatitude(vData.get("locationLatitude").asDouble());
+        project.setLocationLongitude(vData.get("locationLongitude").asDouble());
+        project.setStatus(vData.get("status").asString());
+        project.setCreatedAt(vData.get("createdAt").asLong());
+        project.setUpdatedAt(vData.get("updatedAt").asLong());
+
+        project.setContractor(vData.get("contractor").asString());
+
+        return project;
     }
 }

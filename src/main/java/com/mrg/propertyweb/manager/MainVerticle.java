@@ -113,6 +113,12 @@ public class MainVerticle extends AbstractVerticle {
                 options2,
                 CommunicationTrailVerticle.class.getName()
         ));
+        
+          list.add(VerticleDeployHelper.deployHelper(
+                vertx,
+                options2,
+                ApartmentProjectVerticle.class.getName()
+        ));
         CompositeFuture.all(list)
                 .onComplete(
                         result -> {

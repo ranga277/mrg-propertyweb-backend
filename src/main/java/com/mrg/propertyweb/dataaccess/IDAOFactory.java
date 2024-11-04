@@ -31,4 +31,8 @@ public interface IDAOFactory {
 
     public IDAOCommunicationTrail getCommunicationTrailDAO();
 
+    public IDAOProject getProjectDAO();
+
+    public IDAOApartmentProject getApartmentProjectDAO();
+
 }
