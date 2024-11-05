@@ -14,6 +14,8 @@ import java.util.ArrayList;
 public class DOApartmentProject extends DOApartmentProjectListItem {
 
     private String additionalNotes;
+    private boolean waterSump;
+    private boolean pressurePump;
     private ArrayList<DODistance> landmarks = new ArrayList<>();
     private ArrayList<DODistance> towns = new ArrayList<>();
     private ArrayList<DODistance> busStops = new ArrayList<>();
@@ -32,6 +34,22 @@ public class DOApartmentProject extends DOApartmentProjectListItem {
 
     public void setAdditionalNotes(String additionalNotes) {
         this.additionalNotes = additionalNotes;
+    }
+
+    public boolean isWaterSump() {
+        return waterSump;
+    }
+
+    public void setWaterSump(boolean waterSump) {
+        this.waterSump = waterSump;
+    }
+
+    public boolean isPressurePump() {
+        return pressurePump;
+    }
+
+    public void setPressurePump(boolean pressurePump) {
+        this.pressurePump = pressurePump;
     }
 
     public ArrayList<DODistance> getLandmarks() {

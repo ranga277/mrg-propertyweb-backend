@@ -21,4 +21,9 @@ public class DAOCommonDataUtil {
 
     public final static String R_TOWER = "R_TOWER";
 
+    public final static String R_PARKING = "R_PARKING";
+    public final static String R_COMMON_FACILITIE = "R_COMMON_FACILITIE";
+    public final static String R_ADDITIONAL_FEATURE = "R_ADDITIONAL_FEATURE";
+    public final static String R_DEED = "R_DEED";
+
 }

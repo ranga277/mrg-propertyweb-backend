@@ -22,6 +22,7 @@ import com.mrg.propertyweb.dataobject.DODistance;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOLand;
 import com.mrg.propertyweb.dataobject.DOProject;
+import com.mrg.propertyweb.dataobject.DOSelect;
 import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOSellerListItem;
 import com.mrg.propertyweb.dataobject.DOStaff;
@@ -284,6 +285,9 @@ public class DAODataFillUtil {
         project.setAdditionalNotes(vData.get("additionalNotes").asString());
         project.setStandByGenerator(vData.get("standByGenerator").asString());
 
+        project.setWaterSump(vData.get("waterSump").asBoolean());
+        project.setPressurePump(vData.get("pressurePump").asBoolean());
+
         return project;
     }
 
@@ -319,5 +323,13 @@ public class DAODataFillUtil {
         tower.setUnitsPerFloor(vData.get("unitsPerFloor").asInt());
         tower.setNoOfElevators(vData.get("noOfElevators").asInt());
         return tower;
+    }
+
+    public static DOSelect getSelect(Value vData) {
+        DOSelect select = new DOSelect();
+        select.setName(vData.get("name").asString());
+        select.setSelected(vData.get("selected").asBoolean());
+        select.setCheckBoxVisible(vData.get("checkBoxVisible").asBoolean());
+        return select;
     }
 }

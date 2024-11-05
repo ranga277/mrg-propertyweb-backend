@@ -13,6 +13,7 @@ import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOApartmentProject;
 import com.mrg.propertyweb.dataobject.DOApartmentProjectListItem;
 import com.mrg.propertyweb.dataobject.DODistance;
+import com.mrg.propertyweb.dataobject.DOSelect;
 import com.mrg.propertyweb.dataobject.DOTower;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
@@ -58,7 +59,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
 
             String qString = "CREATE (ap:ApartmentProject {projectId:'" + id + "', type:'" + project.getType() + "', status:'" + DataUtil.STATUS_NEW + "', name:'" + project.getName() + "',company:'" + project.getCompany()
                     + "',address:'" + project.getAddress() + "',contractor:'" + project.getContractor() + "',additionalNotes:'" + project.getAdditionalNotes() + "',standByGenerator:'" + project.getStandByGenerator()
-                    + "',locationLatitude:" + project.getLocationLatitude() + ",locationLongitude:" + project.getLocationLongitude() + ", createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } )"
+                    + "',locationLatitude:" + project.getLocationLatitude() + ",locationLongitude:" + project.getLocationLongitude() + ",waterSump:" + project.isWaterSump() + ",pressurePump:" + project.isPressurePump() + ", createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } )"
                     + " -[:" + DAOCommonDataUtil.R_PROJECT + "]->(p:Project  {projectId:'" + id + "', type:'" + project.getType() + "'} )";
 
             if (!project.getLandmarks().isEmpty()) {
@@ -90,6 +91,27 @@ public class DAOApartmentProject implements IDAOApartmentProject {
             if (!project.getTowers().isEmpty()) {
                 for (DOTower tower : project.getTowers()) {
                     qString += ",(ap) -[:" + DAOCommonDataUtil.R_TOWER + "]->(:Tower  {name:'" + tower.getName() + "', noOfFloors:" + tower.getNoOfFloors() + ", unitsPerFloor:" + tower.getUnitsPerFloor() + ", noOfElevators:" + tower.getNoOfElevators() + "} )";
+                }
+            }
+
+            if (!project.getParking().isEmpty()) {
+                for (DOSelect select : project.getParking()) {
+                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_PARKING + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
+                }
+            }
+            if (!project.getCommonFacilities().isEmpty()) {
+                for (DOSelect select : project.getCommonFacilities()) {
+                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_COMMON_FACILITIE + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
+                }
+            }
+            if (!project.getAdditionalFeatures().isEmpty()) {
+                for (DOSelect select : project.getAdditionalFeatures()) {
+                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
+                }
+            }
+            if (!project.getDeeds().isEmpty()) {
+                for (DOSelect select : project.getDeeds()) {
+                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_DEED + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
                 }
             }
 
@@ -126,7 +148,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
 
             String queryString = "MATCH (a:ApartmentProject {projectId:'" + project.getProjectId() + "'}) SET a.name = '" + project.getName() + "', a.company = '" + project.getCompany()
                     + "', a.address = '" + project.getAddress() + "', a.contractor = '" + project.getContractor() + "', a.additionalNotes = '" + project.getAdditionalNotes() + "', a.standByGenerator = '" + project.getStandByGenerator()
-                    + "',a.locationLatitude = " + project.getLocationLatitude() + ",a.locationLongitude = " + project.getLocationLongitude() + ", a.updatedAt = " + currentTime + " RETURN a";
+                    + "',a.locationLatitude = " + project.getLocationLatitude() + ",a.locationLongitude = " + project.getLocationLongitude() + ",a.waterSump = " + project.isWaterSump() + ",a.pressurePump = " + project.isPressurePump() + ", a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -206,6 +228,34 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             project.getTowers().add(DAODataFillUtil.getTower(vData));
+                        }
+
+                        String parkingQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_PARKING + "]-(s:Select) RETURN s";
+                        result = (Result) tx.run(parkingQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            project.getParking().add(DAODataFillUtil.getSelect(vData));
+                        }
+
+                        String commonFacilitieQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_COMMON_FACILITIE + "]-(s:Select) RETURN s";
+                        result = (Result) tx.run(commonFacilitieQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            project.getCommonFacilities().add(DAODataFillUtil.getSelect(vData));
+                        }
+
+                        String additionalFeatureQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]-(s:Select) RETURN s";
+                        result = (Result) tx.run(additionalFeatureQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            project.getAdditionalFeatures().add(DAODataFillUtil.getSelect(vData));
+                        }
+
+                        String deedsQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_DEED + "]-(s:Select) RETURN s";
+                        result = (Result) tx.run(deedsQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            project.getDeeds().add(DAODataFillUtil.getSelect(vData));
                         }
 
                     }
