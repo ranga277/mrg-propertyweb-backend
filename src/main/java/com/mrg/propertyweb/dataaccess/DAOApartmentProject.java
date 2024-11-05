@@ -146,15 +146,101 @@ public class DAOApartmentProject implements IDAOApartmentProject {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:ApartmentProject {projectId:'" + project.getProjectId() + "'}) SET a.name = '" + project.getName() + "', a.company = '" + project.getCompany()
-                    + "', a.address = '" + project.getAddress() + "', a.contractor = '" + project.getContractor() + "', a.additionalNotes = '" + project.getAdditionalNotes() + "', a.standByGenerator = '" + project.getStandByGenerator()
-                    + "',a.locationLatitude = " + project.getLocationLatitude() + ",a.locationLongitude = " + project.getLocationLongitude() + ",a.waterSump = " + project.isWaterSump() + ",a.pressurePump = " + project.isPressurePump() + ", a.updatedAt = " + currentTime + " RETURN a";
+            String deleteQString = "MATCH (ap:ApartmentProject {projectId: '" + project.getProjectId() + "'}) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
+                    + ",(ap) -[:" + DAOCommonDataUtil.R_TOWN + "]->(d2:Distance)"
+                    + ",(ap) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(d3:Distance)"
+                    + ",(ap) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(d4:Distance)"
+                    + ",(ap) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(d5:Distance)"
+                    + ",(ap) -[:" + DAOCommonDataUtil.R_TOWER + "]->(t:Tower)"
+                    + ",(ap) -[:" + DAOCommonDataUtil.R_PARKING + "]->(s1:Select)"
+                    + ",(ap) -[:" + DAOCommonDataUtil.R_COMMON_FACILITIE + "]->(s2:Select)"
+                    + ",(ap) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]->(s3:Select)"
+                    + ",(ap) -[:" + DAOCommonDataUtil.R_DEED + "]->(s4:Select)"
+                    + " DETACH DELETE d1,d2,d3,d4,d5,t,s1,s2,s3,s4";
+
+            String qString = "MATCH (ap:ApartmentProject {projectId:'" + project.getProjectId() + "'}) SET ap.name = '" + project.getName() + "', ap.company = '" + project.getCompany()
+                    + "', ap.address = '" + project.getAddress() + "', ap.contractor = '" + project.getContractor() + "', ap.additionalNotes = '" + project.getAdditionalNotes() + "', ap.standByGenerator = '" + project.getStandByGenerator()
+                    + "',ap.locationLatitude = " + project.getLocationLatitude() + ",ap.locationLongitude = " + project.getLocationLongitude() + ",ap.waterSump = " + project.isWaterSump() + ",ap.pressurePump = " + project.isPressurePump() + ", ap.updatedAt = " + currentTime;
+
+            String qs = "";
+            if (!project.getLandmarks().isEmpty()) {
+                for (DODistance distance : project.getLandmarks()) {
+                    qs += " , (ap) -[:" + DAOCommonDataUtil.R_LANDMARK + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                }
+            }
+            if (!project.getTowns().isEmpty()) {
+                for (DODistance distance : project.getTowns()) {
+                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_TOWN + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                }
+            }
+            if (!project.getBusStops().isEmpty()) {
+                for (DODistance distance : project.getBusStops()) {
+                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                }
+            }
+            if (!project.getRailwayStations().isEmpty()) {
+                for (DODistance distance : project.getRailwayStations()) {
+                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                }
+            }
+            if (!project.getMetroStations().isEmpty()) {
+                for (DODistance distance : project.getMetroStations()) {
+                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                }
+            }
+
+            if (!project.getTowers().isEmpty()) {
+                for (DOTower tower : project.getTowers()) {
+                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_TOWER + "]->(:Tower  {name:'" + tower.getName() + "', noOfFloors:" + tower.getNoOfFloors() + ", unitsPerFloor:" + tower.getUnitsPerFloor() + ", noOfElevators:" + tower.getNoOfElevators() + "} )";
+                }
+            }
+
+            if (!project.getParking().isEmpty()) {
+                for (DOSelect select : project.getParking()) {
+                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_PARKING + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
+                }
+            }
+            if (!project.getCommonFacilities().isEmpty()) {
+                for (DOSelect select : project.getCommonFacilities()) {
+                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_COMMON_FACILITIE + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
+                }
+            }
+            if (!project.getAdditionalFeatures().isEmpty()) {
+                for (DOSelect select : project.getAdditionalFeatures()) {
+                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
+                }
+            }
+            if (!project.getDeeds().isEmpty()) {
+                for (DOSelect select : project.getDeeds()) {
+                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_DEED + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
+                }
+            }
+
+            if (!qs.isEmpty()) {
+                qs = qs.replaceFirst(",", "CREATE");
+            }
+
+            final String deleteQueryString = deleteQString;
+            System.out.println("----------------deleteQueryString---------------------------");
+            System.out.println(deleteQueryString);
+
+            final String queryString = qString + qs;
+            System.out.println("----------------queryString---------------------------");
+            System.out.println(qs);
+            System.out.println(queryString);
 
             try (Session session = dbFactory.getSession()) {
+
+                session.executeWrite(tx -> {
+                    tx.run(deleteQueryString);
+                    return null;
+                });
+
                 session.executeWrite(tx -> {
                     tx.run(queryString);
                     return null;
                 });
+
             }
 
         } catch (CustomException ex) {

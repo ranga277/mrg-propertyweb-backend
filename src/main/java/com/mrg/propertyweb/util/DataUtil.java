@@ -27,6 +27,7 @@ public class DataUtil {
     public final static String ACCOUNT_TYPE_SELLER = "SELLER";
 
     public final static String USER_ROLE_SUPER_ADMIN = "SUPER_ADMIN";
+    public final static String USER_ROLE_ADMIN = "ADMIN";
     public final static String USER_ROLE_STAFF = "STAFF";
     public final static String USER_ROLE_AGENT = "AGENT";
     public final static String USER_ROLE_BUYER = "BUYER";

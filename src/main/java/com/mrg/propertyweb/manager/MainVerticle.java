@@ -149,7 +149,7 @@ public class MainVerticle extends AbstractVerticle {
                     try {
 
                         String dbName = config.getString("db_name", "propertyweb");//vsperdev,vsperqaranga,neo4j 
-                        String dbUrl = config.getString("db_url", "bolt://localhost:7687");//dev
+                        String dbUrl = config.getString("db_url", "bolt://localhost:7690");//dev
                         //String dbUrl = config.getString("db_url", "neo4j://localhost:7687");//dev
                         String dbAccountname = config.getString("db_accountname", "neo4j");
                         String dbPassword = config.getString("db_password", "password");//dev

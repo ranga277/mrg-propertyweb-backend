@@ -15,8 +15,10 @@ import com.mrg.propertyweb.dataaccess.IDAOFactory;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.service.IAccountManager;
 import com.mrg.propertyweb.dataaccess.IDAOAccount;
+import com.mrg.propertyweb.dataaccess.IDAOAgent;
 import com.mrg.propertyweb.dataaccess.IDAOBuyer;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
+import com.mrg.propertyweb.dataaccess.IDAOStaff;
 import com.mrg.propertyweb.dataobject.DOAccount;
 import com.mrg.propertyweb.dataobject.DOAccountLoginRequest;
 import com.mrg.propertyweb.dataobject.DOAccountLoginResult;
@@ -36,7 +38,6 @@ public class AccountManager implements IAccountManager {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
 
-    IDbFactory dbFactory;
     IDAOFactory daoFactory;
     IDAOAccount daoAccount;
 
@@ -47,7 +48,6 @@ public class AccountManager implements IAccountManager {
      * @since 1.0
      */
     public AccountManager(IDbFactory db) {
-        this.dbFactory = db;
         daoFactory = new Neo4jDbDAOFactory(db);
     }
 
@@ -64,6 +64,8 @@ public class AccountManager implements IAccountManager {
         daoAccount = daoFactory.getAccountDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
         IDAOBuyer daoBuyer = daoFactory.getBuyerDAO();
+        IDAOAgent daoAgent = daoFactory.getAgentDAO();
+        IDAOStaff daoStaff = daoFactory.getStaffDAO();
         try {
 
             if (account == null) {
@@ -84,8 +86,16 @@ public class AccountManager implements IAccountManager {
             account.setType(type);
 
             switch (type) {
-                //case DataUtil.ACCOUNT_TYPE_AGENT:
-                //case DataUtil.ACCOUNT_TYPE_STAFF:
+                case DataUtil.ACCOUNT_TYPE_AGENT:
+                    if (!daoAgent.isExistsById(accountId)) {
+                        throw new DoesNotExistException("Agent does not exist. Agent Id : " + accountId);
+                    }
+                    break;
+                case DataUtil.ACCOUNT_TYPE_STAFF:
+                    if (!daoStaff.isExistsById(accountId)) {
+                        throw new DoesNotExistException("Staff does not exist. Staff Id : " + accountId);
+                    }
+                    break;
                 case DataUtil.ACCOUNT_TYPE_SELLER:
                     if (!daoSeller.isExistsById(accountId)) {
                         throw new DoesNotExistException("Seller does not exist. Seller Id : " + accountId);
@@ -108,7 +118,7 @@ public class AccountManager implements IAccountManager {
 
             for (int i = 0; i < roles.size(); i++) {
                 String role = roles.get(i).getAsString();
-                if (!role.equals(DataUtil.USER_ROLE_AGENT) && !role.equals(DataUtil.USER_ROLE_STAFF) && !role.equals(DataUtil.USER_ROLE_BUYER) && !role.equals(DataUtil.USER_ROLE_SELLER)) {
+                if (!role.equals(DataUtil.USER_ROLE_SUPER_ADMIN) && !role.equals(DataUtil.USER_ROLE_ADMIN) && !role.equals(DataUtil.USER_ROLE_AGENT) && !role.equals(DataUtil.USER_ROLE_STAFF) && !role.equals(DataUtil.USER_ROLE_BUYER) && !role.equals(DataUtil.USER_ROLE_SELLER)) {
                     throw new InvalidInputException("Invalid role.");
                 }
             }
