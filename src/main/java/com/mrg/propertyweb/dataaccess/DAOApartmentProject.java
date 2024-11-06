@@ -146,16 +146,16 @@ public class DAOApartmentProject implements IDAOApartmentProject {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String deleteQString = "MATCH (ap:ApartmentProject {projectId: '" + project.getProjectId() + "'}) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
-                    + ",(ap) -[:" + DAOCommonDataUtil.R_TOWN + "]->(d2:Distance)"
-                    + ",(ap) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(d3:Distance)"
-                    + ",(ap) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(d4:Distance)"
-                    + ",(ap) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(d5:Distance)"
-                    + ",(ap) -[:" + DAOCommonDataUtil.R_TOWER + "]->(t:Tower)"
-                    + ",(ap) -[:" + DAOCommonDataUtil.R_PARKING + "]->(s1:Select)"
-                    + ",(ap) -[:" + DAOCommonDataUtil.R_COMMON_FACILITIE + "]->(s2:Select)"
-                    + ",(ap) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]->(s3:Select)"
-                    + ",(ap) -[:" + DAOCommonDataUtil.R_DEED + "]->(s4:Select)"
+            String deleteQString = "MATCH (ap:ApartmentProject {projectId: '" + project.getProjectId() + "'}) OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
+                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_TOWN + "]->(d2:Distance)"
+                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(d3:Distance)"
+                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(d4:Distance)"
+                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(d5:Distance)"
+                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_TOWER + "]->(t:Tower)"
+                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_PARKING + "]->(s1:Select)"
+                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_COMMON_FACILITIE + "]->(s2:Select)"
+                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]->(s3:Select)"
+                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_DEED + "]->(s4:Select)"
                     + " DETACH DELETE d1,d2,d3,d4,d5,t,s1,s2,s3,s4";
 
             String qString = "MATCH (ap:ApartmentProject {projectId:'" + project.getProjectId() + "'}) SET ap.name = '" + project.getName() + "', ap.company = '" + project.getCompany()
@@ -217,7 +217,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
             }
 
             if (!qs.isEmpty()) {
-                qs = qs.replaceFirst(",", "CREATE");
+                qs = qs.replaceFirst(",", " CREATE");
             }
 
             final String deleteQueryString = deleteQString;
