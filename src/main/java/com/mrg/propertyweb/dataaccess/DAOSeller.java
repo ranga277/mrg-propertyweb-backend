@@ -57,7 +57,7 @@ public class DAOSeller implements IDAOSeller {
             long currentTime = Instant.now().getEpochSecond();
             String queryString = "CREATE (a:Seller {sellerId:'" + id + "', fullName:'" + seller.getFullName() + "', primaryContactNumber:'" + seller.getPrimaryContactNumber() + "', email:'" + seller.getEmail() + "',otherContactNumbers:'" + gson.toJson(seller.getOtherContactNumbers())
                     + "',whatsAppNumber:'" + seller.getWhatsAppNumber() + "',address:'" + seller.getAddress() + "',city:'" + seller.getCity() + "',country:'" + seller.getCountry() + "',overseasNumber:'" + seller.getOverseasNumber() + "',secondEmail:'" + seller.getSecondEmail() + "',sourceType:'" + seller.getSourceType()
-                    + "', note:'" + seller.getNote() + "', remark:'" + seller.getRemark() + "', status:'" + DataUtil.STATUS_ACTIVE + "', dateOfAdvertisement : " + seller.getDateOfAdvertisement()
+                    + "', note:'" + seller.getNote() + "', remark:'" + seller.getRemark() + "', status:'" + DataUtil.STATUS_REGISTERED + "', dateOfAdvertisement : " + seller.getDateOfAdvertisement()
                     + ", directContact : " + seller.isDirectContact() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {

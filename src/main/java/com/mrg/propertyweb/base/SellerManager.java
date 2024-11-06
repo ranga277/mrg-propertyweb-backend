@@ -33,7 +33,6 @@ public class SellerManager implements ISellerManager {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
 
-    IDbFactory dbFactory;
     IDAOFactory daoFactory;
     IDAOSeller daoSeller;
 
@@ -44,7 +43,6 @@ public class SellerManager implements ISellerManager {
      * @since 1.0
      */
     public SellerManager(IDbFactory db) {
-        this.dbFactory = db;
         daoFactory = new Neo4jDbDAOFactory(db);
     }
 

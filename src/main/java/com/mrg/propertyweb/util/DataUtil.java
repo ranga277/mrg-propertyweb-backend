@@ -17,6 +17,7 @@ public class DataUtil {
 
     public final static String STATUS_NEW = "NEW";
 
+    public final static String STATUS_REGISTERED = "REGISTERED";
     public final static String STATUS_ACTIVE = "ACTIVE";
     public final static String STATUS_INACTIVE = "INACTIVE";
     public final static String STATUS_DELETED = "DELETED";
