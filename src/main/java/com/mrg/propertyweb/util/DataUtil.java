@@ -39,4 +39,7 @@ public class DataUtil {
     public final static String MEDIA_TYPE_FILE = "file";
     public final static String MEDIA_TYPE_URL = "url";
 
+    public final static String TYPE_SELL = "SELL";
+    public final static String TYPE_RENT = "RENT";
+
 }

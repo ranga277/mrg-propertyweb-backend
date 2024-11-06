@@ -21,17 +21,17 @@ import org.apache.logging.log4j.Logger;
  *
  * @author Suranga
  */
-public class ApartmentHandler {
+public class ApartmentUnitHandler {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
     Vertx vertx;
     Router router;
     Router subRouter;
-    String mountPoint = "/apartments";
-    final String EB_ADDRESS = "mrg.propertyweb.apartment";
+    String mountPoint = "/apartment_units";
+    final String EB_ADDRESS = "mrg.propertyweb.apartment_unit";
     DeliveryOptions deliveryOptions;
 
-    public ApartmentHandler(Vertx vertx, Router router) {
+    public ApartmentUnitHandler(Vertx vertx, Router router) {
         this.vertx = vertx;
         this.router = router;
 
@@ -40,22 +40,22 @@ public class ApartmentHandler {
 
         subRouter = Router.router(vertx);
         subRouter.route().handler(BodyHandler.create());
-        subRouter.post(mountPoint + "/").handler(this::handleCreateApartment);
-        subRouter.put(mountPoint + "/").handler(this::handleUpdateApartment);
-        subRouter.get(mountPoint + "/:pid").handler(this::handleGetApartment);
-        subRouter.delete(mountPoint + "/:pid").handler(this::handleDeleteApartment);
-        subRouter.post(mountPoint + "/list").handler(this::handleApartmentList);
-        subRouter.post(mountPoint + "/count").handler(this::handleApartmentCount);
+        subRouter.post(mountPoint + "/").handler(this::handleCreateApartmentUnit);
+        subRouter.put(mountPoint + "/").handler(this::handleUpdateApartmentUnit);
+        subRouter.get(mountPoint + "/:pid").handler(this::handleGetApartmentUnit);
+        subRouter.delete(mountPoint + "/:pid").handler(this::handleDeleteApartmentUnit);
+        subRouter.post(mountPoint + "/list").handler(this::handleApartmentUnitList);
+        subRouter.post(mountPoint + "/count").handler(this::handleApartmentUnitCount);
     }
 
     public Router getSubRouter() {
         return subRouter;
     }
 
-    private void handleCreateApartment(RoutingContext ctx) {
+    private void handleCreateApartmentUnit(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         JsonObject reqObj = ctx.body().asJsonObject();
-        JsonObject msg = EventBusMessageUtil.buildMessage("apartment.create", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("apartment_unit.create", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
@@ -71,10 +71,10 @@ public class ApartmentHandler {
 
     }
 
-    private void handleUpdateApartment(RoutingContext ctx) {
+    private void handleUpdateApartmentUnit(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         JsonObject reqObj = ctx.body().asJsonObject();
-        JsonObject msg = EventBusMessageUtil.buildMessage("apartment.update", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("apartment_unit.update", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
@@ -90,12 +90,12 @@ public class ApartmentHandler {
 
     }
 
-    private void handleGetApartment(RoutingContext ctx) {
+    private void handleGetApartmentUnit(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String pid = ctx.request().getParam("pid");
         JsonObject reqObj = new JsonObject();
         reqObj.put("pid", pid);
-        JsonObject msg = EventBusMessageUtil.buildMessage("apartment.get", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("apartment_unit.get", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
@@ -111,12 +111,12 @@ public class ApartmentHandler {
 
     }
 
-    private void handleDeleteApartment(RoutingContext ctx) {
+    private void handleDeleteApartmentUnit(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String pid = ctx.request().getParam("pid");
         JsonObject reqObj = new JsonObject();
         reqObj.put("pid", pid);
-        JsonObject msg = EventBusMessageUtil.buildMessage("apartment.delete", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("apartment_unit.delete", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
@@ -132,10 +132,10 @@ public class ApartmentHandler {
 
     }
 
-    private void handleApartmentList(RoutingContext ctx) {
+    private void handleApartmentUnitList(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         JsonObject reqObj = ctx.body().asJsonObject();
-        JsonObject msg = EventBusMessageUtil.buildMessage("apartment.list", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("apartment_unit.list", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
@@ -151,10 +151,10 @@ public class ApartmentHandler {
         });
     }
 
-    private void handleApartmentCount(RoutingContext ctx) {
+    private void handleApartmentUnitCount(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         JsonObject reqObj = ctx.body().asJsonObject();
-        JsonObject msg = EventBusMessageUtil.buildMessage("apartment.count", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("apartment_unit.count", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();

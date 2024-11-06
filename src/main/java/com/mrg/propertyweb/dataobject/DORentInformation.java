@@ -1,0 +1,87 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mrg.propertyweb.dataobject;
+
+/**
+ *
+ * @author yohan
+ */
+public class DORentInformation {
+
+    private boolean exclusive;
+    private boolean onlyForeigners;
+    private int minimumTermMonths;
+    private int rentInAdvanceMonth;
+    private int securityDeposit;
+    private int rentFee;
+    private boolean includeManagementFee;
+    private int managementFee;
+
+    public boolean isExclusive() {
+        return exclusive;
+    }
+
+    public void setExclusive(boolean exclusive) {
+        this.exclusive = exclusive;
+    }
+
+    public boolean isOnlyForeigners() {
+        return onlyForeigners;
+    }
+
+    public void setOnlyForeigners(boolean onlyForeigners) {
+        this.onlyForeigners = onlyForeigners;
+    }
+
+    public int getMinimumTermMonths() {
+        return minimumTermMonths;
+    }
+
+    public void setMinimumTermMonths(int minimumTermMonths) {
+        this.minimumTermMonths = minimumTermMonths;
+    }
+
+    public int getRentInAdvanceMonth() {
+        return rentInAdvanceMonth;
+    }
+
+    public void setRentInAdvanceMonth(int rentInAdvanceMonth) {
+        this.rentInAdvanceMonth = rentInAdvanceMonth;
+    }
+
+    public int getSecurityDeposit() {
+        return securityDeposit;
+    }
+
+    public void setSecurityDeposit(int securityDeposit) {
+        this.securityDeposit = securityDeposit;
+    }
+
+    public int getRentFee() {
+        return rentFee;
+    }
+
+    public void setRentFee(int rentFee) {
+        this.rentFee = rentFee;
+    }
+
+    public boolean isIncludeManagementFee() {
+        return includeManagementFee;
+    }
+
+    public void setIncludeManagementFee(boolean includeManagementFee) {
+        this.includeManagementFee = includeManagementFee;
+    }
+
+    public int getManagementFee() {
+        return managementFee;
+    }
+
+    public void setManagementFee(int managementFee) {
+        this.managementFee = managementFee;
+    }
+
+}

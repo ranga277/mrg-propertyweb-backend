@@ -6,7 +6,7 @@
 package com.mrg.propertyweb.service;
 
 import com.mrg.propertyweb.exceptions.CustomException;
-import com.mrg.propertyweb.dataobject.DOApartment;
+import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import java.util.ArrayList;
@@ -16,7 +16,7 @@ import java.util.List;
  *
  * @author Suranga
  */
-public interface IApartmentManager {
+public interface IApartmentUnitManager {
 
     /**
      * Create apartment
@@ -25,7 +25,7 @@ public interface IApartmentManager {
      * @return property details
      * @throws CustomException
      */
-    public DOApartment create(DOApartment apartment) throws CustomException;
+    public DOApartmentUnit create(DOApartmentUnit apartment) throws CustomException;
 
     /**
      * Update apartment
@@ -34,7 +34,7 @@ public interface IApartmentManager {
      * @return property details
      * @throws CustomException
      */
-    public DOApartment update(DOApartment apartment) throws CustomException;
+    public DOApartmentUnit update(DOApartmentUnit apartment) throws CustomException;
 
     /**
      * get Apartment details
@@ -43,7 +43,7 @@ public interface IApartmentManager {
      * @return property details
      * @throws CustomException
      */
-    public DOApartment get(String propertyId) throws CustomException;
+    public DOApartmentUnit get(String propertyId) throws CustomException;
 
     /**
      * delete apartment
@@ -65,7 +65,7 @@ public interface IApartmentManager {
      * @return property list
      * @throws CustomException
      */
-    public ArrayList<DOApartment> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+    public ArrayList<DOApartmentUnit> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     /**
      *

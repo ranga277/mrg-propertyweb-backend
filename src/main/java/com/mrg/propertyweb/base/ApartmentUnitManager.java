@@ -1,0 +1,318 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mrg.propertyweb.base;
+
+import com.mrg.propertyweb.filters.DOPropertyFilter;
+import com.mrg.propertyweb.exceptions.*;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import com.mrg.propertyweb.dataaccess.Neo4jDbDAOFactory;
+import com.mrg.propertyweb.util.InputValidatorUtil;
+import com.mrg.propertyweb.dataaccess.IDAOFactory;
+import com.mrg.propertyweb.dbmanager.IDbFactory;
+import com.mrg.propertyweb.dataobject.DOApartmentUnit;
+import com.mrg.propertyweb.dataobject.DOListCountResult;
+import java.util.ArrayList;
+import java.util.List;
+import com.mrg.propertyweb.dataaccess.IDAOApartmentUnit;
+import com.mrg.propertyweb.dataaccess.IDAODocument;
+import com.mrg.propertyweb.dataobject.DODocument;
+import com.mrg.propertyweb.service.IApartmentUnitManager;
+
+/**
+ *
+ * @author Suranga
+ */
+public class ApartmentUnitManager implements IApartmentUnitManager {
+
+    private final Logger logger = LogManager.getLogger(this.getClass().getName());
+
+    IDbFactory dbFactory;
+    IDAOFactory daoFactory;
+    IDAOApartmentUnit daoApartment;
+
+    /**
+     * Constructor
+     *
+     * @param db
+     * @since 1.0
+     */
+    public ApartmentUnitManager(IDbFactory db) {
+        this.dbFactory = db;
+        daoFactory = new Neo4jDbDAOFactory(db);
+    }
+
+    /**
+     * Create ApartmentUnit
+     *
+     * @param apartmentUnit
+     * @return property details
+     * @throws CustomException
+     */
+    @Override
+    public DOApartmentUnit create(DOApartmentUnit apartmentUnit) throws CustomException {
+        daoApartment = daoFactory.getApartmentUnitDAO();
+        IDAODocument daoDocument = daoFactory.getDocumentDAO();
+        try {
+            if (apartmentUnit == null) {
+                throw new InvalidInputException("Invalid input data");
+            }
+
+            String type = InputValidatorUtil.validateStringProperty("pType", apartmentUnit.getpType().toUpperCase());
+            apartmentUnit.setpType(type);
+
+            switch (type) {
+                case "SELL_APARTMENT":
+                case "LET_APARTMENT":
+                    break;
+                default:
+                    throw new InvalidInputException("Invalid property type . type : " + type);
+
+            }
+
+            apartmentUnit.setType(type);
+
+            String projectId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getProjectId());
+            apartmentUnit.setProjectId(projectId);
+
+            String towerNoOrName = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getTowerNoOrName());
+            apartmentUnit.setTowerNoOrName(towerNoOrName);
+
+            String furniture = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getFurniture());
+            apartmentUnit.setFurniture(furniture);
+
+            ArrayList<DODocument> layouts = apartmentUnit.getUnitLayouts();
+            if (layouts == null || layouts.isEmpty()) {
+                for (DODocument document : layouts) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    if (!daoDocument.isExistsById(documentId)) {
+                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                    }
+                }
+            }
+
+            ArrayList<DODocument> attachedPhotos = apartmentUnit.getAttachedPhotos();
+            if (attachedPhotos == null || attachedPhotos.isEmpty()) {
+                for (DODocument document : attachedPhotos) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    if (!daoDocument.isExistsById(documentId)) {
+                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                    }
+                }
+            }
+
+            String pid = daoApartment.create(apartmentUnit);
+
+            DOApartmentUnit propertyData = daoApartment.get(pid);
+
+            return propertyData;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Update Apartment Unit
+     *
+     * @param apartmentUnit
+     * @return property details
+     * @throws CustomException
+     */
+    @Override
+    public DOApartmentUnit update(DOApartmentUnit apartmentUnit) throws CustomException {
+
+        daoApartment = daoFactory.getApartmentUnitDAO();
+        IDAODocument daoDocument = daoFactory.getDocumentDAO();
+        try {
+
+            if (apartmentUnit == null) {
+                throw new InvalidInputException("Invalid input data");
+            }
+
+            String pid = InputValidatorUtil.validateStringProperty("Pid", apartmentUnit.getPid());
+            apartmentUnit.setPid(pid);
+
+            if (!daoApartment.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            String towerNoOrName = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getTowerNoOrName());
+            apartmentUnit.setTowerNoOrName(towerNoOrName);
+
+            String furniture = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getFurniture());
+            apartmentUnit.setFurniture(furniture);
+
+            ArrayList<DODocument> layouts = apartmentUnit.getUnitLayouts();
+            if (layouts == null || layouts.isEmpty()) {
+                for (DODocument document : layouts) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    if (!daoDocument.isExistsById(documentId)) {
+                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                    }
+                }
+            }
+
+            ArrayList<DODocument> attachedPhotos = apartmentUnit.getAttachedPhotos();
+            if (attachedPhotos == null || attachedPhotos.isEmpty()) {
+                for (DODocument document : attachedPhotos) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    if (!daoDocument.isExistsById(documentId)) {
+                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                    }
+                }
+            }
+
+            daoApartment.update(apartmentUnit);
+            DOApartmentUnit propertyData = daoApartment.get(pid);
+
+            return propertyData;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * get Apartment Unit details
+     *
+     * @param pid
+     * @return property details
+     * @throws CustomException
+     */
+    @Override
+    public DOApartmentUnit get(String pid) throws CustomException {
+
+        daoApartment = daoFactory.getApartmentUnitDAO();
+        try {
+
+            pid = InputValidatorUtil.validateStringProperty("pid", pid);
+
+            if (!daoApartment.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+            return daoApartment.get(pid);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * delete Apartment Unit
+     *
+     * @param pid
+     * @return true/false deleted or not
+     * @throws CustomException
+     */
+    @Override
+    public boolean delete(String pid) throws CustomException {
+
+        daoApartment = daoFactory.getApartmentUnitDAO();
+        try {
+
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            if (!daoApartment.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. Pid : " + pid);
+            }
+            boolean result = daoApartment.delete(pid);
+
+            return result;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * get Apartment Unit list
+     *
+     * @param skip
+     * @param limit
+     * @param filterData
+     * @param orderFields
+     * @param isDescending
+     * @return property list
+     * @throws CustomException
+     */
+    @Override
+    public ArrayList<DOApartmentUnit> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+
+        daoApartment = daoFactory.getApartmentUnitDAO();
+        try {
+
+            if (skip <= 0) {
+                skip = 0;
+            }
+            if (limit <= 0) {
+                limit = 20;
+            }
+
+            return daoApartment.list(skip, limit, filterData, orderFields, isDescending);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     *
+     * get Apartment Unit count
+     *
+     * @param filterData
+     * @return property count
+     * @throws CustomException
+     */
+    @Override
+    public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException {
+
+        daoApartment = daoFactory.getApartmentUnitDAO();
+        DOListCountResult countResult = new DOListCountResult();
+        try {
+
+            countResult.setCount(daoApartment.count(filterData));
+
+            return countResult;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+}

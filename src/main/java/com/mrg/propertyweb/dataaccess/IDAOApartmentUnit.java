@@ -7,7 +7,7 @@ package com.mrg.propertyweb.dataaccess;
 
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
-import com.mrg.propertyweb.dataobject.DOApartment;
+import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,19 +15,19 @@ import java.util.List;
  *
  * @author Suranga
  */
-public interface IDAOApartment {
+public interface IDAOApartmentUnit {
 
-    public String create(DOApartment apartment) throws CustomException;
+    public String create(DOApartmentUnit apartmentUnit) throws CustomException;
 
-    public void update(DOApartment apartment) throws CustomException;
+    public void update(DOApartmentUnit apartmentUnit) throws CustomException;
 
-    public DOApartment get(String pid) throws CustomException;
+    public DOApartmentUnit get(String pid) throws CustomException;
 
     public boolean delete(String pid) throws CustomException;
 
     public boolean isExistsById(String pid) throws CustomException;
 
-    public ArrayList<DOApartment> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+    public ArrayList<DOApartmentUnit> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
 

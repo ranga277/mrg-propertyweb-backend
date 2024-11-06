@@ -86,7 +86,7 @@ public class MainVerticle extends AbstractVerticle {
         list.add(VerticleDeployHelper.deployHelper(
                 vertx,
                 options2,
-                ApartmentVerticle.class.getName()
+                ApartmentUnitVerticle.class.getName()
         ));
         list.add(VerticleDeployHelper.deployHelper(
                 vertx,

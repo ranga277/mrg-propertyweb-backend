@@ -40,8 +40,8 @@ public class Neo4jDbDAOFactory implements IDAOFactory {
     }
 
     @Override
-    public IDAOApartment getApartmentDAO() {
-        return new DAOApartment(dbFactory);
+    public IDAOApartmentUnit getApartmentUnitDAO() {
+        return new DAOApartmentUnit(dbFactory);
     }
 
     @Override

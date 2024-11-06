@@ -73,7 +73,7 @@ public class RestVerticle extends AbstractVerticle {
         LandHandler ladHandler = new LandHandler(vertx, router);
         router.route().subRouter(ladHandler.getSubRouter());
 
-        ApartmentHandler apartmentHandler = new ApartmentHandler(vertx, router);
+        ApartmentUnitHandler apartmentHandler = new ApartmentUnitHandler(vertx, router);
         router.route().subRouter(apartmentHandler.getSubRouter());
 
         BuyerHandler buyerHandler = new BuyerHandler(vertx, router);
