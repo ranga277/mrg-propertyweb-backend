@@ -156,11 +156,11 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             long currentTime = Instant.now().getEpochSecond();
 
             String deleteQString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'})"
-                    + "-[:" + DAOCommonDataUtil.R_PARKING + "]-(p:ApartmentUnitParking)"
-                    + ",(au) -[r_ul:" + DAOCommonDataUtil.R_UNIT_LAYOUT + "]->(ul:Document)"
-                    + ",(au) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
-                    + ",(au) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation)"
-                    + ",(au) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
+                    + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_PARKING + "]-(p:ApartmentUnitParking)"
+                    + " OPTIONAL MATCH (au) -[r_ul:" + DAOCommonDataUtil.R_UNIT_LAYOUT + "]->(ul:Document)"
+                    + " OPTIONAL MATCH (au) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
+                    + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation)"
+                    + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
                     + " DELETE r_ul,r_ap "
                     + " DETACH DELETE p,s,r";
 
