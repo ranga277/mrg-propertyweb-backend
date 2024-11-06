@@ -16,6 +16,9 @@ public class DOApartmentUnit extends DOProperty {
     private String projectId;
     private String sellerId;
     private String agentId;
+    private String ownership;
+    private String owners;
+    private String note;
     private String type;
     private String unitNo;
     private int noOfUnitsOnFloor;
@@ -56,6 +59,46 @@ public class DOApartmentUnit extends DOProperty {
 
     public void setType(String type) {
         this.type = type;
+    }
+
+    public String getSellerId() {
+        return sellerId;
+    }
+
+    public void setSellerId(String sellerId) {
+        this.sellerId = sellerId;
+    }
+
+    public String getAgentId() {
+        return agentId;
+    }
+
+    public void setAgentId(String agentId) {
+        this.agentId = agentId;
+    }
+
+    public String getOwnership() {
+        return ownership;
+    }
+
+    public void setOwnership(String ownership) {
+        this.ownership = ownership;
+    }
+
+    public String getOwners() {
+        return owners;
+    }
+
+    public void setOwners(String owners) {
+        this.owners = owners;
+    }
+
+    public String getNote() {
+        return note;
+    }
+
+    public void setNote(String note) {
+        this.note = note;
     }
 
     public String getUnitNo() {

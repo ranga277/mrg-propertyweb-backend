@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOApartmentUnit;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
+import com.mrg.propertyweb.dataaccess.IDAOSeller;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.service.IApartmentUnitManager;
 
@@ -56,6 +57,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
     public DOApartmentUnit create(DOApartmentUnit apartmentUnit) throws CustomException {
         daoApartment = daoFactory.getApartmentUnitDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
+        IDAOSeller daoSeller = daoFactory.getSellerDAO();
         try {
             if (apartmentUnit == null) {
                 throw new InvalidInputException("Invalid input data");
@@ -78,6 +80,25 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             String projectId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getProjectId());
             apartmentUnit.setProjectId(projectId);
 
+            String sellerId = InputValidatorUtil.validateStringProperty("Seller Id", apartmentUnit.getSellerId());
+            apartmentUnit.setSellerId(sellerId);
+
+            if (!daoSeller.isExistsById(sellerId)) {
+                throw new DoesNotExistException("Seller does not exists. Seller Id : " + sellerId);
+            }
+
+            String agentId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getAgentId());
+            apartmentUnit.setAgentId(agentId);
+
+            String ownership = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOwnership());
+            apartmentUnit.setOwnership(ownership);
+
+            String owners = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOwners());
+            apartmentUnit.setOwners(owners);
+
+            String note = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getNote());
+            apartmentUnit.setNote(note);
+
             String towerNoOrName = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getTowerNoOrName());
             apartmentUnit.setTowerNoOrName(towerNoOrName);
 
@@ -85,7 +106,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             apartmentUnit.setFurniture(furniture);
 
             ArrayList<DODocument> layouts = apartmentUnit.getUnitLayouts();
-            if (layouts == null || layouts.isEmpty()) {
+            if (layouts != null && !layouts.isEmpty()) {
                 for (DODocument document : layouts) {
                     String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
                     document.setDocumentId(documentId);
@@ -97,7 +118,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             }
 
             ArrayList<DODocument> attachedPhotos = apartmentUnit.getAttachedPhotos();
-            if (attachedPhotos == null || attachedPhotos.isEmpty()) {
+            if (attachedPhotos != null && !attachedPhotos.isEmpty()) {
                 for (DODocument document : attachedPhotos) {
                     String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
                     document.setDocumentId(documentId);
@@ -135,6 +156,8 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
 
         daoApartment = daoFactory.getApartmentUnitDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
+        IDAOSeller daoSeller = daoFactory.getSellerDAO();
+
         try {
 
             if (apartmentUnit == null) {
@@ -154,8 +177,27 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             String furniture = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getFurniture());
             apartmentUnit.setFurniture(furniture);
 
+            String sellerId = InputValidatorUtil.validateStringProperty("Seller Id", apartmentUnit.getSellerId());
+            apartmentUnit.setSellerId(sellerId);
+
+            if (!daoSeller.isExistsById(sellerId)) {
+                throw new DoesNotExistException("Seller does not exists. Seller Id : " + sellerId);
+            }
+
+            String agentId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getAgentId());
+            apartmentUnit.setAgentId(agentId);
+
+            String ownership = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOwnership());
+            apartmentUnit.setOwnership(ownership);
+
+            String owners = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOwners());
+            apartmentUnit.setOwners(owners);
+
+            String note = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getNote());
+            apartmentUnit.setNote(note);
+
             ArrayList<DODocument> layouts = apartmentUnit.getUnitLayouts();
-            if (layouts == null || layouts.isEmpty()) {
+            if (layouts != null && !layouts.isEmpty()) {
                 for (DODocument document : layouts) {
                     String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
                     document.setDocumentId(documentId);
@@ -167,7 +209,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             }
 
             ArrayList<DODocument> attachedPhotos = apartmentUnit.getAttachedPhotos();
-            if (attachedPhotos == null || attachedPhotos.isEmpty()) {
+            if (attachedPhotos != null && !attachedPhotos.isEmpty()) {
                 for (DODocument document : attachedPhotos) {
                     String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
                     document.setDocumentId(documentId);

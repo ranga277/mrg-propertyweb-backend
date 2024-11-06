@@ -97,6 +97,11 @@ public class DAODataFillUtil {
     public static DOApartmentUnit getApartmentUnit(Value vData) {
         DOApartmentUnit apartmentUnit = new DOApartmentUnit();
         apartmentUnit.setPid(vData.get("pid").asString());
+        apartmentUnit.setSellerId(vData.get("sellerId").asString());
+        apartmentUnit.setAgentId(vData.get("agentId").asString());
+        apartmentUnit.setOwnership(vData.get("ownership").asString());
+        apartmentUnit.setOwners(vData.get("owners").asString());
+        apartmentUnit.setNote(vData.get("note").asString());
         apartmentUnit.setpType(vData.get("pType").asString());
         apartmentUnit.setType(vData.get("type").asString());
         apartmentUnit.setProjectId(vData.get("projectId").asString());
