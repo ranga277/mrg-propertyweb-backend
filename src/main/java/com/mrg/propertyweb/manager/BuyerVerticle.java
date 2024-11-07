@@ -13,6 +13,7 @@ import com.mrg.propertyweb.exceptions.UnknownException;
 import com.mrg.propertyweb.base.BuyerManager;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
+import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dbmanager.DBManager;
@@ -97,6 +98,21 @@ public class BuyerVerticle extends AbstractVerticle {
                 case "buyer.list":
                     result = buyerList(req.getJsonObject("data"));
                     break;
+                case "buyer_requirement.create":
+                    result = buyerRequirementCreate(req.getJsonObject("data"));
+                    break;
+                case "buyer_requirement.update":
+                    result = buyerRequirementUpdate(req.getJsonObject("data"));
+                    break;
+                case "buyer_requirement.get":
+                    result = buyerRequirementGet(req.getJsonObject("data"));
+                    break;
+                case "buyer_requirement.delete":
+                    result = buyerRequirementDelete(req.getJsonObject("data"));
+                    break;
+                case "buyer_requirement.list":
+                    result = buyerRequirementList(req.getJsonObject("data"));
+                    break;
 
                 default:
                     throw new InvalidInputException("Invalid result");
@@ -154,6 +170,32 @@ public class BuyerVerticle extends AbstractVerticle {
     private JsonArray buyerList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOBuyerListItem> result = buyerManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
+        return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject buyerRequirementCreate(JsonObject request) throws CustomException {
+        JsonObject result = buyerManager.createBuyerRequirement(request);
+        return result;
+    }
+
+    private JsonObject buyerRequirementUpdate(JsonObject request) throws CustomException {
+        JsonObject result = buyerManager.updateBuyerRequirement(request);
+        return result;
+    }
+
+    private JsonObject buyerRequirementGet(JsonObject request) throws CustomException {
+        JsonObject buyerRequirement = buyerManager.getBuyerRequirement(request.getString("buyerId"), request.getString("buyerRequirementId"), request.getString("type"));
+        return buyerRequirement;
+    }
+
+    private JsonObject buyerRequirementDelete(JsonObject request) throws CustomException {
+        buyerManager.deleteBuyerRequirement(request.getString("buyerId"), request.getString("buyerRequirementId"), request.getString("type"));
+        return new JsonObject();
+    }
+
+    private JsonArray buyerRequirementList(JsonObject request) throws CustomException {
+        DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
+        ArrayList<DOBuyerRequirement> result = buyerManager.buyerRequirementList(request.getString("buyerId"), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
     }
 

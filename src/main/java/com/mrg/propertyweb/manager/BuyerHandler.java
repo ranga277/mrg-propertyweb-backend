@@ -48,6 +48,11 @@ public class BuyerHandler {
         subRouter.delete(mountPoint + "/:buyerId").handler(this::handleDeleteBuyer);
         subRouter.post(mountPoint + "/list").handler(this::handleBuyerList);
         subRouter.post(mountPoint + "/count").handler(this::handleBuyerCount);
+        subRouter.post(mountPoint + "/:buyerId/buyer_requirement/").handler(this::handleCreateBuyerRequirement);
+        subRouter.put(mountPoint + "/:buyerId/buyer_requirement/").handler(this::handleUpdateBuyerRequirement);
+        subRouter.get(mountPoint + "/:buyerId/buyer_requirement/:buyerRequirementId/:type").handler(this::handleBuyerRequirementGet);
+        subRouter.post(mountPoint + "/:buyerId/buyer_requirement/list").handler(this::handleBuyerRequirementList);
+        subRouter.delete(mountPoint + "/:buyerId/buyer_requirement/:buyerRequirementId/:type").handler(this::handleBuyerRequirementDelete);
     }
 
     public Router getSubRouter() {
@@ -213,4 +218,118 @@ public class BuyerHandler {
             }
         });
     }
+
+    private void handleCreateBuyerRequirement(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String buyerId = ctx.request().getParam("buyerId");
+        JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("buyerId", buyerId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.create", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleUpdateBuyerRequirement(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String buyerId = ctx.request().getParam("buyerId");
+        JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("buyerId", buyerId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.update", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleBuyerRequirementGet(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String buyerId = ctx.request().getParam("buyerId");
+        String type = ctx.request().getParam("type");
+        String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("buyerId", buyerId);
+        reqObj.put("buyerRequirementId", buyerRequirementId);
+        reqObj.put("type", type);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.get", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleBuyerRequirementDelete(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String buyerId = ctx.request().getParam("buyerId");
+        String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
+        String type = ctx.request().getParam("type");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("buyerId", buyerId);
+        reqObj.put("buyerRequirementId", buyerRequirementId);
+        reqObj.put("type", type);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.delete", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.setStatusCode(204).end();
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleBuyerRequirementList(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String buyerId = ctx.request().getParam("buyerId");
+        JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("buyerId", buyerId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.list", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
 }

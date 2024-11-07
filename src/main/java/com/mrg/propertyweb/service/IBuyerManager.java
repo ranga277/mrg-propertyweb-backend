@@ -8,8 +8,10 @@ package com.mrg.propertyweb.service;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
+import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
+import io.vertx.core.json.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -94,5 +96,55 @@ public interface IBuyerManager {
      * @throws CustomException
      */
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
+
+    /**
+     * Create Buyer Requirement
+     *
+     * @param buyerRequirement
+     * @return buyer details
+     * @throws CustomException
+     */
+    public JsonObject createBuyerRequirement(JsonObject buyerRequirement) throws CustomException;
+
+    /**
+     * Update Buyer Requirement
+     *
+     * @param buyerRequirement
+     * @return buyer details
+     * @throws CustomException
+     */
+    public JsonObject updateBuyerRequirement(JsonObject buyerRequirement) throws CustomException;
+
+    /**
+     * get Buyer details
+     *
+     * @param buyerId
+     * @param buyerRequirementId
+     * @param type
+     * @return buyer details
+     * @throws CustomException
+     */
+    public JsonObject getBuyerRequirement(String buyerId, String buyerRequirementId, String type) throws CustomException;
+
+    /**
+     * delete Buyer Requirement
+     *
+     * @param buyerId
+     * @param buyerRequirementId
+     * @param type
+     * @throws CustomException
+     */
+    public void deleteBuyerRequirement(String buyerId, String buyerRequirementId, String type) throws CustomException;
+
+    /**
+     * get Buyer Requirement list
+     *
+     * @param filterData
+     * @param orderFields
+     * @param isDescending
+     * @return buyer list
+     * @throws CustomException
+     */
+    public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
 }

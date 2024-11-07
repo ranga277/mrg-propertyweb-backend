@@ -12,7 +12,6 @@ import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.DatabaseException;
-import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
@@ -66,9 +65,9 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + "rentOrBuyingCostMin:" + buyerRequirement.getRentOrBuyingCostMin() + ", "
                     + "rentOrBuyingCostMax:" + buyerRequirement.getRentOrBuyingCostMax() + ", "
                     + "noOfAttachedBathrooms:" + buyerRequirement.getNoOfAttachedBathrooms() + ", "
-                    + "sqftAreaMin:'" + buyerRequirement.getSqftAreaMin() + "', "
-                    + "sqftAreaMax:'" + buyerRequirement.getSqftAreaMax() + "', "
-                    + "noOfParkings:'" + buyerRequirement.getNoOfParkings()
+                    + "sqftAreaMin:" + buyerRequirement.getSqftAreaMin() + ", "
+                    + "sqftAreaMax:" + buyerRequirement.getSqftAreaMax() + ", "
+                    + "noOfParkings:" + buyerRequirement.getNoOfParkings()
                     + "})";
 
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
@@ -114,7 +113,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             String qString = "MATCH (br:BuyerRequirement {buyerRequirementId:'" + buyerRequirement.getBuyerRequirementId() + "'}) "
                     + "SET  br.name = '" + buyerRequirement.getName() + "', "
                     + "br.requirement = '" + buyerRequirement.getRequirement() + "', "
-                    + "au.updatedAt = " + currentTime;
+                    + "br.updatedAt = " + currentTime;
 
             qString += " CREATE (br) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->(:ApartmentBuyerRequirement  {"
                     + "preferedProjectId:'" + buyerRequirement.getPreferedProjectId() + "', "
@@ -124,9 +123,9 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + "rentOrBuyingCostMin:" + buyerRequirement.getRentOrBuyingCostMin() + ", "
                     + "rentOrBuyingCostMax:" + buyerRequirement.getRentOrBuyingCostMax() + ", "
                     + "noOfAttachedBathrooms:" + buyerRequirement.getNoOfAttachedBathrooms() + ", "
-                    + "sqftAreaMin:'" + buyerRequirement.getSqftAreaMin() + "', "
-                    + "sqftAreaMax:'" + buyerRequirement.getSqftAreaMax() + "', "
-                    + "noOfParkings:'" + buyerRequirement.getNoOfParkings()
+                    + "sqftAreaMin:" + buyerRequirement.getSqftAreaMin() + ", "
+                    + "sqftAreaMax:" + buyerRequirement.getSqftAreaMax() + ", "
+                    + "noOfParkings:" + buyerRequirement.getNoOfParkings()
                     + "} )";
 
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {

@@ -470,7 +470,7 @@ public class DAOBuyer implements IDAOBuyer {
     }
 
     @Override
-    public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+    public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
         try {
 
             String label = "BuyerRequirement";
@@ -497,8 +497,7 @@ public class DAOBuyer implements IDAOBuyer {
                     queryString += " DESC";
                 }
             }
-            queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
-
+            
             try (Session session = dbFactory.getSession()) {
 
                 ArrayList<DOBuyerRequirement> list = new ArrayList<>();

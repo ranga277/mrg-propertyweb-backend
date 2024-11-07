@@ -23,6 +23,7 @@ public class CustomException extends Exception {
     final static int VALIDATION_FAILED = 515;
     final static int AUTHORIZATION_FAILED = 516;
     final static int TOKEN_EXPIRED = 517;
+    final static int NOT_IMPLEMENTED = 518;
 
     int errorNo;
     String errorMsg;
