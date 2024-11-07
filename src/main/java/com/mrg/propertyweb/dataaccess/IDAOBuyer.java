@@ -9,6 +9,7 @@ import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
+import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,5 +40,9 @@ public interface IDAOBuyer {
     public ArrayList<DOBuyerListItem> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
+
+    public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+
+    public int buyerRequirementCount(String buyerId, List<DOPropertyFilter> filterData) throws CustomException;
 
 }

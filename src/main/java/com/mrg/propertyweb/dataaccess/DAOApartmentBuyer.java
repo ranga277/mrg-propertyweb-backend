@@ -1,0 +1,180 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mrg.propertyweb.dataaccess;
+
+import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
+import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.exceptions.CustomException;
+import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
+import com.mrg.propertyweb.dataobject.DOLocation;
+import com.mrg.propertyweb.dbmanager.IDbFactory;
+import com.mrg.propertyweb.exceptions.DatabaseException;
+import java.time.Instant;
+import java.util.UUID;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.neo4j.driver.Result;
+import org.neo4j.driver.Session;
+import org.neo4j.driver.Value;
+
+/**
+ *
+ * @author Suranga
+ */
+public class DAOApartmentBuyer implements IDAOApartmentBuyer {
+
+    private final Logger logger = LogManager.getLogger(this.getClass().getName());
+    IDbFactory dbFactory;
+
+    DAOApartmentBuyer(IDbFactory db) {
+        dbFactory = db;
+    }
+
+    @Override
+    public String createBuyerRequirement(DOApartmentBuyerRequirement buyerRequirement) throws CustomException {
+        try {
+
+            String id = UUID.randomUUID().toString();
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            String furnishingStr = "";
+            if (buyerRequirement.getFurnishing() != null && !buyerRequirement.getFurnishing().isEmpty()) {
+                furnishingStr = String.join(",", furnishingStr);
+            }
+
+            String qString = "CREATE (abr:ApartmentBuyerRequirement {"
+                    + "preferedProjectId:'" + buyerRequirement.getPreferedProjectId() + "', "
+                    + "furnishing:'" + furnishingStr + "', "
+                    + "lookForOther:" + buyerRequirement.isLookForOther() + ", "
+                    + "noOfRooms:" + buyerRequirement.getNoOfRooms() + ", "
+                    + "rentOrBuyingCostMin:" + buyerRequirement.getRentOrBuyingCostMin() + ", "
+                    + "rentOrBuyingCostMax:" + buyerRequirement.getRentOrBuyingCostMax() + ", "
+                    + "noOfAttachedBathrooms:" + buyerRequirement.getNoOfAttachedBathrooms() + ", "
+                    + "sqftAreaMin:'" + buyerRequirement.getSqftAreaMin() + "', "
+                    + "sqftAreaMax:'" + buyerRequirement.getSqftAreaMax() + "', "
+                    + "noOfParkings:'" + buyerRequirement.getNoOfParkings()
+                    + "})"
+                    + " -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->"
+                    + "(br:BuyerRequirement  {"
+                    + "buyerRequirementId:'" + id + "', "
+                    + "buyerId:'" + buyerRequirement.getBuyerId() + "', "
+                    + "name:'" + buyerRequirement.getName() + "', "
+                    + "type:'" + buyerRequirement.getType() + "', "
+                    + "requirement:'" + buyerRequirement.getRequirement() + "', "
+                    + "createdAt:" + currentTime + ", "
+                    + "updatedAt:0, "
+                    + "deleted:false"
+                    + "})";
+
+            if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
+                for (DOLocation location : buyerRequirement.getAcceptableLocations()) {
+                    qString += ",(abr) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   {latitude:" + location.getLatitude() + ", longitude:" + location.getLongitude() + ", radius:" + location.getRadius() + "} )";
+                }
+            }
+
+            final String queryString = qString;
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+            return id;
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void updateBuyerRequirement(DOApartmentBuyerRequirement buyerRequirement) throws CustomException {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public DOApartmentBuyerRequirement getBuyerRequirement(String buyerRequirementId) throws CustomException {
+        try {
+            String queryString = "MATCH (br:BuyerRequirement) WHERE br.buyerRequirementId = '" + buyerRequirementId + "' RETURN br";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    DOApartmentBuyerRequirement apartmentBuyerRequirement = null;
+                    Value vDataBuyerRequirement = null;
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        vDataBuyerRequirement = result.next().fields().get(0).value();
+                        break;
+                    }
+                    if (vDataBuyerRequirement != null) {
+
+                        String queryString2 = "MATCH (br:BuyerRequirement {buyerRequirementId: '" + buyerRequirementId + "'}) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]-(abr:ApartmentBuyerRequirement) RETURN abr";
+                        Result result2 = (Result) tx.run(queryString2);
+                        while (result2.hasNext()) {
+                            Value vDataApartmentBuyerRequirement = result2.next().fields().get(0).value();
+                            DAODataFillUtil.getApartmentBuyerRequirement(vDataBuyerRequirement, vDataApartmentBuyerRequirement);
+                            break;
+                        }
+                    }
+
+                    return apartmentBuyerRequirement;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void deleteBuyerRequirement(String buyerRequirementId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:BuyerRequirement {buyerRequirementId:'" + buyerRequirementId + "'}) SET a.deleted = true RETURN a";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+
+    }
+
+    @Override
+    public boolean isExistsByBuyerRequirementId(String buyerRequirementId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:BuyerRequirement) WHERE a.deleted = false and  a.buyerRequirementId = '" + buyerRequirementId + "' RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+}

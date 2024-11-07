@@ -79,4 +79,9 @@ public class Neo4jDbDAOFactory implements IDAOFactory {
         return new DAOApartmentProject(dbFactory);
     }
 
+    @Override
+    public IDAOApartmentBuyer getApartmentBuyerDAO() {
+        return new DAOApartmentBuyer(dbFactory);
+    }
+
 }

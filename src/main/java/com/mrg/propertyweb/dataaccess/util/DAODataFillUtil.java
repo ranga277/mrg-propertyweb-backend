@@ -12,12 +12,14 @@ import com.mrg.propertyweb.dataobject.DOAccount;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DOAllocateArea;
+import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOApartmentProject;
 import com.mrg.propertyweb.dataobject.DOApartmentProjectListItem;
 import com.mrg.propertyweb.dataobject.DOApartmentUnitParking;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
+import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DODistance;
 import com.mrg.propertyweb.dataobject.DOHouse;
@@ -382,5 +384,37 @@ public class DAODataFillUtil {
         rentInformation.setRentInAdvanceMonth(vData.get("rentInAdvanceMonth").asInt());
         rentInformation.setSecurityDeposit(vData.get("securityDeposit").asInt());
         return rentInformation;
+    }
+
+    public static DOBuyerRequirement getBuyerRequirement(Value vData) {
+        DOBuyerRequirement buyerRequirement = new DOBuyerRequirement();
+        buyerRequirement.setBuyerRequirementId(vData.get("buyerRequirementId").asString());
+        buyerRequirement.setBuyerId(vData.get("buyerId").asString());
+        buyerRequirement.setName(vData.get("name").asString());
+        buyerRequirement.setType(vData.get("type").asString());
+        buyerRequirement.setRequirement(vData.get("requirement").asString());
+        buyerRequirement.setCreatedAt(vData.get("createdAt").asLong());
+        buyerRequirement.setUpdatedAt(vData.get("updatedAt").asLong());
+        return buyerRequirement;
+    }
+
+    public static DOApartmentBuyerRequirement getApartmentBuyerRequirement(Value vDataBuyerRequirement, Value vDataApartmentBuyerRequirement) {
+        DOApartmentBuyerRequirement apartmentBuyerRequirement = new DOApartmentBuyerRequirement();
+        apartmentBuyerRequirement.setBuyerRequirementId(vDataBuyerRequirement.get("buyerRequirementId").asString());
+        apartmentBuyerRequirement.setBuyerId(vDataBuyerRequirement.get("buyerId").asString());
+        apartmentBuyerRequirement.setName(vDataBuyerRequirement.get("name").asString());
+        apartmentBuyerRequirement.setType(vDataBuyerRequirement.get("type").asString());
+        apartmentBuyerRequirement.setRequirement(vDataBuyerRequirement.get("requirement").asString());
+        apartmentBuyerRequirement.setCreatedAt(vDataBuyerRequirement.get("createdAt").asLong());
+        apartmentBuyerRequirement.setUpdatedAt(vDataBuyerRequirement.get("updatedAt").asLong());
+
+        apartmentBuyerRequirement.setNoOfRooms(vDataApartmentBuyerRequirement.get("noOfRooms").asInt());
+        apartmentBuyerRequirement.setNoOfParkings(vDataApartmentBuyerRequirement.get("noOfParkings").asInt());
+        apartmentBuyerRequirement.setRentOrBuyingCostMax(vDataApartmentBuyerRequirement.get("rentOrBuyingCostMax").asDouble());
+        apartmentBuyerRequirement.setRentOrBuyingCostMin(vDataApartmentBuyerRequirement.get("rentOrBuyingCostMin").asDouble());
+        apartmentBuyerRequirement.setSqftAreaMin(vDataApartmentBuyerRequirement.get("sqftAreaMin").asDouble());
+        apartmentBuyerRequirement.setSqftAreaMin(vDataApartmentBuyerRequirement.get("sqftAreaMin").asDouble());
+
+        return apartmentBuyerRequirement;
     }
 }

@@ -31,5 +31,9 @@ public class DAOCommonDataUtil {
 
     public final static String R_SELL_INFORMATION = "R_SELL_INFORMATION";
     public final static String R_RENT_INFORMATION = "R_RENT_INFORMATION";
+
+    public final static String R_BUYER_REQUIREMENT = "R_BUYER_REQUIREMENT";
+    public final static String R_LOCATION = "R_LOCATION";
     
+
 }

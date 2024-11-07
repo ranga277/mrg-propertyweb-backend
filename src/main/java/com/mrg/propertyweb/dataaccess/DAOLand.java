@@ -213,7 +213,7 @@ public class DAOLand implements IDAOLand {
             String queryString = "MATCH (a:" + label + ") WHERE a.deleted = false ";
 
             String whereClause = "";
-            if (filterData != null && filterData.size() > 0) {
+            if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
             if (!whereClause.isEmpty()) {
@@ -221,7 +221,7 @@ public class DAOLand implements IDAOLand {
             }
             queryString = queryString + " RETURN a ";
 
-            if (orderFields != null && orderFields.size() > 0) {
+            if (orderFields != null && !orderFields.isEmpty()) {
                 String orderStr = String.join(",a.", orderFields);
                 queryString = queryString + "ORDER BY a." + orderStr;
                 if (isDescending) {
@@ -273,7 +273,7 @@ public class DAOLand implements IDAOLand {
             String whereClause = "";
             String label = "Land";
             String queryString = "MATCH (a:" + label + ") WHERE a.deleted = false ";
-            if (filterData != null && filterData.size() > 0) {
+            if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
 

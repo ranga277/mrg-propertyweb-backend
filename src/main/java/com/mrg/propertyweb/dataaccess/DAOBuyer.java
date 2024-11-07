@@ -11,6 +11,7 @@ import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
+import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
@@ -434,7 +435,7 @@ public class DAOBuyer implements IDAOBuyer {
             String whereClause = "";
             String label = "Buyer";
             String queryString = "MATCH (a:" + label + ") ";
-            if (filterData != null && filterData.size() > 0) {
+            if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
 
@@ -466,6 +467,99 @@ public class DAOBuyer implements IDAOBuyer {
             throw new DatabaseException(ex.getMessage());
         }
 
+    }
+
+    @Override
+    public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+        try {
+
+            String label = "BuyerRequirement";
+            String queryString = "MATCH (a:" + label + ") ";
+
+            String whereClause = "";
+            if (filterData != null && !filterData.isEmpty()) {
+                whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
+            }
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " WHERE " + whereClause;
+            }
+            queryString = queryString + " RETURN a ";
+
+            if (orderFields != null && !orderFields.isEmpty()) {
+                String orderStr = String.join(",a.", orderFields);
+                queryString = queryString + "ORDER BY a." + orderStr;
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            } else {
+                queryString = queryString + "ORDER BY a.buyerRequirementId";
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            }
+            queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<DOBuyerRequirement> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        list.add(DAODataFillUtil.getBuyerRequirement(vData));
+                    }
+                    return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public int buyerRequirementCount(String buyerId, List<DOPropertyFilter> filterData) throws CustomException {
+        try {
+
+            String whereClause = "";
+            String label = "BuyerRequirement";
+            String queryString = "MATCH (a:" + label + ") ";
+            if (filterData != null && !filterData.isEmpty()) {
+                whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
+            }
+
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " WHERE " + whereClause;
+            }
+
+            queryString = queryString + " RETURN count(a) as count ";
+
+            try (Session session = dbFactory.getSession()) {
+
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    int count = 0;
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        count = vData.asInt();
+                        break;
+                    }
+                    return count;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
     }
 
 }

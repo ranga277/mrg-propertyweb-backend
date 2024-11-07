@@ -437,7 +437,7 @@ public class DAOAgent implements IDAOAgent {
             String queryString = "MATCH (a:" + label + ") ";
 
             String whereClause = "";
-            if (filterData != null && filterData.size() > 0) {
+            if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
             if (!whereClause.isEmpty()) {
@@ -445,7 +445,7 @@ public class DAOAgent implements IDAOAgent {
             }
             queryString = queryString + " RETURN a ";
 
-            if (orderFields != null && orderFields.size() > 0) {
+            if (orderFields != null && !orderFields.isEmpty()) {
                 String orderStr = String.join(",a.", orderFields);
                 queryString = queryString + "ORDER BY a." + orderStr;
                 if (isDescending) {

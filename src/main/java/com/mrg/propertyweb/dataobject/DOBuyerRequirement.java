@@ -11,12 +11,21 @@ package com.mrg.propertyweb.dataobject;
  */
 public class DOBuyerRequirement {
 
+    public String buyerRequirementId;
     private String buyerId;
     private String name;
     private String type;
     private String requirement;
     private long createdAt;
     private long updatedAt;
+
+    public String getBuyerRequirementId() {
+        return buyerRequirementId;
+    }
+
+    public void setBuyerRequirementId(String buyerRequirementId) {
+        this.buyerRequirementId = buyerRequirementId;
+    }
 
     public String getBuyerId() {
         return buyerId;
