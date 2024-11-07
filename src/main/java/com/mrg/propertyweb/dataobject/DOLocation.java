@@ -13,7 +13,7 @@ public class DOLocation {
 
     private double latitude;
     private double longitude;
-    private int radius;
+    private double radius;
 
     public double getLatitude() {
         return latitude;
@@ -31,11 +31,11 @@ public class DOLocation {
         this.longitude = longitude;
     }
 
-    public int getRadius() {
+    public double getRadius() {
         return radius;
     }
 
-    public void setRadius(int radius) {
+    public void setRadius(double radius) {
         this.radius = radius;
     }
 

@@ -9,28 +9,22 @@ package com.mrg.propertyweb.dataobject;
  *
  * @author Suranga
  */
-import java.util.ArrayList;
-
-/**
- *
- * @author Suranga
- */
 public class DOBuyerRequirement {
 
+    private String buyerId;
     private String name;
     private String type;
     private String requirement;
-    private String preferedProjectId;
-    private boolean lookForOther;
-    private int noOfRooms;
-    private ArrayList<DOLocation> acceptableLocations = new ArrayList<>();
-    private double rentOrBuyingCostMin;
-    private double rentOrBuyingCostMax;
-    private int noOfAttachedBathrooms;
-    private ArrayList<String> furnishing = new ArrayList<>();
-    private double sqftAreaMin;
-    private double sqftAreaMax;
-    private int noOfParkings;
+    private long createdAt;
+    private long updatedAt;
+
+    public String getBuyerId() {
+        return buyerId;
+    }
+
+    public void setBuyerId(String buyerId) {
+        this.buyerId = buyerId;
+    }
 
     public String getName() {
         return name;
@@ -56,92 +50,20 @@ public class DOBuyerRequirement {
         this.requirement = requirement;
     }
 
-    public String getPreferedProjectId() {
-        return preferedProjectId;
+    public long getCreatedAt() {
+        return createdAt;
     }
 
-    public void setPreferedProjectId(String preferedProjectId) {
-        this.preferedProjectId = preferedProjectId;
+    public void setCreatedAt(long createdAt) {
+        this.createdAt = createdAt;
     }
 
-    public boolean isLookForOther() {
-        return lookForOther;
+    public long getUpdatedAt() {
+        return updatedAt;
     }
 
-    public void setLookForOther(boolean lookForOther) {
-        this.lookForOther = lookForOther;
-    }
-
-    public int getNoOfRooms() {
-        return noOfRooms;
-    }
-
-    public void setNoOfRooms(int noOfRooms) {
-        this.noOfRooms = noOfRooms;
-    }
-
-    public ArrayList<DOLocation> getAcceptableLocations() {
-        return acceptableLocations;
-    }
-
-    public void setAcceptableLocations(ArrayList<DOLocation> acceptableLocations) {
-        this.acceptableLocations = acceptableLocations;
-    }
-
-    public double getRentOrBuyingCostMin() {
-        return rentOrBuyingCostMin;
-    }
-
-    public void setRentOrBuyingCostMin(double rentOrBuyingCostMin) {
-        this.rentOrBuyingCostMin = rentOrBuyingCostMin;
-    }
-
-    public double getRentOrBuyingCostMax() {
-        return rentOrBuyingCostMax;
-    }
-
-    public void setRentOrBuyingCostMax(double rentOrBuyingCostMax) {
-        this.rentOrBuyingCostMax = rentOrBuyingCostMax;
-    }
-
-    public int getNoOfAttachedBathrooms() {
-        return noOfAttachedBathrooms;
-    }
-
-    public void setNoOfAttachedBathrooms(int noOfAttachedBathrooms) {
-        this.noOfAttachedBathrooms = noOfAttachedBathrooms;
-    }
-
-    public ArrayList<String> getFurnishing() {
-        return furnishing;
-    }
-
-    public void setFurnishing(ArrayList<String> furnishing) {
-        this.furnishing = furnishing;
-    }
-
-    public double getSqftAreaMin() {
-        return sqftAreaMin;
-    }
-
-    public void setSqftAreaMin(double sqftAreaMin) {
-        this.sqftAreaMin = sqftAreaMin;
-    }
-
-    public double getSqftAreaMax() {
-        return sqftAreaMax;
-    }
-
-    public void setSqftAreaMax(double sqftAreaMax) {
-        this.sqftAreaMax = sqftAreaMax;
-    }
-
-    public int getNoOfParkings() {
-        return noOfParkings;
-    }
-
-    public void setNoOfParkings(int noOfParkings) {
-        this.noOfParkings = noOfParkings;
+    public void setUpdatedAt(long updatedAt) {
+        this.updatedAt = updatedAt;
     }
 
 }
