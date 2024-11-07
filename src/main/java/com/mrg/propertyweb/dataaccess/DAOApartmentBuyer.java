@@ -43,7 +43,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
             String furnishingStr = "";
             if (buyerRequirement.getFurnishing() != null && !buyerRequirement.getFurnishing().isEmpty()) {
-                furnishingStr = String.join(",", furnishingStr);
+                furnishingStr = String.join(",", buyerRequirement.getFurnishing());
             }
 
             String qString = "CREATE (br:BuyerRequirement {"
@@ -102,7 +102,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
             String furnishingStr = "";
             if (buyerRequirement.getFurnishing() != null && !buyerRequirement.getFurnishing().isEmpty()) {
-                furnishingStr = String.join(",", furnishingStr);
+                furnishingStr = String.join(",", buyerRequirement.getFurnishing());
             }
 
             String deleteQString = "MATCH (br:BuyerRequirement {buyerRequirementId:'" + buyerRequirement.getBuyerRequirementId() + "'})"
