@@ -474,14 +474,14 @@ public class DAOBuyer implements IDAOBuyer {
         try {
 
             String label = "BuyerRequirement";
-            String queryString = "MATCH (a:" + label + ") ";
+            String queryString = "MATCH (a:" + label + ")  WHERE a.buyerId ='" + buyerId + "' ";
 
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
             if (!whereClause.isEmpty()) {
-                queryString = queryString + " WHERE " + whereClause;
+                queryString = queryString + " and " + whereClause;
             }
             queryString = queryString + " RETURN a ";
 
@@ -497,7 +497,7 @@ public class DAOBuyer implements IDAOBuyer {
                     queryString += " DESC";
                 }
             }
-            
+
             try (Session session = dbFactory.getSession()) {
 
                 ArrayList<DOBuyerRequirement> list = new ArrayList<>();
