@@ -12,6 +12,7 @@ import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.DatabaseException;
+import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
@@ -46,7 +47,18 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                 furnishingStr = String.join(",", furnishingStr);
             }
 
-            String qString = "CREATE (abr:ApartmentBuyerRequirement {"
+            String qString = "CREATE (br:BuyerRequirement {"
+                    + "buyerRequirementId:'" + id + "', "
+                    + "buyerId:'" + buyerRequirement.getBuyerId() + "', "
+                    + "name:'" + buyerRequirement.getName() + "', "
+                    + "type:'" + buyerRequirement.getType() + "', "
+                    + "requirement:'" + buyerRequirement.getRequirement() + "', "
+                    + "createdAt:" + currentTime + ", "
+                    + "updatedAt:0, "
+                    + "deleted:false"
+                    + "})"
+                    + " -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->"
+                    + "(abr:ApartmentBuyerRequirement  {"
                     + "preferedProjectId:'" + buyerRequirement.getPreferedProjectId() + "', "
                     + "furnishing:'" + furnishingStr + "', "
                     + "lookForOther:" + buyerRequirement.isLookForOther() + ", "
@@ -57,22 +69,11 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + "sqftAreaMin:'" + buyerRequirement.getSqftAreaMin() + "', "
                     + "sqftAreaMax:'" + buyerRequirement.getSqftAreaMax() + "', "
                     + "noOfParkings:'" + buyerRequirement.getNoOfParkings()
-                    + "})"
-                    + " -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->"
-                    + "(br:BuyerRequirement  {"
-                    + "buyerRequirementId:'" + id + "', "
-                    + "buyerId:'" + buyerRequirement.getBuyerId() + "', "
-                    + "name:'" + buyerRequirement.getName() + "', "
-                    + "type:'" + buyerRequirement.getType() + "', "
-                    + "requirement:'" + buyerRequirement.getRequirement() + "', "
-                    + "createdAt:" + currentTime + ", "
-                    + "updatedAt:0, "
-                    + "deleted:false"
                     + "})";
 
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
                 for (DOLocation location : buyerRequirement.getAcceptableLocations()) {
-                    qString += ",(abr) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   {latitude:" + location.getLatitude() + ", longitude:" + location.getLongitude() + ", radius:" + location.getRadius() + "} )";
+                    qString += ",(br) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   {latitude:" + location.getLatitude() + ", longitude:" + location.getLongitude() + ", radius:" + location.getRadius() + "} )";
                 }
             }
 
@@ -96,7 +97,65 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
     @Override
     public void updateBuyerRequirement(DOApartmentBuyerRequirement buyerRequirement) throws CustomException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            String furnishingStr = "";
+            if (buyerRequirement.getFurnishing() != null && !buyerRequirement.getFurnishing().isEmpty()) {
+                furnishingStr = String.join(",", furnishingStr);
+            }
+
+            String deleteQString = "MATCH (br:BuyerRequirement {buyerRequirementId:'" + buyerRequirement.getBuyerRequirementId() + "'})"
+                    + " OPTIONAL MATCH (br) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]-(abr:ApartmentBuyerRequirement)"
+                    + " OPTIONAL MATCH (br) -[:" + DAOCommonDataUtil.R_LOCATION + "]-(l:Location)"
+                    + " DETACH DELETE abr,l";
+
+            String qString = "MATCH (br:BuyerRequirement {buyerRequirementId:'" + buyerRequirement.getBuyerRequirementId() + "'}) "
+                    + "SET  br.name = '" + buyerRequirement.getName() + "', "
+                    + "br.requirement = '" + buyerRequirement.getRequirement() + "', "
+                    + "au.updatedAt = " + currentTime;
+
+            qString += " CREATE (br) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->(:ApartmentBuyerRequirement  {"
+                    + "preferedProjectId:'" + buyerRequirement.getPreferedProjectId() + "', "
+                    + "furnishing:'" + furnishingStr + "', "
+                    + "lookForOther:" + buyerRequirement.isLookForOther() + ", "
+                    + "noOfRooms:" + buyerRequirement.getNoOfRooms() + ", "
+                    + "rentOrBuyingCostMin:" + buyerRequirement.getRentOrBuyingCostMin() + ", "
+                    + "rentOrBuyingCostMax:" + buyerRequirement.getRentOrBuyingCostMax() + ", "
+                    + "noOfAttachedBathrooms:" + buyerRequirement.getNoOfAttachedBathrooms() + ", "
+                    + "sqftAreaMin:'" + buyerRequirement.getSqftAreaMin() + "', "
+                    + "sqftAreaMax:'" + buyerRequirement.getSqftAreaMax() + "', "
+                    + "noOfParkings:'" + buyerRequirement.getNoOfParkings()
+                    + "} )";
+
+            if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
+                for (DOLocation location : buyerRequirement.getAcceptableLocations()) {
+                    qString += ",(br) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   {latitude:" + location.getLatitude() + ", longitude:" + location.getLongitude() + ", radius:" + location.getRadius() + "} )";
+                }
+            }
+
+            final String queryString = qString;
+            System.out.println(deleteQString);
+            try (Session session = dbFactory.getSession()) {
+
+                session.executeWrite(tx -> {
+                    tx.run(deleteQString);
+                    return null;
+                });
+
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
     }
 
     @Override
@@ -115,12 +174,21 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     }
                     if (vDataBuyerRequirement != null) {
 
-                        String queryString2 = "MATCH (br:BuyerRequirement {buyerRequirementId: '" + buyerRequirementId + "'}) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]-(abr:ApartmentBuyerRequirement) RETURN abr";
-                        Result result2 = (Result) tx.run(queryString2);
-                        while (result2.hasNext()) {
-                            Value vDataApartmentBuyerRequirement = result2.next().fields().get(0).value();
-                            DAODataFillUtil.getApartmentBuyerRequirement(vDataBuyerRequirement, vDataApartmentBuyerRequirement);
+                        String apartmentBuyerRequirementQueryString = "MATCH (br:BuyerRequirement {buyerRequirementId: '" + buyerRequirementId + "'}) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]-(abr:ApartmentBuyerRequirement) RETURN abr";
+                        result = (Result) tx.run(apartmentBuyerRequirementQueryString);
+                        while (result.hasNext()) {
+                            Value vDataApartmentBuyerRequirement = result.next().fields().get(0).value();
+                            apartmentBuyerRequirement = DAODataFillUtil.getApartmentBuyerRequirement(vDataBuyerRequirement, vDataApartmentBuyerRequirement);
                             break;
+                        }
+
+                        if (apartmentBuyerRequirement != null) {
+                            String locationQueryString = "MATCH (br:BuyerRequirement {buyerRequirementId: '" + buyerRequirementId + "'}) -[:" + DAOCommonDataUtil.R_LOCATION + "]-(l:Location) RETURN l";
+                            result = (Result) tx.run(locationQueryString);
+                            while (result.hasNext()) {
+                                Value vData = result.next().fields().get(0).value();
+                                apartmentBuyerRequirement.getAcceptableLocations().add(DAODataFillUtil.getLocation(vData));
+                            }
                         }
                     }
 

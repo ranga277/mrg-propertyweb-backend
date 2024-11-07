@@ -24,6 +24,7 @@ import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DODistance;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOLand;
+import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dataobject.DOProject;
 import com.mrg.propertyweb.dataobject.DORentInformation;
 import com.mrg.propertyweb.dataobject.DOSelect;
@@ -416,5 +417,13 @@ public class DAODataFillUtil {
         apartmentBuyerRequirement.setSqftAreaMin(vDataApartmentBuyerRequirement.get("sqftAreaMin").asDouble());
 
         return apartmentBuyerRequirement;
+    }
+
+    public static DOLocation getLocation(Value vData) {
+        DOLocation location = new DOLocation();
+        location.setLatitude(vData.get("latitude").asDouble());
+        location.setLongitude(vData.get("longitude").asDouble());
+        location.setRadius(vData.get("radius").asDouble());
+        return location;
     }
 }
