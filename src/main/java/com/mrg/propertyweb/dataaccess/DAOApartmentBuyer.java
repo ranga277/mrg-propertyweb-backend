@@ -252,6 +252,26 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
             String queryString = "MATCH (au:ApartmentUnit) WHERE au.deleted = false ";
 
+            if (apartmentBuyerRequirement.getNoOfRooms() >= 0) {
+                queryString += " and au.noOfRooms =" + apartmentBuyerRequirement.getNoOfRooms();
+            }
+
+            if (apartmentBuyerRequirement.getNoOfParkings() >= 0) {
+                queryString += " and au.noOfParkings =" + apartmentBuyerRequirement.getNoOfParkings();
+            }
+
+            if (apartmentBuyerRequirement.getNoOfAttachedBathrooms() >= 0) {
+                queryString += " and au.noOfAttachedBathrooms =" + apartmentBuyerRequirement.getNoOfAttachedBathrooms();
+            }
+
+            if (apartmentBuyerRequirement.getSqftAreaMin() > 0) {
+                queryString += " and au.unitAreaSqft >=" + apartmentBuyerRequirement.getSqftAreaMin();
+            }
+
+            if (apartmentBuyerRequirement.getSqftAreaMax() > 0) {
+                queryString += " and au.unitAreaSqft <=" + apartmentBuyerRequirement.getSqftAreaMax();
+            }
+
             queryString = queryString + " RETURN au ";
 
             try (Session session = dbFactory.getSession()) {
