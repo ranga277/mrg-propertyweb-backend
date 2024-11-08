@@ -22,6 +22,7 @@ import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.service.IApartmentUnitManager;
+import com.mrg.propertyweb.util.DataUtil;
 
 /**
  *
@@ -63,17 +64,8 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String type = InputValidatorUtil.validateStringProperty("pType", apartmentUnit.getpType().toUpperCase());
+            String type = DataUtil.PROPERTY_TYPE_APPARTMENT;
             apartmentUnit.setpType(type);
-
-            switch (type) {
-                case "SELL_APARTMENT":
-                case "LET_APARTMENT":
-                    break;
-                default:
-                    throw new InvalidInputException("Invalid property type . type : " + type);
-
-            }
 
             apartmentUnit.setType(type);
 
