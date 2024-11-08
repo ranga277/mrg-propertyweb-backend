@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.google.gson.Gson;
 import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -13,6 +14,7 @@ import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.DatabaseException;
+import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.UUID;
@@ -30,9 +32,11 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
     IDbFactory dbFactory;
+    Gson gson;
 
     DAOApartmentBuyer(IDbFactory db) {
         dbFactory = db;
+        gson = new Gson();
     }
 
     @Override
@@ -42,11 +46,6 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             String id = UUID.randomUUID().toString();
 
             long currentTime = Instant.now().getEpochSecond();
-
-            String furnishingStr = "";
-            if (buyerRequirement.getFurnishing() != null && !buyerRequirement.getFurnishing().isEmpty()) {
-                furnishingStr = String.join(",", buyerRequirement.getFurnishing());
-            }
 
             String qString = "CREATE (br:BuyerRequirement {"
                     + "buyerRequirementId:'" + id + "', "
@@ -61,7 +60,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + " -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->"
                     + "(abr:ApartmentBuyerRequirement  {"
                     + "preferedProjectId:'" + buyerRequirement.getPreferedProjectId() + "', "
-                    + "furnishing:'" + furnishingStr + "', "
+                    + "furnishing:" + gson.toJson(buyerRequirement.getFurnishing()) + ", "
                     + "lookForOther:" + buyerRequirement.isLookForOther() + ", "
                     + "noOfRooms:" + buyerRequirement.getNoOfRooms() + ", "
                     + "rentOrBuyingCostMin:" + buyerRequirement.getRentOrBuyingCostMin() + ", "
@@ -102,11 +101,6 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String furnishingStr = "";
-            if (buyerRequirement.getFurnishing() != null && !buyerRequirement.getFurnishing().isEmpty()) {
-                furnishingStr = String.join(",", buyerRequirement.getFurnishing());
-            }
-
             String deleteQString = "MATCH (br:BuyerRequirement {buyerRequirementId:'" + buyerRequirement.getBuyerRequirementId() + "'})"
                     + " OPTIONAL MATCH (br) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]-(abr:ApartmentBuyerRequirement)"
                     + " OPTIONAL MATCH (br) -[:" + DAOCommonDataUtil.R_LOCATION + "]-(l:Location)"
@@ -119,7 +113,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
             qString += " CREATE (br) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->(:ApartmentBuyerRequirement  {"
                     + "preferedProjectId:'" + buyerRequirement.getPreferedProjectId() + "', "
-                    + "furnishing:'" + furnishingStr + "', "
+                    + "furnishing:" + gson.toJson(buyerRequirement.getFurnishing()) + ", "
                     + "lookForOther:" + buyerRequirement.isLookForOther() + ", "
                     + "noOfRooms:" + buyerRequirement.getNoOfRooms() + ", "
                     + "rentOrBuyingCostMin:" + buyerRequirement.getRentOrBuyingCostMin() + ", "
@@ -270,6 +264,36 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
             if (apartmentBuyerRequirement.getSqftAreaMax() > 0) {
                 queryString += " and au.unitAreaSqft <=" + apartmentBuyerRequirement.getSqftAreaMax();
+            }
+
+            if (!apartmentBuyerRequirement.getFurnishing().isEmpty()) {
+                queryString += " and au.furniture in " + gson.toJson(apartmentBuyerRequirement.getFurnishing());
+            }
+
+            ArrayList<String> rentOrSell = new ArrayList<>();
+            switch (apartmentBuyerRequirement.getRequirement()) {
+                case DataUtil.TYPE_BUY:
+                    rentOrSell.add(DataUtil.TYPE_SELL);
+                    break;
+                case DataUtil.TYPE_RENT:
+                    rentOrSell.add(DataUtil.TYPE_RENT);
+                    break;
+                case DataUtil.TYPE_BOTH:
+                    rentOrSell.add(DataUtil.TYPE_SELL);
+                    rentOrSell.add(DataUtil.TYPE_RENT);
+                    break;
+                default:
+                    break;
+            }
+
+            if (!rentOrSell.isEmpty()) {
+                queryString += " and au.rentOrSell in " + gson.toJson(rentOrSell);
+            }
+
+            if (!apartmentBuyerRequirement.getPreferedProjectId().isEmpty() && !apartmentBuyerRequirement.isLookForOther()) {
+                queryString += " and au.projectId = '" + apartmentBuyerRequirement.getPreferedProjectId() + "' ";
+            }else{
+                
             }
 
             queryString = queryString + " RETURN au ";
