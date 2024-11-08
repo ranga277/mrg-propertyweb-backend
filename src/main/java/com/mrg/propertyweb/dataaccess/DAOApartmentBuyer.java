@@ -245,7 +245,8 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
         try {
 
             String queryString = "MATCH (au:ApartmentUnit) WHERE au.deleted = false ";
-
+            String locationString = "";
+            String afterQuery = "";
             if (apartmentBuyerRequirement.getNoOfRooms() >= 0) {
                 queryString += " and au.noOfRooms =" + apartmentBuyerRequirement.getNoOfRooms();
             }
@@ -292,12 +293,22 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
             if (!apartmentBuyerRequirement.getPreferedProjectId().isEmpty() && !apartmentBuyerRequirement.isLookForOther()) {
                 queryString += " and au.projectId = '" + apartmentBuyerRequirement.getPreferedProjectId() + "' ";
-            }else{
-                
+            } else {
+                if (!apartmentBuyerRequirement.getAcceptableLocations().isEmpty()) {
+                    for (DOLocation acceptableLocation : apartmentBuyerRequirement.getAcceptableLocations()) {
+                        locationString += " , point({latitude: " + acceptableLocation.getLatitude() + ", longitude: " + acceptableLocation.getLongitude() + "})";
+                    }
+                    locationString = locationString.replaceFirst(",", " WITH [") + "] AS centers ";
+
+                    afterQuery = " UNWIND centers AS center "
+                            + " WITH au, center, point.distance(point({latitude: au.locationLatitude, longitude: au.locationLongitude}), center) AS distance "
+                            + " WHERE distance <=  " + apartmentBuyerRequirement.getAcceptableLocations().get(0).getRadius() * 1000 + " ";
+                }
             }
 
-            queryString = queryString + " RETURN au ";
-
+            queryString = locationString + queryString + afterQuery + " RETURN au ";
+            System.out.println(queryString);
+            
             try (Session session = dbFactory.getSession()) {
 
                 ArrayList<DOApartmentUnit> list = new ArrayList<>();

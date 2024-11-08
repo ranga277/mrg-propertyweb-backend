@@ -422,6 +422,7 @@ public class DAODataFillUtil {
         apartmentBuyerRequirement.setSqftAreaMin(vDataApartmentBuyerRequirement.get("sqftAreaMin").asDouble());
         apartmentBuyerRequirement.setSqftAreaMax(vDataApartmentBuyerRequirement.get("sqftAreaMax").asDouble());
         apartmentBuyerRequirement.setPreferedProjectId(vDataApartmentBuyerRequirement.get("preferedProjectId").asString());
+        apartmentBuyerRequirement.setLookForOther(vDataApartmentBuyerRequirement.get("lookForOther").asBoolean());
         
         List<String> furnishing = vDataApartmentBuyerRequirement.get("furnishing").asList(val -> val.asString());
         apartmentBuyerRequirement.setFurnishing(new ArrayList<>(furnishing));
