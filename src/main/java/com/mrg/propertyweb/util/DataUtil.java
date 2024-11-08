@@ -41,6 +41,7 @@ public class DataUtil {
 
     public final static String TYPE_SELL = "SELL";
     public final static String TYPE_RENT = "RENT";
+    public final static String TYPE_BOTH = "BOTH";
 
     public final static String PROPERTY_TYPE_APPARTMENT = "APPARTMENT";
     public final static String PROPERTY_TYPE_HOUSE = "HOUSE";

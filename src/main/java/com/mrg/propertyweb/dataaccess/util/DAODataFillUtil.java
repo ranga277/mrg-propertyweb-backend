@@ -42,9 +42,9 @@ import org.neo4j.driver.Value;
  * @author Suranga
  */
 public class DAODataFillUtil {
-    
+
     static Gson gson = new Gson();
-    
+
     public static DOAccount getAccount(Value vData) {
         DOAccount account = new DOAccount();
         account.setId(vData.get("accountId").asString());
@@ -57,7 +57,7 @@ public class DAODataFillUtil {
         account.setCreatedAt(vData.get("createdAt").asLong());
         return account;
     }
-    
+
     public static DODocument getDocument(Value vData) {
         DODocument document = new DODocument();
         document.setDocumentId(vData.get("documentId").asString());
@@ -72,7 +72,7 @@ public class DAODataFillUtil {
         document.setUpdatedAt(vData.get("updatedAt").asLong());
         return document;
     }
-    
+
     public static DOHouse getHouse(Value vData) {
         DOHouse house = new DOHouse();
         house.setPid(vData.get("pid").asString());
@@ -85,7 +85,7 @@ public class DAODataFillUtil {
         house.setUpdatedAt(vData.get("updatedAt").asLong());
         return house;
     }
-    
+
     public static DOLand getLand(Value vData) {
         DOLand land = new DOLand();
         land.setPid(vData.get("pid").asString());
@@ -98,10 +98,12 @@ public class DAODataFillUtil {
         land.setUpdatedAt(vData.get("updatedAt").asLong());
         return land;
     }
-    
+
     public static DOApartmentUnit getApartmentUnit(Value vData) {
         DOApartmentUnit apartmentUnit = new DOApartmentUnit();
         apartmentUnit.setPid(vData.get("pid").asString());
+        apartmentUnit.setLocationLatitude(vData.get("locationLatitude").asDouble());
+        apartmentUnit.setLocationLongitude(vData.get("locationLongitude").asDouble());
         apartmentUnit.setSellerId(vData.get("sellerId").asString());
         apartmentUnit.setAgentId(vData.get("agentId").asString());
         apartmentUnit.setOwnership(vData.get("ownership").asString());
@@ -131,7 +133,7 @@ public class DAODataFillUtil {
         apartmentUnit.setUpdatedAt(vData.get("updatedAt").asLong());
         return apartmentUnit;
     }
-    
+
     public static DOBuyer getBuyer(Value vData) {
         DOBuyer buyer = new DOBuyer();
         buyer.setBuyerId(vData.get("buyerId").asString());
@@ -147,7 +149,7 @@ public class DAODataFillUtil {
         buyer.setUpdatedAt(vData.get("updatedAt").asLong());
         return buyer;
     }
-    
+
     public static DOBuyerListItem getBuyerListItem(Value vData) {
         DOBuyerListItem buyer = new DOBuyerListItem();
         buyer.setBuyerId(vData.get("buyerId").asString());
@@ -163,7 +165,7 @@ public class DAODataFillUtil {
         buyer.setUpdatedAt(vData.get("updatedAt").asLong());
         return buyer;
     }
-    
+
     public static DOSeller getSeller(Value vData) {
         DOSeller seller = new DOSeller();
         seller.setSellerId(vData.get("sellerId").asString());
@@ -189,7 +191,7 @@ public class DAODataFillUtil {
         seller.setUpdatedAt(vData.get("updatedAt").asLong());
         return seller;
     }
-    
+
     public static DOSellerListItem getSellerListItem(Value vData) {
         DOSellerListItem seller = new DOSellerListItem();
         seller.setSellerId(vData.get("sellerId").asString());
@@ -215,7 +217,7 @@ public class DAODataFillUtil {
         seller.setUpdatedAt(vData.get("updatedAt").asLong());
         return seller;
     }
-    
+
     public static DOAgent getAgent(Value vData) {
         DOAgent agent = new DOAgent();
         agent.setAgentId(vData.get("agentId").asString());
@@ -230,7 +232,7 @@ public class DAODataFillUtil {
         agent.setUpdatedAt(vData.get("updatedAt").asLong());
         return agent;
     }
-    
+
     public static DOStaff getStaff(Value vData) {
         DOStaff staff = new DOStaff();
         staff.setId(vData.get("staffId").asString());
@@ -245,7 +247,7 @@ public class DAODataFillUtil {
         staff.setUpdatedAt(vData.get("updatedAt").asLong());
         return staff;
     }
-    
+
     public static DOAgentListItem getAgentListItem(Value vData) {
         DOAgentListItem agent = new DOAgentListItem();
         agent.setAgentId(vData.get("agentId").asString());
@@ -260,7 +262,7 @@ public class DAODataFillUtil {
         agent.setUpdatedAt(vData.get("updatedAt").asLong());
         return agent;
     }
-    
+
     public static DOAllocateArea getAllocateArea(Value vData) {
         DOAllocateArea allocateArea = new DOAllocateArea();
         allocateArea.setId(vData.get("allocateAreaId").asString());
@@ -269,7 +271,7 @@ public class DAODataFillUtil {
         allocateArea.setArea(vData.get("area").asString());
         return allocateArea;
     }
-    
+
     public static DOCommunicationTrail getCommunicationTrail(Value vData) {
         DOCommunicationTrail communicationTrail = new DOCommunicationTrail();
         communicationTrail.setCommunicationTrailId(vData.get("communicationTrailId").asString());
@@ -280,7 +282,7 @@ public class DAODataFillUtil {
         communicationTrail.setUpdatedAt(vData.get("updatedAt").asLong());
         return communicationTrail;
     }
-    
+
     public static DOProject getProject(Value vData) {
         DOProject project = new DOProject();
         project.setProjectId(vData.get("projectId").asString());
@@ -295,7 +297,7 @@ public class DAODataFillUtil {
         project.setUpdatedAt(vData.get("updatedAt").asLong());
         return project;
     }
-    
+
     public static DOApartmentProject getApartmentProject(Value vData) {
         DOApartmentProject project = new DOApartmentProject();
         project.setProjectId(vData.get("projectId").asString());
@@ -308,17 +310,17 @@ public class DAODataFillUtil {
         project.setStatus(vData.get("status").asString());
         project.setCreatedAt(vData.get("createdAt").asLong());
         project.setUpdatedAt(vData.get("updatedAt").asLong());
-        
+
         project.setContractor(vData.get("contractor").asString());
         project.setAdditionalNotes(vData.get("additionalNotes").asString());
         project.setStandByGenerator(vData.get("standByGenerator").asString());
-        
+
         project.setWaterSump(vData.get("waterSump").asBoolean());
         project.setPressurePump(vData.get("pressurePump").asBoolean());
-        
+
         return project;
     }
-    
+
     public static DOApartmentProjectListItem getApartmentProjectListItem(Value vData) {
         DOApartmentProjectListItem project = new DOApartmentProjectListItem();
         project.setProjectId(vData.get("projectId").asString());
@@ -331,19 +333,19 @@ public class DAODataFillUtil {
         project.setStatus(vData.get("status").asString());
         project.setCreatedAt(vData.get("createdAt").asLong());
         project.setUpdatedAt(vData.get("updatedAt").asLong());
-        
+
         project.setContractor(vData.get("contractor").asString());
-        
+
         return project;
     }
-    
+
     public static DODistance getDistance(Value vData) {
         DODistance distance = new DODistance();
         distance.setName(vData.get("name").asString());
         distance.setDistance(vData.get("distance").asDouble());
         return distance;
     }
-    
+
     public static DOTower getTower(Value vData) {
         DOTower tower = new DOTower();
         tower.setName(vData.get("name").asString());
@@ -352,7 +354,7 @@ public class DAODataFillUtil {
         tower.setNoOfElevators(vData.get("noOfElevators").asInt());
         return tower;
     }
-    
+
     public static DOSelect getSelect(Value vData) {
         DOSelect select = new DOSelect();
         select.setName(vData.get("name").asString());
@@ -360,14 +362,14 @@ public class DAODataFillUtil {
         select.setCheckBoxVisible(vData.get("checkBoxVisible").asBoolean());
         return select;
     }
-    
+
     public static DOApartmentUnitParking getApartmentUnitParking(Value vData) {
         DOApartmentUnitParking apartmentUnitParking = new DOApartmentUnitParking();
         apartmentUnitParking.setCovered(vData.get("covered").asString());
         apartmentUnitParking.setIdentification(vData.get("identification").asString());
         return apartmentUnitParking;
     }
-    
+
     public static DOSellInformation getSellInformation(Value vData) {
         DOSellInformation sellInformation = new DOSellInformation();
         sellInformation.setExclusive(vData.get("exclusive").asBoolean());
@@ -376,7 +378,7 @@ public class DAODataFillUtil {
         sellInformation.setManagementFee(vData.get("managementFee").asInt());
         return sellInformation;
     }
-    
+
     public static DORentInformation getRentInformation(Value vData) {
         DORentInformation rentInformation = new DORentInformation();
         rentInformation.setExclusive(vData.get("exclusive").asBoolean());
@@ -388,7 +390,7 @@ public class DAODataFillUtil {
         rentInformation.setSecurityDeposit(vData.get("securityDeposit").asInt());
         return rentInformation;
     }
-    
+
     public static DOBuyerRequirement getBuyerRequirement(Value vData) {
         DOBuyerRequirement buyerRequirement = new DOBuyerRequirement();
         buyerRequirement.setBuyerRequirementId(vData.get("buyerRequirementId").asString());
@@ -400,7 +402,7 @@ public class DAODataFillUtil {
         buyerRequirement.setUpdatedAt(vData.get("updatedAt").asLong());
         return buyerRequirement;
     }
-    
+
     public static DOApartmentBuyerRequirement getApartmentBuyerRequirement(Value vDataBuyerRequirement, Value vDataApartmentBuyerRequirement) {
         DOApartmentBuyerRequirement apartmentBuyerRequirement = new DOApartmentBuyerRequirement();
         apartmentBuyerRequirement.setBuyerRequirementId(vDataBuyerRequirement.get("buyerRequirementId").asString());
@@ -410,7 +412,7 @@ public class DAODataFillUtil {
         apartmentBuyerRequirement.setRequirement(vDataBuyerRequirement.get("requirement").asString());
         apartmentBuyerRequirement.setCreatedAt(vDataBuyerRequirement.get("createdAt").asLong());
         apartmentBuyerRequirement.setUpdatedAt(vDataBuyerRequirement.get("updatedAt").asLong());
-        
+
         apartmentBuyerRequirement.setNoOfRooms(vDataApartmentBuyerRequirement.get("noOfRooms").asInt());
         apartmentBuyerRequirement.setNoOfParkings(vDataApartmentBuyerRequirement.get("noOfParkings").asInt());
         apartmentBuyerRequirement.setRentOrBuyingCostMax(vDataApartmentBuyerRequirement.get("rentOrBuyingCostMax").asDouble());
@@ -418,16 +420,16 @@ public class DAODataFillUtil {
         apartmentBuyerRequirement.setSqftAreaMin(vDataApartmentBuyerRequirement.get("sqftAreaMin").asDouble());
         apartmentBuyerRequirement.setSqftAreaMax(vDataApartmentBuyerRequirement.get("sqftAreaMax").asDouble());
         apartmentBuyerRequirement.setPreferedProjectId(vDataApartmentBuyerRequirement.get("preferedProjectId").asString());
-        
+
         String furnishingStr = vDataApartmentBuyerRequirement.get("furnishing").asString();
         if (!furnishingStr.isEmpty()) {
             apartmentBuyerRequirement.setFurnishing(new ArrayList<>(
                     Arrays.asList(furnishingStr.split(","))));
         }
-        
+
         return apartmentBuyerRequirement;
     }
-    
+
     public static DOLocation getLocation(Value vData) {
         DOLocation location = new DOLocation();
         location.setLatitude(vData.get("latitude").asDouble());

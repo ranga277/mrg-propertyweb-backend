@@ -13,6 +13,8 @@ public class DOProperty {
 
     private String pid;
     private String pType;
+    private double locationLatitude;
+    private double locationLongitude;
 
     public String getPid() {
         return pid;
@@ -28,6 +30,22 @@ public class DOProperty {
 
     public void setpType(String pType) {
         this.pType = pType;
+    }
+
+    public double getLocationLatitude() {
+        return locationLatitude;
+    }
+
+    public void setLocationLatitude(double locationLatitude) {
+        this.locationLatitude = locationLatitude;
+    }
+
+    public double getLocationLongitude() {
+        return locationLongitude;
+    }
+
+    public void setLocationLongitude(double locationLongitude) {
+        this.locationLongitude = locationLongitude;
     }
 
 }

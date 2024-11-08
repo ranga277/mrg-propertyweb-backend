@@ -58,6 +58,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             String qString = "CREATE (au:ApartmentUnit {"
                     + "pid:'" + id + "', "
                     + "pType:'" + apartmentUnit.getType() + "', "
+                    + "locationLatitude:" + apartmentUnit.getLocationLatitude() + ", "
+                    + "locationLongitude:" + apartmentUnit.getLocationLongitude() + ", "
                     + "status:'" + DataUtil.STATUS_NEW + "', "
                     + "projectId:'" + apartmentUnit.getProjectId() + "', "
                     + "sellerId:'" + apartmentUnit.getSellerId() + "', "
@@ -88,7 +90,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "})"
                     + " -[:HAS_PROPERTY]->(p:Property  {pid:'" + id + "', pType:'" + apartmentUnit.getpType() + "'} )";
 
-            if (apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_SELL) && apartmentUnit.getSellInformation() != null) {
+            if ((apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_SELL) || apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_BOTH)) && apartmentUnit.getSellInformation() != null) {
                 qString += " ,(au) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation  {"
                         + "exclusive: " + apartmentUnit.getSellInformation().isExclusive() + ", "
                         + "paymentStatus:'" + apartmentUnit.getSellInformation().getPaymentStatus() + "',"
@@ -97,7 +99,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         + "} )";
             }
 
-            if (apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_RENT) && apartmentUnit.getRentInformation() != null) {
+            if ((apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_RENT) || apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_BOTH)) && apartmentUnit.getRentInformation() != null) {
                 qString += " ,(au) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation  {"
                         + "exclusive: " + apartmentUnit.getRentInformation().isExclusive() + ", "
                         + "onlyForeigners:" + apartmentUnit.getRentInformation().isOnlyForeigners() + ","
@@ -172,6 +174,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             String qString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'}) "
                     + "SET  au.projectId = '" + apartmentUnit.getProjectId() + "', "
                     + "au.sellerId = '" + apartmentUnit.getSellerId() + "', "
+                    + "au.locationLatitude = " + apartmentUnit.getLocationLatitude() + ", "
+                    + "au.locationLongitude = " + apartmentUnit.getLocationLongitude() + ", "
                     + "au.agentId = '" + apartmentUnit.getAgentId() + "', "
                     + "au.ownership = '" + apartmentUnit.getOwnership() + "', "
                     + "au.owners = '" + apartmentUnit.getOwners() + "', "
@@ -195,7 +199,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "au.rentOrSell = '" + apartmentUnit.getRentOrSell() + "', "
                     + "au.updatedAt = " + currentTime;
 
-            if (apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_SELL) && apartmentUnit.getSellInformation() != null) {
+            if ((apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_SELL) || apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_BOTH)) && apartmentUnit.getSellInformation() != null) {
                 qString += " CREATE (au) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(:SellInformation  {"
                         + "exclusive: " + apartmentUnit.getSellInformation().isExclusive() + ", "
                         + "paymentStatus:'" + apartmentUnit.getSellInformation().getPaymentStatus() + "',"
@@ -204,7 +208,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         + "} )";
             }
 
-            if (apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_RENT) && apartmentUnit.getRentInformation() != null) {
+            if ((apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_RENT) || apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_BOTH)) && apartmentUnit.getRentInformation() != null) {
                 qString += " CREATE (au) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(:RentInformation  {"
                         + "exclusive: " + apartmentUnit.getRentInformation().isExclusive() + ", "
                         + "onlyForeigners:" + apartmentUnit.getRentInformation().isOnlyForeigners() + ","
@@ -303,7 +307,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                             apartmentUnit.getAttachedPhotos().add(DAODataFillUtil.getDocument(vData));
                         }
 
-                        if (apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_RENT)) {
+                        if (apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_RENT) || apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_BOTH)) {
                             String rentQueryString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'}) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(r:RentInformation) RETURN r";
                             result = (Result) tx.run(rentQueryString);
                             while (result.hasNext()) {
@@ -312,7 +316,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                             }
                         }
 
-                        if (apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_SELL)) {
+                        if (apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_SELL) || apartmentUnit.getRentOrSell().equals(DataUtil.TYPE_BOTH)) {
                             String sellQueryString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'}) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(s:SellInformation) RETURN s";
                             result = (Result) tx.run(sellQueryString);
                             while (result.hasNext()) {
