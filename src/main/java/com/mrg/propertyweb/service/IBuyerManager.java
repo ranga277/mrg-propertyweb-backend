@@ -5,12 +5,14 @@
  */
 package com.mrg.propertyweb.service;
 
+import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
 import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
+import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
@@ -139,6 +141,7 @@ public interface IBuyerManager {
     /**
      * get Buyer Requirement list
      *
+     * @param buyerId
      * @param filterData
      * @param orderFields
      * @param isDescending
@@ -146,5 +149,16 @@ public interface IBuyerManager {
      * @throws CustomException
      */
     public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+
+    /**
+     * get buyer requirement match list
+     *
+     * @param buyerId
+     * @param buyerRequirementId
+     * @param type
+     * @return search list
+     * @throws CustomException
+     */
+    public JsonArray buyerRequirementMatchList(String buyerId, String buyerRequirementId, String type) throws CustomException;
 
 }

@@ -19,12 +19,14 @@ import com.mrg.propertyweb.service.IBuyerManager;
 import com.mrg.propertyweb.dataaccess.IDAOBuyer;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
+import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
 import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.util.DataUtil;
+import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
@@ -674,6 +676,55 @@ public class BuyerManager implements IBuyerManager {
             logger.error(ex.getMessage());
             throw new UnknownException(ex.getMessage());
         }
+    }
+
+    @Override
+    public JsonArray buyerRequirementMatchList(String buyerId, String buyerRequirementId, String type) throws CustomException {
+        daoBuyer = daoFactory.getBuyerDAO();
+        daoBuyer = daoFactory.getBuyerDAO();
+        IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
+        try {
+
+            buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyerId);
+
+            buyerRequirementId = InputValidatorUtil.validateStringProperty("Buyer Requirement Id", buyerRequirementId);
+
+            if (!daoBuyer.isExistsById(buyerId)) {
+                throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
+            }
+
+            type = InputValidatorUtil.validateStringProperty("Type", type);
+
+            JsonArray result = new JsonArray();
+            switch (type) {
+                case DataUtil.PROPERTY_TYPE_APPARTMENT: {
+                    DOApartmentBuyerRequirement apartmentBuyerRequirement = daoApartmentBuyer.getBuyerRequirement(buyerRequirementId);
+                    result = new JsonArray(gson.toJson(daoApartmentBuyer.buyerRequirementMatchList(apartmentBuyerRequirement)));
+                    break;
+                }
+                case DataUtil.PROPERTY_TYPE_HOUSE:
+                    throw new NotImplementedException();
+//                    break;
+                case DataUtil.PROPERTY_TYPE_LAND:
+                    throw new NotImplementedException();
+//                    break;
+                case DataUtil.PROPERTY_TYPE_COMMERCIAL_PROPERTY:
+                    throw new NotImplementedException();
+//                    break;
+                default:
+                    throw new InvalidInputException("Invalid property type. Property Type : " + type);
+            }
+
+            return result;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+
     }
 
 }

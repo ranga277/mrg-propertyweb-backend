@@ -9,10 +9,12 @@ import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
+import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -236,6 +238,37 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     return false;
                 });
             }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOApartmentUnit> buyerRequirementMatchList(DOApartmentBuyerRequirement apartmentBuyerRequirement) throws CustomException {
+        try {
+
+            String queryString = "MATCH (au:ApartmentUnit) WHERE au.deleted = false ";
+
+            queryString = queryString + " RETURN au ";
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<DOApartmentUnit> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        list.add(DAODataFillUtil.getApartmentUnit(vData));
+                    }
+                    return list;
+                });
+            }
+
         } catch (CustomException ex) {
             throw ex;
         } catch (Exception ex) {

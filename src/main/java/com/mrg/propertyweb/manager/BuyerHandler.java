@@ -53,6 +53,7 @@ public class BuyerHandler {
         subRouter.get(mountPoint + "/:buyerId/buyer_requirement/:buyerRequirementId/:type").handler(this::handleBuyerRequirementGet);
         subRouter.post(mountPoint + "/:buyerId/buyer_requirement/list").handler(this::handleBuyerRequirementList);
         subRouter.delete(mountPoint + "/:buyerId/buyer_requirement/:buyerRequirementId/:type").handler(this::handleBuyerRequirementDelete);
+        subRouter.post(mountPoint + "/:buyerId/buyer_requirement/:buyerRequirementId/:type/search").handler(this::handleBuyerRequirementMatchList);
     }
 
     public Router getSubRouter() {
@@ -330,6 +331,31 @@ public class BuyerHandler {
                 ErrorResponse.internalError(ctx, res.cause());
             }
         });
+    }
+
+    private void handleBuyerRequirementMatchList(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String buyerId = ctx.request().getParam("buyerId");
+        String type = ctx.request().getParam("type");
+        String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("buyerId", buyerId);
+        reqObj.put("buyerRequirementId", buyerRequirementId);
+        reqObj.put("type", type);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.match_list", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
     }
 
 }

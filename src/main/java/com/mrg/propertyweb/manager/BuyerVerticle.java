@@ -113,6 +113,9 @@ public class BuyerVerticle extends AbstractVerticle {
                 case "buyer_requirement.list":
                     result = buyerRequirementList(req.getJsonObject("data"));
                     break;
+                case "buyer_requirement.match_list":
+                    result = buyerRequirementMatchList(req.getJsonObject("data"));
+                    break;
 
                 default:
                     throw new InvalidInputException("Invalid result");
@@ -197,6 +200,10 @@ public class BuyerVerticle extends AbstractVerticle {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOBuyerRequirement> result = buyerManager.buyerRequirementList(request.getString("buyerId"), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonArray buyerRequirementMatchList(JsonObject request) throws CustomException {
+        return buyerManager.buyerRequirementMatchList(request.getString("buyerId"), request.getString("buyerRequirementId"), request.getString("type"));
     }
 
 }

@@ -6,7 +6,9 @@
 package com.mrg.propertyweb.dataaccess;
 
 import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
+import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.exceptions.CustomException;
+import java.util.ArrayList;
 
 /**
  *
@@ -24,6 +26,6 @@ public interface IDAOApartmentBuyer {
 
     public boolean isExistsByBuyerRequirementId(String buyerRequirementId) throws CustomException;
 
-
+    public ArrayList<DOApartmentUnit> buyerRequirementMatchList(DOApartmentBuyerRequirement apartmentBuyerRequirement) throws CustomException;
 
 }
