@@ -94,6 +94,9 @@ public class RestVerticle extends AbstractVerticle {
         ApartmentProjectHandler apartmentProjectHandler = new ApartmentProjectHandler(vertx, router);
         router.route().subRouter(apartmentProjectHandler.getSubRouter());
 
+        PropertyHandler propertyHandler = new PropertyHandler(vertx, router);
+        router.route().subRouter(propertyHandler.getSubRouter());
+
         String discoveryAnounceAddress = config().getString("discovery.address", "propertyweb-services");
         String discoveryName = config().getString("discovery.name", "base");
         //init service discovery instance

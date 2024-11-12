@@ -25,7 +25,6 @@ public class ApartmentUnitHandler {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
     Vertx vertx;
-    Router router;
     Router subRouter;
     String mountPoint = "/apartment_units";
     final String EB_ADDRESS = "mrg.propertyweb.apartment_unit";
@@ -33,7 +32,6 @@ public class ApartmentUnitHandler {
 
     public ApartmentUnitHandler(Vertx vertx, Router router) {
         this.vertx = vertx;
-        this.router = router;
 
         deliveryOptions = new DeliveryOptions();
         deliveryOptions.setSendTimeout(1000 * 120);

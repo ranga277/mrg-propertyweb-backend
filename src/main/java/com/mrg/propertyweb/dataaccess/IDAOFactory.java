@@ -37,4 +37,6 @@ public interface IDAOFactory {
 
     public IDAOApartmentBuyer getApartmentBuyerDAO();
 
+    public IDAOProperty getPropertyDAO();
+
 }

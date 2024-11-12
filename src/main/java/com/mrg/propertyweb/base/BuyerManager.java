@@ -19,7 +19,6 @@ import com.mrg.propertyweb.service.IBuyerManager;
 import com.mrg.propertyweb.dataaccess.IDAOBuyer;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
-import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
 import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
@@ -109,7 +108,7 @@ public class BuyerManager implements IBuyerManager {
 
             ArrayList<DODocument> documents = buyer.getDocuments();
             if (documents == null || documents.isEmpty()) {
-                throw new InvalidInputException("Invalid input data. document ids are Empty.");
+                //throw new InvalidInputException("Invalid input data. document ids are Empty.");
             } else {
                 for (DODocument document : documents) {
                     String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
