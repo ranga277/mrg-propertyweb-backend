@@ -19,6 +19,8 @@ public interface IDAODocument {
 
     public String create(DODocument document) throws CustomException;
 
+    public void update(DODocument document) throws CustomException;
+
     public void accept(String documentId) throws CustomException;
 
     public DODocument get(String documentId) throws CustomException;

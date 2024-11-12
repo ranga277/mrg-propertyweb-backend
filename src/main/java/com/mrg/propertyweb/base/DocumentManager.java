@@ -29,9 +29,9 @@ import java.util.UUID;
  * @author Suranga
  */
 public class DocumentManager implements IDocumentManager {
-    
+
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
-    
+
     IDbFactory dbFactory;
     IDAOFactory daoFactory;
     IDAODocument daoDocument;
@@ -64,48 +64,97 @@ public class DocumentManager implements IDocumentManager {
             if (document == null) {
                 throw new InvalidInputException("Invalid input data");
             }
-            
+
             String referenceId = InputValidatorUtil.fillDefaultPropertyValues(document.getReferenceId());
             document.setReferenceId(referenceId);
-            
+
             String type = InputValidatorUtil.validateStringProperty("Type", document.getType());
             document.setType(type);
-            
+
             String name = InputValidatorUtil.fillDefaultPropertyValues(document.getName());
             document.setName(name);
-            
+
             String description = InputValidatorUtil.fillDefaultPropertyValues(document.getDescription());
             document.setDescription(description);
-            
+
             String documentId = UUID.randomUUID().toString();
             document.setDocumentId(documentId);
             if (name.isEmpty()) {
                 document.setName(documentId);
             }
             document.setReceived(false);
-            
+
             daoDocument.create(document);
-            
+
             if (uploadedFileName != null) {
                 uploadedFileName = InputValidatorUtil.validateStringProperty("Uploaded File Name", uploadedFileName);
-                
+
                 contentType = InputValidatorUtil.validateStringProperty("Content Type", contentType);
-                
+
                 if (!daoDocument.isExistsById(documentId)) {
                     throw new DoesNotExistException("Document does not exist. Document Id : " + documentId);
                 }
-                
+
                 File file = new File(uploadedFileName);
                 String[] contentTypeData = contentType.split("/");
                 String imageSource = DataUtil.MEDIA_BASE_PATH + "/" + documentId + "/" + documentId + "." + contentTypeData[1];
                 FileUtil.copyFile(file, imageSource);
                 daoDocument.receive(documentId);
             }
-            
+
             DODocument documentData = daoDocument.get(documentId);
-            
+
             return documentData;
-            
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Update Document
+     *
+     * @param document
+     * @return document details
+     * @throws CustomException
+     */
+    @Override
+    public DODocument update(DODocument document) throws CustomException {
+        daoDocument = daoFactory.getDocumentDAO();
+        try {
+            if (document == null) {
+                throw new InvalidInputException("Invalid input data");
+            }
+
+            String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+            document.setDocumentId(documentId);
+
+            if (!daoDocument.isExistsById(documentId)) {
+                throw new DoesNotExistException("Document does not exist. Document Id : " + documentId);
+            }
+
+            String referenceId = InputValidatorUtil.fillDefaultPropertyValues(document.getReferenceId());
+            document.setReferenceId(referenceId);
+
+            String type = InputValidatorUtil.validateStringProperty("Type", document.getType());
+            document.setType(type);
+
+            String name = InputValidatorUtil.fillDefaultPropertyValues(document.getName());
+            document.setName(name);
+
+            String description = InputValidatorUtil.fillDefaultPropertyValues(document.getDescription());
+            document.setDescription(description);
+
+            daoDocument.update(document);
+
+            DODocument documentData = daoDocument.get(documentId);
+
+            return documentData;
+
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
             throw ex;
@@ -124,31 +173,31 @@ public class DocumentManager implements IDocumentManager {
      */
     @Override
     public DODocument accept(String documentId) throws CustomException {
-        
+
         daoDocument = daoFactory.getDocumentDAO();
         try {
-            
+
             documentId = InputValidatorUtil.validateStringProperty("Document Id", documentId);
-            
+
             if (!daoDocument.isExistsById(documentId)) {
                 throw new DoesNotExistException("Document does not exist. Document Id : " + documentId);
             }
-            
+
             DODocument documentResult = daoDocument.get(documentId);
-            
+
             if (!documentResult.isReceived()) {
                 throw new DoesNotExistException("Document does not received. Document Id : " + documentId);
             }
-            
+
             if (documentResult.isAccepted()) {
                 throw new AlreadyExistException("Document already accepted. Document Id : " + documentId);
             }
-            
+
             daoDocument.accept(documentId);
             DODocument documentData = daoDocument.get(documentId);
-            
+
             return documentData;
-            
+
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
             throw ex;
@@ -167,17 +216,17 @@ public class DocumentManager implements IDocumentManager {
      */
     @Override
     public DODocument get(String documentId) throws CustomException {
-        
+
         daoDocument = daoFactory.getDocumentDAO();
         try {
-            
+
             documentId = InputValidatorUtil.validateStringProperty("Document Id", documentId);
-            
+
             if (!daoDocument.isExistsById(documentId)) {
                 throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
             }
             return daoDocument.get(documentId);
-            
+
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
             throw ex;
@@ -195,12 +244,12 @@ public class DocumentManager implements IDocumentManager {
      */
     @Override
     public void delete(String documentId) throws CustomException {
-        
+
         daoDocument = daoFactory.getDocumentDAO();
         try {
-            
+
             documentId = InputValidatorUtil.validateStringProperty("Document Id", documentId);
-            
+
             if (!daoDocument.isExistsById(documentId)) {
                 throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
             }
@@ -209,7 +258,7 @@ public class DocumentManager implements IDocumentManager {
                 FileUtil.deleteFile(DataUtil.MEDIA_BASE_PATH + "/" + documentId);
             }
             daoDocument.delete(documentId);
-            
+
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
             throw ex;
@@ -232,19 +281,19 @@ public class DocumentManager implements IDocumentManager {
      */
     @Override
     public ArrayList<DODocument> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
-        
+
         daoDocument = daoFactory.getDocumentDAO();
         try {
-            
+
             if (skip <= 0) {
                 skip = 0;
             }
             if (limit <= 0) {
                 limit = 20;
             }
-            
+
             return daoDocument.list(skip, limit, filterData, orderFields, isDescending);
-            
+
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
             throw ex;
@@ -264,15 +313,15 @@ public class DocumentManager implements IDocumentManager {
      */
     @Override
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException {
-        
+
         daoDocument = daoFactory.getDocumentDAO();
         DOListCountResult countResult = new DOListCountResult();
         try {
-            
+
             countResult.setCount(daoDocument.count(filterData));
-            
+
             return countResult;
-            
+
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
             throw ex;
@@ -296,27 +345,27 @@ public class DocumentManager implements IDocumentManager {
     public DODocument upload(String documentId, String uploadedFileName, String contentType) throws CustomException {
         daoDocument = daoFactory.getDocumentDAO();
         try {
-            
+
             documentId = InputValidatorUtil.validateStringProperty("Document Id", documentId);
-            
+
             uploadedFileName = InputValidatorUtil.validateStringProperty("Uploaded File Name", uploadedFileName);
-            
+
             contentType = InputValidatorUtil.validateStringProperty("Content Type", contentType);
-            
+
             if (!daoDocument.isExistsById(documentId)) {
                 throw new DoesNotExistException("Document does not exist. Document Id : " + documentId);
             }
-            
+
             File file = new File(uploadedFileName);
             String[] contentTypeData = contentType.split("/");
             String imageSource = DataUtil.MEDIA_BASE_PATH + "/" + documentId + "/" + documentId + "." + contentTypeData[1];
             FileUtil.copyFile(file, imageSource);
-            
+
             daoDocument.receive(documentId);
             DODocument documentData = daoDocument.get(documentId);
-            
+
             return documentData;
-            
+
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
             throw ex;
@@ -325,5 +374,5 @@ public class DocumentManager implements IDocumentManager {
             throw new UnknownException(ex.getMessage());
         }
     }
-    
+
 }

@@ -30,6 +30,15 @@ public interface IDocumentManager {
     public DODocument create(DODocument document, String uploadedFileName, String contentType) throws CustomException;
 
     /**
+     * Update Document
+     *
+     * @param document
+     * @return document details
+     * @throws CustomException
+     */
+    public DODocument update(DODocument document) throws CustomException;
+
+    /**
      * Accept Document
      *
      * @param documentId accept

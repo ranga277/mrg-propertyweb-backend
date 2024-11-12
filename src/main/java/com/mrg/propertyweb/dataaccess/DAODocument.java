@@ -47,7 +47,7 @@ public class DAODocument implements IDAODocument {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:Document {documentId:'" + document.getDocumentId() + "', referenceId:'" + document.getReferenceId() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',type:'" + document.getType() + "',accepted: false ,received:" + document.isReceived() +",sortIndex:"+document.getSortIndex()+ ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+            String queryString = "CREATE (a:Document {documentId:'" + document.getDocumentId() + "', referenceId:'" + document.getReferenceId() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',type:'" + document.getType() + "',accepted: false ,received:" + document.isReceived() + ",sortIndex:" + document.getSortIndex() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -57,6 +57,35 @@ public class DAODocument implements IDAODocument {
             }
 
             return document.getDocumentId();
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Document update
+     *
+     * @param document
+     * @throws CustomException
+     */
+    @Override
+    public void update(DODocument document) throws CustomException {
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            String queryString = "MATCH (a:Document {documentId:'" + document.getDocumentId() + "'}) SET a.name = '" + document.getName() + "' , a.description = '" + document.getDescription() + "' ,a.type = '" + document.getType() + "' ,a.referenceId = '" + document.getReferenceId() + "' ,a.sortIndex = " + document.getSortIndex() + " , a.updatedAt = " + currentTime + " RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
 
         } catch (CustomException ex) {
             throw ex;

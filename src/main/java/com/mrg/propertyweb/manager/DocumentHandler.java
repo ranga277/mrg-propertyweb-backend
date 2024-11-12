@@ -48,6 +48,7 @@ public class DocumentHandler {
         subRouter = Router.router(vertx);
         subRouter.route().handler(BodyHandler.create());
         subRouter.post(mountPoint + "/").handler(this::handleCreateDocument);
+        subRouter.put(mountPoint + "/").handler(this::handleUpdateDocument);
         subRouter.put(mountPoint + "/:documentId/accept").handler(this::handleAcceptDocument);
         subRouter.get(mountPoint + "/:documentId").handler(this::handleGetDocument);
         subRouter.delete(mountPoint + "/:documentId").handler(this::handleDeleteDocument);
@@ -151,6 +152,25 @@ public class DocumentHandler {
             logger.error("Exception. Create->" + ex.getMessage());
             ErrorResponse.errorResponse(ctx, new InvalidInputException(ex.getMessage()));
         }
+
+    }
+
+    private void handleUpdateDocument(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        JsonObject msg = EventBusMessageUtil.buildMessage("document.update", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
 
     }
 
