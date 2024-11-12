@@ -14,12 +14,6 @@ import java.util.ArrayList;
 public class DOApartmentUnit extends DOProperty {
 
     private String projectId;
-    private String sellerId;
-    private String agentId;
-    private String ownership;
-    private String owners;
-    private String note;
-    private String type;
     private String unitNo;
     private int noOfUnitsOnFloor;
     private String towerNoOrName;
@@ -36,14 +30,7 @@ public class DOApartmentUnit extends DOProperty {
     private ArrayList<DODocument> unitLayouts = new ArrayList<>();
     private ArrayList<DODocument> attachedPhotos = new ArrayList<>();
     private String inspectionPersonName;
-    private String inspectionPersonContact;
-    private int managementFee;
-    private String rentOrSell;
-    private DORentInformation rentInformation;
-    private DOSellInformation sellInformation;
-    private String status;
-    private long createdAt;
-    private long updatedAt;
+    private String inspectionPersonContact; 
 
     public String getProjectId() {
         return projectId;
@@ -51,54 +38,6 @@ public class DOApartmentUnit extends DOProperty {
 
     public void setProjectId(String projectId) {
         this.projectId = projectId;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    public String getSellerId() {
-        return sellerId;
-    }
-
-    public void setSellerId(String sellerId) {
-        this.sellerId = sellerId;
-    }
-
-    public String getAgentId() {
-        return agentId;
-    }
-
-    public void setAgentId(String agentId) {
-        this.agentId = agentId;
-    }
-
-    public String getOwnership() {
-        return ownership;
-    }
-
-    public void setOwnership(String ownership) {
-        this.ownership = ownership;
-    }
-
-    public String getOwners() {
-        return owners;
-    }
-
-    public void setOwners(String owners) {
-        this.owners = owners;
-    }
-
-    public String getNote() {
-        return note;
-    }
-
-    public void setNote(String note) {
-        this.note = note;
     }
 
     public String getUnitNo() {
@@ -235,62 +174,6 @@ public class DOApartmentUnit extends DOProperty {
 
     public void setInspectionPersonContact(String inspectionPersonContact) {
         this.inspectionPersonContact = inspectionPersonContact;
-    }
-
-    public int getManagementFee() {
-        return managementFee;
-    }
-
-    public void setManagementFee(int managementFee) {
-        this.managementFee = managementFee;
-    }
-
-    public String getRentOrSell() {
-        return rentOrSell;
-    }
-
-    public void setRentOrSell(String rentOrSell) {
-        this.rentOrSell = rentOrSell;
-    }
-
-    public DORentInformation getRentInformation() {
-        return rentInformation;
-    }
-
-    public void setRentInformation(DORentInformation rentInformation) {
-        this.rentInformation = rentInformation;
-    }
-
-    public DOSellInformation getSellInformation() {
-        return sellInformation;
-    }
-
-    public void setSellInformation(DOSellInformation sellInformation) {
-        this.sellInformation = sellInformation;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    public long getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(long createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public long getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public void setUpdatedAt(long updatedAt) {
-        this.updatedAt = updatedAt;
     }
 
 }

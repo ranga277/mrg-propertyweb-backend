@@ -168,6 +168,169 @@ public class FilterUtil {
         }
     }
 
+    private static String generatePropertyClause(String[] refs, DOPropertyFilter pFilter) throws CustomException {
+        try {
+            String pClause = "";
+            for (String ref : refs) {
+                if (!pClause.isEmpty()) {
+                    pClause += " OR ";
+                }
+
+                String pClauseProperty = ref + "." + pFilter.getProperty();
+                switch (pFilter.getOperator()) {
+                    case EQUAL:
+                        pClauseProperty += " = " + pFilter.getValue() + " ";
+                        break;
+                    case NOT_EQUAL:
+                        pClauseProperty += " <> " + pFilter.getValue() + " ";
+                        break;
+                    case STRING_EQUAL:
+                        pClauseProperty += " = '" + pFilter.getValue() + "' ";
+                        break;
+                    case STRING_NOT_EQUAL:
+                        pClauseProperty += " <> '" + pFilter.getValue() + "' ";
+                        break;
+                    case LESS_THAN:
+                        pClauseProperty += " < " + pFilter.getValue() + " ";
+                        break;
+                    case GREATER_THAN:
+                        pClauseProperty += " > " + pFilter.getValue() + " ";
+                        break;
+                    case CONTAINS:
+                        if (!(pFilter.getValue() == null || pFilter.getValue().toString().isEmpty())) {
+                            pClauseProperty = " lower(" + pClauseProperty + ") CONTAINS ('" + pFilter.getValue().toString().toLowerCase() + "') ";
+                        } else {
+                            pClauseProperty = null;
+                        }
+                        break;
+                }
+                if (pClauseProperty != null) {
+                    pClause += pClauseProperty;
+                }
+            }
+
+            return pClause;
+
+        } catch (Exception ex) {
+            throw new InvalidInputException("Generating whare clause failed");
+        }
+    }
+
+    public static String generateWhereClause(String[] refs, ArrayList<DOPropertyFilter> filterData) throws CustomException {
+        try {
+            StringBuffer buff = new StringBuffer();
+
+            String temp;
+            boolean grouped;
+            DOPropertyFilter f, g;
+            FilterGroupingOperator go;
+
+            ArrayList<DOPropertyFilter> usedFilters = new ArrayList<>();
+
+            for (int i = 0; i < filterData.size(); i++) {
+                f = filterData.get(i);
+                temp = generatePropertyClause(refs, f);
+                if (temp == null) {
+                    continue;
+                }
+
+                grouped = false;
+                if (usedFilters.contains(f)) {
+                    continue;
+                }
+
+                //check grouped with this property
+                if (f.getGroup() != null && !f.getGroup().isEmpty()) {
+                    //check with group name
+                    for (int j = i + 1; j < filterData.size(); j++) {
+                        g = filterData.get(j);
+
+                        if (f.getGroup().equals(g.getGroup())) {
+                            //grouped
+                            grouped = true;
+
+                            go = g.getGroupingOperator();
+                            if (go == null) {
+                                go = FilterGroupingOperator.AND;
+                            }
+
+                            usedFilters.add(g);
+
+                            switch (go) {
+                                case AND:
+                                    temp += " AND " + generatePropertyClause(refs, g);
+                                    break;
+
+                                case OR:
+                                    temp += " OR " + generatePropertyClause(refs, g);
+                                    break;
+                            }
+
+                        }
+
+                    }
+
+                } else {
+                    //check with field name
+                    for (int j = i + 1; j < filterData.size(); j++) {
+                        g = filterData.get(j);
+
+                        if (f.getProperty() != null && f.getProperty().equals(g.getGroupProperty())) {
+                            //grouped
+                            grouped = true;
+
+                            go = g.getGroupingOperator();
+                            if (go == null) {
+                                go = FilterGroupingOperator.AND;
+                            }
+
+                            usedFilters.add(g);
+
+                            switch (go) {
+                                case AND:
+                                    temp += " AND " + generatePropertyClause(refs, g);
+                                    break;
+
+                                case OR:
+                                    temp += " OR " + generatePropertyClause(refs, g);
+                                    break;
+                            }
+
+                        }
+                    }
+                }//end else
+
+                if (grouped) {
+                    temp = "(" + temp + ") ";
+                }
+
+                if (temp != null && !temp.isEmpty()) {
+                    if (f.getGroupingOperator() != null) {
+                        switch (f.getGroupingOperator()) {
+                            case AND:
+                                buff.append(" AND ");
+                                break;
+
+                            case OR:
+                                buff.append(" OR ");
+                                break;
+                        }
+
+                    } else {
+                        //buff.append(" AND ");
+                    }
+
+                    buff.append(temp);
+                }
+                usedFilters.add(f);
+            }
+
+            return buff.toString();
+        } catch (Exception ex) {
+            throw new InvalidInputException("Generating whare clause failed");
+        }
+    }
+
     public static void main(String[] args) {
 
         try {

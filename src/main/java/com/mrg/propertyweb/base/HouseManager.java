@@ -56,8 +56,8 @@ public class HouseManager implements IHouseManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String type = InputValidatorUtil.validateStringProperty("pType", house.getpType().toUpperCase());
-            house.setpType(type);
+            String type = InputValidatorUtil.validateStringProperty("Type", house.getType().toUpperCase());
+            house.setType(type);
 
             switch (type) {
                 case "SELL_HOUSE":

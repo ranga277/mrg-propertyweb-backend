@@ -65,8 +65,6 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             }
 
             String type = DataUtil.PROPERTY_TYPE_APPARTMENT;
-            apartmentUnit.setpType(type);
-
             apartmentUnit.setType(type);
 
             String projectId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getProjectId());

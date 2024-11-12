@@ -58,8 +58,8 @@ public class LandManager implements ILandManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String type = InputValidatorUtil.validateStringProperty("pType", land.getpType().toUpperCase());
-            land.setpType(type);
+            String type = InputValidatorUtil.validateStringProperty("Type", land.getType().toUpperCase());
+            land.setType(type);
 
             switch (type) {
                 //case "SELL_HOUSE":
