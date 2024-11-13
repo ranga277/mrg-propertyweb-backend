@@ -167,18 +167,36 @@ public class RestVerticle extends AbstractVerticle {
             if (type == null) {
                 type = DataUtil.MEDIA_TYPE_FILE;
             }
+            String thumb = ctx.request().getParam("thumb");
+            boolean thumbBool = false;
+            if (thumb != null) {
+                thumbBool = Boolean.parseBoolean(thumb);
+            }
             if (!type.toLowerCase().equals(DataUtil.MEDIA_TYPE_URL) && !type.toLowerCase().equals(DataUtil.MEDIA_TYPE_FILE)) {
                 throw new InvalidInputException("Invalid return type");
             }
 
             String mediaPath = DataUtil.MEDIA_BASE_PATH + "/" + mediaId;
+            if (thumbBool) {
+                mediaPath += "/thumb";
+            }
             File filePath = new File(mediaPath);
             if (filePath.isDirectory()) {
                 File[] files = filePath.listFiles();
 
                 if (files != null && files.length > 0) {
 
-                    if (files.length > 1) {
+                    int fileCount = 0;
+                    int dirCount = 0;
+
+                    for (File file : files) {
+                        if (file.isFile()) {
+                            fileCount++;
+                        } else if (file.isDirectory()) {
+                            dirCount++;
+                        }
+                    }
+                    if (fileCount > 1) {
                         HttpServerResponse response = ctx.response();
                         JsonObject result = new JsonObject();
                         JsonArray urls = new JsonArray();

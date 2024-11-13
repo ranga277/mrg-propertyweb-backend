@@ -50,6 +50,7 @@ public class DocumentHandler {
         subRouter.post(mountPoint + "/").handler(this::handleCreateDocument);
         subRouter.put(mountPoint + "/").handler(this::handleUpdateDocument);
         subRouter.put(mountPoint + "/:documentId/accept").handler(this::handleAcceptDocument);
+        subRouter.put(mountPoint + "/:documentId/reject").handler(this::handleRejectDocument);
         subRouter.get(mountPoint + "/:documentId").handler(this::handleGetDocument);
         subRouter.delete(mountPoint + "/:documentId").handler(this::handleDeleteDocument);
         subRouter.post(mountPoint + "/list").handler(this::handleDocumentList);
@@ -180,6 +181,27 @@ public class DocumentHandler {
         JsonObject reqObj = new JsonObject();
         reqObj.put("documentId", documentId);
         JsonObject msg = EventBusMessageUtil.buildMessage("document.accept", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+    
+    private void handleRejectDocument(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String documentId = ctx.request().getParam("documentId");
+        JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("documentId", documentId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("document.reject", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();

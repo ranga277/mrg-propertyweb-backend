@@ -107,17 +107,20 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                 }
             }
 
+            String previewImageUrl = "";
             ArrayList<DODocument> attachedPhotos = apartmentUnit.getAttachedPhotos();
             if (attachedPhotos != null && !attachedPhotos.isEmpty()) {
                 for (DODocument document : attachedPhotos) {
                     String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
                     document.setDocumentId(documentId);
 
-                    if (!daoDocument.isExistsById(documentId)) {
-                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                    DODocument documentExists = daoDocument.get(documentId);
+                    if (documentExists != null && documentExists.getSortIndex() == 0) {
+                        previewImageUrl = "/media?thumb=true&mediaId=" + documentId;
                     }
                 }
             }
+            apartmentUnit.setPreviewImageUrl(previewImageUrl);
 
             String pid = daoApartment.create(apartmentUnit);
 
@@ -198,17 +201,20 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                 }
             }
 
+            String previewImageUrl = "";
             ArrayList<DODocument> attachedPhotos = apartmentUnit.getAttachedPhotos();
             if (attachedPhotos != null && !attachedPhotos.isEmpty()) {
                 for (DODocument document : attachedPhotos) {
                     String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
                     document.setDocumentId(documentId);
 
-                    if (!daoDocument.isExistsById(documentId)) {
-                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                    DODocument documentExists = daoDocument.get(documentId);
+                    if (documentExists != null && documentExists.getSortIndex() == 0) {
+                        previewImageUrl = "/media?thumb=true&mediaId=" + documentId;
                     }
                 }
             }
+            apartmentUnit.setPreviewImageUrl(previewImageUrl);
 
             daoApartment.update(apartmentUnit);
             DOApartmentUnit propertyData = daoApartment.get(pid);

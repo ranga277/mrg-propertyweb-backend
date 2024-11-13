@@ -12,6 +12,7 @@ import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
+import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,7 +48,7 @@ public class DAODocument implements IDAODocument {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:Document {documentId:'" + document.getDocumentId() + "', referenceId:'" + document.getReferenceId() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',type:'" + document.getType() + "',accepted: false ,received:" + document.isReceived() + ",sortIndex:" + document.getSortIndex() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+            String queryString = "CREATE (a:Document {documentId:'" + document.getDocumentId() + "', referenceId:'" + document.getReferenceId() + "', remark:'" + document.getRemark() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',type:'" + document.getType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:" + document.isReceived() + ",sortIndex:" + document.getSortIndex() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -78,7 +79,7 @@ public class DAODocument implements IDAODocument {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Document {documentId:'" + document.getDocumentId() + "'}) SET a.name = '" + document.getName() + "' , a.description = '" + document.getDescription() + "' ,a.type = '" + document.getType() + "' ,a.referenceId = '" + document.getReferenceId() + "' ,a.sortIndex = " + document.getSortIndex() + " , a.updatedAt = " + currentTime + " RETURN a";
+            String queryString = "MATCH (a:Document {documentId:'" + document.getDocumentId() + "'}) SET a.name = '" + document.getName() + "' , a.description = '" + document.getDescription() + "' , a.remark = '" + document.getRemark() + "' ,a.type = '" + document.getType() + "' ,a.referenceId = '" + document.getReferenceId() + "' ,a.sortIndex = " + document.getSortIndex() + " , a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -107,7 +108,37 @@ public class DAODocument implements IDAODocument {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Document {documentId:'" + documentId + "'}) SET a.accepted = true , a.updatedAt = " + currentTime + " RETURN a";
+            String queryString = "MATCH (a:Document {documentId:'" + documentId + "'}) SET a.accepted = true , a.status = '" + DataUtil.STATUS_ACCEPTED + "', a.updatedAt = " + currentTime + " RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Document reject
+     *
+     * @param documentId
+     * @param remark
+     * @throws CustomException
+     */
+    @Override
+    public void reject(String documentId, String remark) throws CustomException {
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            String queryString = "MATCH (a:Document {documentId:'" + documentId + "'}) SET a.accepted = false, a.remark ='" + remark + "' , a.status = '" + DataUtil.STATUS_REJECTED + "' , a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {

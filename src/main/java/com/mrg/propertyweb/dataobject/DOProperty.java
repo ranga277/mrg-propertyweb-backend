@@ -18,6 +18,7 @@ public class DOProperty {
     private String owners;
     private String note;
     private String type;
+    private String previewImageUrl;
     private double locationLatitude;
     private double locationLongitude;
     private int managementFee;
@@ -82,6 +83,14 @@ public class DOProperty {
 
     public void setType(String type) {
         this.type = type;
+    }
+
+    public String getPreviewImageUrl() {
+        return previewImageUrl;
+    }
+
+    public void setPreviewImageUrl(String previewImageUrl) {
+        this.previewImageUrl = previewImageUrl;
     }
 
     public double getLocationLatitude() {

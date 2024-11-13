@@ -19,6 +19,8 @@ public class DODocument {
     private boolean accepted;
     private boolean received;
     private int sortIndex;
+    private String remark;
+    private String status;
     private long createdAt;
     private long updatedAt;
 
@@ -76,6 +78,22 @@ public class DODocument {
 
     public void setReceived(boolean received) {
         this.received = received;
+    }
+
+    public String getRemark() {
+        return remark;
+    }
+
+    public void setRemark(String remark) {
+        this.remark = remark;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public long getCreatedAt() {

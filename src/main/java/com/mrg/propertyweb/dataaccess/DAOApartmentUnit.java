@@ -86,6 +86,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "owners:'" + apartmentUnit.getOwners() + "', "
                     + "note:'" + apartmentUnit.getNote() + "', "
                     + "type:'" + apartmentUnit.getType() + "', "
+                    + "previewImageUrl:'" + apartmentUnit.getPreviewImageUrl() + "', "
                     + "managementFee:" + apartmentUnit.getManagementFee() + ", "
                     + "rentOrSell:'" + apartmentUnit.getRentOrSell() + "', "
                     + "createdAt:" + currentTime + ", "
@@ -198,6 +199,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.owners = '" + apartmentUnit.getOwners() + "', "
                     + "p.note = '" + apartmentUnit.getNote() + "', "
                     + "p.type = '" + apartmentUnit.getType() + "', "
+                    + "p.previewImageUrl='" + apartmentUnit.getPreviewImageUrl() + "', "
                     + "p.managementFee = " + apartmentUnit.getManagementFee() + ", "
                     + "p.rentOrSell = '" + apartmentUnit.getRentOrSell() + "', "
                     + "p.updatedAt = " + currentTime;
@@ -301,14 +303,14 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                             apartmentUnit.getParkings().add(DAODataFillUtil.getApartmentUnitParking(vData));
                         }
 
-                        String layoutQueryString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'}) -[:" + DAOCommonDataUtil.R_UNIT_LAYOUT + "]-(d:Document) RETURN d";
+                        String layoutQueryString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'}) -[:" + DAOCommonDataUtil.R_UNIT_LAYOUT + "]-(d:Document) RETURN d order by d.sortIndex ";
                         result = (Result) tx.run(layoutQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             apartmentUnit.getUnitLayouts().add(DAODataFillUtil.getDocument(vData));
                         }
 
-                        String attachPhotosQueryString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'}) -[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]-(d:Document) RETURN d";
+                        String attachPhotosQueryString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'}) -[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]-(d:Document) RETURN d order by d.sortIndex";
                         result = (Result) tx.run(attachPhotosQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();

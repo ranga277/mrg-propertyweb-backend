@@ -16,6 +16,8 @@ public class DataUtil {
     public static Vertx vertx;
 
     public final static String STATUS_NEW = "NEW";
+    public final static String STATUS_REJECTED = "REJECTED";
+    public final static String STATUS_ACCEPTED = "ACCEPTED";
 
     public final static String STATUS_REGISTERED = "REGISTERED";
     public final static String STATUS_ACTIVE = "ACTIVE";

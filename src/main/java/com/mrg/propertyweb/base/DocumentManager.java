@@ -77,6 +77,9 @@ public class DocumentManager implements IDocumentManager {
             String description = InputValidatorUtil.fillDefaultPropertyValues(document.getDescription());
             document.setDescription(description);
 
+            String remark = InputValidatorUtil.fillDefaultPropertyValues(document.getRemark());
+            document.setRemark(remark);
+
             String documentId = UUID.randomUUID().toString();
             document.setDocumentId(documentId);
             if (name.isEmpty()) {
@@ -99,6 +102,10 @@ public class DocumentManager implements IDocumentManager {
                 String[] contentTypeData = contentType.split("/");
                 String imageSource = DataUtil.MEDIA_BASE_PATH + "/" + documentId + "/" + documentId + "." + contentTypeData[1];
                 FileUtil.copyFile(file, imageSource);
+                if (contentTypeData[0].equals("image")) {
+                    String thumbnailSource = DataUtil.MEDIA_BASE_PATH + "/" + documentId + "/thumb/" + documentId + ".png";
+                    FileUtil.createThumbnail(file, thumbnailSource);
+                }
                 daoDocument.receive(documentId);
             }
 
@@ -149,6 +156,9 @@ public class DocumentManager implements IDocumentManager {
             String description = InputValidatorUtil.fillDefaultPropertyValues(document.getDescription());
             document.setDescription(description);
 
+            String remark = InputValidatorUtil.fillDefaultPropertyValues(document.getRemark());
+            document.setRemark(remark);
+
             daoDocument.update(document);
 
             DODocument documentData = daoDocument.get(documentId);
@@ -194,6 +204,51 @@ public class DocumentManager implements IDocumentManager {
             }
 
             daoDocument.accept(documentId);
+            DODocument documentData = daoDocument.get(documentId);
+
+            return documentData;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Reject Document
+     *
+     * @param documentId
+     * @return
+     * @throws CustomException
+     */
+    @Override
+    public DODocument reject(String documentId, String remark) throws CustomException {
+
+        daoDocument = daoFactory.getDocumentDAO();
+        try {
+
+            documentId = InputValidatorUtil.validateStringProperty("Document Id", documentId);
+
+            remark = InputValidatorUtil.fillDefaultPropertyValues(remark);
+
+            if (!daoDocument.isExistsById(documentId)) {
+                throw new DoesNotExistException("Document does not exist. Document Id : " + documentId);
+            }
+
+            DODocument documentResult = daoDocument.get(documentId);
+
+            if (!documentResult.isReceived()) {
+                throw new DoesNotExistException("Document does not received. Document Id : " + documentId);
+            }
+
+            if (documentResult.isAccepted()) {
+                throw new AlreadyExistException("Document already accepted. Document Id : " + documentId);
+            }
+
+            daoDocument.reject(documentId, remark);
             DODocument documentData = daoDocument.get(documentId);
 
             return documentData;
@@ -360,6 +415,11 @@ public class DocumentManager implements IDocumentManager {
             String[] contentTypeData = contentType.split("/");
             String imageSource = DataUtil.MEDIA_BASE_PATH + "/" + documentId + "/" + documentId + "." + contentTypeData[1];
             FileUtil.copyFile(file, imageSource);
+
+            if (contentTypeData[0].equals("image")) {
+                String thumbnailSource = DataUtil.MEDIA_BASE_PATH + "/" + documentId + "/thumb/" + documentId + ".png";
+                FileUtil.createThumbnail(file, thumbnailSource);
+            }
 
             daoDocument.receive(documentId);
             DODocument documentData = daoDocument.get(documentId);

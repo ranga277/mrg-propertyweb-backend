@@ -41,11 +41,21 @@ public interface IDocumentManager {
     /**
      * Accept Document
      *
-     * @param documentId accept
+     * @param documentId
      * @return document details
      * @throws CustomException
      */
     public DODocument accept(String documentId) throws CustomException;
+
+    /**
+     * Reject Document
+     *
+     * @param documentId
+     * @param remark
+     * @return document details
+     * @throws CustomException
+     */
+    public DODocument reject(String documentId, String remark) throws CustomException;
 
     /**
      * get Document details

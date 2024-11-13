@@ -23,6 +23,8 @@ public interface IDAODocument {
 
     public void accept(String documentId) throws CustomException;
 
+    public void reject(String documentId, String remark) throws CustomException;
+
     public DODocument get(String documentId) throws CustomException;
 
     public DODocument getByReferenceId(String referenceId) throws CustomException;

@@ -81,6 +81,9 @@ public class DocumentVerticle extends AbstractVerticle {
                 case "document.accept":
                     result = documentAccept(req.getJsonObject("data"));
                     break;
+                case "document.reject":
+                    result = documentReject(req.getJsonObject("data"));
+                    break;
                 case "document.delete":
                     result = documentDelete(req.getJsonObject("data"));
                     break;
@@ -122,6 +125,12 @@ public class DocumentVerticle extends AbstractVerticle {
 
     private JsonObject documentAccept(JsonObject request) throws CustomException {
         DODocument document = documentManager.accept(request.getString("documentId"));
+        JsonObject result = new JsonObject(gson.toJson(document));
+        return result;
+    }
+
+    private JsonObject documentReject(JsonObject request) throws CustomException {
+        DODocument document = documentManager.reject(request.getString("documentId"), request.getString("remark"));
         JsonObject result = new JsonObject(gson.toJson(document));
         return result;
     }

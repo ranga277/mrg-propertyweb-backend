@@ -69,6 +69,8 @@ public class DAODataFillUtil {
         document.setDescription(vData.get("description").asString());
         document.setReceived(vData.get("received").asBoolean());
         document.setAccepted(vData.get("accepted").asBoolean());
+        document.setRemark(vData.get("remark").asString());
+        document.setStatus(vData.get("status").asString());
         document.setSortIndex(vData.get("sortIndex").asInt());
         document.setCreatedAt(vData.get("createdAt").asLong());
         document.setUpdatedAt(vData.get("updatedAt").asLong());
@@ -103,7 +105,7 @@ public class DAODataFillUtil {
 
     public static DOApartmentUnit getApartmentUnit(Value vApartmentUnit, Value vProperty) {
         DOApartmentUnit apartmentUnit = new DOApartmentUnit();
-        
+
         apartmentUnit.setPid(vProperty.get("pid").asString());
         apartmentUnit.setType(vProperty.get("type").asString());
         apartmentUnit.setLocationLatitude(vProperty.get("locationLatitude").asDouble());
@@ -114,12 +116,13 @@ public class DAODataFillUtil {
         apartmentUnit.setOwners(vProperty.get("owners").asString());
         apartmentUnit.setNote(vProperty.get("note").asString());
         apartmentUnit.setType(vProperty.get("type").asString());
+        apartmentUnit.setPreviewImageUrl(vProperty.get("previewImageUrl").asString());
         apartmentUnit.setManagementFee(vProperty.get("managementFee").asInt());
         apartmentUnit.setRentOrSell(vProperty.get("rentOrSell").asString());
         apartmentUnit.setStatus(vProperty.get("status").asString());
         apartmentUnit.setCreatedAt(vProperty.get("createdAt").asLong());
         apartmentUnit.setUpdatedAt(vProperty.get("updatedAt").asLong());
-        
+
         apartmentUnit.setProjectId(vApartmentUnit.get("projectId").asString());
         apartmentUnit.setUnitNo(vApartmentUnit.get("unitNo").asString());
         apartmentUnit.setNoOfUnitsOnFloor(vApartmentUnit.get("noOfUnitsOnFloor").asInt());
@@ -454,6 +457,7 @@ public class DAODataFillUtil {
         property.setOwners(vData.get("owners").asString());
         property.setNote(vData.get("note").asString());
         property.setType(vData.get("type").asString());
+        property.setPreviewImageUrl(vData.get("previewImageUrl").asString());
         property.setManagementFee(vData.get("managementFee").asInt());
         property.setRentOrSell(vData.get("rentOrSell").asString());
         property.setStatus(vData.get("status").asString());
