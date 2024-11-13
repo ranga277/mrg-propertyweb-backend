@@ -7,6 +7,7 @@ package com.mrg.propertyweb.service;
 
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import java.util.ArrayList;
@@ -40,5 +41,17 @@ public interface IPropertyManager {
      * @throws CustomException
      */
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
+
+    public DOPromotion createPromotion(String pid, DOPromotion promotion) throws CustomException;
+
+    public DOPromotion updatePromotion(String pid, DOPromotion promotion) throws CustomException;
+
+    public DOPromotion getPromotion(String pid, String promotionId) throws CustomException;
+
+    public void deletePromotion(String pid, String promotionId) throws CustomException;
+
+    public ArrayList<DOPromotion> promotionList(String pid) throws CustomException;
+
+    public DOListCountResult promotionCount(String pid) throws CustomException;
 
 }

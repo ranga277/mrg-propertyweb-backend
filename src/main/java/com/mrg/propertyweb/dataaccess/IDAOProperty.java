@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOProperty;
@@ -17,8 +18,24 @@ import java.util.List;
  */
 public interface IDAOProperty {
 
+    public boolean isExistsById(String pid) throws CustomException;
+
     public ArrayList<DOProperty> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
+
+    public String createPromotion(String pid, DOPromotion promotion) throws CustomException;
+
+    public void updatePromotion(String pid, DOPromotion promotion) throws CustomException;
+
+    public DOPromotion getPromotion(String pid, String promotionId) throws CustomException;
+
+    public void deletePromotion(String pid, String promotionId) throws CustomException;
+
+    public boolean isExistsByPromotionId(String pid, String promotionId) throws CustomException;
+
+    public ArrayList<DOPromotion> promotionList(String pid) throws CustomException;
+
+    public int promotionCount(String pid) throws CustomException;
 
 }

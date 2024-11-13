@@ -26,6 +26,7 @@ import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOLand;
 import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dataobject.DOProject;
+import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DORentInformation;
 import com.mrg.propertyweb.dataobject.DOSelect;
@@ -459,5 +460,16 @@ public class DAODataFillUtil {
         property.setCreatedAt(vData.get("createdAt").asLong());
         property.setUpdatedAt(vData.get("updatedAt").asLong());
         return property;
+    }
+
+    public static DOPromotion getPromotion(Value vData) {
+        DOPromotion promotion = new DOPromotion();
+        promotion.setPromotionId(vData.get("promotionId").asString());
+        promotion.setName(vData.get("name").asString());
+        promotion.setDescription(vData.get("description").asString());
+        promotion.setStatus(vData.get("status").asString());
+        promotion.setCreatedAt(vData.get("createdAt").asLong());
+        promotion.setUpdatedAt(vData.get("updatedAt").asLong());
+        return promotion;
     }
 }

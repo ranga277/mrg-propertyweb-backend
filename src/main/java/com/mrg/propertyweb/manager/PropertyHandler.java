@@ -40,6 +40,14 @@ public class PropertyHandler {
         subRouter.route().handler(BodyHandler.create());
         subRouter.post(mountPoint + "/list").handler(this::handlePropertyList);
         subRouter.post(mountPoint + "/count").handler(this::handlePropertyCount);
+
+        subRouter.post(mountPoint + "/:pid/promotion/").handler(this::handleCreatePromotion);
+        subRouter.put(mountPoint + "/:pid/promotion/").handler(this::handleUpdatePromotion);
+        subRouter.get(mountPoint + "/:pid/promotion/:promotionId").handler(this::handleGetPromotion);
+        subRouter.delete(mountPoint + "/:pid/promotion/:promotionId").handler(this::handleDeletePromotion);
+        subRouter.post(mountPoint + "/:pid/promotion/list").handler(this::handlePromotiontList);
+        subRouter.post(mountPoint + "/:pid/promotion/count").handler(this::handlePromotiontCount);
+
     }
 
     public Router getSubRouter() {
@@ -69,6 +77,136 @@ public class PropertyHandler {
         HttpServerResponse response = ctx.response();
         JsonObject reqObj = ctx.body().asJsonObject();
         JsonObject msg = EventBusMessageUtil.buildMessage("property.count", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handleCreatePromotion(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        String pid = ctx.request().getParam("pid");
+        reqObj.put("pid", pid);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.create_promotion", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleUpdatePromotion(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        String pid = ctx.request().getParam("pid");
+        reqObj.put("pid", pid);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.update_promotion", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleGetPromotion(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String pid = ctx.request().getParam("pid");
+        String promotionId = ctx.request().getParam("promotionId");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("pid", pid);
+        reqObj.put("promotionId", promotionId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.get_promotion", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleDeletePromotion(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String pid = ctx.request().getParam("pid");
+        String promotionId = ctx.request().getParam("promotionId");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("pid", pid);
+        reqObj.put("promotionId", promotionId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.delete_promotion", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.setStatusCode(204).end();
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handlePromotiontList(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        String pid = ctx.request().getParam("pid");
+        reqObj.put("pid", pid);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.promotion_list", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handlePromotiontCount(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        String pid = ctx.request().getParam("pid");
+        reqObj.put("pid", pid);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.promotion_count", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();

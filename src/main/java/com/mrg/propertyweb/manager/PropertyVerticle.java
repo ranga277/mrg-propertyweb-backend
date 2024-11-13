@@ -14,6 +14,7 @@ import com.mrg.propertyweb.base.PropertyManager;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.AbstractVerticle;
@@ -77,6 +78,24 @@ public class PropertyVerticle extends AbstractVerticle {
                 case "property.list":
                     result = propertyList(req.getJsonObject("data"));
                     break;
+                case "property.create_promotion":
+                    result = createPromotion(req.getJsonObject("data"));
+                    break;
+                case "property.update_promotion":
+                    result = updatePromotion(req.getJsonObject("data"));
+                    break;
+                case "property.delete_promotion":
+                    result = deletePromotion(req.getJsonObject("data"));
+                    break;
+                case "property.get_promotion":
+                    result = getPromotion(req.getJsonObject("data"));
+                    break;
+                case "property.promotion_count":
+                    result = promotionCount(req.getJsonObject("data"));
+                    break;
+                case "property.promotion_list":
+                    result = promotionList(req.getJsonObject("data"));
+                    break;
 
                 default:
                     throw new InvalidInputException("Invalid result");
@@ -98,6 +117,39 @@ public class PropertyVerticle extends AbstractVerticle {
     private JsonArray propertyList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOProperty> result = propertyManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
+        return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject createPromotion(JsonObject request) throws CustomException {
+        DOPromotion promotion = gson.fromJson(request.encode(), DOPromotion.class);
+        DOPromotion result = propertyManager.createPromotion(request.getString("pid"), promotion);
+        return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonObject updatePromotion(JsonObject request) throws CustomException {
+        DOPromotion promotion = gson.fromJson(request.encode(), DOPromotion.class);
+        DOPromotion result = propertyManager.updatePromotion(request.getString("pid"), promotion);
+        return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonObject deletePromotion(JsonObject request) throws CustomException {
+        propertyManager.deletePromotion(request.getString("pid"), request.getString("promotionId"));
+        return new JsonObject();
+    }
+
+    private JsonObject getPromotion(JsonObject request) throws CustomException {
+        DOPromotion result = propertyManager.getPromotion(request.getString("pid"), request.getString("promotionId"));
+        return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonObject promotionCount(JsonObject request) throws CustomException {
+
+        DOListCountResult result = propertyManager.promotionCount(request.getString("pid"));
+        return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonArray promotionList(JsonObject request) throws CustomException {
+        ArrayList<DOPromotion> result = propertyManager.promotionList(request.getString("pid"));
         return new JsonArray(gson.toJson(result));
     }
 

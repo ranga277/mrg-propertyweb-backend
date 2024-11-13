@@ -273,7 +273,7 @@ public class DAOHouse implements IDAOHouse {
             String whereClause = "";
             String label = "House";
             String queryString = "MATCH (a:" + label + ") WHERE a.deleted = false ";
-            if (filterData != null && filterData.size() > 0) {
+            if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
 

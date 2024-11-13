@@ -16,8 +16,10 @@ import com.mrg.propertyweb.dataobject.DOListCountResult;
 import java.util.ArrayList;
 import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
+import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.service.IPropertyManager;
+import com.mrg.propertyweb.util.InputValidatorUtil;
 
 /**
  *
@@ -91,6 +93,231 @@ public class PropertyManager implements IPropertyManager {
         try {
 
             countResult.setCount(daoProperty.count(filterData));
+
+            return countResult;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Create Promotion
+     *
+     * @param pid
+     * @param promotion
+     * @return Promotion details
+     * @throws CustomException
+     */
+    @Override
+    public DOPromotion createPromotion(String pid, DOPromotion promotion) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        try {
+            if (promotion == null) {
+                throw new InvalidInputException("Invalid input data");
+            }
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            String name = InputValidatorUtil.validateStringProperty("Name", promotion.getName());
+            promotion.setName(name);
+
+            String description = InputValidatorUtil.fillDefaultPropertyValues(promotion.getDescription());
+            promotion.setDescription(description);
+
+            String promotionId = daoProperty.createPromotion(pid, promotion);
+
+            return daoProperty.getPromotion(pid, promotionId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Update Promotion
+     *
+     * @param pid
+     * @param promotion
+     * @return Promotion details
+     * @throws CustomException
+     */
+    @Override
+    public DOPromotion updatePromotion(String pid, DOPromotion promotion) throws CustomException {
+
+        daoProperty = daoFactory.getPropertyDAO();
+        try {
+
+            if (promotion == null) {
+                throw new InvalidInputException("Invalid input data");
+            }
+
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            String promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotion.getPromotionId());
+            promotion.setPromotionId(promotionId);
+
+            if (!daoProperty.isExistsByPromotionId(pid, promotionId)) {
+                throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
+            }
+
+            String name = InputValidatorUtil.validateStringProperty("Name", promotion.getName());
+            promotion.setName(name);
+
+            String description = InputValidatorUtil.fillDefaultPropertyValues(promotion.getDescription());
+            promotion.setDescription(description);
+
+            daoProperty.updatePromotion(pid, promotion);
+
+            return daoProperty.getPromotion(pid, promotionId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * get Promotion details
+     *
+     * @param pid
+     * @param promotionId
+     * @return property details
+     * @throws CustomException
+     */
+    @Override
+    public DOPromotion getPromotion(String pid, String promotionId) throws CustomException {
+
+        daoProperty = daoFactory.getPropertyDAO();
+        try {
+
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotionId);
+
+            if (!daoProperty.isExistsByPromotionId(pid, promotionId)) {
+                throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
+            }
+
+            return daoProperty.getPromotion(pid, promotionId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * delete Promotion
+     *
+     * @param pid
+     * @param promotionId
+     * @throws CustomException
+     */
+    @Override
+    public void deletePromotion(String pid, String promotionId) throws CustomException {
+
+        daoProperty = daoFactory.getPropertyDAO();
+        try {
+
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotionId);
+
+            if (!daoProperty.isExistsByPromotionId(pid, promotionId)) {
+                throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
+            }
+
+            daoProperty.deletePromotion(pid, promotionId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * get Promotion list
+     *
+     * @param pid
+     * @return property list
+     * @throws CustomException
+     */
+    @Override
+    public ArrayList<DOPromotion> promotionList(String pid) throws CustomException {
+
+        daoProperty = daoFactory.getPropertyDAO();
+        try {
+
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            return daoProperty.promotionList(pid);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     *
+     * get promotion count
+     *
+     * @param pid
+     * @return promotion count
+     * @throws CustomException
+     */
+    @Override
+    public DOListCountResult promotionCount(String pid) throws CustomException {
+
+        daoProperty = daoFactory.getPropertyDAO();
+        DOListCountResult countResult = new DOListCountResult();
+        try {
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+            countResult.setCount(daoProperty.promotionCount(pid));
 
             return countResult;
 
