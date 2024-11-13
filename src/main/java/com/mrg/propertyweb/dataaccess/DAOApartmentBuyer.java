@@ -244,7 +244,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
     public ArrayList<DOApartmentUnit> buyerRequirementMatchList(DOApartmentBuyerRequirement apartmentBuyerRequirement) throws CustomException {
         try {
 
-            String queryString = "MATCH (au:ApartmentUnit) WHERE au.deleted = false ";
+            String queryString = "MATCH (au:ApartmentUnit)-[HAS_PROPERTY]-> (p:Property) WHERE p.deleted = false ";
             String locationString = "";
             String afterQuery = "";
             if (apartmentBuyerRequirement.getNoOfRooms() >= 0) {
@@ -288,7 +288,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             }
 
             if (!rentOrSell.isEmpty()) {
-                queryString += " and au.rentOrSell in " + gson.toJson(rentOrSell);
+                queryString += " and p.rentOrSell in " + gson.toJson(rentOrSell);
             }
 
             if (!apartmentBuyerRequirement.getPreferedProjectId().isEmpty() && !apartmentBuyerRequirement.isLookForOther()) {
@@ -301,14 +301,14 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     locationString = locationString.replaceFirst(",", " WITH [") + "] AS centers ";
 
                     afterQuery = " UNWIND centers AS center "
-                            + " WITH au, center, point.distance(point({latitude: au.locationLatitude, longitude: au.locationLongitude}), center) AS distance "
+                            + " WITH au,p, center, point.distance(point({latitude: p.locationLatitude, longitude: p.locationLongitude}), center) AS distance "
                             + " WHERE distance <=  " + apartmentBuyerRequirement.getAcceptableLocations().get(0).getRadius() * 1000 + " ";
                 }
             }
 
-            queryString = locationString + queryString + afterQuery + " RETURN au ";
+            queryString = locationString + queryString + afterQuery + " RETURN au,p ";
             System.out.println(queryString);
-            
+
             try (Session session = dbFactory.getSession()) {
 
                 ArrayList<DOApartmentUnit> list = new ArrayList<>();
@@ -317,8 +317,12 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
-                        Value vData = result.next().fields().get(0).value();
-                        list.add(DAODataFillUtil.getApartmentUnit(vData));
+                        org.neo4j.driver.Record record = result.next();
+
+                        // Extract property and apartment unit nodes
+                        Value propertyValue = record.get("p");
+                        Value apartmentUnitValue = record.get("au");
+                        list.add(DAODataFillUtil.getApartmentUnit(apartmentUnitValue, propertyValue));
                     }
                     return list;
                 });
