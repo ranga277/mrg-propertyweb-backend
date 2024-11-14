@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.service;
 
+import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOPromotion;
@@ -53,5 +54,15 @@ public interface IPropertyManager {
     public ArrayList<DOPromotion> promotionList(String pid) throws CustomException;
 
     public DOListCountResult promotionCount(String pid) throws CustomException;
+
+    public ArrayList<DOActivity> activityList(String pid, String promotionId) throws CustomException ;
+
+    public DOActivity createActivity(String pid, String promotionId, DOActivity activity) throws CustomException;
+
+    public DOActivity updateActivity(String pid, String promotionId, DOActivity activity) throws CustomException;
+
+    public DOActivity getActivity(String pid, String promotionId, String activityId) throws CustomException;
+
+    public void deleteActivity(String pid, String promotionId, String activityId) throws CustomException;
 
 }

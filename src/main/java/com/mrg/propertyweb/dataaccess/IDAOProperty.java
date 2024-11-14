@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -37,5 +38,17 @@ public interface IDAOProperty {
     public ArrayList<DOPromotion> promotionList(String pid) throws CustomException;
 
     public int promotionCount(String pid) throws CustomException;
+
+    public ArrayList<DOActivity> activityList(String pid, String promotionId) throws CustomException;
+
+    public String createActivity(String pid, String promotionId, DOActivity activity) throws CustomException;
+
+    public void updateActivity(String pid, String promotionId, DOActivity activity) throws CustomException;
+
+    public DOActivity getActivity(String pid, String promotionId, String activityId) throws CustomException;
+
+    public void deleteActivity(String pid, String promotionId, String activityId) throws CustomException;
+
+    public boolean isExistsByActivityId(String pid, String promotionId, String activityId) throws CustomException;
 
 }

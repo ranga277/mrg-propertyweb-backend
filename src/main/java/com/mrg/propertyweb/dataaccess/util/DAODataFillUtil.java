@@ -9,6 +9,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOAccount;
+import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DOAllocateArea;
@@ -475,5 +476,16 @@ public class DAODataFillUtil {
         promotion.setCreatedAt(vData.get("createdAt").asLong());
         promotion.setUpdatedAt(vData.get("updatedAt").asLong());
         return promotion;
+    }
+
+    public static DOActivity getActivity(Value vData) {
+        DOActivity activity = new DOActivity();
+        activity.setActivityId(vData.get("activityId").asString());
+        activity.setName(vData.get("name").asString());
+        activity.setDescription(vData.get("description").asString());
+        activity.setStatus(vData.get("status").asString());
+        activity.setCreatedAt(vData.get("createdAt").asLong());
+        activity.setUpdatedAt(vData.get("updatedAt").asLong());
+        return activity;
     }
 }

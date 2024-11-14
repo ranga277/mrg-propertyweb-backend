@@ -16,6 +16,7 @@ import com.mrg.propertyweb.dataobject.DOListCountResult;
 import java.util.ArrayList;
 import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
+import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.service.IPropertyManager;
@@ -328,6 +329,52 @@ public class PropertyManager implements IPropertyManager {
             logger.error(ex.getMessage());
             throw new UnknownException(ex.getMessage());
         }
+    }
+
+    @Override
+    public ArrayList<DOActivity> activityList(String pid, String promotionId) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        try {
+
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+            promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotionId);
+
+            if (!daoProperty.isExistsByPromotionId(pid, promotionId)) {
+                throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
+            }
+            return daoProperty.activityList(pid, promotionId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOActivity createActivity(String pid, String promotionId, DOActivity activity) throws CustomException {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public DOActivity updateActivity(String pid, String promotionId, DOActivity activity) throws CustomException {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public DOActivity getActivity(String pid, String promotionId, String activityId) throws CustomException {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public void deleteActivity(String pid, String promotionId, String activityId) throws CustomException {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
 }

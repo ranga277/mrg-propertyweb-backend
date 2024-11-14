@@ -36,4 +36,6 @@ public class DAOCommonDataUtil {
     public final static String R_LOCATION = "R_LOCATION";
     public final static String R_PROMOTION = "R_PROMOTION";
 
+    public final static String R_ACTIVITY = "R_ACTIVITY";
+
 }

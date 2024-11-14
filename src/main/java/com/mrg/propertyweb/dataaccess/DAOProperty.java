@@ -10,6 +10,7 @@ import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
@@ -313,7 +314,7 @@ public class DAOProperty implements IDAOProperty {
     public ArrayList<DOPromotion> promotionList(String pid) throws CustomException {
         try {
 
-            String queryString = "MATCH (p:Promotion) WHERE p.deleted = false AND p.pid ='" + pid + "' RETURN p ORDER BY p.pid";
+            String queryString = "MATCH (p:Promotion) WHERE p.deleted = false and p.pid ='" + pid + "' RETURN p ORDER BY p.pid";
 
             try (Session session = dbFactory.getSession()) {
 
@@ -341,7 +342,7 @@ public class DAOProperty implements IDAOProperty {
     public int promotionCount(String pid) throws CustomException {
         try {
 
-            String queryString = "MATCH (p:Promotion) WHERE p.deleted = false AND p.pid ='" + pid + "' RETURN count(p) as count";
+            String queryString = "MATCH (p:Promotion) WHERE p.deleted = false and p.pid ='" + pid + "' RETURN count(p) as count";
 
             try (Session session = dbFactory.getSession()) {
 
@@ -358,6 +359,162 @@ public class DAOProperty implements IDAOProperty {
                 });
             }
 
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOActivity> activityList(String pid, String promotionId) throws CustomException {
+        try {
+
+            String queryString = "MATCH (a:Activity) WHERE a.deleted = false and a.pid ='" + pid + "' and a.promotionId = '" + promotionId + "' RETURN a ORDER BY a.activityId";
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<DOActivity> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        list.add(DAODataFillUtil.getActivity(vData));
+                    }
+                    return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public String createActivity(String pid, String promotionId, DOActivity activity) throws CustomException {
+        try {
+
+            String id = UUID.randomUUID().toString();
+            long currentTime = Instant.now().getEpochSecond();
+            String qString = "MATCH (p:Property {"
+                    + "pid:'" + pid + "'"
+                    + "})"
+                    + " CREATE (p)-[:" + DAOCommonDataUtil.R_ACTIVITY + "]->"
+                    + "(a:Activity  {"
+                    + "activityId:'" + id + "', "
+                    + "pid:'" + pid + "', "
+                    + "promotionId:'" + promotionId + "', "
+                    + "name:'" + activity.getName() + "', "
+                    + "description:'" + activity.getDescription() + "', "
+                    + "status:'" + DataUtil.STATUS_NEW + "', "
+                    + "createdAt:" + currentTime + ", "
+                    + "updatedAt:0, "
+                    + "deleted:false"
+                    + "})";
+
+            final String queryString = qString;
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+            return id;
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void updateActivity(String pid, String promotionId, DOActivity activity) throws CustomException {
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            String queryString = "MATCH (a:Activity {activityId:'" + activity.getActivityId() + "'}) SET a.name = '" + activity.getName() + "', a.description = '" + activity.getDescription() + "', a.updatedAt = " + currentTime + " RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOActivity getActivity(String pid, String promotionId, String activityId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:Activity) WHERE a.deleted = false and a.pid ='" + pid + "' and  a.promotionId = '" + promotionId + "' and  a.activityId = '" + activityId + "' RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    DOActivity activity = null;
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        activity = DAODataFillUtil.getActivity(vData);
+                        break;
+                    }
+                    return activity;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void deleteActivity(String pid, String promotionId, String activityId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:Activity {activityId:'" + activityId + "'}) SET a.deleted = true";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public boolean isExistsByActivityId(String pid, String promotionId, String activityId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:Activity) WHERE a.deleted = false and a.pid ='" + pid + "' and  a.promotionId = '" + promotionId + "' and  a.activityId = '" + activityId + "' RETURN a.pid";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
         } catch (CustomException ex) {
             throw ex;
         } catch (Exception ex) {
