@@ -180,9 +180,10 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_PARKING + "]-(p:ApartmentUnitParking)"
                     + " OPTIONAL MATCH (au) -[r_ul:" + DAOCommonDataUtil.R_UNIT_LAYOUT + "]->(ul:Document)"
                     + " OPTIONAL MATCH (au) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
+                    + " OPTIONAL MATCH (au) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document)"
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation)"
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
-                    + " DELETE r_ul,r_ap "
+                    + " DELETE r_ul,r_ap,r_d "
                     + " DETACH DELETE p,s,r";
 
             String qString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'}),(p:Property {pid:'" + apartmentUnit.getPid() + "'}) "
@@ -239,6 +240,12 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             if (!apartmentUnit.getParkings().isEmpty()) {
                 for (DOApartmentUnitParking apartmentUnitParking : apartmentUnit.getParkings()) {
                     qString += ",(au) -[:" + DAOCommonDataUtil.R_PARKING + "]->(:ApartmentUnitParking  {covered:'" + apartmentUnitParking.getCovered() + "', identification:'" + apartmentUnitParking.getIdentification() + "'} )";
+                }
+            }
+
+            if (!apartmentUnit.getDocuments().isEmpty()) {
+                for (DODocument document : apartmentUnit.getDocuments()) {
+                    qString += ",(au) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + document.getDocumentId() + "', referenceId:'" + document.getReferenceId() + "', remark:'" + document.getRemark() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',type:'" + document.getType() + "',status:'" + document.getStatus() + "',accepted: " + document.isAccepted() + " ,received:" + document.isReceived() + ",sortIndex:" + document.getCreatedAt() + ", createdAt : " + currentTime + ", updatedAt : " + document.getUpdatedAt() + "}  )";
                 }
             }
 
