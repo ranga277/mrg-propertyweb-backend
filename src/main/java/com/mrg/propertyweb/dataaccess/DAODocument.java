@@ -332,7 +332,7 @@ public class DAODocument implements IDAODocument {
             String queryString = "MATCH (a:" + label + ") ";
 
             String whereClause = "";
-            if (filterData != null && filterData.size() > 0) {
+            if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
             if (!whereClause.isEmpty()) {
@@ -340,7 +340,7 @@ public class DAODocument implements IDAODocument {
             }
             queryString = queryString + " RETURN a ";
 
-            if (orderFields != null && orderFields.size() > 0) {
+            if (orderFields != null && !orderFields.isEmpty()) {
                 String orderStr = String.join(",a.", orderFields);
                 queryString = queryString + "ORDER BY a." + orderStr;
                 if (isDescending) {
@@ -392,7 +392,7 @@ public class DAODocument implements IDAODocument {
             String whereClause = "";
             String label = "Document";
             String queryString = "MATCH (a:" + label + ") ";
-            if (filterData != null && filterData.size() > 0) {
+            if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
 

@@ -14,6 +14,7 @@ import com.mrg.propertyweb.base.PropertyManager;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOPreferredDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
@@ -78,6 +79,9 @@ public class PropertyVerticle extends AbstractVerticle {
                 case "property.list":
                     result = propertyList(req.getJsonObject("data"));
                     break;
+                case "property.create_preferred_document":
+                    result = createPreferredDocument(req.getJsonObject("data"));
+                    break;
                 case "property.create_promotion":
                     result = createPromotion(req.getJsonObject("data"));
                     break;
@@ -118,6 +122,12 @@ public class PropertyVerticle extends AbstractVerticle {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOProperty> result = propertyManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject createPreferredDocument(JsonObject request) throws CustomException {
+        DOPreferredDocument preferredDocument = gson.fromJson(request.encode(), DOPreferredDocument.class);
+        DOPreferredDocument result = propertyManager.createPreferredDocument(preferredDocument);
+        return new JsonObject(gson.toJson(result));
     }
 
     private JsonObject createPromotion(JsonObject request) throws CustomException {

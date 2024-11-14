@@ -8,6 +8,7 @@ package com.mrg.propertyweb.dataaccess;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOApartmentUnit;
+import com.mrg.propertyweb.dataobject.DOPreferredDocument;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,7 +18,7 @@ import java.util.List;
  */
 public interface IDAOApartmentUnit {
 
-    public String create(DOApartmentUnit apartmentUnit) throws CustomException;
+    public String create(DOApartmentUnit apartmentUnit, ArrayList<DOPreferredDocument> preferredDocuments) throws CustomException;
 
     public void update(DOApartmentUnit apartmentUnit) throws CustomException;
 

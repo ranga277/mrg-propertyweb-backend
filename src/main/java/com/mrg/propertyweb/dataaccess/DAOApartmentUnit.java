@@ -13,6 +13,7 @@ import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOApartmentUnitParking;
 import com.mrg.propertyweb.dataobject.DODocument;
+import com.mrg.propertyweb.dataobject.DOPreferredDocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
@@ -44,11 +45,12 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
      * Apartment Unit create
      *
      * @param apartmentUnit
+     * @param preferredDocuments
      * @return id
      * @throws CustomException
      */
     @Override
-    public String create(DOApartmentUnit apartmentUnit) throws CustomException {
+    public String create(DOApartmentUnit apartmentUnit, ArrayList<DOPreferredDocument> preferredDocuments) throws CustomException {
 
         try {
 
@@ -114,6 +116,14 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         + "includeManagementFee:" + apartmentUnit.getRentInformation().isIncludeManagementFee() + ","
                         + "managementFee:" + apartmentUnit.getRentInformation().getManagementFee() + ""
                         + "} )";
+            }
+
+            if (!preferredDocuments.isEmpty()) {
+                for (int i = 0; i < preferredDocuments.size(); i++) {
+                    DOPreferredDocument preferredDocument = preferredDocuments.get(i);
+                    String preferedId = UUID.randomUUID().toString();
+                    qString += ",(au) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" + id + "', remark:'', name:'" + preferredDocument.getDocumentName() + "',description:'" + preferredDocument.getDocumentDescription() + "',type:'" + preferredDocument.getPropertyClass() + "_" + preferredDocument.getPropertyType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
+                }
             }
 
             if (!apartmentUnit.getParkings().isEmpty()) {
@@ -301,6 +311,13 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             apartmentUnit.getParkings().add(DAODataFillUtil.getApartmentUnitParking(vData));
+                        }
+
+                        String documentQueryString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
+                        result = (Result) tx.run(documentQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            apartmentUnit.getDocuments().add(DAODataFillUtil.getDocument(vData));
                         }
 
                         String layoutQueryString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'}) -[:" + DAOCommonDataUtil.R_UNIT_LAYOUT + "]-(d:Document) RETURN d order by d.sortIndex ";

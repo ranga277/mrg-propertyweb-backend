@@ -26,6 +26,7 @@ import com.mrg.propertyweb.dataobject.DODistance;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOLand;
 import com.mrg.propertyweb.dataobject.DOLocation;
+import com.mrg.propertyweb.dataobject.DOPreferredDocument;
 import com.mrg.propertyweb.dataobject.DOProject;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
@@ -488,4 +489,17 @@ public class DAODataFillUtil {
         activity.setUpdatedAt(vData.get("updatedAt").asLong());
         return activity;
     }
+
+    public static DOPreferredDocument getPreferredDocument(Value vData) {
+        DOPreferredDocument preferredDocument = new DOPreferredDocument();
+        preferredDocument.setPreferredDocumentId(vData.get("preferredDocumentId").asString());
+        preferredDocument.setPropertyClass(vData.get("propertyClass").asString());
+        preferredDocument.setPropertyType(vData.get("propertyType").asString());
+        preferredDocument.setDocumentName(vData.get("documentName").asString());
+        preferredDocument.setDocumentType(vData.get("documentType").asString());
+        preferredDocument.setDocumentDescription(vData.get("documentDescription").asString());
+        preferredDocument.setCreatedAt(vData.get("createdAt").asLong());
+        return preferredDocument;
+    }
+    
 }

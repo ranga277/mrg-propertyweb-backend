@@ -11,6 +11,7 @@ import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOActivity;
+import com.mrg.propertyweb.dataobject.DOPreferredDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
@@ -181,6 +182,92 @@ public class DAOProperty implements IDAOProperty {
             throw new DatabaseException(ex.getMessage());
         }
 
+    }
+
+    @Override
+    public String createPreferredDocument(DOPreferredDocument preferredDocument) throws CustomException {
+        try {
+
+            String id = UUID.randomUUID().toString();
+            long currentTime = Instant.now().getEpochSecond();
+            String qString = "CREATE (pd:PreferredDocument  {"
+                    + "preferredDocumentId:'" + id + "', "
+                    + "propertyClass:'" + preferredDocument.getPropertyClass() + "', "
+                    + "propertyType:'" + preferredDocument.getPropertyType() + "', "
+                    + "documentName:'" + preferredDocument.getDocumentName() + "', "
+                    + "documentType:'" + preferredDocument.getPropertyType()+ "', "
+                    + "documentDescription:'" + preferredDocument.getDocumentDescription() + "', "
+                    + "createdAt:" + currentTime
+                    + "})";
+
+            final String queryString = qString;
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+            return id;
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOPreferredDocument getPreferredDocument(String preferredDocumentId) throws CustomException {
+        try {
+            String queryString = "MATCH (pd:PreferredDocument) WHERE pd.preferredDocumentId ='" + preferredDocumentId + "' RETURN pd ";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    DOPreferredDocument preferredDocument = null;
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        preferredDocument = DAODataFillUtil.getPreferredDocument(vData);
+                        break;
+                    }
+                    return preferredDocument;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOPreferredDocument> preferredDocumentListByClassAndType(String propertyClass, String propertyType) throws CustomException {
+        try {
+
+            String queryString = "MATCH (pd:PreferredDocument) WHERE pd.propertyClass ='" + propertyClass + "' AND pd.propertyType ='" + propertyType + "' RETURN pd";
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<DOPreferredDocument> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        list.add(DAODataFillUtil.getPreferredDocument(vData));
+                    }
+                    return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
     }
 
     @Override

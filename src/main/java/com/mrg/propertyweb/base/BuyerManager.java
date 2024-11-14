@@ -443,7 +443,7 @@ public class BuyerManager implements IBuyerManager {
             String propertyType = InputValidatorUtil.validateStringProperty("Type", buyerRequirement.getString("type"));
             JsonObject result = new JsonObject();
             switch (propertyType) {
-                case DataUtil.PROPERTY_TYPE_APPARTMENT: {
+                case DataUtil.PROPERTY_TYPE_APARTMENT: {
                     DOApartmentBuyerRequirement apartmentBuyerRequirement = gson.fromJson(buyerRequirement.encode(), DOApartmentBuyerRequirement.class);
                     String buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", apartmentBuyerRequirement.getBuyerId());
                     if (!daoBuyer.isExistsById(buyerId)) {
@@ -504,7 +504,7 @@ public class BuyerManager implements IBuyerManager {
 
             JsonObject result = new JsonObject();
             switch (propertyType) {
-                case DataUtil.PROPERTY_TYPE_APPARTMENT: {
+                case DataUtil.PROPERTY_TYPE_APARTMENT: {
                     DOApartmentBuyerRequirement apartmentBuyerRequirement = gson.fromJson(buyerRequirement.encode(), DOApartmentBuyerRequirement.class);
                     String buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", apartmentBuyerRequirement.getBuyerId());
                     if (!daoBuyer.isExistsById(buyerId)) {
@@ -572,7 +572,7 @@ public class BuyerManager implements IBuyerManager {
 
             JsonObject result = new JsonObject();
             switch (type) {
-                case DataUtil.PROPERTY_TYPE_APPARTMENT: {
+                case DataUtil.PROPERTY_TYPE_APARTMENT: {
                     result = new JsonObject(gson.toJson(daoApartmentBuyer.getBuyerRequirement(buyerRequirementId)));
                     break;
                 }
@@ -624,7 +624,7 @@ public class BuyerManager implements IBuyerManager {
             type = InputValidatorUtil.validateStringProperty("Type", type);
 
             switch (type) {
-                case DataUtil.PROPERTY_TYPE_APPARTMENT: {
+                case DataUtil.PROPERTY_TYPE_APARTMENT: {
                     daoApartmentBuyer.deleteBuyerRequirement(buyerRequirementId);
                     break;
                 }
@@ -696,7 +696,7 @@ public class BuyerManager implements IBuyerManager {
 
             JsonArray result = new JsonArray();
             switch (type) {
-                case DataUtil.PROPERTY_TYPE_APPARTMENT: {
+                case DataUtil.PROPERTY_TYPE_APARTMENT: {
                     DOApartmentBuyerRequirement apartmentBuyerRequirement = daoApartmentBuyer.getBuyerRequirement(buyerRequirementId);
                     result = new JsonArray(gson.toJson(daoApartmentBuyer.buyerRequirementMatchList(apartmentBuyerRequirement)));
                     break;

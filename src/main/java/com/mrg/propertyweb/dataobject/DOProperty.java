@@ -5,6 +5,8 @@
  */
 package com.mrg.propertyweb.dataobject;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author Suranga
@@ -25,6 +27,7 @@ public class DOProperty {
     private String rentOrSell;
     private DORentInformation rentInformation;
     private DOSellInformation sellInformation;
+    private ArrayList<DODocument> documents = new ArrayList<>();
     private String status;
     private long createdAt;
     private long updatedAt;
@@ -139,6 +142,14 @@ public class DOProperty {
 
     public void setSellInformation(DOSellInformation sellInformation) {
         this.sellInformation = sellInformation;
+    }
+
+    public ArrayList<DODocument> getDocuments() {
+        return documents;
+    }
+
+    public void setDocuments(ArrayList<DODocument> documents) {
+        this.documents = documents;
     }
 
     public String getStatus() {

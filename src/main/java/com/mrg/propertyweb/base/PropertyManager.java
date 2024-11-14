@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataobject.DOActivity;
+import com.mrg.propertyweb.dataobject.DOPreferredDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.service.IPropertyManager;
@@ -136,6 +137,49 @@ public class PropertyManager implements IPropertyManager {
             String promotionId = daoProperty.createPromotion(pid, promotion);
 
             return daoProperty.getPromotion(pid, promotionId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+    
+    /**
+     * Create Preferred Document
+     *
+     * @param preferredDocument
+     * @return Preferred Document details
+     * @throws CustomException
+     */
+    @Override
+    public DOPreferredDocument createPreferredDocument(DOPreferredDocument preferredDocument) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        try {
+            if (preferredDocument == null) {
+                throw new InvalidInputException("Invalid input data");
+            }
+
+            String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", preferredDocument.getPropertyClass());
+            preferredDocument.setPropertyClass(propertyClass);
+            
+            String propertyType = InputValidatorUtil.validateStringProperty("Property Type", preferredDocument.getPropertyType());
+            preferredDocument.setPropertyType(propertyType);
+
+            String name = InputValidatorUtil.fillDefaultPropertyValues(preferredDocument.getDocumentName());
+            preferredDocument.setDocumentName(name);
+            
+            String documentType = InputValidatorUtil.validateStringProperty("Document Type", preferredDocument.getDocumentType());
+            preferredDocument.setDocumentType(documentType);
+            
+            String description = InputValidatorUtil.fillDefaultPropertyValues(preferredDocument.getDocumentDescription());
+            preferredDocument.setDocumentDescription(description);
+
+            String preferredDocumentId = daoProperty.createPreferredDocument(preferredDocument);
+
+            return daoProperty.getPreferredDocument(preferredDocumentId);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

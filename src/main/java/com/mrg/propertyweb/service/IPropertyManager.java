@@ -8,6 +8,7 @@ package com.mrg.propertyweb.service;
 import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOPreferredDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
@@ -42,6 +43,8 @@ public interface IPropertyManager {
      * @throws CustomException
      */
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
+
+    public DOPreferredDocument createPreferredDocument(DOPreferredDocument preferredDocument) throws CustomException;
 
     public DOPromotion createPromotion(String pid, DOPromotion promotion) throws CustomException;
 

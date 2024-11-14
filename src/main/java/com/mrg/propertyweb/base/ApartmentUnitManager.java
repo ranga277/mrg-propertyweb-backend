@@ -19,8 +19,10 @@ import java.util.ArrayList;
 import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOApartmentUnit;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
+import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
 import com.mrg.propertyweb.dataobject.DODocument;
+import com.mrg.propertyweb.dataobject.DOPreferredDocument;
 import com.mrg.propertyweb.service.IApartmentUnitManager;
 import com.mrg.propertyweb.util.DataUtil;
 
@@ -59,12 +61,13 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
         daoApartment = daoFactory.getApartmentUnitDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
+        IDAOProperty daoProperty = daoFactory.getPropertyDAO();
         try {
             if (apartmentUnit == null) {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String type = DataUtil.PROPERTY_TYPE_APPARTMENT;
+            String type = DataUtil.PROPERTY_TYPE_APARTMENT;
             apartmentUnit.setType(type);
 
             String projectId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getProjectId());
@@ -122,7 +125,9 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             }
             apartmentUnit.setPreviewImageUrl(previewImageUrl);
 
-            String pid = daoApartment.create(apartmentUnit);
+            ArrayList<DOPreferredDocument> preferredDocuments = daoProperty.preferredDocumentListByClassAndType(type, apartmentUnit.getRentOrSell());
+
+            String pid = daoApartment.create(apartmentUnit, preferredDocuments);
 
             DOApartmentUnit propertyData = daoApartment.get(pid);
 

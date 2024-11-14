@@ -6,6 +6,7 @@
 package com.mrg.propertyweb.dataaccess;
 
 import com.mrg.propertyweb.dataobject.DOActivity;
+import com.mrg.propertyweb.dataobject.DOPreferredDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -24,6 +25,12 @@ public interface IDAOProperty {
     public ArrayList<DOProperty> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
+
+    public String createPreferredDocument(DOPreferredDocument preferredDocument) throws CustomException;
+
+    public DOPreferredDocument getPreferredDocument(String preferredDocumentId) throws CustomException;
+
+    public ArrayList<DOPreferredDocument> preferredDocumentListByClassAndType(String propertyClass, String propertyType) throws CustomException;
 
     public String createPromotion(String pid, DOPromotion promotion) throws CustomException;
 
