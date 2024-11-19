@@ -40,7 +40,7 @@ public class PropertyHandler {
         subRouter.route().handler(BodyHandler.create());
         subRouter.post(mountPoint + "/list").handler(this::handlePropertyList);
         subRouter.post(mountPoint + "/count").handler(this::handlePropertyCount);
-        
+
         subRouter.post(mountPoint + "/preferred_document/").handler(this::handleCreatePreferredDocument);
 
         subRouter.post(mountPoint + "/:pid/promotion/").handler(this::handleCreatePromotion);
@@ -49,6 +49,8 @@ public class PropertyHandler {
         subRouter.delete(mountPoint + "/:pid/promotion/:promotionId").handler(this::handleDeletePromotion);
         subRouter.post(mountPoint + "/:pid/promotion/list").handler(this::handlePromotiontList);
         subRouter.post(mountPoint + "/:pid/promotion/count").handler(this::handlePromotiontCount);
+
+        subRouter.post(mountPoint + "/get_closest_agent").handler(this::handleGetClosestAgent);
 
     }
 
@@ -93,7 +95,7 @@ public class PropertyHandler {
             }
         });
     }
-    
+
     private void handleCreatePromotion(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         JsonObject reqObj = ctx.body().asJsonObject();
@@ -241,5 +243,24 @@ public class PropertyHandler {
                 ErrorResponse.internalError(ctx, res.cause());
             }
         });
+    }
+
+    private void handleGetClosestAgent(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.get_closest_agent", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
     }
 }

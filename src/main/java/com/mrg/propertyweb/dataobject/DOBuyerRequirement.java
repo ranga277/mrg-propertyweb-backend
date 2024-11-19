@@ -14,8 +14,8 @@ public class DOBuyerRequirement {
     public String buyerRequirementId;
     private String buyerId;
     private String name;
-    private String type;
-    private String requirement;
+    private String propertyClass;
+    private String transactionType;
     private long createdAt;
     private long updatedAt;
 
@@ -43,20 +43,20 @@ public class DOBuyerRequirement {
         this.name = name;
     }
 
-    public String getType() {
-        return type;
+    public String getPropertyClass() {
+        return propertyClass;
     }
 
-    public void setType(String type) {
-        this.type = type;
+    public void setPropertyClass(String propertyClass) {
+        this.propertyClass = propertyClass;
     }
 
-    public String getRequirement() {
-        return requirement;
+    public String getTransactionType() {
+        return transactionType;
     }
 
-    public void setRequirement(String requirement) {
-        this.requirement = requirement;
+    public void setTransactionType(String transactionType) {
+        this.transactionType = transactionType;
     }
 
     public long getCreatedAt() {

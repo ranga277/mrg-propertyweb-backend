@@ -50,10 +50,10 @@ public class BuyerHandler {
         subRouter.post(mountPoint + "/count").handler(this::handleBuyerCount);
         subRouter.post(mountPoint + "/:buyerId/buyer_requirement/").handler(this::handleCreateBuyerRequirement);
         subRouter.put(mountPoint + "/:buyerId/buyer_requirement/").handler(this::handleUpdateBuyerRequirement);
-        subRouter.get(mountPoint + "/:buyerId/buyer_requirement/:buyerRequirementId/:type").handler(this::handleBuyerRequirementGet);
+        subRouter.get(mountPoint + "/:buyerId/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementGet);
         subRouter.post(mountPoint + "/:buyerId/buyer_requirement/list").handler(this::handleBuyerRequirementList);
-        subRouter.delete(mountPoint + "/:buyerId/buyer_requirement/:buyerRequirementId/:type").handler(this::handleBuyerRequirementDelete);
-        subRouter.post(mountPoint + "/:buyerId/buyer_requirement/:buyerRequirementId/:type/search").handler(this::handleBuyerRequirementMatchList);
+        subRouter.delete(mountPoint + "/:buyerId/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementDelete);
+        subRouter.post(mountPoint + "/:buyerId/buyer_requirement/:buyerRequirementId/:propertyClass/search").handler(this::handleBuyerRequirementMatchList);
     }
 
     public Router getSubRouter() {
@@ -265,12 +265,12 @@ public class BuyerHandler {
     private void handleBuyerRequirementGet(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String buyerId = ctx.request().getParam("buyerId");
-        String type = ctx.request().getParam("type");
+        String propertyClass = ctx.request().getParam("propertyClass");
         String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
         JsonObject reqObj = new JsonObject();
         reqObj.put("buyerId", buyerId);
         reqObj.put("buyerRequirementId", buyerRequirementId);
-        reqObj.put("type", type);
+        reqObj.put("propertyClass", propertyClass);
         JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.get", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
@@ -291,11 +291,11 @@ public class BuyerHandler {
         HttpServerResponse response = ctx.response();
         String buyerId = ctx.request().getParam("buyerId");
         String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
-        String type = ctx.request().getParam("type");
+        String propertyClass = ctx.request().getParam("propertyClass");
         JsonObject reqObj = new JsonObject();
         reqObj.put("buyerId", buyerId);
         reqObj.put("buyerRequirementId", buyerRequirementId);
-        reqObj.put("type", type);
+        reqObj.put("propertyClass", propertyClass);
         JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.delete", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
@@ -336,12 +336,12 @@ public class BuyerHandler {
     private void handleBuyerRequirementMatchList(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String buyerId = ctx.request().getParam("buyerId");
-        String type = ctx.request().getParam("type");
+        String propertyClass = ctx.request().getParam("propertyClass");
         String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
         JsonObject reqObj = new JsonObject();
         reqObj.put("buyerId", buyerId);
         reqObj.put("buyerRequirementId", buyerRequirementId);
-        reqObj.put("type", type);
+        reqObj.put("propertyClass", propertyClass);
         JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.match_list", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {

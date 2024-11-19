@@ -94,6 +94,9 @@ public class BuyerManager implements IBuyerManager {
             String country = InputValidatorUtil.validateStringProperty("Country", buyer.getCountry());
             buyer.setCountry(country);
 
+            String idNumber = InputValidatorUtil.fillDefaultPropertyValues(buyer.getIdNumber());
+            buyer.setIdNumber(idNumber);
+
             if (daoBuyer.isBuyerExistsByMobileNumber(mobileNumber)) {
                 throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
             }
@@ -190,6 +193,9 @@ public class BuyerManager implements IBuyerManager {
                     throw new AlreadyExistException("Email already exist. Email : " + email);
                 }
             }
+
+            String idNumber = InputValidatorUtil.fillDefaultPropertyValues(buyer.getIdNumber());
+            buyer.setIdNumber(idNumber);
 
             ArrayList<DODocument> documents = buyer.getDocuments();
             if (documents == null || documents.isEmpty()) {
@@ -436,14 +442,25 @@ public class BuyerManager implements IBuyerManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            if (!buyerRequirement.containsKey("type")) {
-                throw new InvalidInputException("Invalid property type.");
+            if (!buyerRequirement.containsKey("propertyClass")) {
+                throw new InvalidInputException("Invalid Property Class.");
             }
 
-            String propertyType = InputValidatorUtil.validateStringProperty("Type", buyerRequirement.getString("type"));
+            if (!buyerRequirement.containsKey("transactionType")) {
+                throw new InvalidInputException("Invalid Transaction Type.");
+            }
+
+            String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", buyerRequirement.getString("transactionType")).toUpperCase();
+            buyerRequirement.put("transactionType", transactionType);
+
+            if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_BUY) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+                throw new InvalidInputException("Invalid Transaction Type.");
+            }
+
+            String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", buyerRequirement.getString("propertyClass")).toUpperCase();
             JsonObject result = new JsonObject();
-            switch (propertyType) {
-                case DataUtil.PROPERTY_TYPE_APARTMENT: {
+            switch (propertyClass) {
+                case DataUtil.PROPERTY_CLASS_APARTMENT: {
                     DOApartmentBuyerRequirement apartmentBuyerRequirement = gson.fromJson(buyerRequirement.encode(), DOApartmentBuyerRequirement.class);
                     String buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", apartmentBuyerRequirement.getBuyerId());
                     if (!daoBuyer.isExistsById(buyerId)) {
@@ -454,17 +471,17 @@ public class BuyerManager implements IBuyerManager {
                     result = new JsonObject(gson.toJson(daoApartmentBuyer.getBuyerRequirement(buyerRequirementId)));
                     break;
                 }
-                case DataUtil.PROPERTY_TYPE_HOUSE:
+                case DataUtil.PROPERTY_CLASS_HOUSE:
                     throw new NotImplementedException();
 //                    break;
-                case DataUtil.PROPERTY_TYPE_LAND:
+                case DataUtil.PROPERTY_CLASS_LAND:
                     throw new NotImplementedException();
 //                    break;
-                case DataUtil.PROPERTY_TYPE_COMMERCIAL_PROPERTY:
+                case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
                     throw new NotImplementedException();
 //                    break;
                 default:
-                    throw new InvalidInputException("Invalid property type. Property Type : " + propertyType);
+                    throw new InvalidInputException("Invalid property class. Property Class : " + propertyClass);
             }
 
             return result;
@@ -496,15 +513,26 @@ public class BuyerManager implements IBuyerManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            if (!buyerRequirement.containsKey("type")) {
-                throw new InvalidInputException("Invalid property type.");
+            if (!buyerRequirement.containsKey("propertyClass")) {
+                throw new InvalidInputException("Invalid Property Class.");
             }
 
-            String propertyType = InputValidatorUtil.validateStringProperty("Type", buyerRequirement.getString("type"));
+            if (!buyerRequirement.containsKey("transactionType")) {
+                throw new InvalidInputException("Invalid Transaction Type.");
+            }
 
+            String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", buyerRequirement.getString("transactionType")).toUpperCase();
+            buyerRequirement.put("transactionType", transactionType);
+
+            if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_BUY) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+                throw new InvalidInputException("Invalid Transaction Type.");
+            }
+
+            String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", buyerRequirement.getString("propertyClass")).toUpperCase();
             JsonObject result = new JsonObject();
-            switch (propertyType) {
-                case DataUtil.PROPERTY_TYPE_APARTMENT: {
+
+            switch (propertyClass) {
+                case DataUtil.PROPERTY_CLASS_APARTMENT: {
                     DOApartmentBuyerRequirement apartmentBuyerRequirement = gson.fromJson(buyerRequirement.encode(), DOApartmentBuyerRequirement.class);
                     String buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", apartmentBuyerRequirement.getBuyerId());
                     if (!daoBuyer.isExistsById(buyerId)) {
@@ -521,17 +549,17 @@ public class BuyerManager implements IBuyerManager {
                     break;
                 }
 
-                case DataUtil.PROPERTY_TYPE_HOUSE:
+                case DataUtil.PROPERTY_CLASS_HOUSE:
                     throw new NotImplementedException();
 //                    break;
-                case DataUtil.PROPERTY_TYPE_LAND:
+                case DataUtil.PROPERTY_CLASS_LAND:
                     throw new NotImplementedException();
 //                    break;
-                case DataUtil.PROPERTY_TYPE_COMMERCIAL_PROPERTY:
+                case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
                     throw new NotImplementedException();
 //                    break;
                 default:
-                    throw new InvalidInputException("Invalid property type. Property Type : " + propertyType);
+                    throw new InvalidInputException("Invalid property class. Property Class : " + propertyClass);
             }
 
             return result;
@@ -550,11 +578,12 @@ public class BuyerManager implements IBuyerManager {
      *
      * @param buyerId
      * @param buyerRequirementId
+     * @param propertyClass
      * @return buyer details
      * @throws CustomException
      */
     @Override
-    public JsonObject getBuyerRequirement(String buyerId, String buyerRequirementId, String type) throws CustomException {
+    public JsonObject getBuyerRequirement(String buyerId, String buyerRequirementId, String propertyClass) throws CustomException {
 
         daoBuyer = daoFactory.getBuyerDAO();
         IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
@@ -568,25 +597,25 @@ public class BuyerManager implements IBuyerManager {
                 throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
             }
 
-            type = InputValidatorUtil.validateStringProperty("Type", type);
+            propertyClass = InputValidatorUtil.validateStringProperty("Property Class", propertyClass).toUpperCase();
 
             JsonObject result = new JsonObject();
-            switch (type) {
-                case DataUtil.PROPERTY_TYPE_APARTMENT: {
+            switch (propertyClass) {
+                case DataUtil.PROPERTY_CLASS_APARTMENT: {
                     result = new JsonObject(gson.toJson(daoApartmentBuyer.getBuyerRequirement(buyerRequirementId)));
                     break;
                 }
-                case DataUtil.PROPERTY_TYPE_HOUSE:
+                case DataUtil.PROPERTY_CLASS_HOUSE:
                     throw new NotImplementedException();
 //                    break;
-                case DataUtil.PROPERTY_TYPE_LAND:
+                case DataUtil.PROPERTY_CLASS_LAND:
                     throw new NotImplementedException();
 //                    break;
-                case DataUtil.PROPERTY_TYPE_COMMERCIAL_PROPERTY:
+                case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
                     throw new NotImplementedException();
 //                    break;
                 default:
-                    throw new InvalidInputException("Invalid property type. Property Type : " + type);
+                    throw new InvalidInputException("Invalid property class. Property Class : " + propertyClass);
             }
 
             return result;
@@ -604,10 +633,11 @@ public class BuyerManager implements IBuyerManager {
      * delete buyer requirement
      *
      * @param buyerRequirementId
+     * @param propertyClass
      * @throws CustomException
      */
     @Override
-    public void deleteBuyerRequirement(String buyerId, String buyerRequirementId, String type) throws CustomException {
+    public void deleteBuyerRequirement(String buyerId, String buyerRequirementId, String propertyClass) throws CustomException {
 
         daoBuyer = daoFactory.getBuyerDAO();
         IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
@@ -621,24 +651,24 @@ public class BuyerManager implements IBuyerManager {
                 throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
             }
 
-            type = InputValidatorUtil.validateStringProperty("Type", type);
+            propertyClass = InputValidatorUtil.validateStringProperty("Property Class", propertyClass).toUpperCase();
 
-            switch (type) {
-                case DataUtil.PROPERTY_TYPE_APARTMENT: {
+            switch (propertyClass) {
+                case DataUtil.PROPERTY_CLASS_APARTMENT: {
                     daoApartmentBuyer.deleteBuyerRequirement(buyerRequirementId);
                     break;
                 }
-                case DataUtil.PROPERTY_TYPE_HOUSE:
+                case DataUtil.PROPERTY_CLASS_HOUSE:
                     throw new NotImplementedException();
 //                    break;
-                case DataUtil.PROPERTY_TYPE_LAND:
+                case DataUtil.PROPERTY_CLASS_LAND:
                     throw new NotImplementedException();
 //                    break;
-                case DataUtil.PROPERTY_TYPE_COMMERCIAL_PROPERTY:
+                case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
                     throw new NotImplementedException();
 //                    break;
                 default:
-                    throw new InvalidInputException("Invalid property type. Property Type : " + type);
+                    throw new InvalidInputException("Invalid property class. Property Class : " + propertyClass);
             }
 
         } catch (CustomException ex) {
@@ -678,7 +708,7 @@ public class BuyerManager implements IBuyerManager {
     }
 
     @Override
-    public JsonArray buyerRequirementMatchList(String buyerId, String buyerRequirementId, String type) throws CustomException {
+    public JsonArray buyerRequirementMatchList(String buyerId, String buyerRequirementId, String propertyClass) throws CustomException {
         daoBuyer = daoFactory.getBuyerDAO();
         daoBuyer = daoFactory.getBuyerDAO();
         IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
@@ -692,26 +722,26 @@ public class BuyerManager implements IBuyerManager {
                 throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
             }
 
-            type = InputValidatorUtil.validateStringProperty("Type", type);
+            propertyClass = InputValidatorUtil.validateStringProperty("Property Class", propertyClass).toUpperCase();
 
             JsonArray result = new JsonArray();
-            switch (type) {
-                case DataUtil.PROPERTY_TYPE_APARTMENT: {
+            switch (propertyClass) {
+                case DataUtil.PROPERTY_CLASS_APARTMENT: {
                     DOApartmentBuyerRequirement apartmentBuyerRequirement = daoApartmentBuyer.getBuyerRequirement(buyerRequirementId);
                     result = new JsonArray(gson.toJson(daoApartmentBuyer.buyerRequirementMatchList(apartmentBuyerRequirement)));
                     break;
                 }
-                case DataUtil.PROPERTY_TYPE_HOUSE:
+                case DataUtil.PROPERTY_CLASS_HOUSE:
                     throw new NotImplementedException();
 //                    break;
-                case DataUtil.PROPERTY_TYPE_LAND:
+                case DataUtil.PROPERTY_CLASS_LAND:
                     throw new NotImplementedException();
 //                    break;
-                case DataUtil.PROPERTY_TYPE_COMMERCIAL_PROPERTY:
+                case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
                     throw new NotImplementedException();
 //                    break;
                 default:
-                    throw new InvalidInputException("Invalid property type. Property Type : " + type);
+                    throw new InvalidInputException("Invalid property class. Property Class : " + propertyClass);
             }
 
             return result;

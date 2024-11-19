@@ -22,6 +22,7 @@ public class DOSellerListItem {
     private String address;
     private String city;
     private String country;
+    private String idNumber;
     private String overseasNumber;
     private String secondEmail;
     private String sourceType;
@@ -32,6 +33,7 @@ public class DOSellerListItem {
     private String status;
     private long createdAt;
     private long updatedAt;
+    private int noOfProperties;
 
     public String getSellerId() {
         return sellerId;
@@ -105,6 +107,14 @@ public class DOSellerListItem {
         this.country = country;
     }
 
+    public String getIdNumber() {
+        return idNumber;
+    }
+
+    public void setIdNumber(String idNumber) {
+        this.idNumber = idNumber;
+    }
+
     public String getOverseasNumber() {
         return overseasNumber;
     }
@@ -167,6 +177,14 @@ public class DOSellerListItem {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public int getNoOfProperties() {
+        return noOfProperties;
+    }
+
+    public void setNoOfProperties(int noOfProperties) {
+        this.noOfProperties = noOfProperties;
     }
 
     public long getCreatedAt() {

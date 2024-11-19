@@ -18,9 +18,9 @@ import com.mrg.propertyweb.dataaccess.IDAOAgent;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
-import com.mrg.propertyweb.dataobject.DOAllocateArea;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.util.DataUtil;
 import java.util.ArrayList;
 import java.util.List;
@@ -82,9 +82,22 @@ public class AgentManager implements IAgentManager {
             String address = InputValidatorUtil.validateStringProperty("Address", agent.getAddress());
             agent.setAddress(address);
 
-            String idNumber = InputValidatorUtil.validateStringProperty("Id Number", agent.getIdNumber());
+            String idNumber = InputValidatorUtil.fillDefaultPropertyValues(agent.getIdNumber());
             agent.setIdNumber(idNumber);
 
+            String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", agent.getPropertyClass()).toUpperCase();
+            agent.setPropertyClass(propertyClass);
+
+            String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", agent.getTransactionType()).toUpperCase();
+            agent.setTransactionType(transactionType);
+
+            if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
+                throw new InvalidInputException("Invalid Property Class.");
+            }
+
+            if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+                throw new InvalidInputException("Invalid Transaction Type.");
+            }
             if (daoAgent.isExistsByMobileNumber(mobileNumber)) {
                 throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
             }
@@ -101,23 +114,10 @@ public class AgentManager implements IAgentManager {
                 throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
             }
 
-            ArrayList<DOAllocateArea> allocateAreas = agent.getAllocateAreas();
+            ArrayList<DOLocation> allocateAreas = agent.getAllocateAreas();
 
             if (allocateAreas == null || allocateAreas.isEmpty()) {
                 throw new InvalidInputException("Invalid input data. Allocated Areas are Empty.");
-            }
-
-            for (DOAllocateArea allocateArea : allocateAreas) {
-
-                String district = InputValidatorUtil.validateStringProperty("District", allocateArea.getDistrict());
-                allocateArea.setDistrict(district);
-
-                String city = InputValidatorUtil.validateStringProperty("City", allocateArea.getCity());
-                allocateArea.setCity(city);
-
-                String area = InputValidatorUtil.validateStringProperty("Area", allocateArea.getArea());
-                allocateArea.setArea(area);
-
             }
 
             ArrayList<DODocument> documents = agent.getDocuments();
@@ -189,7 +189,7 @@ public class AgentManager implements IAgentManager {
             String email = InputValidatorUtil.fillDefaultPropertyValues(agent.getEmail());
             agent.setEmail(email);
 
-            String idNumber = InputValidatorUtil.validateStringProperty("Id Number", agent.getIdNumber());
+            String idNumber = InputValidatorUtil.fillDefaultPropertyValues(agent.getIdNumber());
             agent.setIdNumber(idNumber);
 
             if (!agentResult.getMobileNumber().equals(mobileNumber)) {
@@ -214,23 +214,24 @@ public class AgentManager implements IAgentManager {
                 }
             }
 
-            ArrayList<DOAllocateArea> allocateAreas = agent.getAllocateAreas();
+            String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", agent.getPropertyClass()).toUpperCase();
+            agent.setPropertyClass(propertyClass);
+
+            String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", agent.getTransactionType()).toUpperCase();
+            agent.setTransactionType(transactionType);
+
+            if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
+                throw new InvalidInputException("Invalid Property Class.");
+            }
+
+            if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+                throw new InvalidInputException("Invalid Transaction Type.");
+            }
+
+            ArrayList<DOLocation> allocateAreas = agent.getAllocateAreas();
 
             if (allocateAreas == null || allocateAreas.isEmpty()) {
                 throw new InvalidInputException("Invalid input data. Allocated Areas are Empty.");
-            }
-
-            for (DOAllocateArea allocateArea : allocateAreas) {
-
-                String district = InputValidatorUtil.validateStringProperty("District", allocateArea.getDistrict());
-                allocateArea.setDistrict(district);
-
-                String city = InputValidatorUtil.validateStringProperty("City", allocateArea.getCity());
-                allocateArea.setCity(city);
-
-                String area = InputValidatorUtil.validateStringProperty("Area", allocateArea.getArea());
-                allocateArea.setArea(area);
-
             }
 
             ArrayList<DODocument> documents = agent.getDocuments();

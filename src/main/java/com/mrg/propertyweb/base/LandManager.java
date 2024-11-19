@@ -19,6 +19,7 @@ import com.mrg.propertyweb.dataobject.DOListCountResult;
 import java.util.ArrayList;
 import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOLand;
+import com.mrg.propertyweb.util.DataUtil;
 
 /**
  *
@@ -58,21 +59,9 @@ public class LandManager implements ILandManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String type = InputValidatorUtil.validateStringProperty("Type", land.getType().toUpperCase());
-            land.setType(type);
-
-            switch (type) {
-                //case "SELL_HOUSE":
-                //case "LET_HOUSE":
-                //case "SELL_APARTMENT":
-                //case "LET_APARTMENT":
-                //case "LET_COMMERCIAL_PROPERTY":
-                case "SELL_LAND":
-                    break;
-                default:
-                    throw new InvalidInputException("Invalid property type . type : " + type);
-
-            }
+            String propertyClass = DataUtil.PROPERTY_CLASS_LAND;
+            land.setPropertyClass(propertyClass);
+              
 
             String description = InputValidatorUtil.fillDefaultPropertyValues(land.getDescription());
             land.setDescription(description);

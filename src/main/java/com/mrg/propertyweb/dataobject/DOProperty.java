@@ -15,11 +15,12 @@ public class DOProperty {
 
     private String pid;
     private String sellerId;
-    private String agentId;
+    private String rentAgentId;
+    private String sellAgentId;
     private String ownership;
     private String owners;
     private String note;
-    private String type;
+    private String propertyClass;
     private String previewImageUrl;
     private double locationLatitude;
     private double locationLongitude;
@@ -48,12 +49,20 @@ public class DOProperty {
         this.sellerId = sellerId;
     }
 
-    public String getAgentId() {
-        return agentId;
+    public String getRentAgentId() {
+        return rentAgentId;
     }
 
-    public void setAgentId(String agentId) {
-        this.agentId = agentId;
+    public void setRentAgentId(String rentAgentId) {
+        this.rentAgentId = rentAgentId;
+    }
+
+    public String getSellAgentId() {
+        return sellAgentId;
+    }
+
+    public void setSellAgentId(String sellAgentId) {
+        this.sellAgentId = sellAgentId;
     }
 
     public String getOwnership() {
@@ -80,12 +89,12 @@ public class DOProperty {
         this.note = note;
     }
 
-    public String getType() {
-        return type;
+    public String getPropertyClass() {
+        return propertyClass;
     }
 
-    public void setType(String type) {
-        this.type = type;
+    public void setPropertyClass(String propertyClass) {
+        this.propertyClass = propertyClass;
     }
 
     public String getPreviewImageUrl() {

@@ -19,6 +19,7 @@ import com.mrg.propertyweb.dataobject.DOListCountResult;
 import java.util.ArrayList;
 import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOHouse;
+import com.mrg.propertyweb.util.DataUtil;
 
 /**
  *
@@ -56,21 +57,8 @@ public class HouseManager implements IHouseManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String type = InputValidatorUtil.validateStringProperty("Type", house.getType().toUpperCase());
-            house.setType(type);
-
-            switch (type) {
-                case "SELL_HOUSE":
-                case "LET_HOUSE":
-                //case "SELL_APARTMENT":
-                //case "LET_APARTMENT":
-                //case "LET_COMMERCIAL_PROPERTY":
-                //case "SELL_LAND":
-                    break;
-                default:
-                    throw new InvalidInputException("Invalid property type . type : " + type);
-
-            }
+            String propertyClass = DataUtil.PROPERTY_CLASS_HOUSE;
+            house.setPropertyClass(propertyClass);
 
             String description = InputValidatorUtil.fillDefaultPropertyValues(house.getDescription());
             house.setDescription(description);

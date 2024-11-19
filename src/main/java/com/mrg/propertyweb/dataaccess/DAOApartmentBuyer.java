@@ -51,8 +51,8 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + "buyerRequirementId:'" + id + "', "
                     + "buyerId:'" + buyerRequirement.getBuyerId() + "', "
                     + "name:'" + buyerRequirement.getName() + "', "
-                    + "type:'" + buyerRequirement.getType() + "', "
-                    + "requirement:'" + buyerRequirement.getRequirement() + "', "
+                    + "propertyClass:'" + buyerRequirement.getPropertyClass() + "', "
+                    + "transactionType:'" + buyerRequirement.getTransactionType() + "', "
                     + "createdAt:" + currentTime + ", "
                     + "updatedAt:0, "
                     + "deleted:false"
@@ -108,7 +108,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
             String qString = "MATCH (br:BuyerRequirement {buyerRequirementId:'" + buyerRequirement.getBuyerRequirementId() + "'}) "
                     + "SET  br.name = '" + buyerRequirement.getName() + "', "
-                    + "br.requirement = '" + buyerRequirement.getRequirement() + "', "
+                    + "br.transactionType = '" + buyerRequirement.getTransactionType() + "', "
                     + "br.updatedAt = " + currentTime;
 
             qString += " CREATE (br) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->(:ApartmentBuyerRequirement  {"
@@ -255,9 +255,9 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                 queryString += " and au.noOfParkings =" + apartmentBuyerRequirement.getNoOfParkings();
             }
 
-            if (apartmentBuyerRequirement.getNoOfAttachedBathrooms() >= 0) {
-                queryString += " and au.noOfAttachedBathrooms =" + apartmentBuyerRequirement.getNoOfAttachedBathrooms();
-            }
+//            if (apartmentBuyerRequirement.getNoOfAttachedBathrooms() >= 0) {
+//                queryString += " and au.noOfAttachedBathrooms =" + apartmentBuyerRequirement.getNoOfAttachedBathrooms();
+//            }
 
             if (apartmentBuyerRequirement.getSqftAreaMin() > 0) {
                 queryString += " and au.unitAreaSqft >=" + apartmentBuyerRequirement.getSqftAreaMin();
@@ -272,16 +272,16 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             }
 
             ArrayList<String> rentOrSell = new ArrayList<>();
-            switch (apartmentBuyerRequirement.getRequirement()) {
-                case DataUtil.TYPE_BUY:
-                    rentOrSell.add(DataUtil.TYPE_SELL);
+            switch (apartmentBuyerRequirement.getTransactionType()) {
+                case DataUtil.TRANSACTION_TYPE_BUY:
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
                     break;
-                case DataUtil.TYPE_RENT:
-                    rentOrSell.add(DataUtil.TYPE_RENT);
+                case DataUtil.TRANSACTION_TYPE_RENT:
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_RENT);
                     break;
-                case DataUtil.TYPE_BOTH:
-                    rentOrSell.add(DataUtil.TYPE_SELL);
-                    rentOrSell.add(DataUtil.TYPE_RENT);
+                case DataUtil.TRANSACTION_TYPE_BOTH:
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_RENT);
                     break;
                 default:
                     break;

@@ -82,7 +82,7 @@ public class DAODataFillUtil {
     public static DOHouse getHouse(Value vData) {
         DOHouse house = new DOHouse();
         house.setPid(vData.get("pid").asString());
-        house.setType(vData.get("type").asString());
+        house.setPropertyClass(vData.get("propertyClass").asString());
         house.setDescription(vData.get("description").asString());
         house.setLocation(vData.get("location").asString());
         house.setStatus(vData.get("status").asString());
@@ -95,7 +95,7 @@ public class DAODataFillUtil {
     public static DOLand getLand(Value vData) {
         DOLand land = new DOLand();
         land.setPid(vData.get("pid").asString());
-        land.setType(vData.get("type").asString());
+        land.setPropertyClass(vData.get("propertyClass").asString());
         land.setDescription(vData.get("description").asString());
         land.setLocation(vData.get("location").asString());
         land.setStatus(vData.get("status").asString());
@@ -109,15 +109,15 @@ public class DAODataFillUtil {
         DOApartmentUnit apartmentUnit = new DOApartmentUnit();
 
         apartmentUnit.setPid(vProperty.get("pid").asString());
-        apartmentUnit.setType(vProperty.get("type").asString());
+        apartmentUnit.setPropertyClass(vProperty.get("propertyClass").asString());
         apartmentUnit.setLocationLatitude(vProperty.get("locationLatitude").asDouble());
         apartmentUnit.setLocationLongitude(vProperty.get("locationLongitude").asDouble());
         apartmentUnit.setSellerId(vProperty.get("sellerId").asString());
-        apartmentUnit.setAgentId(vProperty.get("agentId").asString());
+        apartmentUnit.setRentAgentId(vProperty.get("rentAgentId").asString());
+        apartmentUnit.setSellAgentId(vProperty.get("sellAgentId").asString());
         apartmentUnit.setOwnership(vProperty.get("ownership").asString());
         apartmentUnit.setOwners(vProperty.get("owners").asString());
         apartmentUnit.setNote(vProperty.get("note").asString());
-        apartmentUnit.setType(vProperty.get("type").asString());
         apartmentUnit.setPreviewImageUrl(vProperty.get("previewImageUrl").asString());
         apartmentUnit.setManagementFee(vProperty.get("managementFee").asInt());
         apartmentUnit.setRentOrSell(vProperty.get("rentOrSell").asString());
@@ -153,6 +153,7 @@ public class DAODataFillUtil {
         buyer.setAddress(vData.get("address").asString());
         buyer.setCity(vData.get("city").asString());
         buyer.setCountry(vData.get("country").asString());
+        buyer.setIdNumber(vData.get("idNumber").asString());
         buyer.setStatus(vData.get("status").asString());
         buyer.setCreatedAt(vData.get("createdAt").asLong());
         buyer.setUpdatedAt(vData.get("updatedAt").asLong());
@@ -169,6 +170,7 @@ public class DAODataFillUtil {
         buyer.setAddress(vData.get("address").asString());
         buyer.setCity(vData.get("city").asString());
         buyer.setCountry(vData.get("country").asString());
+        buyer.setIdNumber(vData.get("idNumber").asString());
         buyer.setStatus(vData.get("status").asString());
         buyer.setCreatedAt(vData.get("createdAt").asLong());
         buyer.setUpdatedAt(vData.get("updatedAt").asLong());
@@ -188,6 +190,7 @@ public class DAODataFillUtil {
         seller.setAddress(vData.get("address").asString());
         seller.setCity(vData.get("city").asString());
         seller.setCountry(vData.get("country").asString());
+        seller.setIdNumber(vData.get("idNumber").asString());
         seller.setOverseasNumber(vData.get("overseasNumber").asString());
         seller.setSecondEmail(vData.get("secondEmail").asString());
         seller.setSourceType(vData.get("sourceType").asString());
@@ -214,6 +217,7 @@ public class DAODataFillUtil {
         seller.setAddress(vData.get("address").asString());
         seller.setCity(vData.get("city").asString());
         seller.setCountry(vData.get("country").asString());
+        seller.setIdNumber(vData.get("idNumber").asString());
         seller.setOverseasNumber(vData.get("overseasNumber").asString());
         seller.setSecondEmail(vData.get("secondEmail").asString());
         seller.setSourceType(vData.get("sourceType").asString());
@@ -236,6 +240,8 @@ public class DAODataFillUtil {
         agent.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
         agent.setAddress(vData.get("address").asString());
         agent.setIdNumber(vData.get("idNumber").asString());
+        agent.setPropertyClass(vData.get("propertyClass").asString());
+        agent.setTransactionType(vData.get("transactionType").asString());
         agent.setStatus(vData.get("status").asString());
         agent.setCreatedAt(vData.get("createdAt").asLong());
         agent.setUpdatedAt(vData.get("updatedAt").asLong());
@@ -264,6 +270,8 @@ public class DAODataFillUtil {
         agent.setEmail(vData.get("email").asString());
         agent.setMobileNumber(vData.get("mobileNumber").asString());
         agent.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
+        agent.setPropertyClass(vData.get("propertyClass").asString());
+        agent.setTransactionType(vData.get("transactionType").asString());
         agent.setAddress(vData.get("address").asString());
         agent.setIdNumber(vData.get("idNumber").asString());
         agent.setStatus(vData.get("status").asString());
@@ -405,8 +413,8 @@ public class DAODataFillUtil {
         buyerRequirement.setBuyerRequirementId(vData.get("buyerRequirementId").asString());
         buyerRequirement.setBuyerId(vData.get("buyerId").asString());
         buyerRequirement.setName(vData.get("name").asString());
-        buyerRequirement.setType(vData.get("type").asString());
-        buyerRequirement.setRequirement(vData.get("requirement").asString());
+        buyerRequirement.setPropertyClass(vData.get("propertyClass").asString());
+        buyerRequirement.setTransactionType(vData.get("transactionType").asString());
         buyerRequirement.setCreatedAt(vData.get("createdAt").asLong());
         buyerRequirement.setUpdatedAt(vData.get("updatedAt").asLong());
         return buyerRequirement;
@@ -417,8 +425,8 @@ public class DAODataFillUtil {
         apartmentBuyerRequirement.setBuyerRequirementId(vDataBuyerRequirement.get("buyerRequirementId").asString());
         apartmentBuyerRequirement.setBuyerId(vDataBuyerRequirement.get("buyerId").asString());
         apartmentBuyerRequirement.setName(vDataBuyerRequirement.get("name").asString());
-        apartmentBuyerRequirement.setType(vDataBuyerRequirement.get("type").asString());
-        apartmentBuyerRequirement.setRequirement(vDataBuyerRequirement.get("requirement").asString());
+        apartmentBuyerRequirement.setPropertyClass(vDataBuyerRequirement.get("propertyClass").asString());
+        apartmentBuyerRequirement.setTransactionType(vDataBuyerRequirement.get("transactionType").asString());
         apartmentBuyerRequirement.setCreatedAt(vDataBuyerRequirement.get("createdAt").asLong());
         apartmentBuyerRequirement.setUpdatedAt(vDataBuyerRequirement.get("updatedAt").asLong());
 
@@ -450,15 +458,15 @@ public class DAODataFillUtil {
 
         DOProperty property = new DOProperty();
         property.setPid(vData.get("pid").asString());
-        property.setType(vData.get("type").asString());
+        property.setPropertyClass(vData.get("propertyClass").asString());
         property.setLocationLatitude(vData.get("locationLatitude").asDouble());
         property.setLocationLongitude(vData.get("locationLongitude").asDouble());
         property.setSellerId(vData.get("sellerId").asString());
-        property.setAgentId(vData.get("agentId").asString());
+        property.setRentAgentId(vData.get("rentAgentId").asString());
+        property.setSellAgentId(vData.get("sellAgentId").asString());
         property.setOwnership(vData.get("ownership").asString());
         property.setOwners(vData.get("owners").asString());
         property.setNote(vData.get("note").asString());
-        property.setType(vData.get("type").asString());
         property.setPreviewImageUrl(vData.get("previewImageUrl").asString());
         property.setManagementFee(vData.get("managementFee").asInt());
         property.setRentOrSell(vData.get("rentOrSell").asString());
@@ -494,12 +502,12 @@ public class DAODataFillUtil {
         DOPreferredDocument preferredDocument = new DOPreferredDocument();
         preferredDocument.setPreferredDocumentId(vData.get("preferredDocumentId").asString());
         preferredDocument.setPropertyClass(vData.get("propertyClass").asString());
-        preferredDocument.setPropertyType(vData.get("propertyType").asString());
+        preferredDocument.setTransactionType(vData.get("transactionType").asString());
         preferredDocument.setDocumentName(vData.get("documentName").asString());
         preferredDocument.setDocumentType(vData.get("documentType").asString());
         preferredDocument.setDocumentDescription(vData.get("documentDescription").asString());
         preferredDocument.setCreatedAt(vData.get("createdAt").asLong());
         return preferredDocument;
     }
-    
+
 }

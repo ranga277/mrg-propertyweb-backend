@@ -11,6 +11,7 @@ import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOActivity;
+import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOPreferredDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
@@ -193,9 +194,9 @@ public class DAOProperty implements IDAOProperty {
             String qString = "CREATE (pd:PreferredDocument  {"
                     + "preferredDocumentId:'" + id + "', "
                     + "propertyClass:'" + preferredDocument.getPropertyClass() + "', "
-                    + "propertyType:'" + preferredDocument.getPropertyType() + "', "
+                    + "transactionType:'" + preferredDocument.getTransactionType() + "', "
                     + "documentName:'" + preferredDocument.getDocumentName() + "', "
-                    + "documentType:'" + preferredDocument.getPropertyType()+ "', "
+                    + "documentType:'" + preferredDocument.getDocumentType() + "', "
                     + "documentDescription:'" + preferredDocument.getDocumentDescription() + "', "
                     + "createdAt:" + currentTime
                     + "})";
@@ -600,6 +601,36 @@ public class DAOProperty implements IDAOProperty {
                         return true;
                     }
                     return false;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOAgent getClosestAgent(String propertyClass, String transactionType, double longitude, double latitude) throws CustomException {
+        try {
+            String queryString = "WITH point({latitude: " + latitude + ", longitude: " + longitude + "}) AS targetLocation "
+                    + "MATCH (a:Agent)-[:ALLOCATE_AREA]->(loc:AllocateArea) "
+                    + "WHERE a.propertyClass = '" + propertyClass + "' and a.transactionType = '" + transactionType + "' "
+                    + "  AND point.distance(point({latitude: loc.latitude, longitude: loc.longitude}), targetLocation) <= (loc.radius * 1000) "
+                    + "RETURN a, loc, point.distance(point({latitude: loc.latitude, longitude: loc.longitude}), targetLocation) AS distance "
+                    + "ORDER BY distance ASC LIMIT 1";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    DOAgent agent = null;
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        agent = DAODataFillUtil.getAgent(vData);
+                        break;
+                    }
+                    return agent;
                 });
             }
         } catch (CustomException ex) {

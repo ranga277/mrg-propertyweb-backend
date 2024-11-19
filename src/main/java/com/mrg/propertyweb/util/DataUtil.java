@@ -41,14 +41,14 @@ public class DataUtil {
     public final static String MEDIA_TYPE_FILE = "file";
     public final static String MEDIA_TYPE_URL = "url";
 
-    public final static String TYPE_SELL = "SELL";
-    public final static String TYPE_BUY = "BUY";
-    public final static String TYPE_RENT = "RENT";
-    public final static String TYPE_BOTH = "BOTH";
+    public final static String TRANSACTION_TYPE_SELL = "SELL";
+    public final static String TRANSACTION_TYPE_BUY = "BUY";
+    public final static String TRANSACTION_TYPE_RENT = "RENT";
+    public final static String TRANSACTION_TYPE_BOTH = "BOTH";
 
-    public final static String PROPERTY_TYPE_APARTMENT = "APARTMENT";
-    public final static String PROPERTY_TYPE_HOUSE = "HOUSE";
-    public final static String PROPERTY_TYPE_LAND = "LAND";
-    public final static String PROPERTY_TYPE_COMMERCIAL_PROPERTY = "COMMERCIAL_PROPERTY";
+    public final static String PROPERTY_CLASS_APARTMENT = "APARTMENT";
+    public final static String PROPERTY_CLASS_HOUSE = "HOUSE";
+    public final static String PROPERTY_CLASS_LAND = "LAND";
+    public final static String PROPERTY_CLASS_COMMERCIAL_PROPERTY = "COMMERCIAL_PROPERTY";
 
 }

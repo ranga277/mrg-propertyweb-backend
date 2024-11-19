@@ -11,8 +11,8 @@ import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
-import com.mrg.propertyweb.dataobject.DOAllocateArea;
 import com.mrg.propertyweb.dataobject.DODocument;
+import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
@@ -55,7 +55,7 @@ public class DAOAgent implements IDAOAgent {
 
             long currentTime = Instant.now().getEpochSecond();
             String queryString = "CREATE (a:Agent {agentId:'" + id + "', fullName:'" + agent.getFullName() + "', email:'" + agent.getEmail() + "',mobileNumber:'" + agent.getMobileNumber()
-                    + "',whatsAppNumber:'" + agent.getWhatsAppNumber() + "',address:'" + agent.getAddress() + "',idNumber:'" + agent.getIdNumber() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+                    + "',whatsAppNumber:'" + agent.getWhatsAppNumber() + "',address:'" + agent.getAddress() + "',idNumber:'" + agent.getIdNumber() + "',propertyClass:'" + agent.getPropertyClass() + "',transactionType:'" + agent.getTransactionType() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -63,10 +63,10 @@ public class DAOAgent implements IDAOAgent {
                     return null;
                 });
 
-                for (DOAllocateArea allocateArea : agent.getAllocateAreas()) {
+                for (DOLocation allocateArea : agent.getAllocateAreas()) {
                     String allocateAreaId = UUID.randomUUID().toString();
-                    String sqlAllocateArea = "MATCH (a:Agent {agentId: '" + id + "'}) CREATE (a)-[:ALLOCATE_AREA]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', district:'" + allocateArea.getDistrict() + "', city:'" + allocateArea.getCity()
-                            + "', area:'" + allocateArea.getArea() + "'} )";
+                    String sqlAllocateArea = "MATCH (a:Agent {agentId: '" + id + "'}) CREATE (a)-[:ALLOCATE_AREA]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
+                            + ", radius:" + allocateArea.getRadius() + "} )";
                     session.executeWrite(tx -> {
                         tx.run(sqlAllocateArea);
                         return null;
@@ -105,7 +105,7 @@ public class DAOAgent implements IDAOAgent {
             long currentTime = Instant.now().getEpochSecond();
 
             String queryString = "MATCH (a:Agent {agentId:'" + agent.getAgentId() + "'}) SET a.fullName = '" + agent.getFullName() + "', a.mobileNumber = '" + agent.getMobileNumber()
-                    + "', a.email = '" + agent.getEmail() + "', a.idNumber = '" + agent.getIdNumber() + "', a.updatedAt = " + currentTime + " RETURN a";
+                    + "', a.email = '" + agent.getEmail() + "', a.idNumber = '" + agent.getIdNumber() + "', a.propertyClass = '" + agent.getPropertyClass() + "', a.transactionType = '" + agent.getTransactionType() + "', a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -118,12 +118,12 @@ public class DAOAgent implements IDAOAgent {
                     return null;
                 });
 
-                for (DOAllocateArea allocateArea : agent.getAllocateAreas()) {
+                for (DOLocation allocateArea : agent.getAllocateAreas()) {
                     String allocateAreaId = UUID.randomUUID().toString();
-                    String sql = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}) CREATE (a)-[:ALLOCATE_AREA]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', district:'" + allocateArea.getDistrict() + "', city:'" + allocateArea.getCity()
-                            + "', area:'" + allocateArea.getArea() + "'} )";
+                    String sqlAllocateArea = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}) CREATE (a)-[:ALLOCATE_AREA]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
+                            + ", radius:" + allocateArea.getRadius() + "} )";
                     session.executeWrite(tx -> {
-                        tx.run(sql);
+                        tx.run(sqlAllocateArea);
                         return null;
                     });
                 }
@@ -177,7 +177,7 @@ public class DAOAgent implements IDAOAgent {
                         Result result2 = (Result) tx.run(queryString2);
                         while (result2.hasNext()) {
                             Value vData2 = result2.next().fields().get(0).value();
-                            agent.getAllocateAreas().add(DAODataFillUtil.getAllocateArea(vData2));
+                            agent.getAllocateAreas().add(DAODataFillUtil.getLocation(vData2));
                         }
 
                         String queryString3 = "MATCH (a:Agent {agentId: '" + agentId + "'}) -[:HAS_DOCUMENT]-(d:Document) RETURN d";
@@ -497,7 +497,7 @@ public class DAOAgent implements IDAOAgent {
             String whereClause = "";
             String label = "Agent";
             String queryString = "MATCH (a:" + label + ") ";
-            if (filterData != null && filterData.size() > 0) {
+            if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
 

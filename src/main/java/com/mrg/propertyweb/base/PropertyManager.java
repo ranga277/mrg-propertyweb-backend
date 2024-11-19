@@ -17,10 +17,12 @@ import java.util.ArrayList;
 import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataobject.DOActivity;
+import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOPreferredDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.service.IPropertyManager;
+import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.InputValidatorUtil;
 
 /**
@@ -146,7 +148,7 @@ public class PropertyManager implements IPropertyManager {
             throw new UnknownException(ex.getMessage());
         }
     }
-    
+
     /**
      * Create Preferred Document
      *
@@ -164,16 +166,16 @@ public class PropertyManager implements IPropertyManager {
 
             String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", preferredDocument.getPropertyClass());
             preferredDocument.setPropertyClass(propertyClass);
-            
-            String propertyType = InputValidatorUtil.validateStringProperty("Property Type", preferredDocument.getPropertyType());
-            preferredDocument.setPropertyType(propertyType);
+
+            String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", preferredDocument.getTransactionType());
+            preferredDocument.setTransactionType(transactionType);
 
             String name = InputValidatorUtil.fillDefaultPropertyValues(preferredDocument.getDocumentName());
             preferredDocument.setDocumentName(name);
-            
+
             String documentType = InputValidatorUtil.validateStringProperty("Document Type", preferredDocument.getDocumentType());
             preferredDocument.setDocumentType(documentType);
-            
+
             String description = InputValidatorUtil.fillDefaultPropertyValues(preferredDocument.getDocumentDescription());
             preferredDocument.setDocumentDescription(description);
 
@@ -421,4 +423,42 @@ public class PropertyManager implements IPropertyManager {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
+    /**
+     * get Closest location details
+     *
+     * @param propertyClass
+     * @param transactionType
+     * @param longitude
+     * @param latitude
+     * @return property details
+     * @throws CustomException
+     */
+    @Override
+    public DOAgent getClosestLocation(String propertyClass, String transactionType, double longitude, double latitude) throws CustomException {
+
+        daoProperty = daoFactory.getPropertyDAO();
+        try {
+
+            propertyClass = InputValidatorUtil.validateStringProperty("Property Class", propertyClass).toUpperCase();
+
+            transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", transactionType).toUpperCase();
+
+            if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
+                throw new InvalidInputException("Invalid Property Class.");
+            }
+
+            if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+                throw new InvalidInputException("Invalid Transaction Type.");
+            }
+
+            return daoProperty.getClosestAgent(propertyClass, transactionType, longitude, latitude);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
 }

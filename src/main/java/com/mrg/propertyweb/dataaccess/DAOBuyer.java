@@ -55,7 +55,7 @@ public class DAOBuyer implements IDAOBuyer {
 
             long currentTime = Instant.now().getEpochSecond();
             String queryString = "CREATE (a:Buyer {buyerId:'" + id + "', fullName:'" + buyer.getFullName() + "', email:'" + buyer.getEmail() + "',mobileNumber:'" + buyer.getMobileNumber()
-                    + "',whatsAppNumber:'" + buyer.getWhatsAppNumber() + "',address:'" + buyer.getAddress() + "',city:'" + buyer.getCity() + "',country:'" + buyer.getCountry() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+                    + "',whatsAppNumber:'" + buyer.getWhatsAppNumber() + "',address:'" + buyer.getAddress() + "',city:'" + buyer.getCity() + "',country:'" + buyer.getCountry() + "',idNumber:'" + buyer.getIdNumber()+ "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -95,7 +95,7 @@ public class DAOBuyer implements IDAOBuyer {
             long currentTime = Instant.now().getEpochSecond();
 
             String queryString = "MATCH (a:Buyer {buyerId:'" + buyer.getBuyerId() + "'}) SET a.fullName = '" + buyer.getFullName() + "', a.mobileNumber = '" + buyer.getMobileNumber() + "', a.address = '" + buyer.getAddress() + "', a.city = '" + buyer.getCity() + "', a.country = '" + buyer.getCountry()
-                    + "', a.email = '" + buyer.getEmail() + "', a.updatedAt = " + currentTime + " RETURN a";
+                    + "', a.email = '" + buyer.getEmail() + "', a.idNumber = '" + buyer.getIdNumber()+ "', a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {

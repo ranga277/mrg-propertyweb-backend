@@ -67,8 +67,8 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String type = DataUtil.PROPERTY_TYPE_APARTMENT;
-            apartmentUnit.setType(type);
+            String propertyClass = DataUtil.PROPERTY_CLASS_APARTMENT;
+            apartmentUnit.setPropertyClass(propertyClass);
 
             String projectId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getProjectId());
             apartmentUnit.setProjectId(projectId);
@@ -80,8 +80,11 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                 throw new DoesNotExistException("Seller does not exists. Seller Id : " + sellerId);
             }
 
-            String agentId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getAgentId());
-            apartmentUnit.setAgentId(agentId);
+            String rentAgentId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getRentAgentId());
+            apartmentUnit.setRentAgentId(rentAgentId);
+
+            String sellAgentId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getSellAgentId());
+            apartmentUnit.setSellAgentId(sellAgentId);
 
             String ownership = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOwnership());
             apartmentUnit.setOwnership(ownership);
@@ -125,7 +128,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             }
             apartmentUnit.setPreviewImageUrl(previewImageUrl);
 
-            ArrayList<DOPreferredDocument> preferredDocuments = daoProperty.preferredDocumentListByClassAndType(type, apartmentUnit.getRentOrSell());
+            ArrayList<DOPreferredDocument> preferredDocuments = daoProperty.preferredDocumentListByClassAndType(propertyClass, apartmentUnit.getRentOrSell());
 
             String pid = daoApartment.create(apartmentUnit, preferredDocuments);
 
@@ -182,8 +185,11 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                 throw new DoesNotExistException("Seller does not exists. Seller Id : " + sellerId);
             }
 
-            String agentId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getAgentId());
-            apartmentUnit.setAgentId(agentId);
+            String rentAgentId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getRentAgentId());
+            apartmentUnit.setRentAgentId(rentAgentId);
+
+            String sellAgentId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getSellAgentId());
+            apartmentUnit.setSellAgentId(sellAgentId);
 
             String ownership = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOwnership());
             apartmentUnit.setOwnership(ownership);

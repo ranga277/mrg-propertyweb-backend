@@ -11,6 +11,7 @@ import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.exceptions.UnknownException;
 import com.mrg.propertyweb.base.PropertyManager;
+import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
@@ -100,6 +101,9 @@ public class PropertyVerticle extends AbstractVerticle {
                 case "property.promotion_list":
                     result = promotionList(req.getJsonObject("data"));
                     break;
+               case "property.get_closest_agent":
+                    result = getClosestAgent(req.getJsonObject("data"));
+                    break;
 
                 default:
                     throw new InvalidInputException("Invalid result");
@@ -161,6 +165,11 @@ public class PropertyVerticle extends AbstractVerticle {
     private JsonArray promotionList(JsonObject request) throws CustomException {
         ArrayList<DOPromotion> result = propertyManager.promotionList(request.getString("pid"));
         return new JsonArray(gson.toJson(result));
+    }
+    
+     private JsonObject getClosestAgent(JsonObject request) throws CustomException {
+        DOAgent result = propertyManager.getClosestLocation(request.getString("propertyClass"), request.getString("transactionType"), request.getDouble("longitude"), request.getDouble("latitude"));
+        return new JsonObject(gson.toJson(result));
     }
 
 }

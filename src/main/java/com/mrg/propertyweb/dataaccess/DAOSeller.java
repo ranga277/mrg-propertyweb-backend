@@ -56,7 +56,7 @@ public class DAOSeller implements IDAOSeller {
 
             long currentTime = Instant.now().getEpochSecond();
             String queryString = "CREATE (a:Seller {sellerId:'" + id + "', fullName:'" + seller.getFullName() + "', primaryContactNumber:'" + seller.getPrimaryContactNumber() + "', email:'" + seller.getEmail() + "',otherContactNumbers:'" + gson.toJson(seller.getOtherContactNumbers())
-                    + "',whatsAppNumber:'" + seller.getWhatsAppNumber() + "',address:'" + seller.getAddress() + "',city:'" + seller.getCity() + "',country:'" + seller.getCountry() + "',overseasNumber:'" + seller.getOverseasNumber() + "',secondEmail:'" + seller.getSecondEmail() + "',sourceType:'" + seller.getSourceType()
+                    + "',whatsAppNumber:'" + seller.getWhatsAppNumber() + "',address:'" + seller.getAddress() + "',city:'" + seller.getCity() + "',country:'" + seller.getCountry() + "',idNumber:'" + seller.getIdNumber() + "',overseasNumber:'" + seller.getOverseasNumber() + "',secondEmail:'" + seller.getSecondEmail() + "',sourceType:'" + seller.getSourceType()
                     + "', note:'" + seller.getNote() + "', remark:'" + seller.getRemark() + "', status:'" + DataUtil.STATUS_REGISTERED + "', dateOfAdvertisement : " + seller.getDateOfAdvertisement()
                     + ", directContact : " + seller.isDirectContact() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
@@ -101,7 +101,7 @@ public class DAOSeller implements IDAOSeller {
             String queryString = "MATCH (a:Seller {sellerId:'" + seller.getSellerId() + "'}) SET a.fullName = '" + seller.getFullName() + "', a.primaryContactNumber = '" + seller.getPrimaryContactNumber() + "', a.otherContactNumbers = '" + gson.toJson(seller.getOtherContactNumbers())
                     + "', a.email = '" + seller.getEmail() + "', a.whatsAppNumber = '" + seller.getWhatsAppNumber() + "', a.address = '" + seller.getAddress() + "', a.city = '" + seller.getCity() + "', a.country = '" + seller.getCountry()
                     + "', a.overseasNumber = '" + seller.getOverseasNumber() + "', a.secondEmail = '" + seller.getSecondEmail() + "', a.sourceType = '" + seller.getSourceType()
-                    + "', a.note = '" + seller.getNote() + "', a.remark = '" + seller.getRemark() + "', a.dateOfAdvertisement = " + seller.getDateOfAdvertisement()
+                    + "', a.idNumber = '" + seller.getIdNumber() + "', a.note = '" + seller.getNote() + "', a.remark = '" + seller.getRemark() + "', a.dateOfAdvertisement = " + seller.getDateOfAdvertisement()
                     + ", a.directContact = " + seller.isDirectContact() + ", a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
@@ -162,6 +162,13 @@ public class DAOSeller implements IDAOSeller {
                         while (result2.hasNext()) {
                             Value vData2 = result2.next().fields().get(0).value();
                             seller.getDocuments().add(DAODataFillUtil.getDocument(vData2));
+                        }
+
+                        String queryString3 = "MATCH (p:Property {sellerId: '" + sellerId + "'}) RETURN count(p) as count";
+                        Result result3 = (Result) tx.run(queryString3);
+                        while (result3.hasNext()) {
+                            Value vData3 = result3.next().fields().get(0).value();
+                            seller.setNoOfProperties(vData3.asInt());
                         }
 
                     }
@@ -412,7 +419,15 @@ public class DAOSeller implements IDAOSeller {
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
-                        list.add(DAODataFillUtil.getSellerListItem(vData));
+                        DOSellerListItem sellerListItem = DAODataFillUtil.getSellerListItem(vData);
+                        String queryString2 = "MATCH (p:Property {sellerId: '" + sellerListItem.getSellerId() + "'}) RETURN count(p) as count";
+                        Result result2 = (Result) tx.run(queryString2);
+                        while (result2.hasNext()) {
+                            Value vData2 = result2.next().fields().get(0).value();
+                            sellerListItem.setNoOfProperties(vData2.asInt());
+                        }
+                        list.add(sellerListItem);
+
                     }
                     return list;
                 });

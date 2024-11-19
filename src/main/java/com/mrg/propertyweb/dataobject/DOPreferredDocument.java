@@ -13,7 +13,7 @@ public class DOPreferredDocument {
 
     private String preferredDocumentId;
     private String propertyClass;
-    private String propertyType;
+    private String transactionType;
     private String documentName;
     private String documentType;
     private String documentDescription;
@@ -35,12 +35,12 @@ public class DOPreferredDocument {
         this.propertyClass = propertyClass;
     }
 
-    public String getPropertyType() {
-        return propertyType;
+    public String getTransactionType() {
+        return transactionType;
     }
 
-    public void setPropertyType(String propertyType) {
-        this.propertyType = propertyType;
+    public void setTransactionType(String transactionType) {
+        this.transactionType = transactionType;
     }
 
     public String getDocumentName() {

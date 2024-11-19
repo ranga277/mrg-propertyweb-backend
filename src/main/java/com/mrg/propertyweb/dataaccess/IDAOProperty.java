@@ -6,6 +6,7 @@
 package com.mrg.propertyweb.dataaccess;
 
 import com.mrg.propertyweb.dataobject.DOActivity;
+import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOPreferredDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
@@ -57,5 +58,7 @@ public interface IDAOProperty {
     public void deleteActivity(String pid, String promotionId, String activityId) throws CustomException;
 
     public boolean isExistsByActivityId(String pid, String promotionId, String activityId) throws CustomException;
+    
+    public DOAgent getClosestAgent(String propertyClass, String transactionType, double longitude, double latitude) throws CustomException;
 
 }

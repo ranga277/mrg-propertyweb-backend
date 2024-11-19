@@ -97,6 +97,9 @@ public class SellerManager implements ISellerManager {
             String secondEmail = InputValidatorUtil.fillDefaultPropertyValues(seller.getSecondEmail());
             seller.setSecondEmail(secondEmail);
 
+            String idNumber = InputValidatorUtil.fillDefaultPropertyValues(seller.getIdNumber());
+            seller.setIdNumber(idNumber);
+
             if (!InputValidatorUtil.isValidEmail(email)) {
                 throw new InvalidInputException("Invalid Email. Email : " + email);
             }
@@ -195,6 +198,9 @@ public class SellerManager implements ISellerManager {
 
             String secondEmail = InputValidatorUtil.fillDefaultPropertyValues(seller.getSecondEmail());
             seller.setSecondEmail(secondEmail);
+
+            String idNumber = InputValidatorUtil.fillDefaultPropertyValues(seller.getIdNumber());
+            seller.setIdNumber(idNumber);
 
             if (!sellerResult.getPrimaryContactNumber().equals(primaryContactNumber)) {
                 if (daoSeller.isSellerExistsByMobileNumber(primaryContactNumber)) {

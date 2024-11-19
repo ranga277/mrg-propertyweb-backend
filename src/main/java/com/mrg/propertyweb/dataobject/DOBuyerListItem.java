@@ -19,6 +19,7 @@ public class DOBuyerListItem {
     private String address;
     private String city;
     private String country;
+    private String idNumber;
     private String status;
     private long createdAt;
     private long updatedAt;
@@ -85,6 +86,14 @@ public class DOBuyerListItem {
 
     public void setCountry(String country) {
         this.country = country;
+    }
+
+    public String getIdNumber() {
+        return idNumber;
+    }
+
+    public void setIdNumber(String idNumber) {
+        this.idNumber = idNumber;
     }
 
     public String getStatus() {

@@ -18,6 +18,8 @@ public class DOAgentListItem {
     private String whatsAppNumber;
     private String address;
     private String idNumber;
+    private String propertyClass;
+    private String transactionType;
     private String status;
     private long createdAt;
     private long updatedAt;
@@ -76,6 +78,22 @@ public class DOAgentListItem {
 
     public void setIdNumber(String idNumber) {
         this.idNumber = idNumber;
+    }
+
+    public String getPropertyClass() {
+        return propertyClass;
+    }
+
+    public void setPropertyClass(String propertyClass) {
+        this.propertyClass = propertyClass;
+    }
+
+    public String getTransactionType() {
+        return transactionType;
+    }
+
+    public void setTransactionType(String transactionType) {
+        this.transactionType = transactionType;
     }
 
     public String getStatus() {
