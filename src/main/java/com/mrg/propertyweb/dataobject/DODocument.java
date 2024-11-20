@@ -19,6 +19,7 @@ public class DODocument {
     private boolean accepted;
     private boolean received;
     private int sortIndex;
+    private boolean predefined;
     private String remark;
     private String status;
     private long createdAt;
@@ -78,6 +79,14 @@ public class DODocument {
 
     public void setReceived(boolean received) {
         this.received = received;
+    }
+
+    public boolean isPredefined() {
+        return predefined;
+    }
+
+    public void setPredefined(boolean predefined) {
+        this.predefined = predefined;
     }
 
     public String getRemark() {

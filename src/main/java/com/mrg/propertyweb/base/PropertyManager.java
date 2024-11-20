@@ -18,7 +18,7 @@ import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
-import com.mrg.propertyweb.dataobject.DOPreferredDocument;
+import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.service.IPropertyManager;
@@ -150,38 +150,38 @@ public class PropertyManager implements IPropertyManager {
     }
 
     /**
-     * Create Preferred Document
+     * Create Predefined Document
      *
-     * @param preferredDocument
-     * @return Preferred Document details
+     * @param predefinedDocument
+     * @return Predefined Document details
      * @throws CustomException
      */
     @Override
-    public DOPreferredDocument createPreferredDocument(DOPreferredDocument preferredDocument) throws CustomException {
+    public DOPredefinedDocument createPredefinedDocument(DOPredefinedDocument predefinedDocument) throws CustomException {
         daoProperty = daoFactory.getPropertyDAO();
         try {
-            if (preferredDocument == null) {
+            if (predefinedDocument == null) {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", preferredDocument.getPropertyClass());
-            preferredDocument.setPropertyClass(propertyClass);
+            String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", predefinedDocument.getPropertyClass());
+            predefinedDocument.setPropertyClass(propertyClass);
 
-            String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", preferredDocument.getTransactionType());
-            preferredDocument.setTransactionType(transactionType);
+            String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", predefinedDocument.getTransactionType());
+            predefinedDocument.setTransactionType(transactionType);
 
-            String name = InputValidatorUtil.fillDefaultPropertyValues(preferredDocument.getDocumentName());
-            preferredDocument.setDocumentName(name);
+            String name = InputValidatorUtil.fillDefaultPropertyValues(predefinedDocument.getDocumentName());
+            predefinedDocument.setDocumentName(name);
 
-            String documentType = InputValidatorUtil.validateStringProperty("Document Type", preferredDocument.getDocumentType());
-            preferredDocument.setDocumentType(documentType);
+            String documentType = InputValidatorUtil.validateStringProperty("Document Type", predefinedDocument.getDocumentType());
+            predefinedDocument.setDocumentType(documentType);
 
-            String description = InputValidatorUtil.fillDefaultPropertyValues(preferredDocument.getDocumentDescription());
-            preferredDocument.setDocumentDescription(description);
+            String description = InputValidatorUtil.fillDefaultPropertyValues(predefinedDocument.getDocumentDescription());
+            predefinedDocument.setDocumentDescription(description);
 
-            String preferredDocumentId = daoProperty.createPreferredDocument(preferredDocument);
+            String predefinedDocumentId = daoProperty.createPredefinedDocument(predefinedDocument);
 
-            return daoProperty.getPreferredDocument(preferredDocumentId);
+            return daoProperty.getPredefinedDocument(predefinedDocumentId);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

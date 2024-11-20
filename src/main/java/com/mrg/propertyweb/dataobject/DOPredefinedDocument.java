@@ -9,9 +9,9 @@ package com.mrg.propertyweb.dataobject;
  *
  * @author yohan
  */
-public class DOPreferredDocument {
+public class DOPredefinedDocument {
 
-    private String preferredDocumentId;
+    private String predefinedDocumentId;
     private String propertyClass;
     private String transactionType;
     private String documentName;
@@ -19,12 +19,12 @@ public class DOPreferredDocument {
     private String documentDescription;
     private long createdAt;
 
-    public String getPreferredDocumentId() {
-        return preferredDocumentId;
+    public String getPredefinedDocumentId() {
+        return predefinedDocumentId;
     }
 
-    public void setPreferredDocumentId(String preferredDocumentId) {
-        this.preferredDocumentId = preferredDocumentId;
+    public void setPredefinedDocumentId(String predefinedDocumentId) {
+        this.predefinedDocumentId = predefinedDocumentId;
     }
 
     public String getPropertyClass() {

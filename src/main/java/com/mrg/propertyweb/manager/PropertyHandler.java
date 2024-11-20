@@ -41,7 +41,7 @@ public class PropertyHandler {
         subRouter.post(mountPoint + "/list").handler(this::handlePropertyList);
         subRouter.post(mountPoint + "/count").handler(this::handlePropertyCount);
 
-        subRouter.post(mountPoint + "/preferred_document/").handler(this::handleCreatePreferredDocument);
+        subRouter.post(mountPoint + "/predefined_document/").handler(this::handleCreatePredefinedDocument);
 
         subRouter.post(mountPoint + "/:pid/promotion/").handler(this::handleCreatePromotion);
         subRouter.put(mountPoint + "/:pid/promotion/").handler(this::handleUpdatePromotion);
@@ -117,10 +117,10 @@ public class PropertyHandler {
 
     }
 
-    private void handleCreatePreferredDocument(RoutingContext ctx) {
+    private void handleCreatePredefinedDocument(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         JsonObject reqObj = ctx.body().asJsonObject();
-        JsonObject msg = EventBusMessageUtil.buildMessage("property.create_preferred_document", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.create_predefined_document", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();

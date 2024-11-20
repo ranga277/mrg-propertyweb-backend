@@ -22,7 +22,7 @@ import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
 import com.mrg.propertyweb.dataobject.DODocument;
-import com.mrg.propertyweb.dataobject.DOPreferredDocument;
+import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.service.IApartmentUnitManager;
 import com.mrg.propertyweb.util.DataUtil;
 
@@ -128,9 +128,9 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             }
             apartmentUnit.setPreviewImageUrl(previewImageUrl);
 
-            ArrayList<DOPreferredDocument> preferredDocuments = daoProperty.preferredDocumentListByClassAndType(propertyClass, apartmentUnit.getRentOrSell());
+            ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, apartmentUnit.getRentOrSell());
 
-            String pid = daoApartment.create(apartmentUnit, preferredDocuments);
+            String pid = daoApartment.create(apartmentUnit, predefinedDocuments);
 
             DOApartmentUnit propertyData = daoApartment.get(pid);
 

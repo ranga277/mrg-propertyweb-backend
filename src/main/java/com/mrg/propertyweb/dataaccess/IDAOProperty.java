@@ -7,7 +7,7 @@ package com.mrg.propertyweb.dataaccess;
 
 import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
-import com.mrg.propertyweb.dataobject.DOPreferredDocument;
+import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -27,11 +27,11 @@ public interface IDAOProperty {
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
 
-    public String createPreferredDocument(DOPreferredDocument preferredDocument) throws CustomException;
+    public String createPredefinedDocument(DOPredefinedDocument predefinedDocument) throws CustomException;
 
-    public DOPreferredDocument getPreferredDocument(String preferredDocumentId) throws CustomException;
+    public DOPredefinedDocument getPredefinedDocument(String predefinedDocumentId) throws CustomException;
 
-    public ArrayList<DOPreferredDocument> preferredDocumentListByClassAndType(String propertyClass, String propertyType) throws CustomException;
+    public ArrayList<DOPredefinedDocument> predefinedDocumentListByClassAndType(String propertyClass, String propertyType) throws CustomException;
 
     public String createPromotion(String pid, DOPromotion promotion) throws CustomException;
 

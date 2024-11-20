@@ -26,7 +26,7 @@ import com.mrg.propertyweb.dataobject.DODistance;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOLand;
 import com.mrg.propertyweb.dataobject.DOLocation;
-import com.mrg.propertyweb.dataobject.DOPreferredDocument;
+import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOProject;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
@@ -71,6 +71,7 @@ public class DAODataFillUtil {
         document.setDescription(vData.get("description").asString());
         document.setReceived(vData.get("received").asBoolean());
         document.setAccepted(vData.get("accepted").asBoolean());
+        document.setPredefined(vData.get("predefined").asBoolean());
         document.setRemark(vData.get("remark").asString());
         document.setStatus(vData.get("status").asString());
         document.setSortIndex(vData.get("sortIndex").asInt());
@@ -499,16 +500,16 @@ public class DAODataFillUtil {
         return activity;
     }
 
-    public static DOPreferredDocument getPreferredDocument(Value vData) {
-        DOPreferredDocument preferredDocument = new DOPreferredDocument();
-        preferredDocument.setPreferredDocumentId(vData.get("preferredDocumentId").asString());
-        preferredDocument.setPropertyClass(vData.get("propertyClass").asString());
-        preferredDocument.setTransactionType(vData.get("transactionType").asString());
-        preferredDocument.setDocumentName(vData.get("documentName").asString());
-        preferredDocument.setDocumentType(vData.get("documentType").asString());
-        preferredDocument.setDocumentDescription(vData.get("documentDescription").asString());
-        preferredDocument.setCreatedAt(vData.get("createdAt").asLong());
-        return preferredDocument;
+    public static DOPredefinedDocument getPredefinedDocument(Value vData) {
+        DOPredefinedDocument predefinedDocument = new DOPredefinedDocument();
+        predefinedDocument.setPredefinedDocumentId(vData.get("predefinedDocumentId").asString());
+        predefinedDocument.setPropertyClass(vData.get("propertyClass").asString());
+        predefinedDocument.setTransactionType(vData.get("transactionType").asString());
+        predefinedDocument.setDocumentName(vData.get("documentName").asString());
+        predefinedDocument.setDocumentType(vData.get("documentType").asString());
+        predefinedDocument.setDocumentDescription(vData.get("documentDescription").asString());
+        predefinedDocument.setCreatedAt(vData.get("createdAt").asLong());
+        return predefinedDocument;
     }
 
 }

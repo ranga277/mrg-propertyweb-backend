@@ -13,7 +13,7 @@ import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOApartmentUnitParking;
 import com.mrg.propertyweb.dataobject.DODocument;
-import com.mrg.propertyweb.dataobject.DOPreferredDocument;
+import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
@@ -50,7 +50,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
      * @throws CustomException
      */
     @Override
-    public String create(DOApartmentUnit apartmentUnit, ArrayList<DOPreferredDocument> preferredDocuments) throws CustomException {
+    public String create(DOApartmentUnit apartmentUnit, ArrayList<DOPredefinedDocument> preferredDocuments) throws CustomException {
 
         try {
 
@@ -120,9 +120,9 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
 
             if (!preferredDocuments.isEmpty()) {
                 for (int i = 0; i < preferredDocuments.size(); i++) {
-                    DOPreferredDocument preferredDocument = preferredDocuments.get(i);
+                    DOPredefinedDocument preferredDocument = preferredDocuments.get(i);
                     String preferedId = UUID.randomUUID().toString();
-                    qString += ",(au) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" + id + "', remark:'', name:'" + preferredDocument.getDocumentName() + "',description:'" + preferredDocument.getDocumentDescription() + "',type:'" + preferredDocument.getPropertyClass() + "_" + preferredDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
+                    qString += ",(au) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" + id + "', remark:'', name:'" + preferredDocument.getDocumentName() + "',description:'" + preferredDocument.getDocumentDescription() + "',type:'" + preferredDocument.getPropertyClass() + "_" + preferredDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,predefined:true,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
                 }
             }
 

@@ -12,7 +12,7 @@ import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
-import com.mrg.propertyweb.dataobject.DOPreferredDocument;
+import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
@@ -186,18 +186,18 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public String createPreferredDocument(DOPreferredDocument preferredDocument) throws CustomException {
+    public String createPredefinedDocument(DOPredefinedDocument predefinedDocument) throws CustomException {
         try {
 
             String id = UUID.randomUUID().toString();
             long currentTime = Instant.now().getEpochSecond();
-            String qString = "CREATE (pd:PreferredDocument  {"
-                    + "preferredDocumentId:'" + id + "', "
-                    + "propertyClass:'" + preferredDocument.getPropertyClass() + "', "
-                    + "transactionType:'" + preferredDocument.getTransactionType() + "', "
-                    + "documentName:'" + preferredDocument.getDocumentName() + "', "
-                    + "documentType:'" + preferredDocument.getDocumentType() + "', "
-                    + "documentDescription:'" + preferredDocument.getDocumentDescription() + "', "
+            String qString = "CREATE (pd:PredefinedDocument  {"
+                    + "predefinedDocumentId:'" + id + "', "
+                    + "propertyClass:'" + predefinedDocument.getPropertyClass() + "', "
+                    + "transactionType:'" + predefinedDocument.getTransactionType() + "', "
+                    + "documentName:'" + predefinedDocument.getDocumentName() + "', "
+                    + "documentType:'" + predefinedDocument.getDocumentType() + "', "
+                    + "documentDescription:'" + predefinedDocument.getDocumentDescription() + "', "
                     + "createdAt:" + currentTime
                     + "})";
 
@@ -219,20 +219,20 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public DOPreferredDocument getPreferredDocument(String preferredDocumentId) throws CustomException {
+    public DOPredefinedDocument getPredefinedDocument(String predefinedDocumentId) throws CustomException {
         try {
-            String queryString = "MATCH (pd:PreferredDocument) WHERE pd.preferredDocumentId ='" + preferredDocumentId + "' RETURN pd ";
+            String queryString = "MATCH (pd:PredefinedDocument) WHERE pd.predefinedDocumentId ='" + predefinedDocumentId + "' RETURN pd ";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
-                    DOPreferredDocument preferredDocument = null;
+                    DOPredefinedDocument predefinedDocument = null;
                     Result result = (Result) tx.run(queryString);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
-                        preferredDocument = DAODataFillUtil.getPreferredDocument(vData);
+                        predefinedDocument = DAODataFillUtil.getPredefinedDocument(vData);
                         break;
                     }
-                    return preferredDocument;
+                    return predefinedDocument;
                 });
             }
         } catch (CustomException ex) {
@@ -244,20 +244,20 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public ArrayList<DOPreferredDocument> preferredDocumentListByClassAndType(String propertyClass, String propertyType) throws CustomException {
+    public ArrayList<DOPredefinedDocument> predefinedDocumentListByClassAndType(String propertyClass, String propertyType) throws CustomException {
         try {
 
-            String queryString = "MATCH (pd:PreferredDocument) WHERE pd.propertyClass ='" + propertyClass + "' AND pd.propertyType ='" + propertyType + "' RETURN pd";
+            String queryString = "MATCH (pd:PredefinedDocument) WHERE pd.propertyClass ='" + propertyClass + "' AND pd.propertyType ='" + propertyType + "' RETURN pd";
 
             try (Session session = dbFactory.getSession()) {
 
-                ArrayList<DOPreferredDocument> list = new ArrayList<>();
+                ArrayList<DOPredefinedDocument> list = new ArrayList<>();
                 final String sql = queryString;
                 return session.executeRead(tx -> {
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
-                        list.add(DAODataFillUtil.getPreferredDocument(vData));
+                        list.add(DAODataFillUtil.getPredefinedDocument(vData));
                     }
                     return list;
                 });
