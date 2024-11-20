@@ -52,7 +52,7 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "CREATE (ct:CommunicationTrail {communicationTrailId:'" + id + "', type:'" + communicationTrail.getType() + "', action:'" + communicationTrail.getAction() + "', text:'" + communicationTrail.getText() + "', createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } )"
+            String queryString = "CREATE (ct:CommunicationTrail {communicationTrailId:'" + id + "', type:'" + communicationTrail.getType() + "',propertyId :'" + communicationTrail.getPropertyId()+ "', action:'" + communicationTrail.getAction() + "', text:'" + communicationTrail.getText() + "', createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } )"
                     + " -[:HAS_PROPERTY]->(p:Property  {pid:'" + communicationTrail.getPropertyId() + "'} )";
 
             try (Session session = dbFactory.getSession()) {

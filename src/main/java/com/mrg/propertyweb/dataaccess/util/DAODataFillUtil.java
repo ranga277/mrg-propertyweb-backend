@@ -292,6 +292,7 @@ public class DAODataFillUtil {
     public static DOCommunicationTrail getCommunicationTrail(Value vData) {
         DOCommunicationTrail communicationTrail = new DOCommunicationTrail();
         communicationTrail.setCommunicationTrailId(vData.get("communicationTrailId").asString());
+        communicationTrail.setPropertyId(vData.get("propertyId").asString());
         communicationTrail.setAction(vData.get("action").asString());
         communicationTrail.setType(vData.get("type").asString());
         communicationTrail.setText(vData.get("text").asString());
