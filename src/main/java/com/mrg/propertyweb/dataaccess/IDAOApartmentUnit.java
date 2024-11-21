@@ -18,7 +18,7 @@ import java.util.List;
  */
 public interface IDAOApartmentUnit {
 
-    public String create(DOApartmentUnit apartmentUnit, ArrayList<DOPredefinedDocument> preferredDocuments) throws CustomException;
+    public String create(DOApartmentUnit apartmentUnit, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException;
 
     public void update(DOApartmentUnit apartmentUnit) throws CustomException;
 

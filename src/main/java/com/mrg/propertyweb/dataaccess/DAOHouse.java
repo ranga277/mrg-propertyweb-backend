@@ -5,11 +5,17 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.dataobject.DODistance;
+import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOHouse;
+import com.mrg.propertyweb.dataobject.DOHouseFloor;
+import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
+import com.mrg.propertyweb.dataobject.DOSelect;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
@@ -22,6 +28,7 @@ import org.apache.logging.log4j.Logger;
 import org.neo4j.driver.Result;
 import org.neo4j.driver.Session;
 import org.neo4j.driver.Value;
+import org.neo4j.driver.Record;
 
 /**
  *
@@ -40,21 +47,139 @@ public class DAOHouse implements IDAOHouse {
      * House create
      *
      * @param house
+     * @param predefinedDocuments
      * @return id
      * @throws CustomException
      */
     @Override
-    public String create(DOHouse house) throws CustomException {
+    public String create(DOHouse house, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException {
 
         try {
 
-            String id = UUID.randomUUID().toString();
-
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "CREATE (h:House {pid:'" + id + "', propertyClass:'" + house.getPropertyClass()+ "', status:'" + DataUtil.STATUS_NEW + "', description:'" + house.getDescription() + "',location:'" + house.getLocation() + "',roomCount:" + house.getRoomCount() + ", createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } )"
-                    + " -[:HAS_PROPERTY]->(p:Property  {pid:'" + id + "', propertyClass:'" + house.getPropertyClass()+ "'} )";
+            String qString = "CREATE (h:House {"
+                    + "pid:'" + house.getPid() + "', "
+                    + "name:'" + house.getName() + "', "
+                    + "address:'" + house.getAddress() + "', "
+                    + "description:'" + house.getDescription() + "', "
+                    + "unitDirection:'" + house.getUnitDirection() + "', "
+                    + "condition:'" + house.getCondition() + "', "
+                    + "views:'" + house.getViews() + "', "
+                    + "maidRoom:" + house.isMaidRoom() + ", "
+                    + "maidToiletAndBathroom:" + house.isMaidToiletAndBathroom() + ", "
+                    + "houseAreaSqft:" + house.getHouseAreaSqft() + ", "
+                    + "landAreaPerch:" + house.getLandAreaPerch() + ", "
+                    + "houseDirection:'" + house.getHouseDirection() + "', "
+                    + "noOfOtherBathrooms:" + house.getNoOfOtherBathrooms() + ", "
+                    + "noOfCoveredParkings:" + house.getNoOfCoveredParkings() + ", "
+                    + "noOfUnCoveredParkings:" + house.getNoOfUnCoveredParkings() + ", "
+                    + "furniture:'" + house.getFurniture() + "', "
+                    + "inspectionPersonName:'" + house.getInspectionPersonName() + "', "
+                    + "inspectionPersonContact:'" + house.getInspectionPersonContact() + "', "
+                    + "inspectionInstruction:'" + house.getInspectionInstruction() + "' "
+                    + "})"
+                    + " -[:HAS_PROPERTY]->(p:Property  {"
+                    + "pid:'" + house.getPid() + "', "
+                    + "locationLatitude:" + house.getLocationLatitude() + ", "
+                    + "locationLongitude:" + house.getLocationLongitude() + ", "
+                    + "status:'" + DataUtil.STATUS_NEW + "', "
+                    + "propertyClass:'" + house.getPropertyClass() + "',"
+                    + "sellerId:'" + house.getSellerId() + "', "
+                    + "rentAgentId:'" + house.getRentAgentId() + "', "
+                    + "sellAgentId:'" + house.getSellAgentId() + "', "
+                    + "ownership:'" + house.getOwnership() + "', "
+                    + "owners:'" + house.getOwners() + "', "
+                    + "note:'" + house.getNote() + "', "
+                    + "previewImageUrl:'" + house.getPreviewImageUrl() + "', "
+                    + "managementFee:" + house.getManagementFee() + ", "
+                    + "rentOrSell:'" + house.getRentOrSell() + "', "
+                    + "createdAt:" + currentTime + ", "
+                    + "updatedAt:0, "
+                    + "deleted:false"
+                    + "} )";
 
+            if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getSellInformation() != null) {
+                qString += " ,(p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation  {"
+                        + "exclusive: " + house.getSellInformation().isExclusive() + ", "
+                        + "paymentStatus:'" + house.getSellInformation().getPaymentStatus() + "',"
+                        + "deedStatus:'" + house.getSellInformation().getDeedStatus() + "',"
+                        + "managementFee:" + house.getSellInformation().getManagementFee() + ","
+                        + "includingSinkingFund: " + house.getSellInformation().isIncludingSinkingFund() + ", "
+                        + "sinkingFund:" + house.getSellInformation().getSinkingFund() + ""
+                        + "} )";
+            }
+
+            if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getRentInformation() != null) {
+                qString += " ,(p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation  {"
+                        + "paymentStatus:'" + house.getRentInformation().getPaymentStatus() + "',"
+                        + "exclusive: " + house.getRentInformation().isExclusive() + ", "
+                        + "onlyForeigners:" + house.getRentInformation().isOnlyForeigners() + ","
+                        + "minimumTermMonths:" + house.getRentInformation().getMinimumTermMonths() + ","
+                        + "rentInAdvanceMonth:" + house.getRentInformation().getRentInAdvanceMonth() + ","
+                        + "securityDeposit:" + house.getRentInformation().getSecurityDeposit() + ","
+                        + "rentFee:" + house.getRentInformation().getRentFee() + ","
+                        + "includeManagementFee:" + house.getRentInformation().isIncludeManagementFee() + ","
+                        + "managementFee:" + house.getRentInformation().getManagementFee() + ","
+                        + "negotiable: " + house.getRentInformation().isNegotiable() + ", "
+                        + "includingSinkingFund: " + house.getRentInformation().isIncludingSinkingFund() + ", "
+                        + "sinkingFund:" + house.getRentInformation().getSinkingFund() + ""
+                        + "} )";
+            }
+
+            if (!predefinedDocuments.isEmpty()) {
+                for (int i = 0; i < predefinedDocuments.size(); i++) {
+                    DOPredefinedDocument predefinedDocument = predefinedDocuments.get(i);
+                    String preferedId = UUID.randomUUID().toString();
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" + house.getPid() + "', remark:'', name:'" + predefinedDocument.getDocumentName() + "',description:'" + predefinedDocument.getDocumentDescription() + "',type:'" + predefinedDocument.getPropertyClass() + "_" + predefinedDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,predefined:true,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
+                }
+            }
+
+            if (!house.getLandmarks().isEmpty()) {
+                for (DODistance distance : house.getLandmarks()) {
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                }
+            }
+            if (!house.getTowns().isEmpty()) {
+                for (DODistance distance : house.getTowns()) {
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_TOWN + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                }
+            }
+            if (!house.getBusStops().isEmpty()) {
+                for (DODistance distance : house.getBusStops()) {
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                }
+            }
+            if (!house.getRailwayStations().isEmpty()) {
+                for (DODistance distance : house.getRailwayStations()) {
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                }
+            }
+            if (!house.getMetroStations().isEmpty()) {
+                for (DODistance distance : house.getMetroStations()) {
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                }
+            }
+
+            if (!house.getFloors().isEmpty()) {
+                for (DOHouseFloor floor : house.getFloors()) {
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(:HouseFloor  {ground:'" + floor.getGround() + "', noOfBedRooms:" + floor.getNoOfBedRooms() + ", noOfAttachedBathrooms:" + floor.getNoOfAttachedBathrooms() + ", noOfACs:" + floor.getNoOfACs() + "} )";
+                }
+            }
+
+            if (!house.getFacilities().isEmpty()) {
+                for (DOSelect facilty : house.getFacilities()) {
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_FACILITIE + "]->(:Select  {name:'" + facilty.getName() + "', selected:" + facilty.isSelected() + ", checkBoxVisible:" + facilty.isCheckBoxVisible() + "} )";
+                }
+            }
+
+            if (!house.getAttachedPhotos().isEmpty()) {
+                for (DODocument attachedPhoto : house.getAttachedPhotos()) {
+                    qString += " WITH h MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) CREATE (h)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
+                }
+            }
+
+            final String queryString = qString;
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
@@ -62,7 +187,7 @@ public class DAOHouse implements IDAOHouse {
                 });
             }
 
-            return id;
+            return house.getPid();
 
         } catch (CustomException ex) {
             throw ex;
@@ -84,13 +209,147 @@ public class DAOHouse implements IDAOHouse {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:House {pid:'" + house.getPid() + "'}) SET a.description = '" + house.getDescription() + "', a.location = '" + house.getLocation() + "',a.roomCount = " + house.getRoomCount() + ", a.updatedAt = " + currentTime + " RETURN a";
+            String deleteQString = "MATCH (h:House {pid:'" + house.getPid() + "'})"
+                    + "OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
+                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_TOWN + "]->(d2:Distance)"
+                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(d3:Distance)"
+                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(d4:Distance)"
+                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(d5:Distance)"
+                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(fl:HouseFloor)"
+                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_FACILITIE + "]->(f:Select)"
+                    + " OPTIONAL MATCH (h) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
+                    + " OPTIONAL MATCH (h) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document)"
+                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation)"
+                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
+                    + " WHERE d.predefined = false "
+                    + " DELETE r_ap,r_d "
+                    + " DETACH DELETE  d1,d2,d3,d4,d5,fl,f,r,s";
 
+            String qString = "MATCH (h:House {pid:'" + house.getPid() + "'}),(p:Property {pid:'" + house.getPid() + "'}) "
+                    + "SET  h.name = '" + house.getName() + "', "
+                    + "h.address = '" + house.getAddress() + "', "
+                    + "h.description = '" + house.getDescription() + "', "
+                    + "h.furniture = '" + house.getFurniture() + "', "
+                    + "h.views = '" + house.getViews() + "', "
+                    + "h.unitDirection = '" + house.getUnitDirection() + "', "
+                    + "h.condition = '" + house.getCondition() + "', "
+                    + "h.maidRoom = " + house.isMaidRoom() + ", "
+                    + "h.maidToiletAndBathroom = " + house.isMaidToiletAndBathroom() + ", "
+                    + "h.houseAreaSqft = " + house.getHouseAreaSqft() + ", "
+                    + "h.landAreaPerch = " + house.getLandAreaPerch() + ", "
+                    + "h.houseDirection = '" + house.getHouseDirection() + "', "
+                    + "h.noOfOtherBathrooms = " + house.getNoOfOtherBathrooms() + ", "
+                    + "h.noOfCoveredParkings = " + house.getNoOfCoveredParkings() + ", "
+                    + "h.noOfUnCoveredParkings = " + house.getNoOfUnCoveredParkings() + ", "
+                    + "h.inspectionPersonName = '" + house.getInspectionPersonName() + "', "
+                    + "h.inspectionInstruction = '" + house.getInspectionInstruction() + "', "
+                    + "h.inspectionPersonContact = '" + house.getInspectionPersonContact() + "', "
+                    + "p.sellerId = '" + house.getSellerId() + "', "
+                    + "p.locationLatitude = " + house.getLocationLatitude() + ", "
+                    + "p.locationLongitude = " + house.getLocationLongitude() + ", "
+                    + "p.rentAgentId = '" + house.getRentAgentId() + "', "
+                    + "p.sellAgentId = '" + house.getSellAgentId() + "', "
+                    + "p.ownership = '" + house.getOwnership() + "', "
+                    + "p.owners = '" + house.getOwners() + "', "
+                    + "p.note = '" + house.getNote() + "', "
+                    + "p.propertyClass = '" + house.getPropertyClass() + "', "
+                    + "p.previewImageUrl='" + house.getPreviewImageUrl() + "', "
+                    + "p.managementFee = " + house.getManagementFee() + ", "
+                    + "p.rentOrSell = '" + house.getRentOrSell() + "', "
+                    + "p.updatedAt = " + currentTime;
+
+            if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getSellInformation() != null) {
+                qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(:SellInformation  {"
+                        + "exclusive: " + house.getSellInformation().isExclusive() + ", "
+                        + "paymentStatus:'" + house.getSellInformation().getPaymentStatus() + "',"
+                        + "deedStatus:'" + house.getSellInformation().getDeedStatus() + "',"
+                        + "managementFee:" + house.getSellInformation().getManagementFee() + ","
+                        + "includingSinkingFund: " + house.getSellInformation().isIncludingSinkingFund() + ", "
+                        + "sinkingFund:" + house.getSellInformation().getSinkingFund() + ""
+                        + "} )";
+            }
+
+            if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getRentInformation() != null) {
+                 qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(:RentInformation  {"
+                        + "paymentStatus:'" + house.getRentInformation().getPaymentStatus() + "',"
+                        + "exclusive: " + house.getRentInformation().isExclusive() + ", "
+                        + "onlyForeigners:" + house.getRentInformation().isOnlyForeigners() + ","
+                        + "minimumTermMonths:" + house.getRentInformation().getMinimumTermMonths() + ","
+                        + "rentInAdvanceMonth:" + house.getRentInformation().getRentInAdvanceMonth() + ","
+                        + "securityDeposit:" + house.getRentInformation().getSecurityDeposit() + ","
+                        + "rentFee:" + house.getRentInformation().getRentFee() + ","
+                        + "includeManagementFee:" + house.getRentInformation().isIncludeManagementFee() + ","
+                        + "managementFee:" + house.getRentInformation().getManagementFee() + ","
+                        + "negotiable: " + house.getRentInformation().isNegotiable() + ", "
+                        + "includingSinkingFund: " + house.getRentInformation().isIncludingSinkingFund() + ", "
+                        + "sinkingFund:" + house.getRentInformation().getSinkingFund() + ""
+                        + "} )";
+            }
+
+            if (!house.getLandmarks().isEmpty()) {
+                for (DODistance distance : house.getLandmarks()) {
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                }
+            }
+            if (!house.getTowns().isEmpty()) {
+                for (DODistance distance : house.getTowns()) {
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_TOWN + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                }
+            }
+            if (!house.getBusStops().isEmpty()) {
+                for (DODistance distance : house.getBusStops()) {
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                }
+            }
+            if (!house.getRailwayStations().isEmpty()) {
+                for (DODistance distance : house.getRailwayStations()) {
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                }
+            }
+            if (!house.getMetroStations().isEmpty()) {
+                for (DODistance distance : house.getMetroStations()) {
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                }
+            }
+
+            if (!house.getFloors().isEmpty()) {
+                for (DOHouseFloor floor : house.getFloors()) {
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(:HouseFloor  {ground:'" + floor.getGround() + "', noOfBedRooms:" + floor.getNoOfBedRooms() + ", noOfAttachedBathrooms:" + floor.getNoOfAttachedBathrooms() + ", noOfACs:" + floor.getNoOfACs() + "} )";
+                }
+            }
+
+            if (!house.getFacilities().isEmpty()) {
+                for (DOSelect facilty : house.getFacilities()) {
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_FACILITIE + "]->(:Select  {name:'" + facilty.getName() + "', selected:" + facilty.isSelected() + ", checkBoxVisible:" + facilty.isCheckBoxVisible() + "} )";
+                }
+            }
+
+            if (!house.getDocuments().isEmpty()) {
+                for (DODocument document : house.getDocuments()) {
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + document.getDocumentId() + "', referenceId:'" + document.getReferenceId() + "', remark:'" + document.getRemark() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',type:'" + document.getType() + "',status:'" + document.getStatus() + "',accepted: " + document.isAccepted() + " ,received:" + document.isReceived() + ",sortIndex:" + document.getCreatedAt() + ", createdAt : " + currentTime + ", updatedAt : " + document.getUpdatedAt() + "}  )";
+                }
+            }
+
+            if (!house.getAttachedPhotos().isEmpty()) {
+                for (DODocument attachedPhoto : house.getAttachedPhotos()) {
+                    qString += " WITH h MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) CREATE (h)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
+                }
+            }
+
+            final String queryString = qString;
+            System.out.println(deleteQString);
             try (Session session = dbFactory.getSession()) {
+
+                session.executeWrite(tx -> {
+                    tx.run(deleteQString);
+                    return null;
+                });
+
                 session.executeWrite(tx -> {
                     tx.run(queryString);
                     return null;
                 });
+
             }
 
         } catch (CustomException ex) {
@@ -111,18 +370,105 @@ public class DAOHouse implements IDAOHouse {
     @Override
     public DOHouse get(String pid) throws CustomException {
         try {
-            String queryString = "MATCH (a:House) WHERE a.pid = '" + pid + "' RETURN a";
+            String queryString = "MATCH (h:House )-[HAS_PROPERTY]-> (p:Property) WHERE h.pid = '" + pid + "' RETURN h,p";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
-                    DOHouse property = null;
+                    DOHouse house = null;
                     Result result = (Result) tx.run(queryString);
                     while (result.hasNext()) {
-                        Value vData = result.next().fields().get(0).value();
-                        property = DAODataFillUtil.getHouse(vData);
+                        Record record = result.next();
+
+                        Value propertyValue = record.get("p");
+                        Value houseValue = record.get("h");
+                        house = DAODataFillUtil.getHouse(houseValue, propertyValue);
+
                         break;
                     }
-                    return property;
+                    if (house != null) {
+                        String landmarkQueryString = "MATCH (h:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d:Distance) RETURN d";
+                        result = (Result) tx.run(landmarkQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            house.getLandmarks().add(DAODataFillUtil.getDistance(vData));
+                        }
+
+                        String townQueryString = "MATCH (ap:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_TOWN + "]-(d:Distance) RETURN d";
+                        result = (Result) tx.run(townQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            house.getTowns().add(DAODataFillUtil.getDistance(vData));
+                        }
+
+                        String busStopQueryString = "MATCH (ap:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]-(d:Distance) RETURN d";
+                        result = (Result) tx.run(busStopQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            house.getBusStops().add(DAODataFillUtil.getDistance(vData));
+                        }
+
+                        String railwayStationQueryString = "MATCH (ap:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]-(d:Distance) RETURN d";
+                        result = (Result) tx.run(railwayStationQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            house.getRailwayStations().add(DAODataFillUtil.getDistance(vData));
+                        }
+
+                        String metroStationQueryString = "MATCH (ap:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]-(d:Distance) RETURN d";
+                        result = (Result) tx.run(metroStationQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            house.getMetroStations().add(DAODataFillUtil.getDistance(vData));
+                        }
+
+                        String documentQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
+                        result = (Result) tx.run(documentQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            house.getDocuments().add(DAODataFillUtil.getDocument(vData));
+                        }
+
+                        String floorQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_FLOOR + "]-(hf:HouseFloor) RETURN hf ";
+                        result = (Result) tx.run(floorQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            house.getFloors().add(DAODataFillUtil.getHouseFloor(vData));
+                        }
+
+                        String facilityQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_FACILITIE + "]-(s:Select) RETURN s";
+                        result = (Result) tx.run(facilityQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            house.getFacilities().add(DAODataFillUtil.getSelect(vData));
+                        }
+
+                        String attachPhotosQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]-(d:Document) RETURN d order by d.sortIndex";
+                        result = (Result) tx.run(attachPhotosQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            house.getAttachedPhotos().add(DAODataFillUtil.getDocument(vData));
+                        }
+
+                        if (house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+                            String rentQueryString = "MATCH (p:Property {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(r:RentInformation) RETURN r";
+                            result = (Result) tx.run(rentQueryString);
+                            while (result.hasNext()) {
+                                Value vData = result.next().fields().get(0).value();
+                                house.setRentInformation(DAODataFillUtil.getRentInformation(vData));
+                            }
+                        }
+
+                        if (house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+                            String sellQueryString = "MATCH (p:Property {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(s:SellInformation) RETURN s";
+                            result = (Result) tx.run(sellQueryString);
+                            while (result.hasNext()) {
+                                Value vData = result.next().fields().get(0).value();
+                                house.setSellInformation(DAODataFillUtil.getSellInformation(vData));
+                            }
+                        }
+
+                    }
+                    return house;
                 });
             }
         } catch (CustomException ex) {
@@ -144,7 +490,7 @@ public class DAOHouse implements IDAOHouse {
     public boolean delete(String pid) throws CustomException {
         boolean isDeleted = false;
         try {
-            String queryString = "MATCH (a:House {pid:'" + pid + "'}) SET a.deleted = true RETURN a";
+            String queryString = "MATCH (a:Property {pid:'" + pid + "'}) SET a.deleted = true RETURN a";
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
@@ -173,7 +519,7 @@ public class DAOHouse implements IDAOHouse {
     @Override
     public boolean isExistsById(String pid) throws CustomException {
         try {
-            String queryString = "MATCH (a:House) WHERE a.deleted = false and  a.pid = '" + pid + "' RETURN a";
+            String queryString = "MATCH (p:Property ) WHERE p.deleted = false and  p.pid = '" + pid + "' RETURN p";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
@@ -210,25 +556,26 @@ public class DAOHouse implements IDAOHouse {
         try {
 
             String label = "House";
-            String queryString = "MATCH (a:" + label + ") WHERE a.deleted = false ";
+            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) WHERE p.deleted = false ";
 
+            String[] values = {"h", "p"};
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
-                whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
+                whereClause = FilterUtil.generateWhereClause(values, (ArrayList<DOPropertyFilter>) filterData);
             }
             if (!whereClause.isEmpty()) {
                 queryString = queryString + " AND " + whereClause;
             }
-            queryString = queryString + " RETURN a ";
+            queryString = queryString + " RETURN h,p ";
 
             if (orderFields != null && !orderFields.isEmpty()) {
-                String orderStr = String.join(",a.", orderFields);
-                queryString = queryString + "ORDER BY a." + orderStr;
+                String orderStr = String.join(",h.", orderFields);
+                queryString = queryString + "ORDER BY h." + orderStr;
                 if (isDescending) {
                     queryString += " DESC";
                 }
             } else {
-                queryString = queryString + "ORDER BY a.pid";
+                queryString = queryString + "ORDER BY h.pid";
                 if (isDescending) {
                     queryString += " DESC";
                 }
@@ -243,8 +590,11 @@ public class DAOHouse implements IDAOHouse {
 
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
-                        Value vData = result.next().fields().get(0).value();
-                        list.add(DAODataFillUtil.getHouse(vData));
+                        Record record = result.next();
+
+                        Value propertyValue = record.get("p");
+                        Value houseValue = record.get("h");
+                        list.add(DAODataFillUtil.getHouse(houseValue, propertyValue));
                     }
                     return list;
                 });
@@ -272,16 +622,18 @@ public class DAOHouse implements IDAOHouse {
 
             String whereClause = "";
             String label = "House";
-            String queryString = "MATCH (a:" + label + ") WHERE a.deleted = false ";
+            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) WHERE p.deleted = false ";
+
+            String[] values = {"h", "p"};
             if (filterData != null && !filterData.isEmpty()) {
-                whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
+                whereClause = FilterUtil.generateWhereClause(values, (ArrayList<DOPropertyFilter>) filterData);
             }
 
             if (!whereClause.isEmpty()) {
                 queryString = queryString + " AND " + whereClause;
             }
 
-            queryString = queryString + " RETURN count(a) as count ";
+            queryString = queryString + " RETURN count(h) as count ";
 
             try (Session session = dbFactory.getSession()) {
 

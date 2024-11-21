@@ -15,6 +15,8 @@ public class DOSellInformation {
     private String paymentStatus;
     private String deedStatus;
     private int managementFee;
+    private boolean includingSinkingFund;
+    private int sinkingFund;
 
     public boolean isExclusive() {
         return exclusive;
@@ -46,6 +48,22 @@ public class DOSellInformation {
 
     public void setManagementFee(int managementFee) {
         this.managementFee = managementFee;
+    }
+
+    public boolean isIncludingSinkingFund() {
+        return includingSinkingFund;
+    }
+
+    public void setIncludingSinkingFund(boolean includingSinkingFund) {
+        this.includingSinkingFund = includingSinkingFund;
+    }
+
+    public int getSinkingFund() {
+        return sinkingFund;
+    }
+
+    public void setSinkingFund(int sinkingFund) {
+        this.sinkingFund = sinkingFund;
     }
 
 }

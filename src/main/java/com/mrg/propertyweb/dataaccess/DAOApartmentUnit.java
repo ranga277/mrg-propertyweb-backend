@@ -10,6 +10,7 @@ import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOApartmentUnitParking;
 import com.mrg.propertyweb.dataobject.DODocument;
@@ -45,16 +46,16 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
      * Apartment Unit create
      *
      * @param apartmentUnit
-     * @param preferredDocuments
+     * @param predefinedDocuments
      * @return id
      * @throws CustomException
      */
     @Override
-    public String create(DOApartmentUnit apartmentUnit, ArrayList<DOPredefinedDocument> preferredDocuments) throws CustomException {
+    public String create(DOApartmentUnit apartmentUnit, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException {
 
         try {
 
-            String id = UUID.randomUUID().toString();
+            String id = DAOIDGenerator.getId("apartmentUnit");
 
             long currentTime = Instant.now().getEpochSecond();
 
@@ -73,8 +74,14 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "noOfBalconies:" + apartmentUnit.getNoOfBalconies() + ", "
                     + "furniture:'" + apartmentUnit.getFurniture() + "', "
                     + "noOfParkings:" + apartmentUnit.getNoOfParkings() + ", "
+                    + "views:'" + apartmentUnit.getViews() + "', "
+                    + "unitDirection:'" + apartmentUnit.getUnitDirection() + "', "
+                    + "condition:'" + apartmentUnit.getCondition() + "', "
+                    + "maidRoom:" + apartmentUnit.isMaidRoom() + ", "
+                    + "maidToiletAndBathroom:" + apartmentUnit.isMaidToiletAndBathroom() + ", "
                     + "inspectionPersonName:'" + apartmentUnit.getInspectionPersonName() + "', "
-                    + "inspectionPersonContact:'" + apartmentUnit.getInspectionPersonContact() + "' "
+                    + "inspectionPersonContact:'" + apartmentUnit.getInspectionPersonContact() + "', "
+                    + "occupation:'" + apartmentUnit.getOccupation() + "' "
                     + "})"
                     + " -[:HAS_PROPERTY]->(p:Property  {"
                     + "pid:'" + id + "', "
@@ -101,12 +108,15 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         + "exclusive: " + apartmentUnit.getSellInformation().isExclusive() + ", "
                         + "paymentStatus:'" + apartmentUnit.getSellInformation().getPaymentStatus() + "',"
                         + "deedStatus:'" + apartmentUnit.getSellInformation().getDeedStatus() + "',"
-                        + "managementFee:" + apartmentUnit.getSellInformation().getManagementFee() + ""
+                        + "managementFee:" + apartmentUnit.getSellInformation().getManagementFee() + ","
+                        + "includingSinkingFund: " + apartmentUnit.getSellInformation().isIncludingSinkingFund() + ", "
+                        + "sinkingFund:" + apartmentUnit.getSellInformation().getSinkingFund() + ""
                         + "} )";
             }
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && apartmentUnit.getRentInformation() != null) {
                 qString += " ,(p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation  {"
+                        + "paymentStatus:'" + apartmentUnit.getRentInformation().getPaymentStatus() + "',"
                         + "exclusive: " + apartmentUnit.getRentInformation().isExclusive() + ", "
                         + "onlyForeigners:" + apartmentUnit.getRentInformation().isOnlyForeigners() + ","
                         + "minimumTermMonths:" + apartmentUnit.getRentInformation().getMinimumTermMonths() + ","
@@ -114,15 +124,18 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         + "securityDeposit:" + apartmentUnit.getRentInformation().getSecurityDeposit() + ","
                         + "rentFee:" + apartmentUnit.getRentInformation().getRentFee() + ","
                         + "includeManagementFee:" + apartmentUnit.getRentInformation().isIncludeManagementFee() + ","
-                        + "managementFee:" + apartmentUnit.getRentInformation().getManagementFee() + ""
+                        + "managementFee:" + apartmentUnit.getRentInformation().getManagementFee() + ","
+                        + "negotiable: " + apartmentUnit.getRentInformation().isNegotiable() + ", "
+                        + "includingSinkingFund: " + apartmentUnit.getRentInformation().isIncludingSinkingFund() + ", "
+                        + "sinkingFund:" + apartmentUnit.getRentInformation().getSinkingFund() + ""
                         + "} )";
             }
 
-            if (!preferredDocuments.isEmpty()) {
-                for (int i = 0; i < preferredDocuments.size(); i++) {
-                    DOPredefinedDocument preferredDocument = preferredDocuments.get(i);
+            if (!predefinedDocuments.isEmpty()) {
+                for (int i = 0; i < predefinedDocuments.size(); i++) {
+                    DOPredefinedDocument predefinedDocument = predefinedDocuments.get(i);
                     String preferedId = UUID.randomUUID().toString();
-                    qString += ",(au) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" + id + "', remark:'', name:'" + preferredDocument.getDocumentName() + "',description:'" + preferredDocument.getDocumentDescription() + "',type:'" + preferredDocument.getPropertyClass() + "_" + preferredDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,predefined:true,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
+                    qString += ",(au) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" + id + "', remark:'', name:'" + predefinedDocument.getDocumentName() + "',description:'" + predefinedDocument.getDocumentDescription() + "',type:'" + predefinedDocument.getPropertyClass() + "_" + predefinedDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,predefined:true,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
                 }
             }
 
@@ -139,14 +152,13 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                 }
             }
 
-            String attachedPhotoQuery = "";
             if (!apartmentUnit.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : apartmentUnit.getAttachedPhotos()) {
                     layoutQuery += " WITH au MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
                 }
             }
 
-            final String queryString = qString + layoutQuery + attachedPhotoQuery;
+            final String queryString = qString + layoutQuery;
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
@@ -183,6 +195,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + " OPTIONAL MATCH (au) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document)"
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation)"
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
+                    + " WHERE d.predefined = false "
                     + " DELETE r_ul,r_ap,r_d "
                     + " DETACH DELETE p,s,r";
 
@@ -199,8 +212,14 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "au.unitAreaSqft = " + apartmentUnit.getUnitAreaSqft() + ", "
                     + "au.noOfBalconies = " + apartmentUnit.getNoOfBalconies() + ", "
                     + "au.furniture = '" + apartmentUnit.getFurniture() + "', "
+                    + "au.views = '" + apartmentUnit.getViews() + "', "
+                    + "au.unitDirection = '" + apartmentUnit.getUnitDirection() + "', "
+                    + "au.condition = '" + apartmentUnit.getCondition() + "', "
+                    + "au.maidRoom = " + apartmentUnit.isMaidRoom() + ", "
+                    + "au.maidToiletAndBathroom = " + apartmentUnit.isMaidToiletAndBathroom() + ", "
                     + "au.noOfParkings = " + apartmentUnit.getNoOfParkings() + ", "
                     + "au.inspectionPersonName = '" + apartmentUnit.getInspectionPersonName() + "', "
+                    + "au.occupation = '" + apartmentUnit.getOccupation() + "', "
                     + "au.inspectionPersonContact = '" + apartmentUnit.getInspectionPersonContact() + "', "
                     + "p.sellerId = '" + apartmentUnit.getSellerId() + "', "
                     + "p.locationLatitude = " + apartmentUnit.getLocationLatitude() + ", "
@@ -221,12 +240,15 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         + "exclusive: " + apartmentUnit.getSellInformation().isExclusive() + ", "
                         + "paymentStatus:'" + apartmentUnit.getSellInformation().getPaymentStatus() + "',"
                         + "deedStatus:'" + apartmentUnit.getSellInformation().getDeedStatus() + "',"
-                        + "managementFee:" + apartmentUnit.getSellInformation().getManagementFee() + ""
+                        + "managementFee:" + apartmentUnit.getSellInformation().getManagementFee() + ","
+                        + "includingSinkingFund: " + apartmentUnit.getSellInformation().isIncludingSinkingFund() + ", "
+                        + "sinkingFund:" + apartmentUnit.getSellInformation().getSinkingFund() + " "
                         + "} )";
             }
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && apartmentUnit.getRentInformation() != null) {
                 qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(:RentInformation  {"
+                        + "paymentStatus:'" + apartmentUnit.getRentInformation().getPaymentStatus() + "',"
                         + "exclusive: " + apartmentUnit.getRentInformation().isExclusive() + ", "
                         + "onlyForeigners:" + apartmentUnit.getRentInformation().isOnlyForeigners() + ","
                         + "minimumTermMonths:" + apartmentUnit.getRentInformation().getMinimumTermMonths() + ","
@@ -234,7 +256,10 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         + "securityDeposit:" + apartmentUnit.getRentInformation().getSecurityDeposit() + ","
                         + "rentFee:" + apartmentUnit.getRentInformation().getRentFee() + ","
                         + "includeManagementFee:" + apartmentUnit.getRentInformation().isIncludeManagementFee() + ","
-                        + "managementFee:" + apartmentUnit.getRentInformation().getManagementFee() + ""
+                        + "managementFee:" + apartmentUnit.getRentInformation().getManagementFee() + ","
+                        + "negotiable: " + apartmentUnit.getRentInformation().isNegotiable() + ", "
+                        + "includingSinkingFund: " + apartmentUnit.getRentInformation().isIncludingSinkingFund() + ", "
+                        + "sinkingFund:" + apartmentUnit.getRentInformation().getSinkingFund() + " "
                         + "} )";
             }
 
@@ -257,14 +282,13 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                 }
             }
 
-            String attachedPhotoQuery = "";
             if (!apartmentUnit.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : apartmentUnit.getAttachedPhotos()) {
                     layoutQuery += " WITH au MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
                 }
             }
 
-            final String queryString = qString + layoutQuery + attachedPhotoQuery;
+            final String queryString = qString + layoutQuery;
             System.out.println(deleteQString);
             try (Session session = dbFactory.getSession()) {
 

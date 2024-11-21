@@ -11,6 +11,7 @@ package com.mrg.propertyweb.dataobject;
  */
 public class DORentInformation {
 
+    private String paymentStatus;
     private boolean exclusive;
     private boolean onlyForeigners;
     private int minimumTermMonths;
@@ -19,6 +20,17 @@ public class DORentInformation {
     private int rentFee;
     private boolean includeManagementFee;
     private int managementFee;
+    private boolean negotiable;
+    private boolean includingSinkingFund;
+    private int sinkingFund;
+
+    public String getPaymentStatus() {
+        return paymentStatus;
+    }
+
+    public void setPaymentStatus(String paymentStatus) {
+        this.paymentStatus = paymentStatus;
+    }
 
     public boolean isExclusive() {
         return exclusive;
@@ -82,6 +94,30 @@ public class DORentInformation {
 
     public void setManagementFee(int managementFee) {
         this.managementFee = managementFee;
+    }
+
+    public boolean isNegotiable() {
+        return negotiable;
+    }
+
+    public void setNegotiable(boolean negotiable) {
+        this.negotiable = negotiable;
+    }
+
+    public boolean isIncludingSinkingFund() {
+        return includingSinkingFund;
+    }
+
+    public void setIncludingSinkingFund(boolean includingSinkingFund) {
+        this.includingSinkingFund = includingSinkingFund;
+    }
+
+    public int getSinkingFund() {
+        return sinkingFund;
+    }
+
+    public void setSinkingFund(int sinkingFund) {
+        this.sinkingFund = sinkingFund;
     }
 
 }

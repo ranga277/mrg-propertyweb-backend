@@ -24,6 +24,7 @@ import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DODistance;
 import com.mrg.propertyweb.dataobject.DOHouse;
+import com.mrg.propertyweb.dataobject.DOHouseFloor;
 import com.mrg.propertyweb.dataobject.DOLand;
 import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
@@ -80,17 +81,54 @@ public class DAODataFillUtil {
         return document;
     }
 
-    public static DOHouse getHouse(Value vData) {
+    public static DOHouse getHouse(Value vHouse, Value vProperty) {
         DOHouse house = new DOHouse();
-        house.setPid(vData.get("pid").asString());
-        house.setPropertyClass(vData.get("propertyClass").asString());
-        house.setDescription(vData.get("description").asString());
-        house.setLocation(vData.get("location").asString());
-        house.setStatus(vData.get("status").asString());
-        house.setRoomCount(vData.get("roomCount").asInt());
-        house.setCreatedAt(vData.get("createdAt").asLong());
-        house.setUpdatedAt(vData.get("updatedAt").asLong());
+        house.setPid(vProperty.get("pid").asString());
+        house.setPropertyClass(vProperty.get("propertyClass").asString());
+        house.setLocationLatitude(vProperty.get("locationLatitude").asDouble());
+        house.setLocationLongitude(vProperty.get("locationLongitude").asDouble());
+        house.setSellerId(vProperty.get("sellerId").asString());
+        house.setRentAgentId(vProperty.get("rentAgentId").asString());
+        house.setSellAgentId(vProperty.get("sellAgentId").asString());
+        house.setOwnership(vProperty.get("ownership").asString());
+        house.setOwners(vProperty.get("owners").asString());
+        house.setNote(vProperty.get("note").asString());
+        house.setPreviewImageUrl(vProperty.get("previewImageUrl").asString());
+        house.setManagementFee(vProperty.get("managementFee").asInt());
+        house.setRentOrSell(vProperty.get("rentOrSell").asString());
+        house.setStatus(vProperty.get("status").asString());
+        house.setCreatedAt(vProperty.get("createdAt").asLong());
+        house.setUpdatedAt(vProperty.get("updatedAt").asLong());
+
+        house.setName(vHouse.get("name").asString());
+        house.setAddress(vHouse.get("address").asString());
+        house.setDescription(vHouse.get("description").asString());
+        house.setHouseAreaSqft(vHouse.get("houseAreaSqft").asDouble());
+        house.setLandAreaPerch(vHouse.get("landAreaPerch").asDouble());
+        house.setHouseDirection(vHouse.get("houseDirection").asString());
+        house.setNoOfOtherBathrooms(vHouse.get("noOfOtherBathrooms").asInt());
+        house.setNoOfCoveredParkings(vHouse.get("noOfCoveredParkings").asInt());
+        house.setNoOfUnCoveredParkings(vHouse.get("noOfUnCoveredParkings").asInt());
+        house.setFurniture(vHouse.get("furniture").asString());
+        house.setUnitDirection(vHouse.get("unitDirection").asString());
+        house.setCondition(vHouse.get("condition").asString());
+        house.setViews(vHouse.get("views").asString());
+        house.setMaidRoom(vHouse.get("maidRoom").asBoolean());
+        house.setMaidToiletAndBathroom(vHouse.get("maidToiletAndBathroom").asBoolean());
+        house.setInspectionPersonName(vHouse.get("inspectionPersonName").asString());
+        house.setInspectionPersonContact(vHouse.get("inspectionPersonContact").asString());
+        house.setInspectionInstruction(vHouse.get("inspectionInstruction").asString());
+
         return house;
+    }
+
+    public static DOHouseFloor getHouseFloor(Value vData) {
+        DOHouseFloor houseFloor = new DOHouseFloor();
+        houseFloor.setGround(vData.get("ground").asString());
+        houseFloor.setNoOfBedRooms(vData.get("noOfBedRooms").asInt());
+        houseFloor.setNoOfAttachedBathrooms(vData.get("noOfAttachedBathrooms").asInt());
+        houseFloor.setNoOfACs(vData.get("noOfACs").asInt());
+        return houseFloor;
     }
 
     public static DOLand getLand(Value vData) {
@@ -139,8 +177,14 @@ public class DAODataFillUtil {
         apartmentUnit.setNoOfBalconies(vApartmentUnit.get("noOfBalconies").asInt());
         apartmentUnit.setFurniture(vApartmentUnit.get("furniture").asString());
         apartmentUnit.setNoOfParkings(vApartmentUnit.get("noOfParkings").asInt());
+        apartmentUnit.setUnitDirection(vApartmentUnit.get("unitDirection").asString());
+        apartmentUnit.setCondition(vApartmentUnit.get("condition").asString());
+        apartmentUnit.setViews(vApartmentUnit.get("views").asString());
+        apartmentUnit.setMaidRoom(vApartmentUnit.get("maidRoom").asBoolean());
+        apartmentUnit.setMaidToiletAndBathroom(vApartmentUnit.get("maidToiletAndBathroom").asBoolean());
         apartmentUnit.setInspectionPersonName(vApartmentUnit.get("inspectionPersonName").asString());
         apartmentUnit.setInspectionPersonContact(vApartmentUnit.get("inspectionPersonContact").asString());
+        apartmentUnit.setOccupation(vApartmentUnit.get("occupation").asString());
         return apartmentUnit;
     }
 
@@ -395,11 +439,14 @@ public class DAODataFillUtil {
         sellInformation.setDeedStatus(vData.get("deedStatus").asString());
         sellInformation.setPaymentStatus(vData.get("paymentStatus").asString());
         sellInformation.setManagementFee(vData.get("managementFee").asInt());
+        sellInformation.setIncludingSinkingFund(vData.get("includingSinkingFund").asBoolean());
+        sellInformation.setSinkingFund(vData.get("sinkingFund").asInt());
         return sellInformation;
     }
 
     public static DORentInformation getRentInformation(Value vData) {
         DORentInformation rentInformation = new DORentInformation();
+        rentInformation.setPaymentStatus(vData.get("paymentStatus").asString());
         rentInformation.setExclusive(vData.get("exclusive").asBoolean());
         rentInformation.setIncludeManagementFee(vData.get("includeManagementFee").asBoolean());
         rentInformation.setMinimumTermMonths(vData.get("minimumTermMonths").asInt());
@@ -407,6 +454,9 @@ public class DAODataFillUtil {
         rentInformation.setRentFee(vData.get("rentFee").asInt());
         rentInformation.setRentInAdvanceMonth(vData.get("rentInAdvanceMonth").asInt());
         rentInformation.setSecurityDeposit(vData.get("securityDeposit").asInt());
+        rentInformation.setNegotiable(vData.get("negotiable").asBoolean());
+        rentInformation.setIncludingSinkingFund(vData.get("includingSinkingFund").asBoolean());
+        rentInformation.setSinkingFund(vData.get("sinkingFund").asInt());
         return rentInformation;
     }
 

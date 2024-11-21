@@ -8,6 +8,7 @@ package com.mrg.propertyweb.dataaccess;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOHouse;
+import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,7 +18,7 @@ import java.util.List;
  */
 public interface IDAOHouse {
 
-    public String create(DOHouse house) throws CustomException;
+    public String create(DOHouse house, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException;
 
     public void update(DOHouse house) throws CustomException;
 

@@ -101,6 +101,18 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             String furniture = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getFurniture());
             apartmentUnit.setFurniture(furniture);
 
+            String unitDirection = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getUnitDirection());
+            apartmentUnit.setUnitDirection(unitDirection);
+
+            String condition = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getCondition());
+            apartmentUnit.setCondition(condition);
+
+            String views = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getViews());
+            apartmentUnit.setViews(views);
+
+            String occupation = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOccupation());
+            apartmentUnit.setOccupation(occupation);
+
             ArrayList<DODocument> layouts = apartmentUnit.getUnitLayouts();
             if (layouts != null && !layouts.isEmpty()) {
                 for (DODocument document : layouts) {
@@ -199,6 +211,18 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
 
             String note = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getNote());
             apartmentUnit.setNote(note);
+
+            String unitDirection = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getUnitDirection());
+            apartmentUnit.setUnitDirection(unitDirection);
+
+            String condition = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getCondition());
+            apartmentUnit.setCondition(condition);
+
+            String views = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getViews());
+            apartmentUnit.setViews(views);
+
+            String occupation = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOccupation());
+            apartmentUnit.setOccupation(occupation);
 
             ArrayList<DODocument> layouts = apartmentUnit.getUnitLayouts();
             if (layouts != null && !layouts.isEmpty()) {

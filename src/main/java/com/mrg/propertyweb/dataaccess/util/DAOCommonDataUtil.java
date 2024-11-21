@@ -39,4 +39,7 @@ public class DAOCommonDataUtil {
 
     public final static String R_ACTIVITY = "R_ACTIVITY";
 
+    public final static String R_FLOOR = "R_FLOOR";
+    public final static String R_FACILITIE = "R_FACILITIE";
+
 }

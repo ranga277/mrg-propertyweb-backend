@@ -24,13 +24,19 @@ public class DOApartmentUnit extends DOProperty {
     private int noOfCommonBathrooms;
     private double unitAreaSqft;
     private int noOfBalconies;
+    private String unitDirection;
+    private String condition;
+    private String views;
     private String furniture;
+    private boolean maidRoom;
+    private boolean maidToiletAndBathroom;
     private int noOfParkings;
     private ArrayList<DOApartmentUnitParking> parkings = new ArrayList<>();
     private ArrayList<DODocument> unitLayouts = new ArrayList<>();
     private ArrayList<DODocument> attachedPhotos = new ArrayList<>();
+    private String occupation;
     private String inspectionPersonName;
-    private String inspectionPersonContact; 
+    private String inspectionPersonContact;
 
     public String getProjectId() {
         return projectId;
@@ -120,12 +126,52 @@ public class DOApartmentUnit extends DOProperty {
         this.noOfBalconies = noOfBalconies;
     }
 
+    public String getUnitDirection() {
+        return unitDirection;
+    }
+
+    public void setUnitDirection(String unitDirection) {
+        this.unitDirection = unitDirection;
+    }
+
+    public String getCondition() {
+        return condition;
+    }
+
+    public void setCondition(String condition) {
+        this.condition = condition;
+    }
+
+    public String getViews() {
+        return views;
+    }
+
+    public void setViews(String views) {
+        this.views = views;
+    }
+
     public String getFurniture() {
         return furniture;
     }
 
     public void setFurniture(String furniture) {
         this.furniture = furniture;
+    }
+
+    public boolean isMaidRoom() {
+        return maidRoom;
+    }
+
+    public void setMaidRoom(boolean maidRoom) {
+        this.maidRoom = maidRoom;
+    }
+
+    public boolean isMaidToiletAndBathroom() {
+        return maidToiletAndBathroom;
+    }
+
+    public void setMaidToiletAndBathroom(boolean maidToiletAndBathroom) {
+        this.maidToiletAndBathroom = maidToiletAndBathroom;
     }
 
     public int getNoOfParkings() {
@@ -158,6 +204,14 @@ public class DOApartmentUnit extends DOProperty {
 
     public void setAttachedPhotos(ArrayList<DODocument> attachedPhotos) {
         this.attachedPhotos = attachedPhotos;
+    }
+
+    public String getOccupation() {
+        return occupation;
+    }
+
+    public void setOccupation(String occupation) {
+        this.occupation = occupation;
     }
 
     public String getInspectionPersonName() {
