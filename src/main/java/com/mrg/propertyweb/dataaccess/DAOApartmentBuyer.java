@@ -73,7 +73,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
                 for (DOLocation location : buyerRequirement.getAcceptableLocations()) {
-                    qString += ",(br) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   {latitude:" + location.getLatitude() + ", longitude:" + location.getLongitude() + ", radius:" + location.getRadius() + "} )";
+                    qString += ",(br) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   {latitude:" + location.getLatitude() + ", longitude:" + location.getLongitude() + ", radius:" + location.getRadius() + ",cities:" + gson.toJson(location.getCities()) + "} )";
                 }
             }
 
@@ -126,7 +126,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
                 for (DOLocation location : buyerRequirement.getAcceptableLocations()) {
-                    qString += ",(br) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   {latitude:" + location.getLatitude() + ", longitude:" + location.getLongitude() + ", radius:" + location.getRadius() + "} )";
+                    qString += ",(br) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   {latitude:" + location.getLatitude() + ", longitude:" + location.getLongitude() + ", radius:" + location.getRadius() + ",cities:" + gson.toJson(location.getCities()) + "} )";
                 }
             }
 
@@ -258,7 +258,6 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 //            if (apartmentBuyerRequirement.getNoOfAttachedBathrooms() >= 0) {
 //                queryString += " and au.noOfAttachedBathrooms =" + apartmentBuyerRequirement.getNoOfAttachedBathrooms();
 //            }
-
             if (apartmentBuyerRequirement.getSqftAreaMin() > 0) {
                 queryString += " and au.unitAreaSqft >=" + apartmentBuyerRequirement.getSqftAreaMin();
             }

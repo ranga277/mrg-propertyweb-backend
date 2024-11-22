@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
@@ -55,7 +56,7 @@ public class DAOBuyer implements IDAOBuyer {
 
             long currentTime = Instant.now().getEpochSecond();
             String queryString = "CREATE (a:Buyer {buyerId:'" + id + "', fullName:'" + buyer.getFullName() + "', email:'" + buyer.getEmail() + "',mobileNumber:'" + buyer.getMobileNumber()
-                    + "',whatsAppNumber:'" + buyer.getWhatsAppNumber() + "',address:'" + buyer.getAddress() + "',city:'" + buyer.getCity() + "',country:'" + buyer.getCountry() + "',idNumber:'" + buyer.getIdNumber()+ "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+                    + "',whatsAppNumber:'" + buyer.getWhatsAppNumber() + "',address:'" + buyer.getAddress() + "',city:'" + buyer.getCity() + "',country:'" + buyer.getCountry() + "',idNumber:'" + buyer.getIdNumber() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -64,7 +65,7 @@ public class DAOBuyer implements IDAOBuyer {
                 });
 
                 for (DODocument document : buyer.getDocuments()) {
-                    String sqlDocument = "MATCH (a:Buyer {buyerId: '" + id + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                    String sqlDocument = "MATCH (a:Buyer {buyerId: '" + id + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
                     session.executeWrite(tx -> {
                         tx.run(sqlDocument);
                         return null;
@@ -95,7 +96,7 @@ public class DAOBuyer implements IDAOBuyer {
             long currentTime = Instant.now().getEpochSecond();
 
             String queryString = "MATCH (a:Buyer {buyerId:'" + buyer.getBuyerId() + "'}) SET a.fullName = '" + buyer.getFullName() + "', a.mobileNumber = '" + buyer.getMobileNumber() + "', a.address = '" + buyer.getAddress() + "', a.city = '" + buyer.getCity() + "', a.country = '" + buyer.getCountry()
-                    + "', a.email = '" + buyer.getEmail() + "', a.idNumber = '" + buyer.getIdNumber()+ "', a.updatedAt = " + currentTime + " RETURN a";
+                    + "', a.email = '" + buyer.getEmail() + "', a.idNumber = '" + buyer.getIdNumber() + "', a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -103,14 +104,14 @@ public class DAOBuyer implements IDAOBuyer {
                     return null;
                 });
 
-                String deleteQueryDocument = "MATCH (a:Buyer {buyerId: '" + buyer.getBuyerId() + "'}) -[r:HAS_DOCUMENT]-(d:Document) DELETE r";
+                String deleteQueryDocument = "MATCH (a:Buyer {buyerId: '" + buyer.getBuyerId() + "'}) -[r:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) DELETE r";
                 session.executeWrite(tx -> {
                     tx.run(deleteQueryDocument);
                     return null;
                 });
 
                 for (DODocument document : buyer.getDocuments()) {
-                    String sqlDocument = "MATCH (a:Buyer {buyerId: '" + buyer.getBuyerId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                    String sqlDocument = "MATCH (a:Buyer {buyerId: '" + buyer.getBuyerId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
                     session.executeWrite(tx -> {
                         tx.run(sqlDocument);
                         return null;
@@ -151,7 +152,7 @@ public class DAOBuyer implements IDAOBuyer {
 
                     if (buyer != null) {
 
-                        String queryString2 = "MATCH (a:Buyer {buyerId: '" + buyerId + "'}) -[:HAS_DOCUMENT]-(d:Document) RETURN d";
+                        String queryString2 = "MATCH (a:Buyer {buyerId: '" + buyerId + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
                         Result result2 = (Result) tx.run(queryString2);
                         while (result2.hasNext()) {
                             Value vData2 = result2.next().fields().get(0).value();

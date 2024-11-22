@@ -154,8 +154,16 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
 
             if (!apartmentUnit.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : apartmentUnit.getAttachedPhotos()) {
-                    layoutQuery += " WITH au MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
+                    layoutQuery += " WITH au MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (au)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
                 }
+            }
+
+            if (!apartmentUnit.getSellerId().isEmpty()) {
+                layoutQuery += "  WITH au MATCH (s:Seller {sellerId:'" + apartmentUnit.getSellerId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
+            }
+
+            if (!apartmentUnit.getProjectId().isEmpty()) {
+                layoutQuery += "  WITH au MATCH (pr:ApartmentProject {projectId:'" + apartmentUnit.getProjectId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_PROJECT + "]->(pr)";
             }
 
             final String queryString = qString + layoutQuery;
@@ -193,10 +201,12 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + " OPTIONAL MATCH (au) -[r_ul:" + DAOCommonDataUtil.R_UNIT_LAYOUT + "]->(ul:Document)"
                     + " OPTIONAL MATCH (au) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
                     + " OPTIONAL MATCH (au) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document)"
+                    + " OPTIONAL MATCH (au) -[r_p:" + DAOCommonDataUtil.R_PROJECT + "]->(pj:ApartmentProject)"
+                    + " OPTIONAL MATCH (au) -[r_s:" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)"
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation)"
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
                     + " WHERE d.predefined = false "
-                    + " DELETE r_ul,r_ap,r_d "
+                    + " DELETE r_ul,r_ap,r_d,r_p,r_s "
                     + " DETACH DELETE p,s,r";
 
             String qString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'}),(p:Property {pid:'" + apartmentUnit.getPid() + "'}) "
@@ -284,8 +294,16 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
 
             if (!apartmentUnit.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : apartmentUnit.getAttachedPhotos()) {
-                    layoutQuery += " WITH au MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
+                    layoutQuery += " WITH au MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (au)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
                 }
+            }
+
+            if (!apartmentUnit.getSellerId().isEmpty()) {
+                layoutQuery += "  WITH au MATCH (s:Seller {sellerId:'" + apartmentUnit.getSellerId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
+            }
+
+            if (!apartmentUnit.getProjectId().isEmpty()) {
+                layoutQuery += "  WITH au MATCH (pr:ApartmentProject {projectId:'" + apartmentUnit.getProjectId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_PROJECT + "]->(pr)";
             }
 
             final String queryString = qString + layoutQuery;
@@ -321,7 +339,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
     @Override
     public DOApartmentUnit get(String pid) throws CustomException {
         try {
-            String queryString = "MATCH (au:ApartmentUnit )-[HAS_PROPERTY]-> (p:Property) WHERE au.pid = '" + pid + "' RETURN au,p";
+            String queryString = "MATCH (au:ApartmentUnit )-[HAS_PROPERTY]-> (p:Property)  OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WHERE au.pid = '" + pid + "' RETURN au,p,s,pr";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
@@ -333,7 +351,15 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         // Extract property and apartment unit nodes
                         Value propertyValue = record.get("p");
                         Value apartmentUnitValue = record.get("au");
+                        Value apartmentProjectValue = record.get("pr");
+                        Value sellerValue = record.get("s");
                         apartmentUnit = DAODataFillUtil.getApartmentUnit(apartmentUnitValue, propertyValue);
+                        if (!apartmentProjectValue.isNull()) {
+                            apartmentUnit.setProjectName(apartmentProjectValue.get("name").asString());
+                        }
+                        if (!sellerValue.isNull()) {
+                            apartmentUnit.setSellerName(sellerValue.get("fullName").asString());
+                        }
 
                         break;
                     }
@@ -473,9 +499,9 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
         try {
 
             String label = "ApartmentUnit ";
-            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) WHERE p.deleted = false ";
+            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH au,p,pr,s WHERE p.deleted = false ";
 
-            String[] values = {"au", "p"};
+            String[] values = {"au", "p", "pr", "s"};
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, (ArrayList<DOPropertyFilter>) filterData);
@@ -483,7 +509,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             if (!whereClause.isEmpty()) {
                 queryString = queryString + " AND " + whereClause;
             }
-            queryString = queryString + " RETURN au,p ";
+            queryString = queryString + " RETURN au,p,s,pr ";
 
             if (orderFields != null && !orderFields.isEmpty()) {
                 String orderStr = String.join(",au.", orderFields);
@@ -502,8 +528,10 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             try (Session session = dbFactory.getSession()) {
 
                 ArrayList<DOApartmentUnit> list = new ArrayList<>();
+
                 final String sql = queryString;
                 return session.executeRead(tx -> {
+                    DOApartmentUnit apartmentUnit = null;
 
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
@@ -512,7 +540,16 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         // Extract property and apartment unit nodes
                         Value propertyValue = record.get("p");
                         Value apartmentUnitValue = record.get("au");
-                        list.add(DAODataFillUtil.getApartmentUnit(apartmentUnitValue, propertyValue));
+                        Value apartmentProjectValue = record.get("pr");
+                        Value sellerValue = record.get("s");
+                        apartmentUnit = DAODataFillUtil.getApartmentUnit(apartmentUnitValue, propertyValue);
+                        if (!apartmentProjectValue.isNull()) {
+                            apartmentUnit.setProjectName(apartmentProjectValue.get("name").asString());
+                        }
+                        if (!sellerValue.isNull()) {
+                            apartmentUnit.setSellerName(sellerValue.get("fullName").asString());
+                        }
+                        list.add(apartmentUnit);
                     }
                     return list;
                 });
@@ -540,9 +577,9 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
 
             String whereClause = "";
             String label = "ApartmentUnit ";
-            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) WHERE p.deleted = false ";
+            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH au,p,pr,s WHERE p.deleted = false ";
 
-            String[] values = {"au", "p"};
+            String[] values = {"au", "p", "pr", "s"};
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, (ArrayList<DOPropertyFilter>) filterData);
             }

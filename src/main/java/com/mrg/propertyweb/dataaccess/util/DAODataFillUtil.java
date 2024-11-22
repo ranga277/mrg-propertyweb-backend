@@ -124,6 +124,7 @@ public class DAODataFillUtil {
 
     public static DOHouseFloor getHouseFloor(Value vData) {
         DOHouseFloor houseFloor = new DOHouseFloor();
+        houseFloor.setName(vData.get("name").asString());
         houseFloor.setGround(vData.get("ground").asString());
         houseFloor.setNoOfBedRooms(vData.get("noOfBedRooms").asInt());
         houseFloor.setNoOfAttachedBathrooms(vData.get("noOfAttachedBathrooms").asInt());
@@ -503,6 +504,8 @@ public class DAODataFillUtil {
         location.setLatitude(vData.get("latitude").asDouble());
         location.setLongitude(vData.get("longitude").asDouble());
         location.setRadius(vData.get("radius").asDouble());
+        List<String> cities = vData.get("cities").asList(val -> val.asString());
+        location.setCities(new ArrayList<>(cities));
         return location;
     }
 

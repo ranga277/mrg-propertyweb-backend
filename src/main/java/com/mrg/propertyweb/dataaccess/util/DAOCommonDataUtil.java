@@ -12,6 +12,7 @@ package com.mrg.propertyweb.dataaccess.util;
 public class DAOCommonDataUtil {
 
     public final static String R_PROJECT = "R_PROJECT";
+    public final static String R_SELLER = "R_SELLER";
 
     public final static String R_LANDMARK = "R_LANDMARK";
     public final static String R_TOWN = "R_TOWN";
@@ -41,5 +42,7 @@ public class DAOCommonDataUtil {
 
     public final static String R_FLOOR = "R_FLOOR";
     public final static String R_FACILITIE = "R_FACILITIE";
+
+    public final static String R_ALLOCATE_AREA = "R_ALLOCATE_AREA";
 
 }

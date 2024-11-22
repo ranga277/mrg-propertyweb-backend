@@ -41,4 +41,6 @@ public interface IDAODocument {
 
     public void receive(String documentId) throws CustomException;
 
+    public void setSortIndex(String documentId, int sortIndex) throws CustomException;
+
 }

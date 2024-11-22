@@ -10,10 +10,19 @@ package com.mrg.propertyweb.dataobject;
  */
 public class DOHouseFloor {
 
+    private String name;
     private String ground;
     private int noOfBedRooms;
     private int noOfAttachedBathrooms;
     private int noOfACs;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
 
     public String getGround() {
         return ground;

@@ -454,5 +454,35 @@ public class DAODocument implements IDAODocument {
             throw new DatabaseException(ex.getMessage());
         }
     }
+    
+    /**
+     * Document reject
+     *
+     * @param documentId
+     * @param sortIndex
+     * @throws CustomException
+     */
+    @Override
+    public void setSortIndex(String documentId, int sortIndex) throws CustomException {
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            String queryString = "MATCH (a:Document {documentId:'" + documentId + "'}) SET a.sortIndex =" + sortIndex + " , a.updatedAt = " + currentTime + " RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
 
 }

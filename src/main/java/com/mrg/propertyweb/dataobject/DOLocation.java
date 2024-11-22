@@ -5,6 +5,8 @@
  */
 package com.mrg.propertyweb.dataobject;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author Suranga
@@ -14,6 +16,7 @@ public class DOLocation {
     private double latitude;
     private double longitude;
     private double radius;
+    private ArrayList<String> cities = new ArrayList<>();
 
     public double getLatitude() {
         return latitude;
@@ -37,6 +40,14 @@ public class DOLocation {
 
     public void setRadius(double radius) {
         this.radius = radius;
+    }
+
+    public ArrayList<String> getCities() {
+        return cities;
+    }
+
+    public void setCities(ArrayList<String> cities) {
+        this.cities = cities;
     }
 
 }

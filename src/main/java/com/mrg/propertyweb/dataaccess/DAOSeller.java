@@ -6,6 +6,7 @@
 package com.mrg.propertyweb.dataaccess;
 
 import com.google.gson.Gson;
+import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
@@ -67,7 +68,7 @@ public class DAOSeller implements IDAOSeller {
                 });
 
                 for (DODocument document : seller.getDocuments()) {
-                    String sqlDocument = "MATCH (a:Seller {sellerId: '" + id + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                    String sqlDocument = "MATCH (a:Seller {sellerId: '" + id + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
                     session.executeWrite(tx -> {
                         tx.run(sqlDocument);
                         return null;
@@ -110,14 +111,14 @@ public class DAOSeller implements IDAOSeller {
                     return null;
                 });
 
-                String deleteQueryDocument = "MATCH (a:Seller {sellerId: '" + seller.getSellerId() + "'}) -[r:HAS_DOCUMENT]-(d:Document) DELETE r";
+                String deleteQueryDocument = "MATCH (a:Seller {sellerId: '" + seller.getSellerId() + "'}) -[r:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) DELETE r";
                 session.executeWrite(tx -> {
                     tx.run(deleteQueryDocument);
                     return null;
                 });
 
                 for (DODocument document : seller.getDocuments()) {
-                    String sqlDocument = "MATCH (a:Seller {sellerId: '" + seller.getSellerId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                    String sqlDocument = "MATCH (a:Seller {sellerId: '" + seller.getSellerId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
                     session.executeWrite(tx -> {
                         tx.run(sqlDocument);
                         return null;
@@ -157,7 +158,7 @@ public class DAOSeller implements IDAOSeller {
                     }
 
                     if (seller != null) {
-                        String queryString2 = "MATCH (s:Seller {sellerId: '" + sellerId + "'}) -[:HAS_DOCUMENT]-(d:Document) RETURN d";
+                        String queryString2 = "MATCH (s:Seller {sellerId: '" + sellerId + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
                         Result result2 = (Result) tx.run(queryString2);
                         while (result2.hasNext()) {
                             Value vData2 = result2.next().fields().get(0).value();
