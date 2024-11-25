@@ -562,4 +562,100 @@ public class DAOBuyer implements IDAOBuyer {
         }
     }
 
+    @Override
+    public DOBuyerRequirement getBuyerRequirement(String buyerRequirementId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:BuyerRequirement)  WHERE a.buyerRequirementId ='" + buyerRequirementId + "' RETURN a";
+            try (Session session = dbFactory.getSession()) {
+
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    DOBuyerRequirement buyerRequirement = null;
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        buyerRequirement = DAODataFillUtil.getBuyerRequirement(vData);
+                        break;
+                    }
+                    return buyerRequirement;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public boolean isShare(String buyerRequirementId, String pid) throws CustomException {
+        try {
+
+            String queryString = "MATCH (br:BuyerRequirement {buyerRequirementId: '" + buyerRequirementId + "'}) -[" + DAOCommonDataUtil.R_SHARE + "]-> (p:Property) WHERE p.deleted = false and p.pid = '" + pid + "' RETURN p";
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void share(String buyerRequirementId, ArrayList<String> propertyIds) throws CustomException {
+
+        try {
+
+            try (Session session = dbFactory.getSession()) {
+                for (String propertyId : propertyIds) {
+                    String queryString = "MATCH (br:BuyerRequirement {buyerRequirementId: '" + buyerRequirementId + "'}),(p:Property {pid: '" + propertyId + "'}) CREATE (br)-[r:" + DAOCommonDataUtil.R_SHARE + " {state: '" + DataUtil.STATUS_NEW + "'}]->(p)";
+                    session.executeWrite(tx -> {
+                        tx.run(queryString);
+                        return null;
+                    });
+                }
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+
+    }
+
+    @Override
+    public void shareInterest(String buyerRequirementId, String pid, boolean interest) throws CustomException {
+        try {
+            String shareInterestState = interest ? DataUtil.STATUS_INTERESTED : DataUtil.STATUS_NOT_INTERESTED;
+            try (Session session = dbFactory.getSession()) {
+
+                String queryString = "MATCH (br:BuyerRequirement {buyerRequirementId: '" + buyerRequirementId + "'}) -[r:" + DAOCommonDataUtil.R_SHARE + "]-> (p:Property) WHERE p.deleted = false and p.pid = '" + pid + "' SET r.state = '" + shareInterestState + "'";
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
 }

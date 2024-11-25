@@ -22,8 +22,10 @@ import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
 import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
+import com.mrg.propertyweb.dataobject.DOBuyerRequirementShare;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.util.DataUtil;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
@@ -710,7 +712,6 @@ public class BuyerManager implements IBuyerManager {
     @Override
     public JsonArray buyerRequirementMatchList(String buyerId, String buyerRequirementId, String propertyClass) throws CustomException {
         daoBuyer = daoFactory.getBuyerDAO();
-        daoBuyer = daoFactory.getBuyerDAO();
         IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
         try {
 
@@ -754,6 +755,117 @@ public class BuyerManager implements IBuyerManager {
             throw new UnknownException(ex.getMessage());
         }
 
+    }
+
+    @Override
+    public JsonArray buyerRequirementShareList(String buyerRequirementId) throws CustomException {
+        daoBuyer = daoFactory.getBuyerDAO();
+        IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
+        try {
+
+            buyerRequirementId = InputValidatorUtil.validateStringProperty("Buyer Requirement Id", buyerRequirementId);
+
+            DOBuyerRequirement buyerRequirement = daoBuyer.getBuyerRequirement(buyerRequirementId);
+            if (buyerRequirement == null) {
+                throw new DoesNotExistException("Buyer Requirement Id does not exist. Buyer Requirement Id : " + buyerRequirementId);
+            }
+            JsonArray result = new JsonArray();
+            switch (buyerRequirement.getPropertyClass()) {
+                case DataUtil.PROPERTY_CLASS_APARTMENT: {
+                    DOApartmentBuyerRequirement apartmentBuyerRequirement = daoApartmentBuyer.getBuyerRequirement(buyerRequirementId);
+                    result = new JsonArray(gson.toJson(daoApartmentBuyer.buyerRequirementMatchList(apartmentBuyerRequirement)));
+                    break;
+                }
+                case DataUtil.PROPERTY_CLASS_HOUSE:
+                    throw new NotImplementedException();
+//                    break;
+                case DataUtil.PROPERTY_CLASS_LAND:
+                    throw new NotImplementedException();
+//                    break;
+                case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
+                    throw new NotImplementedException();
+//                    break;
+                default:
+                    throw new InvalidInputException("Invalid property class. Property Class : " + buyerRequirement.getPropertyClass());
+            }
+
+            return result;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void buyerRequirementShare(String buyerRequirementId, DOBuyerRequirementShare buyerRequirementShare) throws CustomException {
+        daoBuyer = daoFactory.getBuyerDAO();
+
+        try {
+
+            buyerRequirementId = InputValidatorUtil.validateStringProperty("Buyer Requirement Id", buyerRequirementId);
+
+            DOBuyerRequirement buyerRequirement = daoBuyer.getBuyerRequirement(buyerRequirementId);
+            if (buyerRequirement == null) {
+                throw new DoesNotExistException("Buyer Requirement Id does not exist. Buyer Requirement Id : " + buyerRequirementId);
+            }
+
+            if (buyerRequirementShare == null) {
+                throw new InvalidInputException("Invalid input data");
+            }
+
+            if (buyerRequirementShare.getProperties().isEmpty()) {
+                throw new InvalidInputException("Invalid input data");
+            }
+
+            ArrayList<String> propertyIds = new ArrayList<>();
+            for (DOProperty property : buyerRequirementShare.getProperties()) {
+                if (!daoBuyer.isShare(buyerRequirementId, property.getPid())) {
+                    propertyIds.add(property.getPid());
+                }
+            }
+
+            if (!propertyIds.isEmpty()) {
+                daoBuyer.share(buyerRequirementId, propertyIds);
+            }
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void buyerRequirementShareInterest(String buyerRequirementId, String pid, boolean interest) throws CustomException {
+        daoBuyer = daoFactory.getBuyerDAO();
+        try {
+
+            buyerRequirementId = InputValidatorUtil.validateStringProperty("Buyer Requirement Id", buyerRequirementId);
+
+            DOBuyerRequirement buyerRequirement = daoBuyer.getBuyerRequirement(buyerRequirementId);
+            if (buyerRequirement == null) {
+                throw new DoesNotExistException("Buyer Requirement Id does not exist. Buyer Requirement Id : " + buyerRequirementId);
+            }
+
+            if (!daoBuyer.isShare(buyerRequirementId, pid)) {
+                throw new InvalidInputException("Invalid input data");
+            }
+
+            daoBuyer.shareInterest(buyerRequirementId, pid, interest);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
     }
 
 }

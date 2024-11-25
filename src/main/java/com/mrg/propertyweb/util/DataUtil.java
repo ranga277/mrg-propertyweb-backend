@@ -19,6 +19,9 @@ public class DataUtil {
     public final static String STATUS_REJECTED = "REJECTED";
     public final static String STATUS_ACCEPTED = "ACCEPTED";
 
+    public final static String STATUS_INTERESTED = "INTERESTED";
+    public final static String STATUS_NOT_INTERESTED = "NOT_INTERESTED";
+
     public final static String STATUS_REGISTERED = "REGISTERED";
     public final static String STATUS_ACTIVE = "ACTIVE";
     public final static String STATUS_INACTIVE = "INACTIVE";
