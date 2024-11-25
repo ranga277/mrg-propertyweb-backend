@@ -5,29 +5,36 @@
  */
 package com.mrg.propertyweb.dataobject;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author Suranga
  */
 public class DOStaff {
 
-    private String id;
+    private String staffId;
     private String fullName;
     private String email;
     private String mobileNumber;
     private String whatsAppNumber;
     private String address;
     private String idNumber;
+    private String propertyClass;
+    private String transactionType;
+    private String type;
+    ArrayList<DOLocation> allocateAreas = new ArrayList<>();
+    ArrayList<DODocument> documents = new ArrayList<>();
     private String status;
     private long createdAt;
     private long updatedAt;
 
-    public String getId() {
-        return id;
+    public String getStaffId() {
+        return staffId;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public void setStaffId(String staffId) {
+        this.staffId = staffId;
     }
 
     public String getFullName() {
@@ -76,6 +83,46 @@ public class DOStaff {
 
     public void setIdNumber(String idNumber) {
         this.idNumber = idNumber;
+    }
+
+    public String getPropertyClass() {
+        return propertyClass;
+    }
+
+    public void setPropertyClass(String propertyClass) {
+        this.propertyClass = propertyClass;
+    }
+
+    public String getTransactionType() {
+        return transactionType;
+    }
+
+    public void setTransactionType(String transactionType) {
+        this.transactionType = transactionType;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public ArrayList<DOLocation> getAllocateAreas() {
+        return allocateAreas;
+    }
+
+    public void setAllocateAreas(ArrayList<DOLocation> allocateAreas) {
+        this.allocateAreas = allocateAreas;
+    }
+
+    public ArrayList<DODocument> getDocuments() {
+        return documents;
+    }
+
+    public void setDocuments(ArrayList<DODocument> documents) {
+        this.documents = documents;
     }
 
     public String getStatus() {

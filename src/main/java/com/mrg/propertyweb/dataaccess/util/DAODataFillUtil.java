@@ -124,6 +124,7 @@ public class DAODataFillUtil {
 
     public static DOHouseFloor getHouseFloor(Value vData) {
         DOHouseFloor houseFloor = new DOHouseFloor();
+        houseFloor.setName(vData.get("name").asString());
         houseFloor.setGround(vData.get("ground").asString());
         houseFloor.setNoOfBedRooms(vData.get("noOfBedRooms").asInt());
         houseFloor.setNoOfAttachedBathrooms(vData.get("noOfAttachedBathrooms").asInt());
@@ -295,13 +296,14 @@ public class DAODataFillUtil {
 
     public static DOStaff getStaff(Value vData) {
         DOStaff staff = new DOStaff();
-        staff.setId(vData.get("staffId").asString());
+        staff.setStaffId(vData.get("staffId").asString());
         staff.setFullName(vData.get("fullName").asString());
         staff.setEmail(vData.get("email").asString());
         staff.setMobileNumber(vData.get("mobileNumber").asString());
         staff.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
         staff.setAddress(vData.get("address").asString());
         staff.setIdNumber(vData.get("idNumber").asString());
+        staff.setType(vData.get("type").asString());
         staff.setStatus(vData.get("status").asString());
         staff.setCreatedAt(vData.get("createdAt").asLong());
         staff.setUpdatedAt(vData.get("updatedAt").asLong());
@@ -503,6 +505,8 @@ public class DAODataFillUtil {
         location.setLatitude(vData.get("latitude").asDouble());
         location.setLongitude(vData.get("longitude").asDouble());
         location.setRadius(vData.get("radius").asDouble());
+        List<String> cities = vData.get("cities").asList(val -> val.asString());
+        location.setCities(new ArrayList<>(cities));
         return location;
     }
 

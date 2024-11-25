@@ -15,6 +15,7 @@ public class DOProperty {
 
     private String pid;
     private String sellerId;
+    private String sellerName;
     private String rentAgentId;
     private String sellAgentId;
     private String ownership;
@@ -47,6 +48,14 @@ public class DOProperty {
 
     public void setSellerId(String sellerId) {
         this.sellerId = sellerId;
+    }
+
+    public String getSellerName() {
+        return sellerName;
+    }
+
+    public void setSellerName(String sellerName) {
+        this.sellerName = sellerName;
     }
 
     public String getRentAgentId() {

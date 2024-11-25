@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.base;
 
+import com.mrg.propertyweb.dataaccess.IDAOApartmentProject;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.*;
 import org.apache.logging.log4j.LogManager;
@@ -62,6 +63,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
         IDAOProperty daoProperty = daoFactory.getPropertyDAO();
+        IDAOApartmentProject daoApartmentProject = daoFactory.getApartmentProjectDAO();
         try {
             if (apartmentUnit == null) {
                 throw new InvalidInputException("Invalid input data");
@@ -72,6 +74,12 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
 
             String projectId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getProjectId());
             apartmentUnit.setProjectId(projectId);
+
+            if (!projectId.isEmpty()) {
+                if (!daoApartmentProject.isExistsById(projectId)) {
+                    throw new DoesNotExistException("Apartment Project does not exists. Apartment Project Id : " + projectId);
+                }
+            }
 
             String sellerId = InputValidatorUtil.validateStringProperty("Seller Id", apartmentUnit.getSellerId());
             apartmentUnit.setSellerId(sellerId);
@@ -136,6 +144,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                     if (documentExists != null && documentExists.getSortIndex() == 0) {
                         previewImageUrl = "/media?thumb=true&mediaId=" + documentId;
                     }
+
                 }
             }
             apartmentUnit.setPreviewImageUrl(previewImageUrl);
@@ -170,6 +179,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
         daoApartment = daoFactory.getApartmentUnitDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
+        IDAOApartmentProject daoApartmentProject = daoFactory.getApartmentProjectDAO();
 
         try {
 
@@ -182,6 +192,15 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
 
             if (!daoApartment.isExistsById(pid)) {
                 throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            String projectId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getProjectId());
+            apartmentUnit.setProjectId(projectId);
+
+            if (!projectId.isEmpty()) {
+                if (!daoApartmentProject.isExistsById(projectId)) {
+                    throw new DoesNotExistException("Apartment Project does not exists. Apartment Project Id : " + projectId);
+                }
             }
 
             String towerNoOrName = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getTowerNoOrName());

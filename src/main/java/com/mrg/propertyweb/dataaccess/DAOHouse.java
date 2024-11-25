@@ -163,7 +163,7 @@ public class DAOHouse implements IDAOHouse {
 
             if (!house.getFloors().isEmpty()) {
                 for (DOHouseFloor floor : house.getFloors()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(:HouseFloor  {ground:'" + floor.getGround() + "', noOfBedRooms:" + floor.getNoOfBedRooms() + ", noOfAttachedBathrooms:" + floor.getNoOfAttachedBathrooms() + ", noOfACs:" + floor.getNoOfACs() + "} )";
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(:HouseFloor  {name:'" + floor.getName() + "', ground:'" + floor.getGround() + "', noOfBedRooms:" + floor.getNoOfBedRooms() + ", noOfAttachedBathrooms:" + floor.getNoOfAttachedBathrooms() + ", noOfACs:" + floor.getNoOfACs() + "} )";
                 }
             }
 
@@ -175,8 +175,12 @@ public class DAOHouse implements IDAOHouse {
 
             if (!house.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : house.getAttachedPhotos()) {
-                    qString += " WITH h MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) CREATE (h)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
+                    qString += " WITH h MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (h)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
                 }
+            }
+
+            if (!house.getSellerId().isEmpty()) {
+                qString += "  WITH h MATCH (s:Seller {sellerId:'" + house.getSellerId() + "'}) CREATE (h)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
             }
 
             final String queryString = qString;
@@ -217,12 +221,13 @@ public class DAOHouse implements IDAOHouse {
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(d5:Distance)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(fl:HouseFloor)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_FACILITIE + "]->(f:Select)"
+                    + " OPTIONAL MATCH (h) -[r_s:" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)"
                     + " OPTIONAL MATCH (h) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
                     + " OPTIONAL MATCH (h) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
                     + " WHERE d.predefined = false "
-                    + " DELETE r_ap,r_d "
+                    + " DELETE r_ap,r_d,r_s "
                     + " DETACH DELETE  d1,d2,d3,d4,d5,fl,f,r,s";
 
             String qString = "MATCH (h:House {pid:'" + house.getPid() + "'}),(p:Property {pid:'" + house.getPid() + "'}) "
@@ -270,7 +275,7 @@ public class DAOHouse implements IDAOHouse {
             }
 
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getRentInformation() != null) {
-                 qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(:RentInformation  {"
+                qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(:RentInformation  {"
                         + "paymentStatus:'" + house.getRentInformation().getPaymentStatus() + "',"
                         + "exclusive: " + house.getRentInformation().isExclusive() + ", "
                         + "onlyForeigners:" + house.getRentInformation().isOnlyForeigners() + ","
@@ -314,7 +319,7 @@ public class DAOHouse implements IDAOHouse {
 
             if (!house.getFloors().isEmpty()) {
                 for (DOHouseFloor floor : house.getFloors()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(:HouseFloor  {ground:'" + floor.getGround() + "', noOfBedRooms:" + floor.getNoOfBedRooms() + ", noOfAttachedBathrooms:" + floor.getNoOfAttachedBathrooms() + ", noOfACs:" + floor.getNoOfACs() + "} )";
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(:HouseFloor  {name:'" + floor.getName() + "', ground:'" + floor.getGround() + "', noOfBedRooms:" + floor.getNoOfBedRooms() + ", noOfAttachedBathrooms:" + floor.getNoOfAttachedBathrooms() + ", noOfACs:" + floor.getNoOfACs() + "} )";
                 }
             }
 
@@ -332,8 +337,12 @@ public class DAOHouse implements IDAOHouse {
 
             if (!house.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : house.getAttachedPhotos()) {
-                    qString += " WITH h MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) CREATE (h)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
+                    qString += " WITH h MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (h)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
                 }
+            }
+
+            if (!house.getSellerId().isEmpty()) {
+                qString += "  WITH h MATCH (s:Seller {sellerId:'" + house.getSellerId() + "'}) CREATE (h)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
             }
 
             final String queryString = qString;
@@ -370,7 +379,7 @@ public class DAOHouse implements IDAOHouse {
     @Override
     public DOHouse get(String pid) throws CustomException {
         try {
-            String queryString = "MATCH (h:House )-[HAS_PROPERTY]-> (p:Property) WHERE h.pid = '" + pid + "' RETURN h,p";
+            String queryString = "MATCH (h:House )-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,s WHERE h.pid = '" + pid + "' RETURN h,p,s ";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
@@ -381,9 +390,13 @@ public class DAOHouse implements IDAOHouse {
 
                         Value propertyValue = record.get("p");
                         Value houseValue = record.get("h");
+                        Value sellerValue = record.get("s");
                         house = DAODataFillUtil.getHouse(houseValue, propertyValue);
+                        if (!sellerValue.isNull()) {
+                            house.setSellerName(sellerValue.get("fullName").asString());
+                        }
 
-                        break;
+//                        break;
                     }
                     if (house != null) {
                         String landmarkQueryString = "MATCH (h:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d:Distance) RETURN d";
@@ -556,9 +569,9 @@ public class DAOHouse implements IDAOHouse {
         try {
 
             String label = "House";
-            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) WHERE p.deleted = false ";
+            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,s WHERE p.deleted = false ";
 
-            String[] values = {"h", "p"};
+            String[] values = {"h", "p", "s"};
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, (ArrayList<DOPropertyFilter>) filterData);
@@ -566,7 +579,7 @@ public class DAOHouse implements IDAOHouse {
             if (!whereClause.isEmpty()) {
                 queryString = queryString + " AND " + whereClause;
             }
-            queryString = queryString + " RETURN h,p ";
+            queryString = queryString + " RETURN h,p,s ";
 
             if (orderFields != null && !orderFields.isEmpty()) {
                 String orderStr = String.join(",h.", orderFields);
@@ -587,6 +600,7 @@ public class DAOHouse implements IDAOHouse {
                 ArrayList<DOHouse> list = new ArrayList<>();
                 final String sql = queryString;
                 return session.executeRead(tx -> {
+                    DOHouse house;
 
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
@@ -594,7 +608,12 @@ public class DAOHouse implements IDAOHouse {
 
                         Value propertyValue = record.get("p");
                         Value houseValue = record.get("h");
-                        list.add(DAODataFillUtil.getHouse(houseValue, propertyValue));
+                        Value sellerValue = record.get("s");
+                        house = DAODataFillUtil.getHouse(houseValue, propertyValue);
+                        if (!sellerValue.isNull()) {
+                            house.setSellerName(sellerValue.get("fullName").asString());
+                        }
+                        list.add(house);
                     }
                     return list;
                 });
@@ -622,9 +641,9 @@ public class DAOHouse implements IDAOHouse {
 
             String whereClause = "";
             String label = "House";
-            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) WHERE p.deleted = false ";
+            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,s WHERE p.deleted = false ";
 
-            String[] values = {"h", "p"};
+            String[] values = {"h", "p", "s"};
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, (ArrayList<DOPropertyFilter>) filterData);
             }

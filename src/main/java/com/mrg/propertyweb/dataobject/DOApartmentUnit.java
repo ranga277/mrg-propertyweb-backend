@@ -14,6 +14,7 @@ import java.util.ArrayList;
 public class DOApartmentUnit extends DOProperty {
 
     private String projectId;
+    private String projectName;
     private String unitNo;
     private int noOfUnitsOnFloor;
     private String towerNoOrName;
@@ -44,6 +45,14 @@ public class DOApartmentUnit extends DOProperty {
 
     public void setProjectId(String projectId) {
         this.projectId = projectId;
+    }
+
+    public String getProjectName() {
+        return projectName;
+    }
+
+    public void setProjectName(String projectName) {
+        this.projectName = projectName;
     }
 
     public String getUnitNo() {

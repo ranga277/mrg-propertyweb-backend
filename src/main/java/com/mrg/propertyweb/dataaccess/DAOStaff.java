@@ -5,10 +5,14 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.google.gson.Gson;
+import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.dataobject.DODocument;
+import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dataobject.DOStaff;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
@@ -31,9 +35,11 @@ public class DAOStaff implements IDAOStaff {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
     IDbFactory dbFactory;
+    Gson gson;
 
     DAOStaff(IDbFactory db) {
         dbFactory = db;
+        gson = new Gson();
     }
 
     /**
@@ -52,13 +58,32 @@ public class DAOStaff implements IDAOStaff {
 
             long currentTime = Instant.now().getEpochSecond();
             String queryString = "CREATE (a:Staff {staffId:'" + id + "', fullName:'" + staff.getFullName() + "', email:'" + staff.getEmail() + "',mobileNumber:'" + staff.getMobileNumber()
-                    + "',whatsAppNumber:'" + staff.getWhatsAppNumber() + "',address:'" + staff.getAddress() + "',idNumber:'" + staff.getIdNumber() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+                    + "',whatsAppNumber:'" + staff.getWhatsAppNumber() + "',address:'" + staff.getAddress() + "',idNumber:'" + staff.getIdNumber() + "',propertyClass:'" + staff.getPropertyClass() + "',transactionType:'" + staff.getTransactionType() + "',type:'" + staff.getType() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
                     return null;
                 });
+
+                for (DOLocation allocateArea : staff.getAllocateAreas()) {
+                    String allocateAreaId = UUID.randomUUID().toString();
+                    String sqlAllocateArea = "MATCH (a:Staff {staffId: '" + id + "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
+                            + ", radius:" + allocateArea.getRadius() + ",cities:" + gson.toJson(allocateArea.getCities()) + "} )";
+                    session.executeWrite(tx -> {
+                        tx.run(sqlAllocateArea);
+                        return null;
+                    });
+                }
+
+                for (DODocument document : staff.getDocuments()) {
+                    String sqlDocument = "MATCH (a:Staff {staffId: '" + id + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
+                    session.executeWrite(tx -> {
+                        tx.run(sqlDocument);
+                        return null;
+                    });
+                }
+
             }
 
             return id;
@@ -83,14 +108,32 @@ public class DAOStaff implements IDAOStaff {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Staff {staffId:'" + staff.getId() + "'}) SET a.fullName = '" + staff.getFullName() + "', a.mobileNumber = '" + staff.getMobileNumber()
-                    + "', a.email = '" + staff.getEmail() + "', a.idNumber = '" + staff.getIdNumber() + "', a.updatedAt = " + currentTime + " RETURN a";
+            String queryString = "MATCH (a:Staff {staffId:'" + staff.getStaffId() + "'}) SET a.fullName = '" + staff.getFullName() + "', a.mobileNumber = '" + staff.getMobileNumber()
+                    + "', a.email = '" + staff.getEmail() + "', a.idNumber = '" + staff.getIdNumber() + "' , a.type = '" + staff.getType() + "', a.propertyClass = '" + staff.getPropertyClass() + "', a.transactionType = '" + staff.getTransactionType() + "', a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
                     return null;
                 });
+
+                for (DOLocation allocateArea : staff.getAllocateAreas()) {
+                    String allocateAreaId = UUID.randomUUID().toString();
+                    String sqlAllocateArea = "MATCH (a:Staff {staffId: '" + staff.getStaffId()+ "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
+                            + ", radius:" + allocateArea.getRadius() + ",cities:" + gson.toJson(allocateArea.getCities()) + "} )";
+                    session.executeWrite(tx -> {
+                        tx.run(sqlAllocateArea);
+                        return null;
+                    });
+                }
+
+                for (DODocument document : staff.getDocuments()) {
+                    String sqlDocument = "MATCH (a:Staff {staffId: '" + staff.getStaffId()+ "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
+                    session.executeWrite(tx -> {
+                        tx.run(sqlDocument);
+                        return null;
+                    });
+                }
             }
 
         } catch (CustomException ex) {
@@ -121,6 +164,22 @@ public class DAOStaff implements IDAOStaff {
                         Value vData = result.next().fields().get(0).value();
                         staff = DAODataFillUtil.getStaff(vData);
                         break;
+                    }
+
+                    if (staff != null) {
+                        String queryString2 = "MATCH (a:Staff {staffId: '" + staffId + "'}) -[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]-(z:AllocateArea) RETURN z";
+                        Result result2 = (Result) tx.run(queryString2);
+                        while (result2.hasNext()) {
+                            Value vData2 = result2.next().fields().get(0).value();
+                            staff.getAllocateAreas().add(DAODataFillUtil.getLocation(vData2));
+                        }
+
+                        String queryString3 = "MATCH (a:Staff {staffId: '" + staffId + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
+                        Result result3 = (Result) tx.run(queryString3);
+                        while (result3.hasNext()) {
+                            Value vData3 = result3.next().fields().get(0).value();
+                            staff.getDocuments().add(DAODataFillUtil.getDocument(vData3));
+                        }
                     }
                     return staff;
                 });

@@ -615,7 +615,7 @@ public class DAOProperty implements IDAOProperty {
     public DOAgent getClosestAgent(String propertyClass, String transactionType, double longitude, double latitude) throws CustomException {
         try {
             String queryString = "WITH point({latitude: " + latitude + ", longitude: " + longitude + "}) AS targetLocation "
-                    + "MATCH (a:Agent)-[:ALLOCATE_AREA]->(loc:AllocateArea) "
+                    + "MATCH (a:Agent)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(loc:AllocateArea) "
                     + "WHERE a.propertyClass = '" + propertyClass + "' and a.transactionType = '" + transactionType + "' "
                     + "  AND point.distance(point({latitude: loc.latitude, longitude: loc.longitude}), targetLocation) <= (loc.radius * 1000) "
                     + "RETURN a, loc, point.distance(point({latitude: loc.latitude, longitude: loc.longitude}), targetLocation) AS distance "

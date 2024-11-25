@@ -5,6 +5,8 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.google.gson.Gson;
+import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
@@ -34,9 +36,11 @@ public class DAOAgent implements IDAOAgent {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
     IDbFactory dbFactory;
+    Gson gson;
 
     DAOAgent(IDbFactory db) {
         dbFactory = db;
+        gson = new Gson();
     }
 
     /**
@@ -65,8 +69,8 @@ public class DAOAgent implements IDAOAgent {
 
                 for (DOLocation allocateArea : agent.getAllocateAreas()) {
                     String allocateAreaId = UUID.randomUUID().toString();
-                    String sqlAllocateArea = "MATCH (a:Agent {agentId: '" + id + "'}) CREATE (a)-[:ALLOCATE_AREA]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
-                            + ", radius:" + allocateArea.getRadius() + "} )";
+                    String sqlAllocateArea = "MATCH (a:Agent {agentId: '" + id + "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
+                            + ", radius:" + allocateArea.getRadius() + ",cities:" + gson.toJson(allocateArea.getCities()) + "} )";
                     session.executeWrite(tx -> {
                         tx.run(sqlAllocateArea);
                         return null;
@@ -74,7 +78,7 @@ public class DAOAgent implements IDAOAgent {
                 }
 
                 for (DODocument document : agent.getDocuments()) {
-                    String sqlDocument = "MATCH (a:Agent {agentId: '" + id + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                    String sqlDocument = "MATCH (a:Agent {agentId: '" + id + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
                     session.executeWrite(tx -> {
                         tx.run(sqlDocument);
                         return null;
@@ -112,7 +116,7 @@ public class DAOAgent implements IDAOAgent {
                     tx.run(queryString);
                     return null;
                 });
-                String deleteQueryString = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}) -[:ALLOCATE_AREA]-(z:AllocateArea) DETACH DELETE z";
+                String deleteQueryString = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}) -[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]-(z:AllocateArea) DETACH DELETE z";
                 session.executeWrite(tx -> {
                     tx.run(deleteQueryString);
                     return null;
@@ -120,22 +124,22 @@ public class DAOAgent implements IDAOAgent {
 
                 for (DOLocation allocateArea : agent.getAllocateAreas()) {
                     String allocateAreaId = UUID.randomUUID().toString();
-                    String sqlAllocateArea = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}) CREATE (a)-[:ALLOCATE_AREA]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
-                            + ", radius:" + allocateArea.getRadius() + "} )";
+                    String sqlAllocateArea = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
+                            + ", radius:" + allocateArea.getRadius() + ",cities:" + gson.toJson(allocateArea.getCities()) + "} )";
                     session.executeWrite(tx -> {
                         tx.run(sqlAllocateArea);
                         return null;
                     });
                 }
 
-                String deleteQueryDocument = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}) -[r:HAS_DOCUMENT]-(d:Document) DELETE r";
+                String deleteQueryDocument = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}) -[r:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) DELETE r";
                 session.executeWrite(tx -> {
                     tx.run(deleteQueryDocument);
                     return null;
                 });
 
                 for (DODocument document : agent.getDocuments()) {
-                    String sqlDocument = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:HAS_DOCUMENT]->(d)";
+                    String sqlDocument = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
                     session.executeWrite(tx -> {
                         tx.run(sqlDocument);
                         return null;
@@ -173,14 +177,14 @@ public class DAOAgent implements IDAOAgent {
                         break;
                     }
                     if (agent != null) {
-                        String queryString2 = "MATCH (a:Agent {agentId: '" + agentId + "'}) -[:ALLOCATE_AREA]-(z:AllocateArea) RETURN z";
+                        String queryString2 = "MATCH (a:Agent {agentId: '" + agentId + "'}) -[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]-(z:AllocateArea) RETURN z";
                         Result result2 = (Result) tx.run(queryString2);
                         while (result2.hasNext()) {
                             Value vData2 = result2.next().fields().get(0).value();
                             agent.getAllocateAreas().add(DAODataFillUtil.getLocation(vData2));
                         }
 
-                        String queryString3 = "MATCH (a:Agent {agentId: '" + agentId + "'}) -[:HAS_DOCUMENT]-(d:Document) RETURN d";
+                        String queryString3 = "MATCH (a:Agent {agentId: '" + agentId + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
                         Result result3 = (Result) tx.run(queryString3);
                         while (result3.hasNext()) {
                             Value vData3 = result3.next().fields().get(0).value();
