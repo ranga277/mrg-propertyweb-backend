@@ -772,8 +772,7 @@ public class BuyerManager implements IBuyerManager {
             JsonArray result = new JsonArray();
             switch (buyerRequirement.getPropertyClass()) {
                 case DataUtil.PROPERTY_CLASS_APARTMENT: {
-                    DOApartmentBuyerRequirement apartmentBuyerRequirement = daoApartmentBuyer.getBuyerRequirement(buyerRequirementId);
-                    result = new JsonArray(gson.toJson(daoApartmentBuyer.buyerRequirementMatchList(apartmentBuyerRequirement)));
+                    result = new JsonArray(gson.toJson(daoApartmentBuyer.buyerRequirementShareList(buyerRequirementId)));
                     break;
                 }
                 case DataUtil.PROPERTY_CLASS_HOUSE:

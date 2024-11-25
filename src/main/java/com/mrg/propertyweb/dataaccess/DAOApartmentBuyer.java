@@ -335,4 +335,34 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
         }
     }
 
+    @Override
+    public ArrayList<DOApartmentUnit> buyerRequirementShareList(String buyerRequirementId) throws CustomException {
+        try {
+
+            String queryString = "MATCH (br:BuyerRequirement{buyerRequirementId:'" + buyerRequirementId + "'})-[R_SHARE]->(p:Property)-[HAS_PROPERTY]-(au:ApartmentUnit) RETURN au,p";
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<DOApartmentUnit> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        org.neo4j.driver.Record record = result.next();
+                        Value propertyValue = record.get("p");
+                        Value apartmentUnitValue = record.get("au");
+                        list.add(DAODataFillUtil.getApartmentUnit(apartmentUnitValue, propertyValue));
+                    }
+                    return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
 }
