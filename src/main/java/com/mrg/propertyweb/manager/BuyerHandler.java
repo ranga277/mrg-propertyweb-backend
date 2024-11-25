@@ -40,20 +40,21 @@ public class BuyerHandler {
 
         subRouter = Router.router(vertx);
         subRouter.route().handler(BodyHandler.create());
-        subRouter.post(mountPoint + "/").handler(this::handleCreateBuyer);
-        subRouter.put(mountPoint + "/").handler(this::handleUpdateBuyer);
-        subRouter.get(mountPoint + "/:buyerId").handler(this::handleGetBuyer);
-        subRouter.post(mountPoint + "/:buyerId/activate").handler(this::handleActivateBuyer);
-        subRouter.post(mountPoint + "/:buyerId/deactivate").handler(this::handleDeactivateBuyer);
-        subRouter.delete(mountPoint + "/:buyerId").handler(this::handleDeleteBuyer);
-        subRouter.post(mountPoint + "/list").handler(this::handleBuyerList);
-        subRouter.post(mountPoint + "/count").handler(this::handleBuyerCount);
-        subRouter.post(mountPoint + "/:buyerId/buyer_requirement/").handler(this::handleCreateBuyerRequirement);
-        subRouter.put(mountPoint + "/:buyerId/buyer_requirement/").handler(this::handleUpdateBuyerRequirement);
-        subRouter.get(mountPoint + "/:buyerId/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementGet);
-        subRouter.post(mountPoint + "/:buyerId/buyer_requirement/list").handler(this::handleBuyerRequirementList);
-        subRouter.delete(mountPoint + "/:buyerId/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementDelete);
-        subRouter.post(mountPoint + "/:buyerId/buyer_requirement/:buyerRequirementId/:propertyClass/search").handler(this::handleBuyerRequirementMatchList);
+        subRouter.post("/buyers/").handler(this::handleCreateBuyer);
+        subRouter.put("/buyers/").handler(this::handleUpdateBuyer);
+        subRouter.get("/buyers/:buyerId").handler(this::handleGetBuyer);
+        subRouter.post("/buyers/:buyerId/activate").handler(this::handleActivateBuyer);
+        subRouter.post("/buyers/:buyerId/deactivate").handler(this::handleDeactivateBuyer);
+        subRouter.delete("/buyers/:buyerId").handler(this::handleDeleteBuyer);
+        subRouter.post("/buyers/list").handler(this::handleBuyerList);
+        subRouter.post("/buyers/count").handler(this::handleBuyerCount);
+        subRouter.post("/buyers/:buyerId/buyer_requirement/").handler(this::handleCreateBuyerRequirement);
+        subRouter.put("/buyers/:buyerId/buyer_requirement/").handler(this::handleUpdateBuyerRequirement);
+        subRouter.get("/buyers/:buyerId/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementGet);
+        subRouter.post("/buyers/:buyerId/buyer_requirement/list").handler(this::handleBuyerRequirementList);
+        subRouter.delete("/buyers/:buyerId/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementDelete);
+        subRouter.post("/buyers/:buyerId/buyer_requirement/:buyerRequirementId/:propertyClass/search").handler(this::handleBuyerRequirementMatchList);
+         subRouter.post("/buyer_requirement/:buyerRequirementId/share").handler(this::handleBuyerRequirementMatchList);
     }
 
     public Router getSubRouter() {
