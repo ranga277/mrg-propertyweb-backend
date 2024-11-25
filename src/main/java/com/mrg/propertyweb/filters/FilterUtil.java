@@ -3,6 +3,8 @@ package com.mrg.propertyweb.filters;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.InvalidInputException;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -168,44 +170,76 @@ public class FilterUtil {
         }
     }
 
-    private static String generatePropertyClause(String[] refs, DOPropertyFilter pFilter) throws CustomException {
+    private static String generatePropertyClause(String[] refs, List<String> optional, DOPropertyFilter pFilter) throws CustomException {
         try {
             String pClause = "";
-            for (String ref : refs) {
-                if (!pClause.isEmpty()) {
-                    pClause += " OR ";
-                }
-
-                String pClauseProperty = ref + "." + pFilter.getProperty();
+            if (optional.contains(pFilter.getProperty())) {
+                pClause = pFilter.getProperty();
                 switch (pFilter.getOperator()) {
                     case EQUAL:
-                        pClauseProperty += " = " + pFilter.getValue() + " ";
+                        pClause += " = " + pFilter.getValue() + " ";
                         break;
                     case NOT_EQUAL:
-                        pClauseProperty += " <> " + pFilter.getValue() + " ";
+                        pClause += " <> " + pFilter.getValue() + " ";
                         break;
                     case STRING_EQUAL:
-                        pClauseProperty += " = '" + pFilter.getValue() + "' ";
+                        pClause += " = '" + pFilter.getValue() + "' ";
                         break;
                     case STRING_NOT_EQUAL:
-                        pClauseProperty += " <> '" + pFilter.getValue() + "' ";
+                        pClause += " <> '" + pFilter.getValue() + "' ";
                         break;
                     case LESS_THAN:
-                        pClauseProperty += " < " + pFilter.getValue() + " ";
+                        pClause += " < " + pFilter.getValue() + " ";
                         break;
                     case GREATER_THAN:
-                        pClauseProperty += " > " + pFilter.getValue() + " ";
+                        pClause += " > " + pFilter.getValue() + " ";
                         break;
                     case CONTAINS:
                         if (!(pFilter.getValue() == null || pFilter.getValue().toString().isEmpty())) {
-                            pClauseProperty = " lower(" + pClauseProperty + ") CONTAINS ('" + pFilter.getValue().toString().toLowerCase() + "') ";
+                            pClause = " lower(" + pClause + ") CONTAINS ('" + pFilter.getValue().toString().toLowerCase() + "') ";
                         } else {
-                            pClauseProperty = null;
+                            pClause = null;
                         }
                         break;
                 }
-                if (pClauseProperty != null) {
-                    pClause += pClauseProperty;
+            } else {
+                for (String ref : refs) {
+                    if (!pClause.isEmpty()) {
+                        pClause += " OR ";
+                    }
+
+                    String pClauseProperty = ref + "." + pFilter.getProperty();
+
+                    switch (pFilter.getOperator()) {
+                        case EQUAL:
+                            pClauseProperty += " = " + pFilter.getValue() + " ";
+                            break;
+                        case NOT_EQUAL:
+                            pClauseProperty += " <> " + pFilter.getValue() + " ";
+                            break;
+                        case STRING_EQUAL:
+                            pClauseProperty += " = '" + pFilter.getValue() + "' ";
+                            break;
+                        case STRING_NOT_EQUAL:
+                            pClauseProperty += " <> '" + pFilter.getValue() + "' ";
+                            break;
+                        case LESS_THAN:
+                            pClauseProperty += " < " + pFilter.getValue() + " ";
+                            break;
+                        case GREATER_THAN:
+                            pClauseProperty += " > " + pFilter.getValue() + " ";
+                            break;
+                        case CONTAINS:
+                            if (!(pFilter.getValue() == null || pFilter.getValue().toString().isEmpty())) {
+                                pClauseProperty = " lower(" + pClauseProperty + ") CONTAINS ('" + pFilter.getValue().toString().toLowerCase() + "') ";
+                            } else {
+                                pClauseProperty = null;
+                            }
+                            break;
+                    }
+                    if (pClauseProperty != null) {
+                        pClause += pClauseProperty;
+                    }
                 }
             }
 
@@ -216,7 +250,7 @@ public class FilterUtil {
         }
     }
 
-    public static String generateWhereClause(String[] refs, ArrayList<DOPropertyFilter> filterData) throws CustomException {
+    public static String generateWhereClause(String[] refs, String[] optional, ArrayList<DOPropertyFilter> filterData) throws CustomException {
         try {
             StringBuffer buff = new StringBuffer();
 
@@ -226,10 +260,10 @@ public class FilterUtil {
             FilterGroupingOperator go;
 
             ArrayList<DOPropertyFilter> usedFilters = new ArrayList<>();
-
+            List<String> optionalList = Arrays.asList(optional);
             for (int i = 0; i < filterData.size(); i++) {
                 f = filterData.get(i);
-                temp = generatePropertyClause(refs, f);
+                temp = generatePropertyClause(refs, optionalList, f);
                 if (temp == null) {
                     continue;
                 }
@@ -258,11 +292,11 @@ public class FilterUtil {
 
                             switch (go) {
                                 case AND:
-                                    temp += " AND " + generatePropertyClause(refs, g);
+                                    temp += " AND " + generatePropertyClause(refs, optionalList, g);
                                     break;
 
                                 case OR:
-                                    temp += " OR " + generatePropertyClause(refs, g);
+                                    temp += " OR " + generatePropertyClause(refs, optionalList, g);
                                     break;
                             }
 
@@ -288,11 +322,11 @@ public class FilterUtil {
 
                             switch (go) {
                                 case AND:
-                                    temp += " AND " + generatePropertyClause(refs, g);
+                                    temp += " AND " + generatePropertyClause(refs, optionalList, g);
                                     break;
 
                                 case OR:
-                                    temp += " OR " + generatePropertyClause(refs, g);
+                                    temp += " OR " + generatePropertyClause(refs, optionalList, g);
                                     break;
                             }
 

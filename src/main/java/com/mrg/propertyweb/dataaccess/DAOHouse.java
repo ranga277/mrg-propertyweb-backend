@@ -569,12 +569,13 @@ public class DAOHouse implements IDAOHouse {
         try {
 
             String label = "House";
-            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,s WHERE p.deleted = false ";
+            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,s,s.fullName as sellerName WHERE p.deleted = false ";
 
             String[] values = {"h", "p", "s"};
+            String[] optional = {"sellerName"};
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
-                whereClause = FilterUtil.generateWhereClause(values, (ArrayList<DOPropertyFilter>) filterData);
+                whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
             }
             if (!whereClause.isEmpty()) {
                 queryString = queryString + " AND " + whereClause;
@@ -641,11 +642,12 @@ public class DAOHouse implements IDAOHouse {
 
             String whereClause = "";
             String label = "House";
-            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,s WHERE p.deleted = false ";
+            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,s,s.fullName as sellerName WHERE p.deleted = false ";
 
             String[] values = {"h", "p", "s"};
+            String[] optional = {"sellerName"};
             if (filterData != null && !filterData.isEmpty()) {
-                whereClause = FilterUtil.generateWhereClause(values, (ArrayList<DOPropertyFilter>) filterData);
+                whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
             }
 
             if (!whereClause.isEmpty()) {

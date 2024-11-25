@@ -109,7 +109,7 @@ public class DAOAgent implements IDAOAgent {
             long currentTime = Instant.now().getEpochSecond();
 
             String queryString = "MATCH (a:Agent {agentId:'" + agent.getAgentId() + "'}) SET a.fullName = '" + agent.getFullName() + "', a.mobileNumber = '" + agent.getMobileNumber()
-                    + "', a.email = '" + agent.getEmail() + "', a.idNumber = '" + agent.getIdNumber() + "', a.propertyClass = '" + agent.getPropertyClass() + "', a.transactionType = '" + agent.getTransactionType() + "', a.updatedAt = " + currentTime + " RETURN a";
+                    + "', a.email = '" + agent.getEmail() + "',a.whatsAppNumber='" + agent.getWhatsAppNumber() + "', a.idNumber = '" + agent.getIdNumber() + "', a.address = '" + agent.getAddress() + "', a.propertyClass = '" + agent.getPropertyClass() + "', a.transactionType = '" + agent.getTransactionType() + "', a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
