@@ -165,8 +165,8 @@ public class StaffManager implements IStaffManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String staffId = InputValidatorUtil.validateStringProperty("Staff Id", staff.getId());
-            staff.setId(staffId);
+            String staffId = InputValidatorUtil.validateStringProperty("Staff Id", staff.getStaffId());
+            staff.setStaffId(staffId);
 
             DOStaff staffResult = daoStaff.get(staffId);
 
@@ -182,6 +182,9 @@ public class StaffManager implements IStaffManager {
 
             String email = InputValidatorUtil.fillDefaultPropertyValues(staff.getEmail());
             staff.setEmail(email);
+            
+             String type = InputValidatorUtil.fillDefaultPropertyValues(staff.getType());
+            staff.setType(type);
 
             String idNumber = InputValidatorUtil.validateStringProperty("Id Number", staff.getIdNumber());
             staff.setIdNumber(idNumber);

@@ -58,7 +58,7 @@ public class DAOStaff implements IDAOStaff {
 
             long currentTime = Instant.now().getEpochSecond();
             String queryString = "CREATE (a:Staff {staffId:'" + id + "', fullName:'" + staff.getFullName() + "', email:'" + staff.getEmail() + "',mobileNumber:'" + staff.getMobileNumber()
-                    + "',whatsAppNumber:'" + staff.getWhatsAppNumber() + "',address:'" + staff.getAddress() + "',idNumber:'" + staff.getIdNumber() + "',propertyClass:'" + staff.getPropertyClass() + "',transactionType:'" + staff.getTransactionType() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+                    + "',whatsAppNumber:'" + staff.getWhatsAppNumber() + "',address:'" + staff.getAddress() + "',idNumber:'" + staff.getIdNumber() + "',propertyClass:'" + staff.getPropertyClass() + "',transactionType:'" + staff.getTransactionType() + "',type:'" + staff.getType() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -108,8 +108,8 @@ public class DAOStaff implements IDAOStaff {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Staff {staffId:'" + staff.getId() + "'}) SET a.fullName = '" + staff.getFullName() + "', a.mobileNumber = '" + staff.getMobileNumber()
-                    + "', a.email = '" + staff.getEmail() + "', a.idNumber = '" + staff.getIdNumber() + "', a.propertyClass = '" + staff.getPropertyClass() + "', a.transactionType = '" + staff.getTransactionType() + "', a.updatedAt = " + currentTime + " RETURN a";
+            String queryString = "MATCH (a:Staff {staffId:'" + staff.getStaffId() + "'}) SET a.fullName = '" + staff.getFullName() + "', a.mobileNumber = '" + staff.getMobileNumber()
+                    + "', a.email = '" + staff.getEmail() + "', a.idNumber = '" + staff.getIdNumber() + "' , a.type = '" + staff.getType() + "', a.propertyClass = '" + staff.getPropertyClass() + "', a.transactionType = '" + staff.getTransactionType() + "', a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -119,7 +119,7 @@ public class DAOStaff implements IDAOStaff {
 
                 for (DOLocation allocateArea : staff.getAllocateAreas()) {
                     String allocateAreaId = UUID.randomUUID().toString();
-                    String sqlAllocateArea = "MATCH (a:Staff {staffId: '" + staff.getId() + "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
+                    String sqlAllocateArea = "MATCH (a:Staff {staffId: '" + staff.getStaffId()+ "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
                             + ", radius:" + allocateArea.getRadius() + ",cities:" + gson.toJson(allocateArea.getCities()) + "} )";
                     session.executeWrite(tx -> {
                         tx.run(sqlAllocateArea);
@@ -128,7 +128,7 @@ public class DAOStaff implements IDAOStaff {
                 }
 
                 for (DODocument document : staff.getDocuments()) {
-                    String sqlDocument = "MATCH (a:Staff {staffId: '" + staff.getId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
+                    String sqlDocument = "MATCH (a:Staff {staffId: '" + staff.getStaffId()+ "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
                     session.executeWrite(tx -> {
                         tx.run(sqlDocument);
                         return null;

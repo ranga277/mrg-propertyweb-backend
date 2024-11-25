@@ -13,7 +13,7 @@ import java.util.ArrayList;
  */
 public class DOStaff {
 
-    private String id;
+    private String staffId;
     private String fullName;
     private String email;
     private String mobileNumber;
@@ -22,18 +22,19 @@ public class DOStaff {
     private String idNumber;
     private String propertyClass;
     private String transactionType;
+    private String type;
     ArrayList<DOLocation> allocateAreas = new ArrayList<>();
     ArrayList<DODocument> documents = new ArrayList<>();
     private String status;
     private long createdAt;
     private long updatedAt;
 
-    public String getId() {
-        return id;
+    public String getStaffId() {
+        return staffId;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public void setStaffId(String staffId) {
+        this.staffId = staffId;
     }
 
     public String getFullName() {
@@ -98,6 +99,14 @@ public class DOStaff {
 
     public void setTransactionType(String transactionType) {
         this.transactionType = transactionType;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
     }
 
     public ArrayList<DOLocation> getAllocateAreas() {

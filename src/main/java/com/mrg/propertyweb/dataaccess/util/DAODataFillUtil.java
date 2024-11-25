@@ -296,13 +296,14 @@ public class DAODataFillUtil {
 
     public static DOStaff getStaff(Value vData) {
         DOStaff staff = new DOStaff();
-        staff.setId(vData.get("staffId").asString());
+        staff.setStaffId(vData.get("staffId").asString());
         staff.setFullName(vData.get("fullName").asString());
         staff.setEmail(vData.get("email").asString());
         staff.setMobileNumber(vData.get("mobileNumber").asString());
         staff.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
         staff.setAddress(vData.get("address").asString());
         staff.setIdNumber(vData.get("idNumber").asString());
+        staff.setType(vData.get("type").asString());
         staff.setStatus(vData.get("status").asString());
         staff.setCreatedAt(vData.get("createdAt").asLong());
         staff.setUpdatedAt(vData.get("updatedAt").asLong());
