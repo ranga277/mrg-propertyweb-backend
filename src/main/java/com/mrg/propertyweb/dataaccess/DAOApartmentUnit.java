@@ -339,7 +339,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
     @Override
     public DOApartmentUnit get(String pid) throws CustomException {
         try {
-            String queryString = "MATCH (au:ApartmentUnit )-[HAS_PROPERTY]-> (p:Property)  OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WHERE au.pid = '" + pid + "' RETURN au,p,s,pr";
+            String queryString = "MATCH (au:ApartmentUnit )-[HAS_PROPERTY]-> (p:Property)  OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH  au,p,s,pr WHERE au.pid = '" + pid + "' RETURN au,p,s,pr";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
