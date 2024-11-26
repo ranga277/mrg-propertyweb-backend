@@ -11,6 +11,7 @@ import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOApartmentUnit;
+import com.mrg.propertyweb.dataobject.DOApartmentUnitShare;
 import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.DatabaseException;
@@ -241,7 +242,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
     }
 
     @Override
-    public ArrayList<DOApartmentUnit> buyerRequirementMatchList(DOApartmentBuyerRequirement apartmentBuyerRequirement) throws CustomException {
+    public ArrayList<DOApartmentUnitShare> buyerRequirementMatchList(DOApartmentBuyerRequirement apartmentBuyerRequirement) throws CustomException {
         try {
 
             String queryString = "MATCH (au:ApartmentUnit)-[HAS_PROPERTY]-> (p:Property) WHERE p.deleted = false ";
@@ -305,12 +306,12 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                 }
             }
 
-            queryString = locationString + queryString + afterQuery + " RETURN au,p ";
+            queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement) RETURN au,p,r";
             System.out.println(queryString);
 
             try (Session session = dbFactory.getSession()) {
 
-                ArrayList<DOApartmentUnit> list = new ArrayList<>();
+                ArrayList<DOApartmentUnitShare> list = new ArrayList<>();
                 final String sql = queryString;
                 return session.executeRead(tx -> {
 
@@ -321,7 +322,8 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                         // Extract property and apartment unit nodes
                         Value propertyValue = record.get("p");
                         Value apartmentUnitValue = record.get("au");
-                        list.add(DAODataFillUtil.getApartmentUnit(apartmentUnitValue, propertyValue));
+                        Value shareData = record.get("r");
+                        list.add(DAODataFillUtil.getApartmentUnitShare(apartmentUnitValue, propertyValue, shareData));
                     }
                     return list;
                 });
@@ -336,14 +338,14 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
     }
 
     @Override
-    public ArrayList<DOApartmentUnit> buyerRequirementShareList(String buyerRequirementId) throws CustomException {
+    public ArrayList<DOApartmentUnitShare> buyerRequirementShareList(String buyerRequirementId) throws CustomException {
         try {
 
-            String queryString = "MATCH (br:BuyerRequirement{buyerRequirementId:'" + buyerRequirementId + "'})-[R_SHARE]->(p:Property)-[HAS_PROPERTY]-(au:ApartmentUnit) RETURN au,p";
+            String queryString = "MATCH (br:BuyerRequirement{buyerRequirementId:'" + buyerRequirementId + "'})-[r:R_SHARE]->(p:Property)-[HAS_PROPERTY]-(au:ApartmentUnit) RETURN au,p,r";
 
             try (Session session = dbFactory.getSession()) {
 
-                ArrayList<DOApartmentUnit> list = new ArrayList<>();
+                ArrayList<DOApartmentUnitShare> list = new ArrayList<>();
                 final String sql = queryString;
                 return session.executeRead(tx -> {
                     Result result = (Result) tx.run(sql);
@@ -351,7 +353,8 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                         org.neo4j.driver.Record record = result.next();
                         Value propertyValue = record.get("p");
                         Value apartmentUnitValue = record.get("au");
-                        list.add(DAODataFillUtil.getApartmentUnit(apartmentUnitValue, propertyValue));
+                        Value shareData = record.get("r");
+                        list.add(DAODataFillUtil.getApartmentUnitShare(apartmentUnitValue, propertyValue, shareData));
                     }
                     return list;
                 });
