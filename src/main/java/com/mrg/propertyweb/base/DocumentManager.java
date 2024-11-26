@@ -435,4 +435,46 @@ public class DocumentManager implements IDocumentManager {
         }
     }
 
+    @Override
+    public DODocument setStatus(String documentId, String status) throws CustomException {
+        daoDocument = daoFactory.getDocumentDAO();
+
+        try {
+            if (!daoDocument.isExistsById(documentId)){
+                throw new DoesNotExistException("Document does not exist. Document ID: " + documentId);
+            }
+
+            status = InputValidatorUtil.validateStringProperty("status", status);
+            status = status.toUpperCase();
+
+            DODocument document = daoDocument.get(documentId);
+            boolean isValid = isValidTransition(document.getStatus(), status);
+
+            if (!isValid){
+                throw new InvalidInputException("Action not allowed in current status.");
+            }
+
+            daoDocument.setDocumentStatus(documentId, status);
+            return daoDocument.get(documentId);
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex){
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    private boolean isValidTransition(String from, String to) {
+        switch (from){
+            case DataUtil.STATUS_NEW:
+            case DataUtil.STATUS_REPLACED:
+                return to.equals(DataUtil.STATUS_VERIFIED) || to.equals(DataUtil.STATUS_REJECTED);
+            case DataUtil.STATUS_REJECTED:
+                return to.equals(DataUtil.STATUS_REPLACED);
+            default:
+                return false;
+        }
+    }
+
 }
