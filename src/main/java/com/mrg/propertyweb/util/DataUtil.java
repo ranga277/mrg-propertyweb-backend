@@ -15,11 +15,6 @@ public class DataUtil {
 
     public static Vertx vertx;
 
-
-    public final static String STATUS_VERIFIED = "VERIFIED";
-    public final static String STATUS_REPLACED = "REPLACED";
-
-
     public final static String STATUS_NEW = "NEW";
     public final static String STATUS_PENDING = "PENDING";
     public final static String STATUS_READY_TO_SELL = "READY_TO_SELL";

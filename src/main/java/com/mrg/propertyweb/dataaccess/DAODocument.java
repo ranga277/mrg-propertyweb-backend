@@ -485,29 +485,4 @@ public class DAODocument implements IDAODocument {
         }
     }
 
-    @Override
-    public void setDocumentStatus(String documentId, String status) throws CustomException {
-        try {
-
-            long currentTime = Instant.now().getEpochSecond();
-
-            String queryString = "MATCH (d:Document {documentId:'"+ documentId +"'}) SET d.status = '"+ status +"', d.updatedAt = " + currentTime + " CREATE (ds:DocumentState{ documentId: '" + documentId +"', currentState: d.status, changedState: '" + status + "', createdAt: "+ currentTime +"}) RETURN d";
-
-            System.out.println(queryString);
-            try (Session session = dbFactory.getSession()){
-                session.executeWrite(tx -> {
-                    tx.run(queryString);
-                    return null;
-                });
-            }
-
-        } catch (CustomException ex) {
-            throw ex;
-        } catch (Exception ex){
-            logger.error(ex.getMessage());
-            throw new DatabaseException(ex.getMessage());
-        }
-    }
-
-
 }

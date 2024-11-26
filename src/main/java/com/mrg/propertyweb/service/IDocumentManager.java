@@ -107,6 +107,4 @@ public interface IDocumentManager {
      */
     public DODocument upload(String documentId, String uploadedFileName, String contentType) throws CustomException;
 
-    public DODocument setStatus(String documentId, String status) throws CustomException;
-
 }
