@@ -623,7 +623,7 @@ public class DAOProperty implements IDAOProperty {
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
-                    DOAgent agent = null;
+                    DOAgent agent = new DOAgent();
                     Result result = (Result) tx.run(queryString);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
