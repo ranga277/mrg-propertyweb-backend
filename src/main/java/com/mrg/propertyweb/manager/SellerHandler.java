@@ -43,8 +43,7 @@ public class SellerHandler {
         subRouter.post(mountPoint + "/").handler(this::handleCreateSeller);
         subRouter.put(mountPoint + "/").handler(this::handleUpdateSeller);
         subRouter.get(mountPoint + "/:sellerId").handler(this::handleGetSeller);
-        subRouter.post(mountPoint + "/:sellerId/activate").handler(this::handleActivateSeller);
-        subRouter.post(mountPoint + "/:sellerId/deactivate").handler(this::handleDeactivateSeller);
+        subRouter.put(mountPoint + "/:sellerId/set_status").handler(this::handleSellerSetStatus);
         subRouter.delete(mountPoint + "/:sellerId").handler(this::handleDeleteSeller);
         subRouter.post(mountPoint + "/list").handler(this::handleSellerList);
         subRouter.post(mountPoint + "/count").handler(this::handleSellerCount);
@@ -113,33 +112,12 @@ public class SellerHandler {
 
     }
 
-    private void handleActivateSeller(RoutingContext ctx) {
+    private void handleSellerSetStatus(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String sellerId = ctx.request().getParam("sellerId");
-        JsonObject reqObj = new JsonObject();
+        JsonObject reqObj = ctx.body().asJsonObject();
         reqObj.put("sellerId", sellerId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("seller.activate", reqObj);
-        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
-            if (res.succeeded()) {
-                JsonObject msgResult = (JsonObject) res.result().body();
-                if (msgResult.getBoolean("success")) {
-                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
-                } else {
-                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
-                }
-            } else {
-                ErrorResponse.internalError(ctx, res.cause());
-            }
-        });
-
-    }
-
-    private void handleDeactivateSeller(RoutingContext ctx) {
-        HttpServerResponse response = ctx.response();
-        String sellerId = ctx.request().getParam("sellerId");
-        JsonObject reqObj = new JsonObject();
-        reqObj.put("sellerId", sellerId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("seller.deactivate", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("seller.set_status", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();

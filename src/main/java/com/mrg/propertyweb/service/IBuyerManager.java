@@ -5,7 +5,6 @@
  */
 package com.mrg.propertyweb.service;
 
-import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
@@ -52,22 +51,14 @@ public interface IBuyerManager {
     public DOBuyer get(String buyerId) throws CustomException;
 
     /**
-     * activate Buyer
+     * Buyer Set Status
      *
      * @param buyerId
+     * @param status
      * @return buyer details
      * @throws CustomException
      */
-    public DOBuyer activate(String buyerId) throws CustomException;
-
-    /**
-     * deactivate Buyer
-     *
-     * @param buyerId
-     * @return buyer details
-     * @throws CustomException
-     */
-    public DOBuyer deactivate(String buyerId) throws CustomException;
+    public DOBuyer setStatus(String buyerId, String status) throws CustomException;
 
     /**
      * delete buyer

@@ -257,33 +257,37 @@ public class BuyerManager implements IBuyerManager {
     }
 
     /**
-     * activate Buyer
+     * Buyer set status
      *
      * @param buyerId
+     * @param status
      * @return buyer details
      * @throws CustomException
      */
     @Override
-    public DOBuyer activate(String buyerId) throws CustomException {
+    public DOBuyer setStatus(String buyerId, String status) throws CustomException {
 
         daoBuyer = daoFactory.getBuyerDAO();
         try {
 
             buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyerId);
 
-            DOBuyer buyerResult = daoBuyer.get(buyerId);
-
-            if (buyerResult == null) {
+            if (!daoBuyer.isExistsById(buyerId)) {
                 throw new DoesNotExistException("Buyer does not exist. Buyer Id : " + buyerId);
             }
-            if (buyerResult.getStatus().equals(DataUtil.STATUS_ACTIVE)) {
-                throw new AlreadyExistException("Buyer is already active. Buyer Id : " + buyerId);
-            }
-            if (buyerResult.getStatus().equals(DataUtil.STATUS_DELETED)) {
-                throw new DoesNotExistException("Buyer is already deleted. Buyer Id : " + buyerId);
+
+            status = InputValidatorUtil.validateStringProperty("Status", status);
+            status = status.toUpperCase();
+
+            DOBuyer buyer = daoBuyer.get(buyerId);
+
+            boolean isValid = isValidTransition(buyer.getStatus(), status);
+
+            if (!isValid) {
+                throw new InvalidInputException("Action not allowed in current status.");
             }
 
-            daoBuyer.activate(buyerId);
+            daoBuyer.setStatus(buyerId, status);
 
             return daoBuyer.get(buyerId);
 
@@ -296,43 +300,18 @@ public class BuyerManager implements IBuyerManager {
         }
     }
 
-    /**
-     * deactivate Buyer
-     *
-     * @param buyerId
-     * @return buyer details
-     * @throws CustomException
-     */
-    @Override
-    public DOBuyer deactivate(String buyerId) throws CustomException {
-
-        daoBuyer = daoFactory.getBuyerDAO();
-        try {
-
-            buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyerId);
-
-            DOBuyer buyerResult = daoBuyer.get(buyerId);
-
-            if (buyerResult == null) {
-                throw new DoesNotExistException("Buyer does not exist. Buyer Id : " + buyerId);
-            }
-            if (buyerResult.getStatus().equals(DataUtil.STATUS_INACTIVE)) {
-                throw new AlreadyExistException("Buyer is already inactive. Buyer Id : " + buyerId);
-            }
-            if (buyerResult.getStatus().equals(DataUtil.STATUS_DELETED)) {
-                throw new DoesNotExistException("Buyer is already deleted. Buyer Id : " + buyerId);
-            }
-
-            daoBuyer.deactivate(buyerId);
-
-            return daoBuyer.get(buyerId);
-
-        } catch (CustomException ex) {
-            logger.error(ex.getMessage());
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new UnknownException(ex.getMessage());
+    private boolean isValidTransition(String from, String to) {
+        switch (from) {
+            case DataUtil.STATUS_REGISTERED:
+                return to.equals(DataUtil.STATUS_ACTIVE);
+            case DataUtil.STATUS_ACTIVE:
+                return to.equals(DataUtil.STATUS_BUYER_ENGAGED) || to.equals(DataUtil.STATUS_INACTIVE);
+            case DataUtil.STATUS_BUYER_ENGAGED:
+                return to.equals(DataUtil.STATUS_INACTIVE);
+            case DataUtil.STATUS_INACTIVE:
+                return to.equals(DataUtil.STATUS_ACTIVE) || to.equals(DataUtil.STATUS_BUYER_ENGAGED);
+            default:
+                return false;
         }
     }
 

@@ -47,22 +47,14 @@ public interface ISellerManager {
     public DOSeller get(String sellerId) throws CustomException;
 
     /**
-     * activate Seller
+     * Seller set status
      *
      * @param sellerId
+     * @param status
      * @return seller details
      * @throws CustomException
      */
-    public DOSeller activate(String sellerId) throws CustomException;
-
-    /**
-     * deactivate Seller
-     *
-     * @param sellerId
-     * @return seller details
-     * @throws CustomException
-     */
-    public DOSeller deactivate(String sellerId) throws CustomException;
+    public DOSeller setStatus(String sellerId, String status) throws CustomException;
 
     /**
      * delete seller

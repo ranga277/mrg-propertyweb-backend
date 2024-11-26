@@ -25,9 +25,7 @@ public interface IDAOBuyer {
 
     public DOBuyer get(String buyerId) throws CustomException;
 
-    public void activate(String buyerId) throws CustomException;
-
-    public void deactivate(String buyerId) throws CustomException;
+    public void setStatus(String buyerId, String status) throws CustomException;
 
     public void delete(String buyerId) throws CustomException;
 

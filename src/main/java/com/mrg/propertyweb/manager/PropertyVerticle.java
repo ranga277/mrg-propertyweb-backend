@@ -132,7 +132,7 @@ public class PropertyVerticle extends AbstractVerticle {
     }
 
     private JsonObject propertySetStatus(JsonObject request) throws CustomException {
-        DOProperty result = propertyManager.setPropertyStatus(request.getString("pid"), request.getString("status"));
+        DOProperty result = propertyManager.setPropertyStatus(request.getString("pid"), request.getString("status", ""));
         return new JsonObject(gson.toJson(result));
     }
 

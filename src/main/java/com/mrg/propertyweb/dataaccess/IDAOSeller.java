@@ -24,9 +24,7 @@ public interface IDAOSeller {
 
     public DOSeller get(String sellerId) throws CustomException;
 
-    public void activate(String sellerId) throws CustomException;
-
-    public void deactivate(String sellerId) throws CustomException;
+    public void setStatus(String sellerId, String status) throws CustomException;
 
     public void delete(String sellerId) throws CustomException;
 

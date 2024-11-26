@@ -186,28 +186,11 @@ public class DAOSeller implements IDAOSeller {
     }
 
     @Override
-    public void activate(String sellerId) throws CustomException {
+    public void setStatus(String sellerId, String status) throws CustomException {
         try {
-            String queryString = "MATCH (a:Seller {sellerId:'" + sellerId + "'}) SET a.status = '" + DataUtil.STATUS_ACTIVE + "' RETURN a";
-            try (Session session = dbFactory.getSession()) {
-                session.executeWrite(tx -> {
-                    tx.run(queryString);
-                    return null;
-                });
-            }
+            long currentTime = Instant.now().getEpochSecond();
 
-        } catch (CustomException ex) {
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new DatabaseException(ex.getMessage());
-        }
-    }
-
-    @Override
-    public void deactivate(String sellerId) throws CustomException {
-        try {
-            String queryString = "MATCH (a:Seller {sellerId:'" + sellerId + "'}) SET a.status = '" + DataUtil.STATUS_INACTIVE + "' RETURN a";
+            String queryString = "MATCH (a:Seller {sellerId:'" + sellerId + "'}) SET a.status = '" + status + "', a.updatedAt = " + currentTime + " RETURN a";
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);

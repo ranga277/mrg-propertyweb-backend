@@ -291,30 +291,34 @@ public class SellerManager implements ISellerManager {
      * activate Seller
      *
      * @param sellerId
+     * @param status
      * @return seller details
      * @throws CustomException
      */
     @Override
-    public DOSeller activate(String sellerId) throws CustomException {
+    public DOSeller setStatus(String sellerId, String status) throws CustomException {
 
         daoSeller = daoFactory.getSellerDAO();
         try {
 
             sellerId = InputValidatorUtil.validateStringProperty("Seller Id", sellerId);
 
-            DOSeller sellerResult = daoSeller.get(sellerId);
-
-            if (sellerResult == null) {
+            if (!daoSeller.isExistsById(sellerId)) {
                 throw new DoesNotExistException("Seller does not exist. Seller Id : " + sellerId);
             }
-            if (sellerResult.getStatus().equals(DataUtil.STATUS_ACTIVE)) {
-                throw new AlreadyExistException("Seller is already active. Seller Id : " + sellerId);
-            }
-            if (sellerResult.getStatus().equals(DataUtil.STATUS_DELETED)) {
-                throw new DoesNotExistException("Seller is already deleted. Seller Id : " + sellerId);
+
+            status = InputValidatorUtil.validateStringProperty("Status", status);
+            status = status.toUpperCase();
+
+            DOSeller sellerResult = daoSeller.get(sellerId);
+
+            boolean isValid = isValidTransition(sellerResult.getStatus(), status);
+
+            if (!isValid) {
+                throw new InvalidInputException("Action not allowed in current status.");
             }
 
-            daoSeller.activate(sellerId);
+            daoSeller.setStatus(sellerId, status);
 
             return daoSeller.get(sellerId);
 
@@ -327,43 +331,18 @@ public class SellerManager implements ISellerManager {
         }
     }
 
-    /**
-     * deactivate Seller
-     *
-     * @param sellerId
-     * @return seller details
-     * @throws CustomException
-     */
-    @Override
-    public DOSeller deactivate(String sellerId) throws CustomException {
-
-        daoSeller = daoFactory.getSellerDAO();
-        try {
-
-            sellerId = InputValidatorUtil.validateStringProperty("Seller Id", sellerId);
-
-            DOSeller sellerResult = daoSeller.get(sellerId);
-
-            if (sellerResult == null) {
-                throw new DoesNotExistException("Seller does not exist. Seller Id : " + sellerId);
-            }
-            if (sellerResult.getStatus().equals(DataUtil.STATUS_INACTIVE)) {
-                throw new AlreadyExistException("Seller is already inactive. Seller Id : " + sellerId);
-            }
-            if (sellerResult.getStatus().equals(DataUtil.STATUS_DELETED)) {
-                throw new DoesNotExistException("Seller is already deleted. Seller Id : " + sellerId);
-            }
-
-            daoSeller.deactivate(sellerId);
-
-            return daoSeller.get(sellerId);
-
-        } catch (CustomException ex) {
-            logger.error(ex.getMessage());
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new UnknownException(ex.getMessage());
+    private boolean isValidTransition(String from, String to) {
+        switch (from) {
+            case DataUtil.STATUS_REGISTERED:
+                return to.equals(DataUtil.STATUS_ACTIVE);
+            case DataUtil.STATUS_ACTIVE:
+                return to.equals(DataUtil.STATUS_ACTIVE_SELLER) || to.equals(DataUtil.STATUS_INACTIVE);
+            case DataUtil.STATUS_ACTIVE_SELLER:
+                return to.equals(DataUtil.STATUS_INACTIVE);
+            case DataUtil.STATUS_INACTIVE:
+                return to.equals(DataUtil.STATUS_ACTIVE) || to.equals(DataUtil.STATUS_ACTIVE_SELLER);
+            default:
+                return false;
         }
     }
 

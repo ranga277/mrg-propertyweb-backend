@@ -82,11 +82,8 @@ public class SellerVerticle extends AbstractVerticle {
                 case "seller.get":
                     result = sellerGet(req.getJsonObject("data"));
                     break;
-                case "seller.activate":
-                    result = sellerActivate(req.getJsonObject("data"));
-                    break;
-                case "seller.deactivate":
-                    result = sellerDeactivate(req.getJsonObject("data"));
+                case "seller.set_status":
+                    result = sellerSetStatus(req.getJsonObject("data"));
                     break;
                 case "seller.delete":
                     result = sellerDelete(req.getJsonObject("data"));
@@ -128,14 +125,8 @@ public class SellerVerticle extends AbstractVerticle {
         return result;
     }
 
-    private JsonObject sellerActivate(JsonObject request) throws CustomException {
-        DOSeller seller = sellerManager.activate(request.getString("sellerId"));
-        JsonObject result = new JsonObject(gson.toJson(seller));
-        return result;
-    }
-
-    private JsonObject sellerDeactivate(JsonObject request) throws CustomException {
-        DOSeller seller = sellerManager.deactivate(request.getString("sellerId"));
+    private JsonObject sellerSetStatus(JsonObject request) throws CustomException {
+        DOSeller seller = sellerManager.setStatus(request.getString("sellerId"), request.getString("status", ""));
         JsonObject result = new JsonObject(gson.toJson(seller));
         return result;
     }

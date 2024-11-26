@@ -34,6 +34,9 @@ public class DataUtil {
     public final static String STATUS_INACTIVE = "INACTIVE";
     public final static String STATUS_DELETED = "DELETED";
 
+    public final static String STATUS_ACTIVE_SELLER = "ACTIVE_SELLER";
+    public final static String STATUS_BUYER_ENGAGED = "BUYER_ENGAGED";
+
     public final static String ACCOUNT_TYPE_STAFF = "STAFF";
     public final static String ACCOUNT_TYPE_AGENT = "AGENT";
     public final static String ACCOUNT_TYPE_BUYER = "BUYER";
