@@ -499,12 +499,13 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
         try {
 
             String label = "ApartmentUnit ";
-            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH au,p,pr,s WHERE p.deleted = false ";
+            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH au,p,pr,s,pr.name AS projectName,s.fullName as sellerName  WHERE p.deleted = false ";
 
             String[] values = {"au", "p", "pr", "s"};
+            String[] optional = {"projectName", "sellerName"};
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
-                whereClause = FilterUtil.generateWhereClause(values, (ArrayList<DOPropertyFilter>) filterData);
+                whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
             }
             if (!whereClause.isEmpty()) {
                 queryString = queryString + " AND " + whereClause;
@@ -577,11 +578,12 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
 
             String whereClause = "";
             String label = "ApartmentUnit ";
-            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH au,p,pr,s WHERE p.deleted = false ";
+            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH au,p,pr,s,pr.name AS projectName,s.fullName as sellerName WHERE p.deleted = false ";
 
             String[] values = {"au", "p", "pr", "s"};
+            String[] optional = {"projectName", "sellerName"};
             if (filterData != null && !filterData.isEmpty()) {
-                whereClause = FilterUtil.generateWhereClause(values, (ArrayList<DOPropertyFilter>) filterData);
+                whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
             }
 
             if (!whereClause.isEmpty()) {

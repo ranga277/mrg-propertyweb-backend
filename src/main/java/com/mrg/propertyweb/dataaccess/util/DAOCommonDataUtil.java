@@ -45,4 +45,6 @@ public class DAOCommonDataUtil {
 
     public final static String R_ALLOCATE_AREA = "R_ALLOCATE_AREA";
 
+    public final static String R_SHARE = "R_SHARE";
+
 }

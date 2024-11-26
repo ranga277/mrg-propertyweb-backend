@@ -10,6 +10,7 @@ import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
 import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
+import com.mrg.propertyweb.dataobject.DOBuyerRequirementShare;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import io.vertx.core.json.JsonArray;
@@ -160,5 +161,33 @@ public interface IBuyerManager {
      * @throws CustomException
      */
     public JsonArray buyerRequirementMatchList(String buyerId, String buyerRequirementId, String type) throws CustomException;
+
+    /**
+     * get buyer requirement share list
+     *
+     * @param buyerRequirementId
+     * @return share list
+     * @throws CustomException
+     */
+    public JsonArray buyerRequirementShareList(String buyerRequirementId) throws CustomException;
+
+    /**
+     * buyer requirement share
+     *
+     * @param buyerRequirementId
+     * @param buyerRequirementShare
+     * @throws CustomException
+     */
+    public void buyerRequirementShare(String buyerRequirementId, DOBuyerRequirementShare buyerRequirementShare) throws CustomException;
+
+    /**
+     * buyer requirement share interest
+     *
+     * @param buyerRequirementId
+     * @param pid
+     * @param interest
+     * @throws CustomException
+     */
+    public void buyerRequirementShareInterest(String buyerRequirementId, String pid, boolean interest) throws CustomException;
 
 }

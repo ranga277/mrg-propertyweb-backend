@@ -14,6 +14,7 @@ import com.mrg.propertyweb.base.BuyerManager;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
 import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
+import com.mrg.propertyweb.dataobject.DOBuyerRequirementShare;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dbmanager.DBManager;
@@ -117,6 +118,16 @@ public class BuyerVerticle extends AbstractVerticle {
                     result = buyerRequirementMatchList(req.getJsonObject("data"));
                     break;
 
+                case "buyer_requirement.share":
+                    result = buyerRequirementShare(req.getJsonObject("data"));
+                    break;
+                case "buyer_requirement.share_interest":
+                    result = buyerRequirementShareInterest(req.getJsonObject("data"));
+                    break;
+                case "buyer_requirement.share_list":
+                    result = buyerRequirementShareList(req.getJsonObject("data"));
+                    break;
+
                 default:
                     throw new InvalidInputException("Invalid result");
             }
@@ -204,6 +215,25 @@ public class BuyerVerticle extends AbstractVerticle {
 
     private JsonArray buyerRequirementMatchList(JsonObject request) throws CustomException {
         return buyerManager.buyerRequirementMatchList(request.getString("buyerId"), request.getString("buyerRequirementId"), request.getString("propertyClass"));
+    }
+
+    private JsonObject buyerRequirementShare(JsonObject request) throws CustomException {
+
+        DOBuyerRequirementShare buyerRequirementShare = gson.fromJson(request.encode(), DOBuyerRequirementShare.class);
+        buyerManager.buyerRequirementShare(request.getString("buyerRequirementId"), buyerRequirementShare);
+        return new JsonObject();
+    }
+
+    private JsonObject buyerRequirementShareInterest(JsonObject request) throws CustomException {
+        if (request.getString("interest") == null) {
+            throw new InvalidInputException("Invalid input data");
+        }
+        buyerManager.buyerRequirementShareInterest(request.getString("buyerRequirementId"), request.getString("pid"), request.getBoolean("interest"));
+        return new JsonObject();
+    }
+
+    private JsonArray buyerRequirementShareList(JsonObject request) throws CustomException {
+        return buyerManager.buyerRequirementShareList(request.getString("buyerRequirementId"));
     }
 
 }

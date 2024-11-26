@@ -45,4 +45,12 @@ public interface IDAOBuyer {
 
     public int buyerRequirementCount(String buyerId, List<DOPropertyFilter> filterData) throws CustomException;
 
+    public DOBuyerRequirement getBuyerRequirement(String buyerRequirementId) throws CustomException;
+
+    public boolean isShare(String buyerRequirementId, String pid) throws CustomException;
+
+    public void share(String buyerRequirementId, ArrayList<String> propertyIds) throws CustomException;
+
+    public void shareInterest(String buyerRequirementId, String pid, boolean interest) throws CustomException;
+
 }

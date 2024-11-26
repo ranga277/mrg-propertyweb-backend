@@ -18,6 +18,7 @@ import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOApartmentProject;
 import com.mrg.propertyweb.dataobject.DOApartmentProjectListItem;
 import com.mrg.propertyweb.dataobject.DOApartmentUnitParking;
+import com.mrg.propertyweb.dataobject.DOApartmentUnitShare;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
 import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
@@ -186,6 +187,55 @@ public class DAODataFillUtil {
         apartmentUnit.setInspectionPersonName(vApartmentUnit.get("inspectionPersonName").asString());
         apartmentUnit.setInspectionPersonContact(vApartmentUnit.get("inspectionPersonContact").asString());
         apartmentUnit.setOccupation(vApartmentUnit.get("occupation").asString());
+        return apartmentUnit;
+    }
+
+    public static DOApartmentUnitShare getApartmentUnitShare(Value vApartmentUnit, Value vProperty, Value shareData) {
+        DOApartmentUnitShare apartmentUnit = new DOApartmentUnitShare();
+
+        apartmentUnit.setPid(vProperty.get("pid").asString());
+        apartmentUnit.setPropertyClass(vProperty.get("propertyClass").asString());
+        apartmentUnit.setLocationLatitude(vProperty.get("locationLatitude").asDouble());
+        apartmentUnit.setLocationLongitude(vProperty.get("locationLongitude").asDouble());
+        apartmentUnit.setSellerId(vProperty.get("sellerId").asString());
+        apartmentUnit.setRentAgentId(vProperty.get("rentAgentId").asString());
+        apartmentUnit.setSellAgentId(vProperty.get("sellAgentId").asString());
+        apartmentUnit.setOwnership(vProperty.get("ownership").asString());
+        apartmentUnit.setOwners(vProperty.get("owners").asString());
+        apartmentUnit.setNote(vProperty.get("note").asString());
+        apartmentUnit.setPreviewImageUrl(vProperty.get("previewImageUrl").asString());
+        apartmentUnit.setManagementFee(vProperty.get("managementFee").asInt());
+        apartmentUnit.setRentOrSell(vProperty.get("rentOrSell").asString());
+        apartmentUnit.setStatus(vProperty.get("status").asString());
+        apartmentUnit.setCreatedAt(vProperty.get("createdAt").asLong());
+        apartmentUnit.setUpdatedAt(vProperty.get("updatedAt").asLong());
+
+        apartmentUnit.setProjectId(vApartmentUnit.get("projectId").asString());
+        apartmentUnit.setUnitNo(vApartmentUnit.get("unitNo").asString());
+        apartmentUnit.setNoOfUnitsOnFloor(vApartmentUnit.get("noOfUnitsOnFloor").asInt());
+        apartmentUnit.setTowerNoOrName(vApartmentUnit.get("towerNoOrName").asString());
+        apartmentUnit.setFloorNo(vApartmentUnit.get("floorNo").asInt());
+        apartmentUnit.setNoOfRooms(vApartmentUnit.get("noOfRooms").asInt());
+        apartmentUnit.setNoOfACs(vApartmentUnit.get("noOfACs").asInt());
+        apartmentUnit.setNoOfAttachedBathrooms(vApartmentUnit.get("noOfAttachedBathrooms").asInt());
+        apartmentUnit.setNoOfCommonBathrooms(vApartmentUnit.get("noOfCommonBathrooms").asInt());
+        apartmentUnit.setUnitAreaSqft(vApartmentUnit.get("unitAreaSqft").asInt());
+        apartmentUnit.setNoOfBalconies(vApartmentUnit.get("noOfBalconies").asInt());
+        apartmentUnit.setFurniture(vApartmentUnit.get("furniture").asString());
+        apartmentUnit.setNoOfParkings(vApartmentUnit.get("noOfParkings").asInt());
+        apartmentUnit.setUnitDirection(vApartmentUnit.get("unitDirection").asString());
+        apartmentUnit.setCondition(vApartmentUnit.get("condition").asString());
+        apartmentUnit.setViews(vApartmentUnit.get("views").asString());
+        apartmentUnit.setMaidRoom(vApartmentUnit.get("maidRoom").asBoolean());
+        apartmentUnit.setMaidToiletAndBathroom(vApartmentUnit.get("maidToiletAndBathroom").asBoolean());
+        apartmentUnit.setInspectionPersonName(vApartmentUnit.get("inspectionPersonName").asString());
+        apartmentUnit.setInspectionPersonContact(vApartmentUnit.get("inspectionPersonContact").asString());
+        apartmentUnit.setOccupation(vApartmentUnit.get("occupation").asString());
+        
+        if(!shareData.isNull()){
+            apartmentUnit.setShare(true);
+            apartmentUnit.setShareInterestStatus(shareData.get("state").asString());
+        }
         return apartmentUnit;
     }
 

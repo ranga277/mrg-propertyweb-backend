@@ -109,7 +109,7 @@ public class DAOStaff implements IDAOStaff {
             long currentTime = Instant.now().getEpochSecond();
 
             String queryString = "MATCH (a:Staff {staffId:'" + staff.getStaffId() + "'}) SET a.fullName = '" + staff.getFullName() + "', a.mobileNumber = '" + staff.getMobileNumber()
-                    + "', a.email = '" + staff.getEmail() + "', a.idNumber = '" + staff.getIdNumber() + "' , a.type = '" + staff.getType() + "', a.propertyClass = '" + staff.getPropertyClass() + "', a.transactionType = '" + staff.getTransactionType() + "', a.updatedAt = " + currentTime + " RETURN a";
+                    + "', a.email = '" + staff.getEmail() + "',a.whatsAppNumber='" + staff.getWhatsAppNumber() + "', a.idNumber = '" + staff.getIdNumber() + "', a.address = '" + staff.getAddress()+ "' , a.type = '" + staff.getType() + "', a.propertyClass = '" + staff.getPropertyClass() + "', a.transactionType = '" + staff.getTransactionType() + "', a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
