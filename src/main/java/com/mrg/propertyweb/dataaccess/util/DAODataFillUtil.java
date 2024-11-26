@@ -231,8 +231,8 @@ public class DAODataFillUtil {
         apartmentUnit.setInspectionPersonName(vApartmentUnit.get("inspectionPersonName").asString());
         apartmentUnit.setInspectionPersonContact(vApartmentUnit.get("inspectionPersonContact").asString());
         apartmentUnit.setOccupation(vApartmentUnit.get("occupation").asString());
-        
-        if(!shareData.isNull()){
+
+        if (!shareData.isNull()) {
             apartmentUnit.setShare(true);
             apartmentUnit.setShareInterestStatus(shareData.get("state").asString());
         }
@@ -354,6 +354,8 @@ public class DAODataFillUtil {
         staff.setAddress(vData.get("address").asString());
         staff.setIdNumber(vData.get("idNumber").asString());
         staff.setType(vData.get("type").asString());
+        staff.setPropertyClass(vData.get("propertyClass").asString());
+        staff.setTransactionType(vData.get("transactionType").asString());
         staff.setStatus(vData.get("status").asString());
         staff.setCreatedAt(vData.get("createdAt").asLong());
         staff.setUpdatedAt(vData.get("updatedAt").asLong());
