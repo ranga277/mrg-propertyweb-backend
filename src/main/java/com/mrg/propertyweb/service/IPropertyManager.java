@@ -45,6 +45,8 @@ public interface IPropertyManager {
      */
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
 
+    public DOProperty setPropertyStatus(String propertyId, String status) throws CustomException;
+
     public DOPredefinedDocument createPredefinedDocument(DOPredefinedDocument predefinedDocument) throws CustomException;
 
     public DOPromotion createPromotion(String pid, DOPromotion promotion) throws CustomException;
@@ -59,7 +61,7 @@ public interface IPropertyManager {
 
     public DOListCountResult promotionCount(String pid) throws CustomException;
 
-    public ArrayList<DOActivity> activityList(String pid, String promotionId) throws CustomException ;
+    public ArrayList<DOActivity> activityList(String pid, String promotionId) throws CustomException;
 
     public DOActivity createActivity(String pid, String promotionId, DOActivity activity) throws CustomException;
 
@@ -68,7 +70,7 @@ public interface IPropertyManager {
     public DOActivity getActivity(String pid, String promotionId, String activityId) throws CustomException;
 
     public void deleteActivity(String pid, String promotionId, String activityId) throws CustomException;
-    
+
     public DOAgent getClosestLocation(String propertyClass, String transactionType, double longitude, double latitude) throws CustomException;
 
 }

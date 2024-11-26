@@ -16,6 +16,13 @@ public class DataUtil {
     public static Vertx vertx;
 
     public final static String STATUS_NEW = "NEW";
+    public final static String STATUS_PENDING = "PENDING";
+    public final static String STATUS_READY_TO_SELL = "READY_TO_SELL";
+    public final static String STATUS_SALE_CONFIRMED = "SALE_CONFIRMED";
+    public final static String STATUS_TRANSACTION_PENDING = "TRANSACTION_PENDING";
+    public final static String STATUS_BUYER_DECLINED = "BUYER_DECLINED";
+    public final static String STATUS_TRANSACTION_COMPLETED = "TRANSACTION_COMPLETED";
+    public final static String STATUS_SOLD = "SOLD";
     public final static String STATUS_REJECTED = "REJECTED";
     public final static String STATUS_ACCEPTED = "ACCEPTED";
 

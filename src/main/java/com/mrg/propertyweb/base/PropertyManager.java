@@ -110,6 +110,72 @@ public class PropertyManager implements IPropertyManager {
     }
 
     /**
+     *
+     * set property status
+     *
+     * @param propertyId
+     * @param status
+     * @return property count
+     * @throws CustomException
+     */
+    @Override
+    public DOProperty setPropertyStatus(String propertyId, String status) throws CustomException {
+
+        daoProperty = daoFactory.getPropertyDAO();
+        try {
+
+            if (!daoProperty.isExistsById(propertyId)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + propertyId);
+            }
+
+            status = InputValidatorUtil.validateStringProperty("Status", status);
+            status = status.toUpperCase();
+
+            DOProperty property = daoProperty.getProperty(propertyId);
+
+            boolean isValid = isValidTransition(property.getStatus(), status);
+
+            if (!isValid) {
+                throw new InvalidInputException("Action not allowed in current status.");
+            }
+
+            daoProperty.setPropertyStatus(propertyId, status);
+            return daoProperty.getProperty(propertyId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    private boolean isValidTransition(String from, String to) {
+        switch (from) {
+            case DataUtil.STATUS_NEW:
+                return to.equals(DataUtil.STATUS_PENDING);
+            case DataUtil.STATUS_PENDING:
+                return to.equals(DataUtil.STATUS_READY_TO_SELL) || to.equals(DataUtil.STATUS_INACTIVE);
+            case DataUtil.STATUS_READY_TO_SELL:
+                return to.equals(DataUtil.STATUS_INACTIVE) || to.equals(DataUtil.STATUS_SALE_CONFIRMED);
+            case DataUtil.STATUS_SALE_CONFIRMED:
+                return to.equals(DataUtil.STATUS_TRANSACTION_PENDING) || to.equals(DataUtil.STATUS_BUYER_DECLINED);
+            case DataUtil.STATUS_TRANSACTION_PENDING:
+                return to.equals(DataUtil.STATUS_BUYER_DECLINED) || to.equals(DataUtil.STATUS_TRANSACTION_COMPLETED);
+            case DataUtil.STATUS_BUYER_DECLINED:
+                return to.equals(DataUtil.STATUS_READY_TO_SELL);
+            case DataUtil.STATUS_TRANSACTION_COMPLETED:
+                return to.equals(DataUtil.STATUS_SOLD);
+            case DataUtil.STATUS_INACTIVE:
+            case DataUtil.STATUS_SOLD:
+                return false;
+            default:
+                return false;
+        }
+    }
+
+    /**
      * Create Promotion
      *
      * @param pid

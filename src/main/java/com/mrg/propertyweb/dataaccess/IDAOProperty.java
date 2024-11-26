@@ -23,6 +23,10 @@ public interface IDAOProperty {
 
     public boolean isExistsById(String pid) throws CustomException;
 
+    public DOProperty getProperty(String pid) throws CustomException;
+
+    public void setPropertyStatus(String pid, String status) throws CustomException;
+
     public ArrayList<DOProperty> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
@@ -58,7 +62,7 @@ public interface IDAOProperty {
     public void deleteActivity(String pid, String promotionId, String activityId) throws CustomException;
 
     public boolean isExistsByActivityId(String pid, String promotionId, String activityId) throws CustomException;
-    
+
     public DOAgent getClosestAgent(String propertyClass, String transactionType, double longitude, double latitude) throws CustomException;
 
 }

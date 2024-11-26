@@ -5,7 +5,6 @@
  */
 package com.mrg.propertyweb.util;
 
-import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.InvalidInputException;
 import org.apache.commons.validator.routines.EmailValidator;
 
@@ -34,7 +33,7 @@ public class InputValidatorUtil {
         return propertyValue;
     }
 
-    public static String fillDefaultPropertyValues(String propertyValue) throws CustomException {
+    public static String fillDefaultPropertyValues(String propertyValue) {
         if (propertyValue == null) {
             propertyValue = "";
         } else {

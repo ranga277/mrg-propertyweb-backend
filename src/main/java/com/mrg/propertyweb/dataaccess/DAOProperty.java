@@ -72,6 +72,63 @@ public class DAOProperty implements IDAOProperty {
     }
 
     /**
+     * Property get
+     *
+     *
+     * @param pid
+     * @return property
+     * @throws CustomException
+     */
+    @Override
+    public DOProperty getProperty(String pid) throws CustomException {
+        try {
+            String queryString = "MATCH (p:Property ) WHERE p.deleted = false and  p.pid = '" + pid + "' RETURN p";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    DOProperty property = null;
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        property = DAODataFillUtil.getProperty(vData);
+                        break;
+                    }
+                    return property;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void setPropertyStatus(String pid, String status) throws CustomException {
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            String queryString = "MATCH (p:Property {pid:'" + pid + "'}) SET p.status = '" + status + "', p.updatedAt = " + currentTime + " CREATE (ps:PropertyState{propertyId :'" + pid + "', currentStatus:p.status, changedState:'" + status + "', createdAt:" + currentTime + "}) RETURN p";
+
+            System.out.println(queryString);
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    /**
      * Property list
      *
      * @param skip

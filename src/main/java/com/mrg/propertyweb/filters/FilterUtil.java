@@ -172,81 +172,48 @@ public class FilterUtil {
 
     private static String generatePropertyClause(String[] refs, List<String> optional, DOPropertyFilter pFilter) throws CustomException {
         try {
-            String pClause = "";
             if (optional.contains(pFilter.getProperty())) {
-                pClause = pFilter.getProperty();
-                switch (pFilter.getOperator()) {
-                    case EQUAL:
-                        pClause += " = " + pFilter.getValue() + " ";
-                        break;
-                    case NOT_EQUAL:
-                        pClause += " <> " + pFilter.getValue() + " ";
-                        break;
-                    case STRING_EQUAL:
-                        pClause += " = '" + pFilter.getValue() + "' ";
-                        break;
-                    case STRING_NOT_EQUAL:
-                        pClause += " <> '" + pFilter.getValue() + "' ";
-                        break;
-                    case LESS_THAN:
-                        pClause += " < " + pFilter.getValue() + " ";
-                        break;
-                    case GREATER_THAN:
-                        pClause += " > " + pFilter.getValue() + " ";
-                        break;
-                    case CONTAINS:
-                        if (!(pFilter.getValue() == null || pFilter.getValue().toString().isEmpty())) {
-                            pClause = " lower(" + pClause + ") CONTAINS ('" + pFilter.getValue().toString().toLowerCase() + "') ";
-                        } else {
-                            pClause = null;
-                        }
-                        break;
-                }
-            } else {
-                for (String ref : refs) {
-                    if (!pClause.isEmpty()) {
-                        pClause += " OR ";
-                    }
-
-                    String pClauseProperty = ref + "." + pFilter.getProperty();
-
-                    switch (pFilter.getOperator()) {
-                        case EQUAL:
-                            pClauseProperty += " = " + pFilter.getValue() + " ";
-                            break;
-                        case NOT_EQUAL:
-                            pClauseProperty += " <> " + pFilter.getValue() + " ";
-                            break;
-                        case STRING_EQUAL:
-                            pClauseProperty += " = '" + pFilter.getValue() + "' ";
-                            break;
-                        case STRING_NOT_EQUAL:
-                            pClauseProperty += " <> '" + pFilter.getValue() + "' ";
-                            break;
-                        case LESS_THAN:
-                            pClauseProperty += " < " + pFilter.getValue() + " ";
-                            break;
-                        case GREATER_THAN:
-                            pClauseProperty += " > " + pFilter.getValue() + " ";
-                            break;
-                        case CONTAINS:
-                            if (!(pFilter.getValue() == null || pFilter.getValue().toString().isEmpty())) {
-                                pClauseProperty = " lower(" + pClauseProperty + ") CONTAINS ('" + pFilter.getValue().toString().toLowerCase() + "') ";
-                            } else {
-                                pClauseProperty = null;
-                            }
-                            break;
-                    }
-                    if (pClauseProperty != null) {
-                        pClause += pClauseProperty;
-                    }
-                }
+                return buildClause(pFilter.getProperty(), pFilter);
             }
 
-            return pClause;
-
+            StringBuilder pClause = new StringBuilder();
+            for (String ref : refs) {
+                String clause = buildClause(ref + "." + pFilter.getProperty(), pFilter);
+                if (clause != null) {
+                    if (pClause.length() > 0) {
+                        pClause.append(" OR ");
+                    }
+                    pClause.append(clause);
+                }
+            }
+            return pClause.toString();
         } catch (Exception ex) {
-            throw new InvalidInputException("Generating whare clause failed");
+            throw new InvalidInputException("Generating where clause failed");
+        }
+    }
+
+    private static String buildClause(String property, DOPropertyFilter pFilter) {
+        switch (pFilter.getOperator()) {
+            case EQUAL:
+                return property + " = " + pFilter.getValue() + " ";
+            case NOT_EQUAL:
+                return property + " <> " + pFilter.getValue() + " ";
+            case STRING_EQUAL:
+                return property + " = '" + pFilter.getValue() + "' ";
+            case STRING_NOT_EQUAL:
+                return property + " <> '" + pFilter.getValue() + "' ";
+            case LESS_THAN:
+                return property + " < " + pFilter.getValue() + " ";
+            case GREATER_THAN:
+                return property + " > " + pFilter.getValue() + " ";
+            case CONTAINS:
+                String value = pFilter.getValue() != null ? pFilter.getValue().toString() : null;
+                if (value == null || value.isEmpty()) {
+                    return null;
+                }
+                return "lower(" + property + ") CONTAINS ('" + value.toLowerCase() + "') ";
+            default:
+                return null;
         }
     }
 

@@ -80,6 +80,9 @@ public class PropertyVerticle extends AbstractVerticle {
                 case "property.list":
                     result = propertyList(req.getJsonObject("data"));
                     break;
+                case "property.set_status":
+                    result = propertySetStatus(req.getJsonObject("data"));
+                    break;
                 case "property.create_predefined_document":
                     result = createPredefinedDocument(req.getJsonObject("data"));
                     break;
@@ -101,7 +104,7 @@ public class PropertyVerticle extends AbstractVerticle {
                 case "property.promotion_list":
                     result = promotionList(req.getJsonObject("data"));
                     break;
-               case "property.get_closest_agent":
+                case "property.get_closest_agent":
                     result = getClosestAgent(req.getJsonObject("data"));
                     break;
 
@@ -126,6 +129,11 @@ public class PropertyVerticle extends AbstractVerticle {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOProperty> result = propertyManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject propertySetStatus(JsonObject request) throws CustomException {
+        DOProperty result = propertyManager.setPropertyStatus(request.getString("pid"), request.getString("status"));
+        return new JsonObject(gson.toJson(result));
     }
 
     private JsonObject createPredefinedDocument(JsonObject request) throws CustomException {
@@ -166,8 +174,8 @@ public class PropertyVerticle extends AbstractVerticle {
         ArrayList<DOPromotion> result = propertyManager.promotionList(request.getString("pid"));
         return new JsonArray(gson.toJson(result));
     }
-    
-     private JsonObject getClosestAgent(JsonObject request) throws CustomException {
+
+    private JsonObject getClosestAgent(JsonObject request) throws CustomException {
         DOAgent result = propertyManager.getClosestLocation(request.getString("propertyClass"), request.getString("transactionType"), request.getDouble("longitude"), request.getDouble("latitude"));
         return new JsonObject(gson.toJson(result));
     }
