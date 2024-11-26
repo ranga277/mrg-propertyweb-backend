@@ -15,6 +15,11 @@ public class DataUtil {
 
     public static Vertx vertx;
 
+
+    public final static String STATUS_VERIFIED = "VERIFIED";
+    public final static String STATUS_REPLACED = "REPLACED";
+
+
     public final static String STATUS_NEW = "NEW";
     public final static String STATUS_REJECTED = "REJECTED";
     public final static String STATUS_ACCEPTED = "ACCEPTED";
