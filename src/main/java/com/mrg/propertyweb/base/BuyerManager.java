@@ -710,23 +710,20 @@ public class BuyerManager implements IBuyerManager {
     }
 
     @Override
-    public JsonArray buyerRequirementMatchList(String buyerId, String buyerRequirementId, String propertyClass) throws CustomException {
+    public JsonArray buyerRequirementMatchList(String buyerRequirementId) throws CustomException {
         daoBuyer = daoFactory.getBuyerDAO();
         IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
         try {
 
-            buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyerId);
-
             buyerRequirementId = InputValidatorUtil.validateStringProperty("Buyer Requirement Id", buyerRequirementId);
 
-            if (!daoBuyer.isExistsById(buyerId)) {
-                throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
+            DOBuyerRequirement buyerRequirement = daoBuyer.getBuyerRequirement(buyerRequirementId);
+            if (buyerRequirement == null) {
+                throw new DoesNotExistException("Buyer Requirement Id does not exist. Buyer Requirement Id : " + buyerRequirementId);
             }
 
-            propertyClass = InputValidatorUtil.validateStringProperty("Property Class", propertyClass).toUpperCase();
-
             JsonArray result = new JsonArray();
-            switch (propertyClass) {
+            switch (buyerRequirement.getPropertyClass()) {
                 case DataUtil.PROPERTY_CLASS_APARTMENT: {
                     DOApartmentBuyerRequirement apartmentBuyerRequirement = daoApartmentBuyer.getBuyerRequirement(buyerRequirementId);
                     result = new JsonArray(gson.toJson(daoApartmentBuyer.buyerRequirementMatchList(apartmentBuyerRequirement)));
@@ -742,7 +739,7 @@ public class BuyerManager implements IBuyerManager {
                     throw new NotImplementedException();
 //                    break;
                 default:
-                    throw new InvalidInputException("Invalid property class. Property Class : " + propertyClass);
+                    throw new InvalidInputException("Invalid property class. Property Class : " + buyerRequirement.getPropertyClass());
             }
 
             return result;

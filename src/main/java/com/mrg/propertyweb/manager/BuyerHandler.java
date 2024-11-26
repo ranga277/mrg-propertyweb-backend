@@ -53,7 +53,7 @@ public class BuyerHandler {
         subRouter.get("/buyers/:buyerId/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementGet);
         subRouter.post("/buyers/:buyerId/buyer_requirement/list").handler(this::handleBuyerRequirementList);
         subRouter.delete("/buyers/:buyerId/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementDelete);
-        subRouter.post("/buyers/:buyerId/buyer_requirement/:buyerRequirementId/:propertyClass/search").handler(this::handleBuyerRequirementMatchList);
+        subRouter.post("/buyer_requirement/:buyerRequirementId/search").handler(this::handleBuyerRequirementMatchList);
 
         subRouter.put("/buyer_requirement/:buyerRequirementId/share").handler(this::handleBuyerRequirementShare);
         subRouter.put("/buyer_requirement/:buyerRequirementId/share/:pid").handler(this::handleBuyerRequirementShareInterest);
@@ -340,13 +340,9 @@ public class BuyerHandler {
 
     private void handleBuyerRequirementMatchList(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
-        String buyerId = ctx.request().getParam("buyerId");
-        String propertyClass = ctx.request().getParam("propertyClass");
         String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
         JsonObject reqObj = new JsonObject();
-        reqObj.put("buyerId", buyerId);
         reqObj.put("buyerRequirementId", buyerRequirementId);
-        reqObj.put("propertyClass", propertyClass);
         JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.match_list", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {

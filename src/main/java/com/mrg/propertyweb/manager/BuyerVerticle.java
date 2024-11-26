@@ -214,7 +214,7 @@ public class BuyerVerticle extends AbstractVerticle {
     }
 
     private JsonArray buyerRequirementMatchList(JsonObject request) throws CustomException {
-        return buyerManager.buyerRequirementMatchList(request.getString("buyerId"), request.getString("buyerRequirementId"), request.getString("propertyClass"));
+        return buyerManager.buyerRequirementMatchList(request.getString("buyerRequirementId"));
     }
 
     private JsonObject buyerRequirementShare(JsonObject request) throws CustomException {

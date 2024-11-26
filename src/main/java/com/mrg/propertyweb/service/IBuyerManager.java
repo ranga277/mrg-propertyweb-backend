@@ -154,13 +154,11 @@ public interface IBuyerManager {
     /**
      * get buyer requirement match list
      *
-     * @param buyerId
      * @param buyerRequirementId
-     * @param type
      * @return search list
      * @throws CustomException
      */
-    public JsonArray buyerRequirementMatchList(String buyerId, String buyerRequirementId, String type) throws CustomException;
+    public JsonArray buyerRequirementMatchList(String buyerRequirementId) throws CustomException;
 
     /**
      * get buyer requirement share list
