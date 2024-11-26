@@ -35,7 +35,7 @@ public interface IDAOProperty {
 
     public DOPredefinedDocument getPredefinedDocument(String predefinedDocumentId) throws CustomException;
 
-    public ArrayList<DOPredefinedDocument> predefinedDocumentListByClassAndType(String propertyClass, String propertyType) throws CustomException;
+    public ArrayList<DOPredefinedDocument> predefinedDocumentListByClassAndType(String propertyClass, String transactionType) throws CustomException;
 
     public String createPromotion(String pid, DOPromotion promotion) throws CustomException;
 

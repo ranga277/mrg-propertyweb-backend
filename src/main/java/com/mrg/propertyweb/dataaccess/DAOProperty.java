@@ -301,10 +301,10 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public ArrayList<DOPredefinedDocument> predefinedDocumentListByClassAndType(String propertyClass, String propertyType) throws CustomException {
+    public ArrayList<DOPredefinedDocument> predefinedDocumentListByClassAndType(String propertyClass, String transactionType) throws CustomException {
         try {
 
-            String queryString = "MATCH (pd:PredefinedDocument) WHERE pd.propertyClass ='" + propertyClass + "' AND pd.propertyType ='" + propertyType + "' RETURN pd";
+            String queryString = "MATCH (pd:PredefinedDocument) WHERE pd.propertyClass ='" + propertyClass + "' AND pd.transactionType ='" + transactionType + "' RETURN pd";
 
             try (Session session = dbFactory.getSession()) {
 
