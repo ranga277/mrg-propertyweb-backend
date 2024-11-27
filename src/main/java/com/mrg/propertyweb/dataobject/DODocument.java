@@ -16,6 +16,7 @@ public class DODocument {
     private String name;
     private String description;
     private String type;
+    private String mediaType;
     private boolean accepted;
     private boolean received;
     private int sortIndex;
@@ -129,4 +130,7 @@ public class DODocument {
         this.sortIndex = sortIndex;
     }
 
+    public String getMediaType() { return mediaType; }
+
+    public void setMediaType(String mediaType) { this.mediaType = mediaType; }
 }

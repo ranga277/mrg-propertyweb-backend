@@ -71,6 +71,9 @@ public class DocumentManager implements IDocumentManager {
             String type = InputValidatorUtil.validateStringProperty("Type", document.getType());
             document.setType(type);
 
+            String mediaType = InputValidatorUtil.fillDefaultPropertyValues(document.getMediaType());
+            document.setMediaType(mediaType);
+
             String name = InputValidatorUtil.fillDefaultPropertyValues(document.getName());
             document.setName(name);
 
@@ -106,7 +109,7 @@ public class DocumentManager implements IDocumentManager {
                     String thumbnailSource = DataUtil.MEDIA_BASE_PATH + "/" + documentId + "/thumb/" + documentId + ".png";
                     FileUtil.createThumbnail(file, thumbnailSource);
                 }
-                daoDocument.receive(documentId);
+                daoDocument.receive(documentId, mediaType);
             }
 
             DODocument documentData = daoDocument.get(documentId);
@@ -149,6 +152,9 @@ public class DocumentManager implements IDocumentManager {
 
             String type = InputValidatorUtil.validateStringProperty("Type", document.getType());
             document.setType(type);
+
+            String mediaType = InputValidatorUtil.fillDefaultPropertyValues(document.getMediaType());
+            document.setMediaType(mediaType);
 
             String name = InputValidatorUtil.fillDefaultPropertyValues(document.getName());
             document.setName(name);
@@ -397,7 +403,7 @@ public class DocumentManager implements IDocumentManager {
      * @throws CustomException
      */
     @Override
-    public DODocument upload(String documentId, String uploadedFileName, String contentType) throws CustomException {
+    public DODocument upload(String documentId, String uploadedFileName, String contentType, String mediaType) throws CustomException {
         daoDocument = daoFactory.getDocumentDAO();
         try {
 
@@ -406,6 +412,8 @@ public class DocumentManager implements IDocumentManager {
             uploadedFileName = InputValidatorUtil.validateStringProperty("Uploaded File Name", uploadedFileName);
 
             contentType = InputValidatorUtil.validateStringProperty("Content Type", contentType);
+
+            mediaType = InputValidatorUtil.fillDefaultPropertyValues(mediaType);
 
             if (!daoDocument.isExistsById(documentId)) {
                 throw new DoesNotExistException("Document does not exist. Document Id : " + documentId);
@@ -421,7 +429,7 @@ public class DocumentManager implements IDocumentManager {
                 FileUtil.createThumbnail(file, thumbnailSource);
             }
 
-            daoDocument.receive(documentId);
+            daoDocument.receive(documentId, mediaType);
             DODocument documentData = daoDocument.get(documentId);
 
             return documentData;

@@ -71,6 +71,7 @@ public class DocumentHandler {
         String name = ctx.request().getParam("name");
         String description = ctx.request().getParam("description");
         String type = ctx.request().getParam("type");
+        String mediaType = ctx.request().getParam("mediaType");
         String sortIndexStr = ctx.request().getParam("sortIndex");
         int sortIndex = 0;
         if (sortIndexStr != null && !sortIndexStr.isEmpty()) {
@@ -80,6 +81,7 @@ public class DocumentHandler {
         reqObj.put("name", name);
         reqObj.put("description", description);
         reqObj.put("type", type);
+        reqObj.put("mediaType", mediaType);
         reqObj.put("sortIndex", sortIndex);
         try {
             if (!ctx.fileUploads().isEmpty()) {
@@ -299,6 +301,7 @@ public class DocumentHandler {
 
     private void handleDocumentUpload(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
+        String mediaType = ctx.request().getParam("mediaType");
         String uploadedFileName = null;
         String contentType = null;
         try {
@@ -343,6 +346,7 @@ public class DocumentHandler {
                 reqObj.put("documentId", documentId);
                 reqObj.put("uploadedFileName", uploadedFileName);
                 reqObj.put("contentType", contentType);
+                reqObj.put("mediaType", mediaType);
                 JsonObject msg = EventBusMessageUtil.buildMessage("document.upload", reqObj);
                 vertx.eventBus().request(EB_ADDRESS, msg, res -> {
                     if (res.succeeded()) {

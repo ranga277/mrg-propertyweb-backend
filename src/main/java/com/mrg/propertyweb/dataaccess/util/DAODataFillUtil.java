@@ -70,6 +70,7 @@ public class DAODataFillUtil {
         document.setReferenceId(vData.get("referenceId").asString());
         document.setName(vData.get("name").asString());
         document.setType(vData.get("type").asString());
+        document.setMediaType(vData.get("mediaType").asString());
         document.setDescription(vData.get("description").asString());
         document.setReceived(vData.get("received").asBoolean());
         document.setAccepted(vData.get("accepted").asBoolean());
