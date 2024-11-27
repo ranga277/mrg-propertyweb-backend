@@ -153,6 +153,7 @@ public class DAODataFillUtil {
         apartmentUnit.setPropertyClass(vProperty.get("propertyClass").asString());
         apartmentUnit.setLocationLatitude(vProperty.get("locationLatitude").asDouble());
         apartmentUnit.setLocationLongitude(vProperty.get("locationLongitude").asDouble());
+        apartmentUnit.setLocationCity(vProperty.get("locationCity").asString());
         apartmentUnit.setSellerId(vProperty.get("sellerId").asString());
         apartmentUnit.setRentAgentId(vProperty.get("rentAgentId").asString());
         apartmentUnit.setSellAgentId(vProperty.get("sellAgentId").asString());
@@ -197,6 +198,7 @@ public class DAODataFillUtil {
         apartmentUnit.setPropertyClass(vProperty.get("propertyClass").asString());
         apartmentUnit.setLocationLatitude(vProperty.get("locationLatitude").asDouble());
         apartmentUnit.setLocationLongitude(vProperty.get("locationLongitude").asDouble());
+        apartmentUnit.setLocationCity(vProperty.get("locationCity").asString());
         apartmentUnit.setSellerId(vProperty.get("sellerId").asString());
         apartmentUnit.setRentAgentId(vProperty.get("rentAgentId").asString());
         apartmentUnit.setSellAgentId(vProperty.get("sellAgentId").asString());
@@ -409,6 +411,7 @@ public class DAODataFillUtil {
         project.setName(vData.get("name").asString());
         project.setLocationLatitude(vData.get("locationLatitude").asDouble());
         project.setLocationLongitude(vData.get("locationLongitude").asDouble());
+        project.setLocationCity(vData.get("locationCity").asString());
         project.setStatus(vData.get("status").asString());
         project.setCreatedAt(vData.get("createdAt").asLong());
         project.setUpdatedAt(vData.get("updatedAt").asLong());
@@ -424,6 +427,7 @@ public class DAODataFillUtil {
         project.setName(vData.get("name").asString());
         project.setLocationLatitude(vData.get("locationLatitude").asDouble());
         project.setLocationLongitude(vData.get("locationLongitude").asDouble());
+        project.setLocationCity(vData.get("locationCity").asString());
         project.setStatus(vData.get("status").asString());
         project.setCreatedAt(vData.get("createdAt").asLong());
         project.setUpdatedAt(vData.get("updatedAt").asLong());
@@ -447,6 +451,7 @@ public class DAODataFillUtil {
         project.setName(vData.get("name").asString());
         project.setLocationLatitude(vData.get("locationLatitude").asDouble());
         project.setLocationLongitude(vData.get("locationLongitude").asDouble());
+        project.setLocationCity(vData.get("locationCity").asString());
         project.setStatus(vData.get("status").asString());
         project.setCreatedAt(vData.get("createdAt").asLong());
         project.setUpdatedAt(vData.get("updatedAt").asLong());

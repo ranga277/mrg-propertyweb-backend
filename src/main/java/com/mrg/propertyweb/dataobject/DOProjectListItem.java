@@ -18,6 +18,7 @@ public class DOProjectListItem {
     private String address;
     private double locationLatitude;
     private double locationLongitude;
+    private String locationCity;
     private String status;
     private long createdAt;
     private long updatedAt;
@@ -76,6 +77,14 @@ public class DOProjectListItem {
 
     public void setLocationLongitude(double locationLongitude) {
         this.locationLongitude = locationLongitude;
+    }
+
+    public String getLocationCity() {
+        return locationCity;
+    }
+
+    public void setLocationCity(String locationCity) {
+        this.locationCity = locationCity;
     }
 
     public String getStatus() {
