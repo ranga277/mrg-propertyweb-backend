@@ -103,7 +103,7 @@ public class ApartmentProjectManager implements IApartmentProjectManager {
             project.setProjectId(propertyId);
 
             if (!daoApartmentProject.isExistsById(propertyId)) {
-                throw new DoesNotExistException("Pid does not exist. propertyId : " + propertyId);
+                throw new DoesNotExistException("Property Id does not exist. propertyId : " + propertyId);
             }
 
             String name = InputValidatorUtil.validateStringProperty("Name", project.getName());
@@ -132,22 +132,22 @@ public class ApartmentProjectManager implements IApartmentProjectManager {
     /**
      * get project details
      *
-     * @param pid
+     * @param propertyId
      * @return property details
      * @throws CustomException
      */
     @Override
-    public DOApartmentProject get(String pid) throws CustomException {
+    public DOApartmentProject get(String propertyId) throws CustomException {
 
         daoApartmentProject = daoFactory.getApartmentProjectDAO();
         try {
 
-            pid = InputValidatorUtil.validateStringProperty("pid", pid);
+            propertyId = InputValidatorUtil.validateStringProperty("propertyId", propertyId);
 
-            if (!daoApartmentProject.isExistsById(pid)) {
-                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            if (!daoApartmentProject.isExistsById(propertyId)) {
+                throw new DoesNotExistException("Property Id does not exist. propertyId : " + propertyId);
             }
-            return daoApartmentProject.get(pid);
+            return daoApartmentProject.get(propertyId);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

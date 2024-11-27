@@ -25,6 +25,7 @@ public class DOProperty {
     private String previewImageUrl;
     private double locationLatitude;
     private double locationLongitude;
+    private String locationCity;
     private int managementFee;
     private String rentOrSell;
     private DORentInformation rentInformation;
@@ -128,6 +129,14 @@ public class DOProperty {
 
     public void setLocationLongitude(double locationLongitude) {
         this.locationLongitude = locationLongitude;
+    }
+
+    public String getLocationCity() {
+        return locationCity;
+    }
+
+    public void setLocationCity(String locationCity) {
+        this.locationCity = locationCity;
     }
 
     public int getManagementFee() {
