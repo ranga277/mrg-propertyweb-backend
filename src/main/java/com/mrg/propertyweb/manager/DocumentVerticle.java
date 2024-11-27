@@ -159,7 +159,7 @@ public class DocumentVerticle extends AbstractVerticle {
     }
 
     private JsonObject documentUpload(JsonObject request) throws CustomException {
-        DODocument result = documentManager.upload(request.getString("documentId"), request.getString("uploadedFileName"), request.getString("contentType"));
+        DODocument result = documentManager.upload(request.getString("documentId"), request.getString("uploadedFileName"), request.getString("contentType"), request.getString("mediaType", ""));
         return new JsonObject(gson.toJson(result));
     }
 

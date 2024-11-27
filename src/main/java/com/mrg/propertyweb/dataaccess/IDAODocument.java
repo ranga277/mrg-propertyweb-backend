@@ -39,7 +39,7 @@ public interface IDAODocument {
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
 
-    public void receive(String documentId) throws CustomException;
+    public void receive(String documentId, String mediaType) throws CustomException;
 
     public void setSortIndex(String documentId, int sortIndex) throws CustomException;
 
