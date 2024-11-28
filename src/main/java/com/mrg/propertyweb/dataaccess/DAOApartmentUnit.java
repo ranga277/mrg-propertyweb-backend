@@ -283,7 +283,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
 
             if (!apartmentUnit.getDocuments().isEmpty()) {
                 for (DODocument document : apartmentUnit.getDocuments()) {
-                    qString += ",(au) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + document.getDocumentId() + "', referenceId:'" + document.getReferenceId() + "', remark:'" + document.getRemark() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',type:'" + document.getType() + "',status:'" + document.getStatus() + "',accepted: " + document.isAccepted() + " ,received:" + document.isReceived() + ",sortIndex:" + document.getCreatedAt() + ", createdAt : " + currentTime + ", updatedAt : " + document.getUpdatedAt() + "}  )";
+                    qString += " WITH au MATCH (dc:Document {documentId: '" + document.getDocumentId() + "'}) SET dc.referenceId = '" + document.getReferenceId() + "', dc.remark = '" + document.getRemark() + "', dc.name = '" + document.getName() + "',dc.description = '" + document.getDescription() + "',dc.type = '" + document.getType() + "' ,dc.sortIndex = " + document.getSortIndex()+ ", dc.updatedAt = " + currentTime + " CREATE (au)-[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(dc)";
                 }
             }
 

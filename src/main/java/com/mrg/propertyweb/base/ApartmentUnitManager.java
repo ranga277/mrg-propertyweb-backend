@@ -72,6 +72,32 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             String propertyClass = DataUtil.PROPERTY_CLASS_APARTMENT;
             apartmentUnit.setPropertyClass(propertyClass);
 
+            String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", apartmentUnit.getRentOrSell()).toUpperCase();
+            apartmentUnit.setRentOrSell(rentOrSell);
+
+            switch (rentOrSell) {
+                case DataUtil.TRANSACTION_TYPE_SELL:
+                    if (apartmentUnit.getSellInformation() == null) {
+                        throw new InvalidInputException("Invalid Sell Information.");
+                    }
+                    break;
+                case DataUtil.TRANSACTION_TYPE_RENT:
+                    if (apartmentUnit.getRentInformation() == null) {
+                        throw new InvalidInputException("Invalid Rent Information.");
+                    }
+                    break;
+                case DataUtil.TRANSACTION_TYPE_BOTH:
+                    if (apartmentUnit.getRentInformation() == null) {
+                        throw new InvalidInputException("Invalid Rent Information.");
+                    }
+                    if (apartmentUnit.getSellInformation() == null) {
+                        throw new InvalidInputException("Invalid Sell Information.");
+                    }
+                    break;
+                default:
+                    throw new InvalidInputException("Invalid Rent Or Sell.");
+            }
+
             String projectId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getProjectId());
             apartmentUnit.setProjectId(projectId);
 
@@ -201,6 +227,32 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                 if (!daoApartmentProject.isExistsById(projectId)) {
                     throw new DoesNotExistException("Apartment Project does not exists. Apartment Project Id : " + projectId);
                 }
+            }
+
+            String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", apartmentUnit.getRentOrSell()).toUpperCase();
+            apartmentUnit.setRentOrSell(rentOrSell);
+
+            switch (rentOrSell) {
+                case DataUtil.TRANSACTION_TYPE_SELL:
+                    if (apartmentUnit.getSellInformation() == null) {
+                        throw new InvalidInputException("Invalid Sell Information.");
+                    }
+                    break;
+                case DataUtil.TRANSACTION_TYPE_RENT:
+                    if (apartmentUnit.getRentInformation() == null) {
+                        throw new InvalidInputException("Invalid Rent Information.");
+                    }
+                    break;
+                case DataUtil.TRANSACTION_TYPE_BOTH:
+                    if (apartmentUnit.getRentInformation() == null) {
+                        throw new InvalidInputException("Invalid Rent Information.");
+                    }
+                    if (apartmentUnit.getSellInformation() == null) {
+                        throw new InvalidInputException("Invalid Sell Information.");
+                    }
+                    break;
+                default:
+                    throw new InvalidInputException("Invalid Rent Or Sell.");
             }
 
             String towerNoOrName = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getTowerNoOrName());

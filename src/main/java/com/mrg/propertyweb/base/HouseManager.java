@@ -69,6 +69,32 @@ public class HouseManager implements IHouseManager {
             String propertyClass = DataUtil.PROPERTY_CLASS_HOUSE;
             house.setPropertyClass(propertyClass);
 
+            String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", house.getRentOrSell()).toUpperCase();
+            house.setRentOrSell(rentOrSell);
+
+            switch (rentOrSell) {
+                case DataUtil.TRANSACTION_TYPE_SELL:
+                    if (house.getSellInformation() == null) {
+                        throw new InvalidInputException("Invalid Sell Information.");
+                    }
+                    break;
+                case DataUtil.TRANSACTION_TYPE_RENT:
+                    if (house.getRentInformation() == null) {
+                        throw new InvalidInputException("Invalid Rent Information.");
+                    }
+                    break;
+                case DataUtil.TRANSACTION_TYPE_BOTH:
+                    if (house.getRentInformation() == null) {
+                        throw new InvalidInputException("Invalid Rent Information.");
+                    }
+                    if (house.getSellInformation() == null) {
+                        throw new InvalidInputException("Invalid Sell Information.");
+                    }
+                    break;
+                default:
+                    throw new InvalidInputException("Invalid Rent Or Sell.");
+            }
+
             String pid = InputValidatorUtil.fillDefaultPropertyValues(house.getPid());
 
             String name = InputValidatorUtil.fillDefaultPropertyValues(house.getName());
@@ -176,6 +202,32 @@ public class HouseManager implements IHouseManager {
 
             if (!daoHouse.isExistsById(pid)) {
                 throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", house.getRentOrSell()).toUpperCase();
+            house.setRentOrSell(rentOrSell);
+
+            switch (rentOrSell) {
+                case DataUtil.TRANSACTION_TYPE_SELL:
+                    if (house.getSellInformation() == null) {
+                        throw new InvalidInputException("Invalid Sell Information.");
+                    }
+                    break;
+                case DataUtil.TRANSACTION_TYPE_RENT:
+                    if (house.getRentInformation() == null) {
+                        throw new InvalidInputException("Invalid Rent Information.");
+                    }
+                    break;
+                case DataUtil.TRANSACTION_TYPE_BOTH:
+                    if (house.getRentInformation() == null) {
+                        throw new InvalidInputException("Invalid Rent Information.");
+                    }
+                    if (house.getSellInformation() == null) {
+                        throw new InvalidInputException("Invalid Sell Information.");
+                    }
+                    break;
+                default:
+                    throw new InvalidInputException("Invalid Rent Or Sell.");
             }
 
             String name = InputValidatorUtil.fillDefaultPropertyValues(house.getName());

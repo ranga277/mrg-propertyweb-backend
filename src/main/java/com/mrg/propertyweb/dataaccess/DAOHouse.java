@@ -333,7 +333,7 @@ public class DAOHouse implements IDAOHouse {
 
             if (!house.getDocuments().isEmpty()) {
                 for (DODocument document : house.getDocuments()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + document.getDocumentId() + "', referenceId:'" + document.getReferenceId() + "', remark:'" + document.getRemark() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',type:'" + document.getType() + "',status:'" + document.getStatus() + "',accepted: " + document.isAccepted() + " ,received:" + document.isReceived() + ",sortIndex:" + document.getCreatedAt() + ", createdAt : " + currentTime + ", updatedAt : " + document.getUpdatedAt() + "}  )";
+                    qString += " WITH h MATCH (dc:Document {documentId: '" + document.getDocumentId() + "'}) SET dc.referenceId = '" + document.getReferenceId() + "', dc.remark = '" + document.getRemark() + "', dc.name = '" + document.getName() + "',dc.description = '" + document.getDescription() + "',dc.type = '" + document.getType() + "' ,dc.sortIndex = " + document.getSortIndex()+ ", dc.updatedAt = " + currentTime + " CREATE (h)-[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(dc) ";
                 }
             }
 
