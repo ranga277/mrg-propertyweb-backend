@@ -48,7 +48,7 @@ public class DAODocument implements IDAODocument {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:Document {documentId:'" + document.getDocumentId() + "', referenceId:'" + document.getReferenceId() + "', remark:'" + document.getRemark() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',type:'" + document.getType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:" + document.isReceived() + ",predefined:" + document.isPredefined()+ ",mediaType:'"+ document.getMediaType() +"',sortIndex:" + document.getSortIndex() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+            String queryString = "CREATE (a:Document {documentId:'" + document.getDocumentId() + "', referenceId:'" + document.getReferenceId() + "', remark:'" + document.getRemark() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',type:'" + document.getType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:" + document.isReceived() + ",predefined:" + document.isPredefined() + ",mediaType:'" + document.getMediaType() + "',sortIndex:" + document.getSortIndex() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -79,7 +79,7 @@ public class DAODocument implements IDAODocument {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Document {documentId:'" + document.getDocumentId() + "'}) SET a.name = '" + document.getName() + "' , a.description = '" + document.getDescription() + "' , a.remark = '" + document.getRemark() + "' ,a.type = '" + document.getType() + "' ,a.mediaType='"+ document.getMediaType() +"',a.referenceId = '" + document.getReferenceId() + "' ,a.sortIndex = " + document.getSortIndex() + " , a.updatedAt = " + currentTime + " RETURN a";
+            String queryString = "MATCH (a:Document {documentId:'" + document.getDocumentId() + "'}) SET a.name = '" + document.getName() + "' , a.description = '" + document.getDescription() + "' , a.remark = '" + document.getRemark() + "' ,a.type = '" + document.getType() + "' ,a.mediaType='" + document.getMediaType() + "',a.referenceId = '" + document.getReferenceId() + "' ,a.sortIndex = " + document.getSortIndex() + " , a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -430,6 +430,7 @@ public class DAODocument implements IDAODocument {
      * Document receive
      *
      * @param documentId
+     * @param mediaType
      * @throws CustomException
      */
     @Override
@@ -438,7 +439,7 @@ public class DAODocument implements IDAODocument {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Document {documentId:'" + documentId + "'}) SET a.received = true , a.mediaType = '"+ mediaType +"' , a.updatedAt = " + currentTime + " RETURN a";
+            String queryString = "MATCH (a:Document {documentId:'" + documentId + "'}) SET a.received = true , a.mediaType = '" + mediaType + "' ,a.status = '" + DataUtil.STATUS_NEW + "' , a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -454,7 +455,7 @@ public class DAODocument implements IDAODocument {
             throw new DatabaseException(ex.getMessage());
         }
     }
-    
+
     /**
      * Document reject
      *

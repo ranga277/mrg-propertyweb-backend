@@ -399,6 +399,7 @@ public class DocumentManager implements IDocumentManager {
      * @param documentId
      * @param uploadedFileName
      * @param contentType
+     * @param mediaType
      * @return
      * @throws CustomException
      */
