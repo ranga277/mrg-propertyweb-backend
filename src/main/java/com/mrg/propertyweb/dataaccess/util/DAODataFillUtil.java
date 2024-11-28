@@ -51,6 +51,32 @@ public class DAODataFillUtil {
 
     static Gson gson = new Gson();
 
+    private static String getAsString(Value value) {
+        return value.isNull() ? null : value.asString();
+
+    }
+
+    private static Integer getAsInt(Value value) {
+        return value.isNull() ? 0 : value.asInt();
+
+    }
+
+    private static Long getAsLong(Value value) {
+
+        return value.isNull() ? 0 : value.asLong();
+
+    }
+
+    private static Boolean getAsBoolean(Value value) {
+        return value.isNull() ? false : value.asBoolean();
+
+    }
+    
+     private static Double getAsDouble(Value value) {
+        return value.isNull() ? 0 : value.asDouble();
+
+    }
+
     public static DOAccount getAccount(Value vData) {
         DOAccount account = new DOAccount();
         account.setId(vData.get("accountId").asString());
@@ -66,20 +92,20 @@ public class DAODataFillUtil {
 
     public static DODocument getDocument(Value vData) {
         DODocument document = new DODocument();
-        document.setDocumentId(vData.get("documentId").asString());
-        document.setReferenceId(vData.get("referenceId").asString());
-        document.setName(vData.get("name").asString());
-        document.setType(vData.get("type").asString());
-        document.setMediaType(vData.get("mediaType").asString());
-        document.setDescription(vData.get("description").asString());
-        document.setReceived(vData.get("received").asBoolean());
-        document.setAccepted(vData.get("accepted").asBoolean());
-        document.setPredefined(vData.get("predefined").asBoolean());
-        document.setRemark(vData.get("remark").asString());
-        document.setStatus(vData.get("status").asString());
-        document.setSortIndex(vData.get("sortIndex").asInt());
-        document.setCreatedAt(vData.get("createdAt").asLong());
-        document.setUpdatedAt(vData.get("updatedAt").asLong());
+        document.setDocumentId(getAsString(vData.get("documentId")));
+        document.setReferenceId(getAsString(vData.get("referenceId")));
+        document.setName(getAsString(vData.get("name")));
+        document.setType(getAsString(vData.get("type")));
+        document.setMediaType(getAsString(vData.get("mediaType")));
+        document.setDescription(getAsString(vData.get("description")));
+        document.setReceived(getAsBoolean(vData.get("received")));
+        document.setAccepted(getAsBoolean(vData.get("accepted")));
+        document.setPredefined(getAsBoolean(vData.get("predefined")));
+        document.setRemark(getAsString(vData.get("remark")));
+        document.setStatus(getAsString(vData.get("status")));
+        document.setSortIndex(getAsInt(vData.get("sortIndex")));
+        document.setCreatedAt(getAsLong(vData.get("createdAt")));
+        document.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return document;
     }
 
