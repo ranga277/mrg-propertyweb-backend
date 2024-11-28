@@ -208,7 +208,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
                     + " WHERE d.predefined = false "
                     + " DELETE r_ul,r_ap,r_d,r_p,r_s "
-                    + " DETACH DELETE p,s,r";
+                    + " DETACH DELETE p,r";
 
             String qString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'}),(p:Property {pid:'" + apartmentUnit.getPid() + "'}) "
                     + "SET  au.projectId = '" + apartmentUnit.getProjectId() + "', "
