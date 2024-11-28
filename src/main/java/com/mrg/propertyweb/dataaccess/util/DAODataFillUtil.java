@@ -79,14 +79,14 @@ public class DAODataFillUtil {
 
     public static DOAccount getAccount(Value vData) {
         DOAccount account = new DOAccount();
-        account.setId(vData.get("accountId").asString());
-        account.setType(vData.get("type").asString());
-        account.setUsername(vData.get("username").asString());
-        String rolesString = vData.get("roles").asString();
+        account.setId(getAsString(vData.get("accountId")));
+        account.setType(getAsString(vData.get("type")));
+        account.setUsername(getAsString(vData.get("username")));
+        String rolesString = getAsString(vData.get("roles"));
         JsonArray roles = gson.fromJson(rolesString, JsonArray.class);
         account.setRoles(roles);
-        account.setStatus(vData.get("status").asString());
-        account.setCreatedAt(vData.get("createdAt").asLong());
+        account.setStatus(getAsString(vData.get("status")));
+        account.setCreatedAt(getAsLong(vData.get("createdAt")));
         return account;
     }
 
@@ -111,472 +111,472 @@ public class DAODataFillUtil {
 
     public static DOHouse getHouse(Value vHouse, Value vProperty) {
         DOHouse house = new DOHouse();
-        house.setPid(vProperty.get("pid").asString());
-        house.setPropertyClass(vProperty.get("propertyClass").asString());
-        house.setLocationLatitude(vProperty.get("locationLatitude").asDouble());
-        house.setLocationLongitude(vProperty.get("locationLongitude").asDouble());
-        house.setSellerId(vProperty.get("sellerId").asString());
-        house.setRentAgentId(vProperty.get("rentAgentId").asString());
-        house.setSellAgentId(vProperty.get("sellAgentId").asString());
-        house.setOwnership(vProperty.get("ownership").asString());
-        house.setOwners(vProperty.get("owners").asString());
-        house.setNote(vProperty.get("note").asString());
-        house.setPreviewImageUrl(vProperty.get("previewImageUrl").asString());
-        house.setManagementFee(vProperty.get("managementFee").asInt());
-        house.setRentOrSell(vProperty.get("rentOrSell").asString());
-        house.setStatus(vProperty.get("status").asString());
-        house.setCreatedAt(vProperty.get("createdAt").asLong());
-        house.setUpdatedAt(vProperty.get("updatedAt").asLong());
+        house.setPid(getAsString(vProperty.get("pid")));
+        house.setPropertyClass(getAsString(vProperty.get("propertyClass")));
+        house.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
+        house.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
+        house.setSellerId(getAsString(vProperty.get("sellerId")));
+        house.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
+        house.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
+        house.setOwnership(getAsString(vProperty.get("ownership")));
+        house.setOwners(getAsString(vProperty.get("owners")));
+        house.setNote(getAsString(vProperty.get("note")));
+        house.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
+        house.setManagementFee(getAsInt(vProperty.get("managementFee")));
+        house.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
+        house.setStatus(getAsString(vProperty.get("status")));
+        house.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        house.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
-        house.setName(vHouse.get("name").asString());
-        house.setAddress(vHouse.get("address").asString());
-        house.setDescription(vHouse.get("description").asString());
-        house.setHouseAreaSqft(vHouse.get("houseAreaSqft").asDouble());
-        house.setLandAreaPerch(vHouse.get("landAreaPerch").asDouble());
-        house.setHouseDirection(vHouse.get("houseDirection").asString());
-        house.setNoOfOtherBathrooms(vHouse.get("noOfOtherBathrooms").asInt());
-        house.setNoOfCoveredParkings(vHouse.get("noOfCoveredParkings").asInt());
-        house.setNoOfUnCoveredParkings(vHouse.get("noOfUnCoveredParkings").asInt());
-        house.setFurniture(vHouse.get("furniture").asString());
-        house.setUnitDirection(vHouse.get("unitDirection").asString());
-        house.setCondition(vHouse.get("condition").asString());
-        house.setViews(vHouse.get("views").asString());
-        house.setMaidRoom(vHouse.get("maidRoom").asBoolean());
-        house.setMaidToiletAndBathroom(vHouse.get("maidToiletAndBathroom").asBoolean());
-        house.setInspectionPersonName(vHouse.get("inspectionPersonName").asString());
-        house.setInspectionPersonContact(vHouse.get("inspectionPersonContact").asString());
-        house.setInspectionInstruction(vHouse.get("inspectionInstruction").asString());
+        house.setName(getAsString(vHouse.get("name")));
+        house.setAddress(getAsString(vHouse.get("address")));
+        house.setDescription(getAsString(vHouse.get("description")));
+        house.setHouseAreaSqft(getAsDouble(vHouse.get("houseAreaSqft")));
+        house.setLandAreaPerch(getAsDouble(vHouse.get("landAreaPerch")));
+        house.setHouseDirection(getAsString(vHouse.get("houseDirection")));
+        house.setNoOfOtherBathrooms(getAsInt(vHouse.get("noOfOtherBathrooms")));
+        house.setNoOfCoveredParkings(getAsInt(vHouse.get("noOfCoveredParkings")));
+        house.setNoOfUnCoveredParkings(getAsInt(vHouse.get("noOfUnCoveredParkings")));
+        house.setFurniture(getAsString(vHouse.get("furniture")));
+        house.setUnitDirection(getAsString(vHouse.get("unitDirection")));
+        house.setCondition(getAsString(vHouse.get("condition")));
+        house.setViews(getAsString(vHouse.get("views")));
+        house.setMaidRoom(getAsBoolean(vHouse.get("maidRoom")));
+        house.setMaidToiletAndBathroom(getAsBoolean(vHouse.get("maidToiletAndBathroom")));
+        house.setInspectionPersonName(getAsString(vHouse.get("inspectionPersonName")));
+        house.setInspectionPersonContact(getAsString(vHouse.get("inspectionPersonContact")));
+        house.setInspectionInstruction(getAsString(vHouse.get("inspectionInstruction")));
 
         return house;
     }
 
     public static DOHouseFloor getHouseFloor(Value vData) {
         DOHouseFloor houseFloor = new DOHouseFloor();
-        houseFloor.setName(vData.get("name").asString());
-        houseFloor.setGround(vData.get("ground").asString());
-        houseFloor.setNoOfBedRooms(vData.get("noOfBedRooms").asInt());
-        houseFloor.setNoOfAttachedBathrooms(vData.get("noOfAttachedBathrooms").asInt());
-        houseFloor.setNoOfACs(vData.get("noOfACs").asInt());
+        houseFloor.setName(getAsString(vData.get("name")));
+        houseFloor.setGround(getAsString(vData.get("ground")));
+        houseFloor.setNoOfBedRooms(getAsInt(vData.get("noOfBedRooms")));
+        houseFloor.setNoOfAttachedBathrooms(getAsInt(vData.get("noOfAttachedBathrooms")));
+        houseFloor.setNoOfACs(getAsInt(vData.get("noOfACs")));
         return houseFloor;
     }
 
     public static DOLand getLand(Value vData) {
         DOLand land = new DOLand();
-        land.setPid(vData.get("pid").asString());
-        land.setPropertyClass(vData.get("propertyClass").asString());
-        land.setDescription(vData.get("description").asString());
-        land.setLocation(vData.get("location").asString());
-        land.setStatus(vData.get("status").asString());
-        land.setSize(vData.get("size").asInt());
-        land.setCreatedAt(vData.get("createdAt").asLong());
-        land.setUpdatedAt(vData.get("updatedAt").asLong());
+        land.setPid(getAsString(vData.get("pid")));
+        land.setPropertyClass(getAsString(vData.get("propertyClass")));
+        land.setDescription(getAsString(vData.get("description")));
+        land.setLocation(getAsString(vData.get("location")));
+        land.setStatus(getAsString(vData.get("status")));
+        land.setSize(getAsInt(vData.get("size")));
+        land.setCreatedAt(getAsLong(vData.get("createdAt")));
+        land.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return land;
     }
 
     public static DOApartmentUnit getApartmentUnit(Value vApartmentUnit, Value vProperty) {
         DOApartmentUnit apartmentUnit = new DOApartmentUnit();
 
-        apartmentUnit.setPid(vProperty.get("pid").asString());
-        apartmentUnit.setPropertyClass(vProperty.get("propertyClass").asString());
-        apartmentUnit.setLocationLatitude(vProperty.get("locationLatitude").asDouble());
-        apartmentUnit.setLocationLongitude(vProperty.get("locationLongitude").asDouble());
-        apartmentUnit.setLocationCity(vProperty.get("locationCity").asString());
-        apartmentUnit.setSellerId(vProperty.get("sellerId").asString());
-        apartmentUnit.setRentAgentId(vProperty.get("rentAgentId").asString());
-        apartmentUnit.setSellAgentId(vProperty.get("sellAgentId").asString());
-        apartmentUnit.setOwnership(vProperty.get("ownership").asString());
-        apartmentUnit.setOwners(vProperty.get("owners").asString());
-        apartmentUnit.setNote(vProperty.get("note").asString());
-        apartmentUnit.setPreviewImageUrl(vProperty.get("previewImageUrl").asString());
-        apartmentUnit.setManagementFee(vProperty.get("managementFee").asInt());
-        apartmentUnit.setRentOrSell(vProperty.get("rentOrSell").asString());
-        apartmentUnit.setStatus(vProperty.get("status").asString());
-        apartmentUnit.setCreatedAt(vProperty.get("createdAt").asLong());
-        apartmentUnit.setUpdatedAt(vProperty.get("updatedAt").asLong());
+        apartmentUnit.setPid(getAsString(vProperty.get("pid")));
+        apartmentUnit.setPropertyClass(getAsString(vProperty.get("propertyClass")));
+        apartmentUnit.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
+        apartmentUnit.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
+        apartmentUnit.setLocationCity(getAsString(vProperty.get("locationCity")));
+        apartmentUnit.setSellerId(getAsString(vProperty.get("sellerId")));
+        apartmentUnit.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
+        apartmentUnit.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
+        apartmentUnit.setOwnership(getAsString(vProperty.get("ownership")));
+        apartmentUnit.setOwners(getAsString(vProperty.get("owners")));
+        apartmentUnit.setNote(getAsString(vProperty.get("note")));
+        apartmentUnit.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
+        apartmentUnit.setManagementFee(getAsInt(vProperty.get("managementFee")));
+        apartmentUnit.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
+        apartmentUnit.setStatus(getAsString(vProperty.get("status")));
+        apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
-        apartmentUnit.setProjectId(vApartmentUnit.get("projectId").asString());
-        apartmentUnit.setUnitNo(vApartmentUnit.get("unitNo").asString());
-        apartmentUnit.setNoOfUnitsOnFloor(vApartmentUnit.get("noOfUnitsOnFloor").asInt());
-        apartmentUnit.setTowerNoOrName(vApartmentUnit.get("towerNoOrName").asString());
-        apartmentUnit.setFloorNo(vApartmentUnit.get("floorNo").asInt());
-        apartmentUnit.setNoOfRooms(vApartmentUnit.get("noOfRooms").asInt());
-        apartmentUnit.setNoOfACs(vApartmentUnit.get("noOfACs").asInt());
-        apartmentUnit.setNoOfAttachedBathrooms(vApartmentUnit.get("noOfAttachedBathrooms").asInt());
-        apartmentUnit.setNoOfCommonBathrooms(vApartmentUnit.get("noOfCommonBathrooms").asInt());
-        apartmentUnit.setUnitAreaSqft(vApartmentUnit.get("unitAreaSqft").asInt());
-        apartmentUnit.setNoOfBalconies(vApartmentUnit.get("noOfBalconies").asInt());
-        apartmentUnit.setFurniture(vApartmentUnit.get("furniture").asString());
-        apartmentUnit.setNoOfParkings(vApartmentUnit.get("noOfParkings").asInt());
-        apartmentUnit.setUnitDirection(vApartmentUnit.get("unitDirection").asString());
-        apartmentUnit.setCondition(vApartmentUnit.get("condition").asString());
-        apartmentUnit.setViews(vApartmentUnit.get("views").asString());
-        apartmentUnit.setMaidRoom(vApartmentUnit.get("maidRoom").asBoolean());
-        apartmentUnit.setMaidToiletAndBathroom(vApartmentUnit.get("maidToiletAndBathroom").asBoolean());
-        apartmentUnit.setInspectionPersonName(vApartmentUnit.get("inspectionPersonName").asString());
-        apartmentUnit.setInspectionPersonContact(vApartmentUnit.get("inspectionPersonContact").asString());
-        apartmentUnit.setOccupation(vApartmentUnit.get("occupation").asString());
+        apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
+        apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
+        apartmentUnit.setNoOfUnitsOnFloor(getAsInt(vApartmentUnit.get("noOfUnitsOnFloor")));
+        apartmentUnit.setTowerNoOrName(getAsString(vApartmentUnit.get("towerNoOrName")));
+        apartmentUnit.setFloorNo(getAsInt(vApartmentUnit.get("floorNo")));
+        apartmentUnit.setNoOfRooms(getAsInt(vApartmentUnit.get("noOfRooms")));
+        apartmentUnit.setNoOfACs(getAsInt(vApartmentUnit.get("noOfACs")));
+        apartmentUnit.setNoOfAttachedBathrooms(getAsInt(vApartmentUnit.get("noOfAttachedBathrooms")));
+        apartmentUnit.setNoOfCommonBathrooms(getAsInt(vApartmentUnit.get("noOfCommonBathrooms")));
+        apartmentUnit.setUnitAreaSqft(getAsInt(vApartmentUnit.get("unitAreaSqft")));
+        apartmentUnit.setNoOfBalconies(getAsInt(vApartmentUnit.get("noOfBalconies")));
+        apartmentUnit.setFurniture(getAsString(vApartmentUnit.get("furniture")));
+        apartmentUnit.setNoOfParkings(getAsInt(vApartmentUnit.get("noOfParkings")));
+        apartmentUnit.setUnitDirection(getAsString(vApartmentUnit.get("unitDirection")));
+        apartmentUnit.setCondition(getAsString(vApartmentUnit.get("condition")));
+        apartmentUnit.setViews(getAsString(vApartmentUnit.get("views")));
+        apartmentUnit.setMaidRoom(getAsBoolean(vApartmentUnit.get("maidRoom")));
+        apartmentUnit.setMaidToiletAndBathroom(getAsBoolean(vApartmentUnit.get("maidToiletAndBathroom")));
+        apartmentUnit.setInspectionPersonName(getAsString(vApartmentUnit.get("inspectionPersonName")));
+        apartmentUnit.setInspectionPersonContact(getAsString(vApartmentUnit.get("inspectionPersonContact")));
+        apartmentUnit.setOccupation(getAsString(vApartmentUnit.get("occupation")));
         return apartmentUnit;
     }
 
     public static DOApartmentUnitShare getApartmentUnitShare(Value vApartmentUnit, Value vProperty, Value shareData) {
         DOApartmentUnitShare apartmentUnit = new DOApartmentUnitShare();
 
-        apartmentUnit.setPid(vProperty.get("pid").asString());
-        apartmentUnit.setPropertyClass(vProperty.get("propertyClass").asString());
-        apartmentUnit.setLocationLatitude(vProperty.get("locationLatitude").asDouble());
-        apartmentUnit.setLocationLongitude(vProperty.get("locationLongitude").asDouble());
-        apartmentUnit.setLocationCity(vProperty.get("locationCity").asString());
-        apartmentUnit.setSellerId(vProperty.get("sellerId").asString());
-        apartmentUnit.setRentAgentId(vProperty.get("rentAgentId").asString());
-        apartmentUnit.setSellAgentId(vProperty.get("sellAgentId").asString());
-        apartmentUnit.setOwnership(vProperty.get("ownership").asString());
-        apartmentUnit.setOwners(vProperty.get("owners").asString());
-        apartmentUnit.setNote(vProperty.get("note").asString());
-        apartmentUnit.setPreviewImageUrl(vProperty.get("previewImageUrl").asString());
-        apartmentUnit.setManagementFee(vProperty.get("managementFee").asInt());
-        apartmentUnit.setRentOrSell(vProperty.get("rentOrSell").asString());
-        apartmentUnit.setStatus(vProperty.get("status").asString());
-        apartmentUnit.setCreatedAt(vProperty.get("createdAt").asLong());
-        apartmentUnit.setUpdatedAt(vProperty.get("updatedAt").asLong());
+        apartmentUnit.setPid(getAsString(vProperty.get("pid")));
+        apartmentUnit.setPropertyClass(getAsString(vProperty.get("propertyClass")));
+        apartmentUnit.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
+        apartmentUnit.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
+        apartmentUnit.setLocationCity(getAsString(vProperty.get("locationCity")));
+        apartmentUnit.setSellerId(getAsString(vProperty.get("sellerId")));
+        apartmentUnit.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
+        apartmentUnit.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
+        apartmentUnit.setOwnership(getAsString(vProperty.get("ownership")));
+        apartmentUnit.setOwners(getAsString(vProperty.get("owners")));
+        apartmentUnit.setNote(getAsString(vProperty.get("note")));
+        apartmentUnit.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
+        apartmentUnit.setManagementFee(getAsInt(vProperty.get("managementFee")));
+        apartmentUnit.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
+        apartmentUnit.setStatus(getAsString(vProperty.get("status")));
+        apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
-        apartmentUnit.setProjectId(vApartmentUnit.get("projectId").asString());
-        apartmentUnit.setUnitNo(vApartmentUnit.get("unitNo").asString());
-        apartmentUnit.setNoOfUnitsOnFloor(vApartmentUnit.get("noOfUnitsOnFloor").asInt());
-        apartmentUnit.setTowerNoOrName(vApartmentUnit.get("towerNoOrName").asString());
-        apartmentUnit.setFloorNo(vApartmentUnit.get("floorNo").asInt());
-        apartmentUnit.setNoOfRooms(vApartmentUnit.get("noOfRooms").asInt());
-        apartmentUnit.setNoOfACs(vApartmentUnit.get("noOfACs").asInt());
-        apartmentUnit.setNoOfAttachedBathrooms(vApartmentUnit.get("noOfAttachedBathrooms").asInt());
-        apartmentUnit.setNoOfCommonBathrooms(vApartmentUnit.get("noOfCommonBathrooms").asInt());
-        apartmentUnit.setUnitAreaSqft(vApartmentUnit.get("unitAreaSqft").asInt());
-        apartmentUnit.setNoOfBalconies(vApartmentUnit.get("noOfBalconies").asInt());
-        apartmentUnit.setFurniture(vApartmentUnit.get("furniture").asString());
-        apartmentUnit.setNoOfParkings(vApartmentUnit.get("noOfParkings").asInt());
-        apartmentUnit.setUnitDirection(vApartmentUnit.get("unitDirection").asString());
-        apartmentUnit.setCondition(vApartmentUnit.get("condition").asString());
-        apartmentUnit.setViews(vApartmentUnit.get("views").asString());
-        apartmentUnit.setMaidRoom(vApartmentUnit.get("maidRoom").asBoolean());
-        apartmentUnit.setMaidToiletAndBathroom(vApartmentUnit.get("maidToiletAndBathroom").asBoolean());
-        apartmentUnit.setInspectionPersonName(vApartmentUnit.get("inspectionPersonName").asString());
-        apartmentUnit.setInspectionPersonContact(vApartmentUnit.get("inspectionPersonContact").asString());
-        apartmentUnit.setOccupation(vApartmentUnit.get("occupation").asString());
+        apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
+        apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
+        apartmentUnit.setNoOfUnitsOnFloor(getAsInt(vApartmentUnit.get("noOfUnitsOnFloor")));
+        apartmentUnit.setTowerNoOrName(getAsString(vApartmentUnit.get("towerNoOrName")));
+        apartmentUnit.setFloorNo(getAsInt(vApartmentUnit.get("floorNo")));
+        apartmentUnit.setNoOfRooms(getAsInt(vApartmentUnit.get("noOfRooms")));
+        apartmentUnit.setNoOfACs(getAsInt(vApartmentUnit.get("noOfACs")));
+        apartmentUnit.setNoOfAttachedBathrooms(getAsInt(vApartmentUnit.get("noOfAttachedBathrooms")));
+        apartmentUnit.setNoOfCommonBathrooms(getAsInt(vApartmentUnit.get("noOfCommonBathrooms")));
+        apartmentUnit.setUnitAreaSqft(getAsInt(vApartmentUnit.get("unitAreaSqft")));
+        apartmentUnit.setNoOfBalconies(getAsInt(vApartmentUnit.get("noOfBalconies")));
+        apartmentUnit.setFurniture(getAsString(vApartmentUnit.get("furniture")));
+        apartmentUnit.setNoOfParkings(getAsInt(vApartmentUnit.get("noOfParkings")));
+        apartmentUnit.setUnitDirection(getAsString(vApartmentUnit.get("unitDirection")));
+        apartmentUnit.setCondition(getAsString(vApartmentUnit.get("condition")));
+        apartmentUnit.setViews(getAsString(vApartmentUnit.get("views")));
+        apartmentUnit.setMaidRoom(getAsBoolean(vApartmentUnit.get("maidRoom")));
+        apartmentUnit.setMaidToiletAndBathroom(getAsBoolean(vApartmentUnit.get("maidToiletAndBathroom")));
+        apartmentUnit.setInspectionPersonName(getAsString(vApartmentUnit.get("inspectionPersonName")));
+        apartmentUnit.setInspectionPersonContact(getAsString(vApartmentUnit.get("inspectionPersonContact")));
+        apartmentUnit.setOccupation(getAsString(vApartmentUnit.get("occupation")));
 
         if (!shareData.isNull()) {
             apartmentUnit.setShare(true);
-            apartmentUnit.setShareInterestStatus(shareData.get("state").asString());
+            apartmentUnit.setShareInterestStatus(getAsString(shareData.get("state")));
         }
         return apartmentUnit;
     }
 
     public static DOBuyer getBuyer(Value vData) {
         DOBuyer buyer = new DOBuyer();
-        buyer.setBuyerId(vData.get("buyerId").asString());
-        buyer.setFullName(vData.get("fullName").asString());
-        buyer.setEmail(vData.get("email").asString());
-        buyer.setMobileNumber(vData.get("mobileNumber").asString());
-        buyer.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
-        buyer.setAddress(vData.get("address").asString());
-        buyer.setCity(vData.get("city").asString());
-        buyer.setCountry(vData.get("country").asString());
-        buyer.setIdNumber(vData.get("idNumber").asString());
-        buyer.setStatus(vData.get("status").asString());
-        buyer.setCreatedAt(vData.get("createdAt").asLong());
-        buyer.setUpdatedAt(vData.get("updatedAt").asLong());
+        buyer.setBuyerId(getAsString(vData.get("buyerId")));
+        buyer.setFullName(getAsString(vData.get("fullName")));
+        buyer.setEmail(getAsString(vData.get("email")));
+        buyer.setMobileNumber(getAsString(vData.get("mobileNumber")));
+        buyer.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
+        buyer.setAddress(getAsString(vData.get("address")));
+        buyer.setCity(getAsString(vData.get("city")));
+        buyer.setCountry(getAsString(vData.get("country")));
+        buyer.setIdNumber(getAsString(vData.get("idNumber")));
+        buyer.setStatus(getAsString(vData.get("status")));
+        buyer.setCreatedAt(getAsLong(vData.get("createdAt")));
+        buyer.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return buyer;
     }
 
     public static DOBuyerListItem getBuyerListItem(Value vData) {
         DOBuyerListItem buyer = new DOBuyerListItem();
-        buyer.setBuyerId(vData.get("buyerId").asString());
-        buyer.setFullName(vData.get("fullName").asString());
-        buyer.setEmail(vData.get("email").asString());
-        buyer.setMobileNumber(vData.get("mobileNumber").asString());
-        buyer.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
-        buyer.setAddress(vData.get("address").asString());
-        buyer.setCity(vData.get("city").asString());
-        buyer.setCountry(vData.get("country").asString());
-        buyer.setIdNumber(vData.get("idNumber").asString());
-        buyer.setStatus(vData.get("status").asString());
-        buyer.setCreatedAt(vData.get("createdAt").asLong());
-        buyer.setUpdatedAt(vData.get("updatedAt").asLong());
+        buyer.setBuyerId(getAsString(vData.get("buyerId")));
+        buyer.setFullName(getAsString(vData.get("fullName")));
+        buyer.setEmail(getAsString(vData.get("email")));
+        buyer.setMobileNumber(getAsString(vData.get("mobileNumber")));
+        buyer.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
+        buyer.setAddress(getAsString(vData.get("address")));
+        buyer.setCity(getAsString(vData.get("city")));
+        buyer.setCountry(getAsString(vData.get("country")));
+        buyer.setIdNumber(getAsString(vData.get("idNumber")));
+        buyer.setStatus(getAsString(vData.get("status")));
+        buyer.setCreatedAt(getAsLong(vData.get("createdAt")));
+        buyer.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return buyer;
     }
 
     public static DOSeller getSeller(Value vData) {
         DOSeller seller = new DOSeller();
-        seller.setSellerId(vData.get("sellerId").asString());
-        seller.setFullName(vData.get("fullName").asString());
-        seller.setEmail(vData.get("email").asString());
-        seller.setPrimaryContactNumber(vData.get("primaryContactNumber").asString());
-        String otherContactNumbersString = vData.get("otherContactNumbers").asString();
+        seller.setSellerId(getAsString(vData.get("sellerId")));
+        seller.setFullName(getAsString(vData.get("fullName")));
+        seller.setEmail(getAsString(vData.get("email")));
+        seller.setPrimaryContactNumber(getAsString(vData.get("primaryContactNumber")));
+        String otherContactNumbersString = getAsString(vData.get("otherContactNumbers"));
         JsonArray contactNumbers = gson.fromJson(otherContactNumbersString, JsonArray.class);
         seller.setOtherContactNumbers(contactNumbers);
-        seller.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
-        seller.setAddress(vData.get("address").asString());
-        seller.setCity(vData.get("city").asString());
-        seller.setCountry(vData.get("country").asString());
-        seller.setIdNumber(vData.get("idNumber").asString());
-        seller.setOverseasNumber(vData.get("overseasNumber").asString());
-        seller.setSecondEmail(vData.get("secondEmail").asString());
-        seller.setSourceType(vData.get("sourceType").asString());
-        seller.setDateOfAdvertisement(vData.get("dateOfAdvertisement").asLong());
-        seller.setDirectContact(vData.get("directContact").asBoolean());
-        seller.setNote(vData.get("note").asString());
-        seller.setRemark(vData.get("remark").asString());
-        seller.setStatus(vData.get("status").asString());
-        seller.setCreatedAt(vData.get("createdAt").asLong());
-        seller.setUpdatedAt(vData.get("updatedAt").asLong());
+        seller.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
+        seller.setAddress(getAsString(vData.get("address")));
+        seller.setCity(getAsString(vData.get("city")));
+        seller.setCountry(getAsString(vData.get("country")));
+        seller.setIdNumber(getAsString(vData.get("idNumber")));
+        seller.setOverseasNumber(getAsString(vData.get("overseasNumber")));
+        seller.setSecondEmail(getAsString(vData.get("secondEmail")));
+        seller.setSourceType(getAsString(vData.get("sourceType")));
+        seller.setDateOfAdvertisement(getAsLong(vData.get("dateOfAdvertisement")));
+        seller.setDirectContact(getAsBoolean(vData.get("directContact")));
+        seller.setNote(getAsString(vData.get("note")));
+        seller.setRemark(getAsString(vData.get("remark")));
+        seller.setStatus(getAsString(vData.get("status")));
+        seller.setCreatedAt(getAsLong(vData.get("createdAt")));
+        seller.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return seller;
     }
 
     public static DOSellerListItem getSellerListItem(Value vData) {
         DOSellerListItem seller = new DOSellerListItem();
-        seller.setSellerId(vData.get("sellerId").asString());
-        seller.setFullName(vData.get("fullName").asString());
-        seller.setEmail(vData.get("email").asString());
-        seller.setPrimaryContactNumber(vData.get("primaryContactNumber").asString());
-        String otherContactNumbersString = vData.get("otherContactNumbers").asString();
+        seller.setSellerId(getAsString(vData.get("sellerId")));
+        seller.setFullName(getAsString(vData.get("fullName")));
+        seller.setEmail(getAsString(vData.get("email")));
+        seller.setPrimaryContactNumber(getAsString(vData.get("primaryContactNumber")));
+        String otherContactNumbersString = getAsString(vData.get("otherContactNumbers"));
         JsonArray contactNumbers = gson.fromJson(otherContactNumbersString, JsonArray.class);
         seller.setOtherContactNumbers(contactNumbers);
-        seller.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
-        seller.setAddress(vData.get("address").asString());
-        seller.setCity(vData.get("city").asString());
-        seller.setCountry(vData.get("country").asString());
-        seller.setIdNumber(vData.get("idNumber").asString());
-        seller.setOverseasNumber(vData.get("overseasNumber").asString());
-        seller.setSecondEmail(vData.get("secondEmail").asString());
-        seller.setSourceType(vData.get("sourceType").asString());
-        seller.setDateOfAdvertisement(vData.get("dateOfAdvertisement").asLong());
-        seller.setDirectContact(vData.get("directContact").asBoolean());
-        seller.setNote(vData.get("note").asString());
-        seller.setRemark(vData.get("remark").asString());
-        seller.setStatus(vData.get("status").asString());
-        seller.setCreatedAt(vData.get("createdAt").asLong());
-        seller.setUpdatedAt(vData.get("updatedAt").asLong());
+        seller.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
+        seller.setAddress(getAsString(vData.get("address")));
+        seller.setCity(getAsString(vData.get("city")));
+        seller.setCountry(getAsString(vData.get("country")));
+        seller.setIdNumber(getAsString(vData.get("idNumber")));
+        seller.setOverseasNumber(getAsString(vData.get("overseasNumber")));
+        seller.setSecondEmail(getAsString(vData.get("secondEmail")));
+        seller.setSourceType(getAsString(vData.get("sourceType")));
+        seller.setDateOfAdvertisement(getAsLong(vData.get("dateOfAdvertisement")));
+        seller.setDirectContact(getAsBoolean(vData.get("directContact")));
+        seller.setNote(getAsString(vData.get("note")));
+        seller.setRemark(getAsString(vData.get("remark")));
+        seller.setStatus(getAsString(vData.get("status")));
+        seller.setCreatedAt(getAsLong(vData.get("createdAt")));
+        seller.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return seller;
     }
 
     public static DOAgent getAgent(Value vData) {
         DOAgent agent = new DOAgent();
-        agent.setAgentId(vData.get("agentId").asString());
-        agent.setFullName(vData.get("fullName").asString());
-        agent.setEmail(vData.get("email").asString());
-        agent.setMobileNumber(vData.get("mobileNumber").asString());
-        agent.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
-        agent.setAddress(vData.get("address").asString());
-        agent.setIdNumber(vData.get("idNumber").asString());
-        agent.setPropertyClass(vData.get("propertyClass").asString());
-        agent.setTransactionType(vData.get("transactionType").asString());
-        agent.setStatus(vData.get("status").asString());
-        agent.setCreatedAt(vData.get("createdAt").asLong());
-        agent.setUpdatedAt(vData.get("updatedAt").asLong());
+        agent.setAgentId(getAsString(vData.get("agentId")));
+        agent.setFullName(getAsString(vData.get("fullName")));
+        agent.setEmail(getAsString(vData.get("email")));
+        agent.setMobileNumber(getAsString(vData.get("mobileNumber")));
+        agent.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
+        agent.setAddress(getAsString(vData.get("address")));
+        agent.setIdNumber(getAsString(vData.get("idNumber")));
+        agent.setPropertyClass(getAsString(vData.get("propertyClass")));
+        agent.setTransactionType(getAsString(vData.get("transactionType")));
+        agent.setStatus(getAsString(vData.get("status")));
+        agent.setCreatedAt(getAsLong(vData.get("createdAt")));
+        agent.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return agent;
     }
 
     public static DOStaff getStaff(Value vData) {
         DOStaff staff = new DOStaff();
-        staff.setStaffId(vData.get("staffId").asString());
-        staff.setFullName(vData.get("fullName").asString());
-        staff.setEmail(vData.get("email").asString());
-        staff.setMobileNumber(vData.get("mobileNumber").asString());
-        staff.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
-        staff.setAddress(vData.get("address").asString());
-        staff.setIdNumber(vData.get("idNumber").asString());
-        staff.setType(vData.get("type").asString());
-        staff.setPropertyClass(vData.get("propertyClass").asString());
-        staff.setTransactionType(vData.get("transactionType").asString());
-        staff.setStatus(vData.get("status").asString());
-        staff.setCreatedAt(vData.get("createdAt").asLong());
-        staff.setUpdatedAt(vData.get("updatedAt").asLong());
+        staff.setStaffId(getAsString(vData.get("staffId")));
+        staff.setFullName(getAsString(vData.get("fullName")));
+        staff.setEmail(getAsString(vData.get("email")));
+        staff.setMobileNumber(getAsString(vData.get("mobileNumber")));
+        staff.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
+        staff.setAddress(getAsString(vData.get("address")));
+        staff.setIdNumber(getAsString(vData.get("idNumber")));
+        staff.setType(getAsString(vData.get("type")));
+        staff.setPropertyClass(getAsString(vData.get("propertyClass")));
+        staff.setTransactionType(getAsString(vData.get("transactionType")));
+        staff.setStatus(getAsString(vData.get("status")));
+        staff.setCreatedAt(getAsLong(vData.get("createdAt")));
+        staff.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return staff;
     }
 
     public static DOAgentListItem getAgentListItem(Value vData) {
         DOAgentListItem agent = new DOAgentListItem();
-        agent.setAgentId(vData.get("agentId").asString());
-        agent.setFullName(vData.get("fullName").asString());
-        agent.setEmail(vData.get("email").asString());
-        agent.setMobileNumber(vData.get("mobileNumber").asString());
-        agent.setWhatsAppNumber(vData.get("whatsAppNumber").asString());
-        agent.setPropertyClass(vData.get("propertyClass").asString());
-        agent.setTransactionType(vData.get("transactionType").asString());
-        agent.setAddress(vData.get("address").asString());
-        agent.setIdNumber(vData.get("idNumber").asString());
-        agent.setStatus(vData.get("status").asString());
-        agent.setCreatedAt(vData.get("createdAt").asLong());
-        agent.setUpdatedAt(vData.get("updatedAt").asLong());
+        agent.setAgentId(getAsString(vData.get("agentId")));
+        agent.setFullName(getAsString(vData.get("fullName")));
+        agent.setEmail(getAsString(vData.get("email")));
+        agent.setMobileNumber(getAsString(vData.get("mobileNumber")));
+        agent.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
+        agent.setPropertyClass(getAsString(vData.get("propertyClass")));
+        agent.setTransactionType(getAsString(vData.get("transactionType")));
+        agent.setAddress(getAsString(vData.get("address")));
+        agent.setIdNumber(getAsString(vData.get("idNumber")));
+        agent.setStatus(getAsString(vData.get("status")));
+        agent.setCreatedAt(getAsLong(vData.get("createdAt")));
+        agent.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return agent;
     }
 
     public static DOAllocateArea getAllocateArea(Value vData) {
         DOAllocateArea allocateArea = new DOAllocateArea();
-        allocateArea.setId(vData.get("allocateAreaId").asString());
-        allocateArea.setDistrict(vData.get("district").asString());
-        allocateArea.setCity(vData.get("city").asString());
-        allocateArea.setArea(vData.get("area").asString());
+        allocateArea.setId(getAsString(vData.get("allocateAreaId")));
+        allocateArea.setDistrict(getAsString(vData.get("district")));
+        allocateArea.setCity(getAsString(vData.get("city")));
+        allocateArea.setArea(getAsString(vData.get("area")));
         return allocateArea;
     }
 
     public static DOCommunicationTrail getCommunicationTrail(Value vData) {
         DOCommunicationTrail communicationTrail = new DOCommunicationTrail();
-        communicationTrail.setCommunicationTrailId(vData.get("communicationTrailId").asString());
-        communicationTrail.setPropertyId(vData.get("propertyId").asString());
-        communicationTrail.setAction(vData.get("action").asString());
-        communicationTrail.setType(vData.get("type").asString());
-        communicationTrail.setText(vData.get("text").asString());
-        communicationTrail.setCreatedAt(vData.get("createdAt").asLong());
-        communicationTrail.setUpdatedAt(vData.get("updatedAt").asLong());
+        communicationTrail.setCommunicationTrailId(getAsString(vData.get("communicationTrailId")));
+        communicationTrail.setPropertyId(getAsString(vData.get("propertyId")));
+        communicationTrail.setAction(getAsString(vData.get("action")));
+        communicationTrail.setType(getAsString(vData.get("type")));
+        communicationTrail.setText(getAsString(vData.get("text")));
+        communicationTrail.setCreatedAt(getAsLong(vData.get("createdAt")));
+        communicationTrail.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return communicationTrail;
     }
 
     public static DOProject getProject(Value vData) {
         DOProject project = new DOProject();
-        project.setProjectId(vData.get("projectId").asString());
-        project.setType(vData.get("type").asString());
-        project.setCompany(vData.get("company").asString());
-        project.setAddress(vData.get("address").asString());
-        project.setName(vData.get("name").asString());
-        project.setLocationLatitude(vData.get("locationLatitude").asDouble());
-        project.setLocationLongitude(vData.get("locationLongitude").asDouble());
-        project.setLocationCity(vData.get("locationCity").asString());
-        project.setStatus(vData.get("status").asString());
-        project.setCreatedAt(vData.get("createdAt").asLong());
-        project.setUpdatedAt(vData.get("updatedAt").asLong());
+        project.setProjectId(getAsString(vData.get("projectId")));
+        project.setType(getAsString(vData.get("type")));
+        project.setCompany(getAsString(vData.get("company")));
+        project.setAddress(getAsString(vData.get("address")));
+        project.setName(getAsString(vData.get("name")));
+        project.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
+        project.setLocationLongitude(getAsDouble(vData.get("locationLongitude")));
+        project.setLocationCity(getAsString(vData.get("locationCity")));
+        project.setStatus(getAsString(vData.get("status")));
+        project.setCreatedAt(getAsLong(vData.get("createdAt")));
+        project.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return project;
     }
 
     public static DOApartmentProject getApartmentProject(Value vData) {
         DOApartmentProject project = new DOApartmentProject();
-        project.setProjectId(vData.get("projectId").asString());
-        project.setType(vData.get("type").asString());
-        project.setCompany(vData.get("company").asString());
-        project.setAddress(vData.get("address").asString());
-        project.setName(vData.get("name").asString());
-        project.setLocationLatitude(vData.get("locationLatitude").asDouble());
-        project.setLocationLongitude(vData.get("locationLongitude").asDouble());
-        project.setLocationCity(vData.get("locationCity").asString());
-        project.setStatus(vData.get("status").asString());
-        project.setCreatedAt(vData.get("createdAt").asLong());
-        project.setUpdatedAt(vData.get("updatedAt").asLong());
+        project.setProjectId(getAsString(vData.get("projectId")));
+        project.setType(getAsString(vData.get("type")));
+        project.setCompany(getAsString(vData.get("company")));
+        project.setAddress(getAsString(vData.get("address")));
+        project.setName(getAsString(vData.get("name")));
+        project.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
+        project.setLocationLongitude(getAsDouble(vData.get("locationLongitude")));
+        project.setLocationCity(getAsString(vData.get("locationCity")));
+        project.setStatus(getAsString(vData.get("status")));
+        project.setCreatedAt(getAsLong(vData.get("createdAt")));
+        project.setUpdatedAt(getAsLong(vData.get("updatedAt")));
 
-        project.setContractor(vData.get("contractor").asString());
-        project.setAdditionalNotes(vData.get("additionalNotes").asString());
-        project.setStandByGenerator(vData.get("standByGenerator").asString());
+        project.setContractor(getAsString(vData.get("contractor")));
+        project.setAdditionalNotes(getAsString(vData.get("additionalNotes")));
+        project.setStandByGenerator(getAsString(vData.get("standByGenerator")));
 
-        project.setWaterSump(vData.get("waterSump").asBoolean());
-        project.setPressurePump(vData.get("pressurePump").asBoolean());
+        project.setWaterSump(getAsBoolean(vData.get("waterSump")));
+        project.setPressurePump(getAsBoolean(vData.get("pressurePump")));
 
         return project;
     }
 
     public static DOApartmentProjectListItem getApartmentProjectListItem(Value vData) {
         DOApartmentProjectListItem project = new DOApartmentProjectListItem();
-        project.setProjectId(vData.get("projectId").asString());
-        project.setType(vData.get("type").asString());
-        project.setCompany(vData.get("company").asString());
-        project.setAddress(vData.get("address").asString());
-        project.setName(vData.get("name").asString());
-        project.setLocationLatitude(vData.get("locationLatitude").asDouble());
-        project.setLocationLongitude(vData.get("locationLongitude").asDouble());
-        project.setLocationCity(vData.get("locationCity").asString());
-        project.setStatus(vData.get("status").asString());
-        project.setCreatedAt(vData.get("createdAt").asLong());
-        project.setUpdatedAt(vData.get("updatedAt").asLong());
+        project.setProjectId(getAsString(vData.get("projectId")));
+        project.setType(getAsString(vData.get("type")));
+        project.setCompany(getAsString(vData.get("company")));
+        project.setAddress(getAsString(vData.get("address")));
+        project.setName(getAsString(vData.get("name")));
+        project.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
+        project.setLocationLongitude(getAsDouble(vData.get("locationLongitude")));
+        project.setLocationCity(getAsString(vData.get("locationCity")));
+        project.setStatus(getAsString(vData.get("status")));
+        project.setCreatedAt(getAsLong(vData.get("createdAt")));
+        project.setUpdatedAt(getAsLong(vData.get("updatedAt")));
 
-        project.setContractor(vData.get("contractor").asString());
+        project.setContractor(getAsString(vData.get("contractor")));
 
         return project;
     }
 
     public static DODistance getDistance(Value vData) {
         DODistance distance = new DODistance();
-        distance.setName(vData.get("name").asString());
-        distance.setDistance(vData.get("distance").asDouble());
+        distance.setName(getAsString(vData.get("name")));
+        distance.setDistance(getAsDouble(vData.get("distance")));
         return distance;
     }
 
     public static DOTower getTower(Value vData) {
         DOTower tower = new DOTower();
-        tower.setName(vData.get("name").asString());
-        tower.setNoOfFloors(vData.get("noOfFloors").asInt());
-        tower.setUnitsPerFloor(vData.get("unitsPerFloor").asInt());
-        tower.setNoOfElevators(vData.get("noOfElevators").asInt());
+        tower.setName(getAsString(vData.get("name")));
+        tower.setNoOfFloors(getAsInt(vData.get("noOfFloors")));
+        tower.setUnitsPerFloor(getAsInt(vData.get("unitsPerFloor")));
+        tower.setNoOfElevators(getAsInt(vData.get("noOfElevators")));
         return tower;
     }
 
     public static DOSelect getSelect(Value vData) {
         DOSelect select = new DOSelect();
-        select.setName(vData.get("name").asString());
-        select.setSelected(vData.get("selected").asBoolean());
-        select.setCheckBoxVisible(vData.get("checkBoxVisible").asBoolean());
+        select.setName(getAsString(vData.get("name")));
+        select.setSelected(getAsBoolean(vData.get("selected")));
+        select.setCheckBoxVisible(getAsBoolean(vData.get("checkBoxVisible")));
         return select;
     }
 
     public static DOApartmentUnitParking getApartmentUnitParking(Value vData) {
         DOApartmentUnitParking apartmentUnitParking = new DOApartmentUnitParking();
-        apartmentUnitParking.setCovered(vData.get("covered").asString());
-        apartmentUnitParking.setIdentification(vData.get("identification").asString());
+        apartmentUnitParking.setCovered(getAsString(vData.get("covered")));
+        apartmentUnitParking.setIdentification(getAsString(vData.get("identification")));
         return apartmentUnitParking;
     }
 
     public static DOSellInformation getSellInformation(Value vData) {
         DOSellInformation sellInformation = new DOSellInformation();
-        sellInformation.setExclusive(vData.get("exclusive").asBoolean());
-        sellInformation.setDeedStatus(vData.get("deedStatus").asString());
-        sellInformation.setPaymentStatus(vData.get("paymentStatus").asString());
-        sellInformation.setManagementFee(vData.get("managementFee").asInt());
-        sellInformation.setIncludingSinkingFund(vData.get("includingSinkingFund").asBoolean());
-        sellInformation.setSinkingFund(vData.get("sinkingFund").asInt());
+        sellInformation.setExclusive(getAsBoolean(vData.get("exclusive")));
+        sellInformation.setDeedStatus(getAsString(vData.get("deedStatus")));
+        sellInformation.setPaymentStatus(getAsString(vData.get("paymentStatus")));
+        sellInformation.setManagementFee(getAsInt(vData.get("managementFee")));
+        sellInformation.setIncludingSinkingFund(getAsBoolean(vData.get("includingSinkingFund")));
+        sellInformation.setSinkingFund(getAsInt(vData.get("sinkingFund")));
         return sellInformation;
     }
 
     public static DORentInformation getRentInformation(Value vData) {
         DORentInformation rentInformation = new DORentInformation();
-        rentInformation.setPaymentStatus(vData.get("paymentStatus").asString());
-        rentInformation.setExclusive(vData.get("exclusive").asBoolean());
-        rentInformation.setIncludeManagementFee(vData.get("includeManagementFee").asBoolean());
-        rentInformation.setMinimumTermMonths(vData.get("minimumTermMonths").asInt());
-        rentInformation.setOnlyForeigners(vData.get("onlyForeigners").asBoolean());
-        rentInformation.setRentFee(vData.get("rentFee").asInt());
-        rentInformation.setRentInAdvanceMonth(vData.get("rentInAdvanceMonth").asInt());
-        rentInformation.setSecurityDeposit(vData.get("securityDeposit").asInt());
-        rentInformation.setNegotiable(vData.get("negotiable").asBoolean());
-        rentInformation.setIncludingSinkingFund(vData.get("includingSinkingFund").asBoolean());
-        rentInformation.setSinkingFund(vData.get("sinkingFund").asInt());
+        rentInformation.setPaymentStatus(getAsString(vData.get("paymentStatus")));
+        rentInformation.setExclusive(getAsBoolean(vData.get("exclusive")));
+        rentInformation.setIncludeManagementFee(getAsBoolean(vData.get("includeManagementFee")));
+        rentInformation.setMinimumTermMonths(getAsInt(vData.get("minimumTermMonths")));
+        rentInformation.setOnlyForeigners(getAsBoolean(vData.get("onlyForeigners")));
+        rentInformation.setRentFee(getAsInt(vData.get("rentFee")));
+        rentInformation.setRentInAdvanceMonth(getAsInt(vData.get("rentInAdvanceMonth")));
+        rentInformation.setSecurityDeposit(getAsInt(vData.get("securityDeposit")));
+        rentInformation.setNegotiable(getAsBoolean(vData.get("negotiable")));
+        rentInformation.setIncludingSinkingFund(getAsBoolean(vData.get("includingSinkingFund")));
+        rentInformation.setSinkingFund(getAsInt(vData.get("sinkingFund")));
         return rentInformation;
     }
 
     public static DOBuyerRequirement getBuyerRequirement(Value vData) {
         DOBuyerRequirement buyerRequirement = new DOBuyerRequirement();
-        buyerRequirement.setBuyerRequirementId(vData.get("buyerRequirementId").asString());
-        buyerRequirement.setBuyerId(vData.get("buyerId").asString());
-        buyerRequirement.setName(vData.get("name").asString());
-        buyerRequirement.setPropertyClass(vData.get("propertyClass").asString());
-        buyerRequirement.setTransactionType(vData.get("transactionType").asString());
-        buyerRequirement.setCreatedAt(vData.get("createdAt").asLong());
-        buyerRequirement.setUpdatedAt(vData.get("updatedAt").asLong());
+        buyerRequirement.setBuyerRequirementId(getAsString(vData.get("buyerRequirementId")));
+        buyerRequirement.setBuyerId(getAsString(vData.get("buyerId")));
+        buyerRequirement.setName(getAsString(vData.get("name")));
+        buyerRequirement.setPropertyClass(getAsString(vData.get("propertyClass")));
+        buyerRequirement.setTransactionType(getAsString(vData.get("transactionType")));
+        buyerRequirement.setCreatedAt(getAsLong(vData.get("createdAt")));
+        buyerRequirement.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return buyerRequirement;
     }
 
     public static DOApartmentBuyerRequirement getApartmentBuyerRequirement(Value vDataBuyerRequirement, Value vDataApartmentBuyerRequirement) {
         DOApartmentBuyerRequirement apartmentBuyerRequirement = new DOApartmentBuyerRequirement();
-        apartmentBuyerRequirement.setBuyerRequirementId(vDataBuyerRequirement.get("buyerRequirementId").asString());
-        apartmentBuyerRequirement.setBuyerId(vDataBuyerRequirement.get("buyerId").asString());
-        apartmentBuyerRequirement.setName(vDataBuyerRequirement.get("name").asString());
-        apartmentBuyerRequirement.setPropertyClass(vDataBuyerRequirement.get("propertyClass").asString());
-        apartmentBuyerRequirement.setTransactionType(vDataBuyerRequirement.get("transactionType").asString());
-        apartmentBuyerRequirement.setCreatedAt(vDataBuyerRequirement.get("createdAt").asLong());
-        apartmentBuyerRequirement.setUpdatedAt(vDataBuyerRequirement.get("updatedAt").asLong());
+        apartmentBuyerRequirement.setBuyerRequirementId(getAsString(vDataBuyerRequirement.get("buyerRequirementId")));
+        apartmentBuyerRequirement.setBuyerId(getAsString(vDataBuyerRequirement.get("buyerId")));
+        apartmentBuyerRequirement.setName(getAsString(vDataBuyerRequirement.get("name")));
+        apartmentBuyerRequirement.setPropertyClass(getAsString(vDataBuyerRequirement.get("propertyClass")));
+        apartmentBuyerRequirement.setTransactionType(getAsString(vDataBuyerRequirement.get("transactionType")));
+        apartmentBuyerRequirement.setCreatedAt(getAsLong(vDataBuyerRequirement.get("createdAt")));
+        apartmentBuyerRequirement.setUpdatedAt(getAsLong(vDataBuyerRequirement.get("updatedAt")));
 
-        apartmentBuyerRequirement.setNoOfRooms(vDataApartmentBuyerRequirement.get("noOfRooms").asInt());
-        apartmentBuyerRequirement.setNoOfParkings(vDataApartmentBuyerRequirement.get("noOfParkings").asInt());
-        apartmentBuyerRequirement.setNoOfAttachedBathrooms(vDataApartmentBuyerRequirement.get("noOfAttachedBathrooms").asInt());
-        apartmentBuyerRequirement.setRentOrBuyingCostMax(vDataApartmentBuyerRequirement.get("rentOrBuyingCostMax").asDouble());
-        apartmentBuyerRequirement.setRentOrBuyingCostMin(vDataApartmentBuyerRequirement.get("rentOrBuyingCostMin").asDouble());
-        apartmentBuyerRequirement.setSqftAreaMin(vDataApartmentBuyerRequirement.get("sqftAreaMin").asDouble());
-        apartmentBuyerRequirement.setSqftAreaMax(vDataApartmentBuyerRequirement.get("sqftAreaMax").asDouble());
-        apartmentBuyerRequirement.setPreferedProjectId(vDataApartmentBuyerRequirement.get("preferedProjectId").asString());
-        apartmentBuyerRequirement.setLookForOther(vDataApartmentBuyerRequirement.get("lookForOther").asBoolean());
+        apartmentBuyerRequirement.setNoOfRooms(getAsInt(vDataApartmentBuyerRequirement.get("noOfRooms")));
+        apartmentBuyerRequirement.setNoOfParkings(getAsInt(vDataApartmentBuyerRequirement.get("noOfParkings")));
+        apartmentBuyerRequirement.setNoOfAttachedBathrooms(getAsInt(vDataApartmentBuyerRequirement.get("noOfAttachedBathrooms")));
+        apartmentBuyerRequirement.setRentOrBuyingCostMax(getAsDouble(vDataApartmentBuyerRequirement.get("rentOrBuyingCostMax")));
+        apartmentBuyerRequirement.setRentOrBuyingCostMin(getAsDouble(vDataApartmentBuyerRequirement.get("rentOrBuyingCostMin")));
+        apartmentBuyerRequirement.setSqftAreaMin(getAsDouble(vDataApartmentBuyerRequirement.get("sqftAreaMin")));
+        apartmentBuyerRequirement.setSqftAreaMax(getAsDouble(vDataApartmentBuyerRequirement.get("sqftAreaMax")));
+        apartmentBuyerRequirement.setPreferedProjectId(getAsString(vDataApartmentBuyerRequirement.get("preferedProjectId")));
+        apartmentBuyerRequirement.setLookForOther(getAsBoolean(vDataApartmentBuyerRequirement.get("lookForOther")));
 
         List<String> furnishing = vDataApartmentBuyerRequirement.get("furnishing").asList(val -> val.asString());
         apartmentBuyerRequirement.setFurnishing(new ArrayList<>(furnishing));
@@ -586,9 +586,9 @@ public class DAODataFillUtil {
 
     public static DOLocation getLocation(Value vData) {
         DOLocation location = new DOLocation();
-        location.setLatitude(vData.get("latitude").asDouble());
-        location.setLongitude(vData.get("longitude").asDouble());
-        location.setRadius(vData.get("radius").asDouble());
+        location.setLatitude(getAsDouble(vData.get("latitude")));
+        location.setLongitude(getAsDouble(vData.get("longitude")));
+        location.setRadius(getAsDouble(vData.get("radius")));
         List<String> cities = vData.get("cities").asList(val -> val.asString());
         location.setCities(new ArrayList<>(cities));
         return location;
@@ -597,56 +597,56 @@ public class DAODataFillUtil {
     public static DOProperty getProperty(Value vData) {
 
         DOProperty property = new DOProperty();
-        property.setPid(vData.get("pid").asString());
-        property.setPropertyClass(vData.get("propertyClass").asString());
-        property.setLocationLatitude(vData.get("locationLatitude").asDouble());
-        property.setLocationLongitude(vData.get("locationLongitude").asDouble());
-        property.setSellerId(vData.get("sellerId").asString());
-        property.setRentAgentId(vData.get("rentAgentId").asString());
-        property.setSellAgentId(vData.get("sellAgentId").asString());
-        property.setOwnership(vData.get("ownership").asString());
-        property.setOwners(vData.get("owners").asString());
-        property.setNote(vData.get("note").asString());
-        property.setPreviewImageUrl(vData.get("previewImageUrl").asString());
-        property.setManagementFee(vData.get("managementFee").asInt());
-        property.setRentOrSell(vData.get("rentOrSell").asString());
-        property.setStatus(vData.get("status").asString());
-        property.setCreatedAt(vData.get("createdAt").asLong());
-        property.setUpdatedAt(vData.get("updatedAt").asLong());
+        property.setPid(getAsString(vData.get("pid")));
+        property.setPropertyClass(getAsString(vData.get("propertyClass")));
+        property.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
+        property.setLocationLongitude(getAsDouble(vData.get("locationLongitude")));
+        property.setSellerId(getAsString(vData.get("sellerId")));
+        property.setRentAgentId(getAsString(vData.get("rentAgentId")));
+        property.setSellAgentId(getAsString(vData.get("sellAgentId")));
+        property.setOwnership(getAsString(vData.get("ownership")));
+        property.setOwners(getAsString(vData.get("owners")));
+        property.setNote(getAsString(vData.get("note")));
+        property.setPreviewImageUrl(getAsString(vData.get("previewImageUrl")));
+        property.setManagementFee(getAsInt(vData.get("managementFee")));
+        property.setRentOrSell(getAsString(vData.get("rentOrSell")));
+        property.setStatus(getAsString(vData.get("status")));
+        property.setCreatedAt(getAsLong(vData.get("createdAt")));
+        property.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return property;
     }
 
     public static DOPromotion getPromotion(Value vData) {
         DOPromotion promotion = new DOPromotion();
-        promotion.setPromotionId(vData.get("promotionId").asString());
-        promotion.setName(vData.get("name").asString());
-        promotion.setDescription(vData.get("description").asString());
-        promotion.setStatus(vData.get("status").asString());
-        promotion.setCreatedAt(vData.get("createdAt").asLong());
-        promotion.setUpdatedAt(vData.get("updatedAt").asLong());
+        promotion.setPromotionId(getAsString(vData.get("promotionId")));
+        promotion.setName(getAsString(vData.get("name")));
+        promotion.setDescription(getAsString(vData.get("description")));
+        promotion.setStatus(getAsString(vData.get("status")));
+        promotion.setCreatedAt(getAsLong(vData.get("createdAt")));
+        promotion.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return promotion;
     }
 
     public static DOActivity getActivity(Value vData) {
         DOActivity activity = new DOActivity();
-        activity.setActivityId(vData.get("activityId").asString());
-        activity.setName(vData.get("name").asString());
-        activity.setDescription(vData.get("description").asString());
-        activity.setStatus(vData.get("status").asString());
-        activity.setCreatedAt(vData.get("createdAt").asLong());
-        activity.setUpdatedAt(vData.get("updatedAt").asLong());
+        activity.setActivityId(getAsString(vData.get("activityId")));
+        activity.setName(getAsString(vData.get("name")));
+        activity.setDescription(getAsString(vData.get("description")));
+        activity.setStatus(getAsString(vData.get("status")));
+        activity.setCreatedAt(getAsLong(vData.get("createdAt")));
+        activity.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return activity;
     }
 
     public static DOPredefinedDocument getPredefinedDocument(Value vData) {
         DOPredefinedDocument predefinedDocument = new DOPredefinedDocument();
-        predefinedDocument.setPredefinedDocumentId(vData.get("predefinedDocumentId").asString());
-        predefinedDocument.setPropertyClass(vData.get("propertyClass").asString());
-        predefinedDocument.setTransactionType(vData.get("transactionType").asString());
-        predefinedDocument.setDocumentName(vData.get("documentName").asString());
-        predefinedDocument.setDocumentType(vData.get("documentType").asString());
-        predefinedDocument.setDocumentDescription(vData.get("documentDescription").asString());
-        predefinedDocument.setCreatedAt(vData.get("createdAt").asLong());
+        predefinedDocument.setPredefinedDocumentId(getAsString(vData.get("predefinedDocumentId")));
+        predefinedDocument.setPropertyClass(getAsString(vData.get("propertyClass")));
+        predefinedDocument.setTransactionType(getAsString(vData.get("transactionType")));
+        predefinedDocument.setDocumentName(getAsString(vData.get("documentName")));
+        predefinedDocument.setDocumentType(getAsString(vData.get("documentType")));
+        predefinedDocument.setDocumentDescription(getAsString(vData.get("documentDescription")));
+        predefinedDocument.setCreatedAt(getAsLong(vData.get("createdAt")));
         return predefinedDocument;
     }
 
