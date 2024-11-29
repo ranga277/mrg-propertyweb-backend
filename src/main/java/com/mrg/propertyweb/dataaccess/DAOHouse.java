@@ -333,7 +333,7 @@ public class DAOHouse implements IDAOHouse {
 
             if (!house.getDocuments().isEmpty()) {
                 for (DODocument document : house.getDocuments()) {
-                    qString += " WITH h MATCH (dc:Document {documentId: '" + document.getDocumentId() + "'}) SET dc.referenceId = '" + document.getReferenceId() + "', dc.remark = '" + document.getRemark() + "', dc.name = '" + document.getName() + "',dc.description = '" + document.getDescription() + "',dc.type = '" + document.getType() + "' ,dc.sortIndex = " + document.getSortIndex()+ ", dc.updatedAt = " + currentTime + " CREATE (h)-[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(dc) ";
+                    qString += " WITH h MATCH (dc:Document {documentId: '" + document.getDocumentId() + "'}) SET dc.referenceId = '" + document.getReferenceId() + "', dc.remark = '" + document.getRemark() + "', dc.name = '" + document.getName() + "',dc.description = '" + document.getDescription() + "',dc.type = '" + document.getType() + "' ,dc.sortIndex = " + document.getSortIndex() + ", dc.updatedAt = " + currentTime + " CREATE (h)-[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(dc) ";
                 }
             }
 
@@ -584,19 +584,17 @@ public class DAOHouse implements IDAOHouse {
             }
             queryString = queryString + " RETURN h,p,s ";
 
+            String odrStr = "";
             if (orderFields != null && !orderFields.isEmpty()) {
-                String orderStr = String.join(",h.", orderFields);
-                queryString = queryString + "ORDER BY h." + orderStr;
-                if (isDescending) {
-                    queryString += " DESC";
-                }
+                odrStr += FilterUtil.generateOrderClause(orderFields, values, optional);
+                odrStr = " ORDER BY " + odrStr;
             } else {
                 queryString = queryString + "ORDER BY h.pid";
                 if (isDescending) {
                     queryString += " DESC";
                 }
             }
-            queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
+            queryString = queryString + odrStr + " SKIP " + skip + " LIMIT " + limit;
 
             try (Session session = dbFactory.getSession()) {
 

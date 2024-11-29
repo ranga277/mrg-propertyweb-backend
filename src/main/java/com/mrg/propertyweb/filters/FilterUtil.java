@@ -332,6 +332,40 @@ public class FilterUtil {
         }
     }
 
+    public static String generateOrderClause(ArrayList<String> orderFields, String[] entities, String[] optional) {
+        String odrStr = "";
+        List<String> optionalList = Arrays.asList(optional);
+        for (String orderField : orderFields) {
+            String feilds[] = orderField.split(" ");
+            if (!odrStr.isEmpty()) {
+                odrStr += ",";
+            }
+            odrStr += generateCoalesceQuery(entities, optionalList, feilds[0]);
+            if (feilds.length > 1) {
+                odrStr += " " + feilds[1] + " ";
+            }
+        }
+        return odrStr;
+    }
+
+    public static String generateCoalesceQuery(String[] entities, List<String> optional, String property) {
+        StringBuilder coalesceBuilder = new StringBuilder("COALESCE(");
+
+        if (optional.contains(property)) {
+            coalesceBuilder.append("toString(").append(property).append(")");
+        } else {
+            for (int i = 0; i < entities.length; i++) {
+                coalesceBuilder.append("toString(").append(entities[i]).append(".").append(property).append(")");
+                if (i < entities.length - 1) {
+                    coalesceBuilder.append(", ");
+                }
+            }
+        }
+
+        coalesceBuilder.append(", '')");
+        return coalesceBuilder.toString();
+    }
+
     public static void main(String[] args) {
 
         try {
