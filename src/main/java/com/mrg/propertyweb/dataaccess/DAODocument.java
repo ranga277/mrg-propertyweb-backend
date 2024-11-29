@@ -439,7 +439,7 @@ public class DAODocument implements IDAODocument {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Document {documentId:'" + documentId + "'}) SET a.received = true , a.mediaType = '" + mediaType + "' ,a.status = '" + DataUtil.STATUS_NEW + "' , a.updatedAt = " + currentTime + " RETURN a";
+            String queryString = "MATCH (a:Document {documentId:'" + documentId + "'}) SET a.received = true , a.mediaType = '" + mediaType + "' , a.remark = '' ,a.status = '" + DataUtil.STATUS_NEW + "' , a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
