@@ -51,6 +51,7 @@ public class BuyerHandler {
         subRouter.delete("/buyers/:buyerId").handler(this::handleDeleteBuyer);
         subRouter.post("/buyers/list").handler(this::handleBuyerList);
         subRouter.post("/buyers/count").handler(this::handleBuyerCount);
+        subRouter.get("/buyers/:buyerId/get_status").handler(this::handleBuyerGetStatus);
 
         subRouter.route("/buyer_requirement/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
 
@@ -207,6 +208,27 @@ public class BuyerHandler {
                 ErrorResponse.internalError(ctx, res.cause());
             }
         });
+    }
+
+    private void handleBuyerGetStatus(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String buyerId = ctx.request().getParam("buyerId");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("buyerId", buyerId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer.get_status", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
     }
 
     private void handleCreateBuyerRequirement(RoutingContext ctx) {

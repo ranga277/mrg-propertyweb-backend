@@ -17,6 +17,7 @@ import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOBuyerRequirementShare;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.AbstractVerticle;
@@ -95,6 +96,9 @@ public class BuyerVerticle extends AbstractVerticle {
                     break;
                 case "buyer.list":
                     result = buyerList(req.getJsonObject("data"));
+                    break;
+                case "buyer.get_status":
+                    result = buyerGetStatus(req.getJsonObject("data"));
                     break;
                 case "buyer_requirement.create":
                     result = buyerRequirementCreate(req.getJsonObject("data"));
@@ -176,6 +180,12 @@ public class BuyerVerticle extends AbstractVerticle {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOBuyerListItem> result = buyerManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject buyerGetStatus(JsonObject request) throws CustomException {
+        DOStatusDetail buyer = buyerManager.getStatus(request.getString("buyerId"));
+        JsonObject result = new JsonObject(gson.toJson(buyer));
+        return result;
     }
 
     private JsonObject buyerRequirementCreate(JsonObject request) throws CustomException {

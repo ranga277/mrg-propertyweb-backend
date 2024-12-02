@@ -26,11 +26,18 @@ import com.mrg.propertyweb.dataobject.DOBuyerRequirementShare;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOProperty;
+import com.mrg.propertyweb.dataobject.DOStatus;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.util.DataUtil;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -39,6 +46,25 @@ import java.util.List;
 public class BuyerManager implements IBuyerManager {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
+
+    private static final Map<String, Set<String>> STATE_TRANSITIONS = new HashMap<>();
+    static {
+        STATE_TRANSITIONS.put(DataUtil.STATUS_REGISTERED, Set.of(DataUtil.STATUS_ACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_BUYER_ENGAGED, DataUtil.STATUS_INACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_BUYER_ENGAGED, Set.of(DataUtil.STATUS_INACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE, DataUtil.STATUS_BUYER_ENGAGED));
+//      STATE_TRANSITIONS.put(DataUtil.STATUS_COMPLETED, Set.of());
+    }
+
+    private static final Map<String, String> STATUS_NAMES;
+    static {
+        Map<String, String> statusNames = new HashMap<>();
+        statusNames.put(DataUtil.STATUS_REGISTERED, "Registered");
+        statusNames.put(DataUtil.STATUS_ACTIVE, "Active");
+        statusNames.put(DataUtil.STATUS_INACTIVE, "Inactive");
+        statusNames.put(DataUtil.STATUS_BUYER_ENGAGED, "Buyer Engaged");
+        STATUS_NAMES = Collections.unmodifiableMap(statusNames);
+    }
 
     IDAOFactory daoFactory;
     IDAOBuyer daoBuyer;
@@ -300,19 +326,53 @@ public class BuyerManager implements IBuyerManager {
         }
     }
 
-    private boolean isValidTransition(String from, String to) {
-        switch (from) {
-            case DataUtil.STATUS_REGISTERED:
-                return to.equals(DataUtil.STATUS_ACTIVE);
-            case DataUtil.STATUS_ACTIVE:
-                return to.equals(DataUtil.STATUS_BUYER_ENGAGED) || to.equals(DataUtil.STATUS_INACTIVE);
-            case DataUtil.STATUS_BUYER_ENGAGED:
-                return to.equals(DataUtil.STATUS_INACTIVE);
-            case DataUtil.STATUS_INACTIVE:
-                return to.equals(DataUtil.STATUS_ACTIVE) || to.equals(DataUtil.STATUS_BUYER_ENGAGED);
-            default:
-                return false;
+    @Override
+    public DOStatusDetail getStatus(String buyerId) throws CustomException {
+        daoBuyer = daoFactory.getBuyerDAO();
+        DOStatusDetail statusDetail = new DOStatusDetail();
+        try {
+
+            buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyerId);
+
+            if (!daoBuyer.isExistsById(buyerId)) {
+                throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
+            }
+            String buyerStatus = daoBuyer.getStatus(buyerId);
+
+            if (buyerStatus != null) {
+                statusDetail = getStatusDetail(buyerStatus);
+            }
+
+            return statusDetail;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
         }
+    }
+
+    private boolean isValidTransition(String from, String to) {
+        return STATE_TRANSITIONS.getOrDefault(from, Set.of()).contains(to);
+    }
+
+    private DOStatusDetail getStatusDetail(String status) {
+        DOStatusDetail statusDetail = new DOStatusDetail();
+
+        DOStatus currentStatus = new DOStatus(STATUS_NAMES.get(status), status, false);
+
+        Set<String> allowedTransitions = STATE_TRANSITIONS.getOrDefault(status, Collections.emptySet());
+
+        List<DOStatus> otherStatuses = STATE_TRANSITIONS.keySet().stream()
+                .map(s -> new DOStatus(STATUS_NAMES.get(s), s, allowedTransitions.contains(s)))
+                .collect(Collectors.toList());
+
+        statusDetail.setCurrentStatus(currentStatus);
+        statusDetail.setOtherStatuses(new ArrayList<>(otherStatuses));
+
+        return statusDetail;
     }
 
     /**
