@@ -6,6 +6,7 @@
 package com.mrg.propertyweb.manager;
 
 import com.mrg.propertyweb.util.EventBusMessageUtil;
+import com.mrg.propertyweb.util.JwtTokenUtil;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.DeliveryOptions;
@@ -14,6 +15,7 @@ import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
 import io.vertx.ext.web.handler.BodyHandler;
+import io.vertx.ext.web.handler.JWTAuthHandler;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -41,6 +43,11 @@ public class AccountHandler {
         subRouter = Router.router(vertx);
         subRouter.route().handler(BodyHandler.create());
         subRouter.post(mountPoint + "/").handler(this::handleCreateAccount);
+
+        subRouter.post(mountPoint + "/login").handler(this::initiateLogin);
+        subRouter.post(mountPoint + "/refresh_token").handler(this::handleRefreshToken);
+
+        subRouter.route(mountPoint + "/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
         subRouter.put(mountPoint + "/update_roles").handler(this::handleUpdateRolesAccount);
         subRouter.put(mountPoint + "/change_password").handler(this::handleChangePasswordAccount);
         subRouter.get(mountPoint + "/:accountId").handler(this::handleGetAccount);
@@ -49,12 +56,26 @@ public class AccountHandler {
         subRouter.post(mountPoint + "/:accountId/deactivate").handler(this::handleDeactivateBuyer);
         subRouter.post(mountPoint + "/list").handler(this::handleAccountList);
         subRouter.post(mountPoint + "/count").handler(this::handleAccountCount);
-        subRouter.post(mountPoint + "/login").handler(this::initiateLogin);
-        subRouter.post(mountPoint + "/refresh_token").handler(this::handleRefreshToken);
+        router.route().failureHandler(this::handleFailure);
+
     }
 
     public Router getSubRouter() {
         return subRouter;
+    }
+
+    private void handleFailure(RoutingContext ctx) {
+        if (ctx.statusCode() == 401) {
+            ctx.response()
+                    .setStatusCode(401)
+                    .putHeader("content-type", "application/json")
+                    .end(new JsonObject().put("error", "Unauthorized Access").put("code", 401).encode());
+        } else {
+            ctx.response()
+                    .setStatusCode(ctx.statusCode())
+                    .putHeader("content-type", "application/json")
+                    .end(new JsonObject().put("error", "Something went wrong").put("description", ctx.failure().getMessage()).put("code", ctx.statusCode()).encode());
+        }
     }
 
     private void handleCreateAccount(RoutingContext ctx) {

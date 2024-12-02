@@ -557,26 +557,18 @@ public class BuyerManager implements IBuyerManager {
     /**
      * get Buyer Requirement details
      *
-     * @param buyerId
      * @param buyerRequirementId
      * @param propertyClass
      * @return buyer details
      * @throws CustomException
      */
     @Override
-    public JsonObject getBuyerRequirement(String buyerId, String buyerRequirementId, String propertyClass) throws CustomException {
+    public JsonObject getBuyerRequirement(String buyerRequirementId, String propertyClass) throws CustomException {
 
-        daoBuyer = daoFactory.getBuyerDAO();
         IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
         try {
 
-            buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyerId);
-
             buyerRequirementId = InputValidatorUtil.validateStringProperty("Buyer Requirement Id", buyerRequirementId);
-
-            if (!daoBuyer.isExistsById(buyerId)) {
-                throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
-            }
 
             propertyClass = InputValidatorUtil.validateStringProperty("Property Class", propertyClass).toUpperCase();
 
@@ -618,19 +610,12 @@ public class BuyerManager implements IBuyerManager {
      * @throws CustomException
      */
     @Override
-    public void deleteBuyerRequirement(String buyerId, String buyerRequirementId, String propertyClass) throws CustomException {
+    public void deleteBuyerRequirement(String buyerRequirementId, String propertyClass) throws CustomException {
 
-        daoBuyer = daoFactory.getBuyerDAO();
         IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
         try {
 
-            buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyerId);
-
             buyerRequirementId = InputValidatorUtil.validateStringProperty("Buyer Requirement Id", buyerRequirementId);
-
-            if (!daoBuyer.isExistsById(buyerId)) {
-                throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
-            }
 
             propertyClass = InputValidatorUtil.validateStringProperty("Property Class", propertyClass).toUpperCase();
 

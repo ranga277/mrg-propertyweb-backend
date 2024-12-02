@@ -9,6 +9,7 @@ import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.EventBusMessageUtil;
+import com.mrg.propertyweb.util.JwtTokenUtil;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.DeliveryOptions;
@@ -18,6 +19,7 @@ import io.vertx.ext.web.FileUpload;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
 import io.vertx.ext.web.handler.BodyHandler;
+import io.vertx.ext.web.handler.JWTAuthHandler;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -47,6 +49,8 @@ public class DocumentHandler {
 
         subRouter = Router.router(vertx);
         subRouter.route().handler(BodyHandler.create());
+
+        subRouter.route(mountPoint + "/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
         subRouter.post(mountPoint + "/").handler(this::handleCreateDocument);
         subRouter.put(mountPoint + "/").handler(this::handleUpdateDocument);
         subRouter.put(mountPoint + "/:documentId/accept").handler(this::handleAcceptDocument);
@@ -197,7 +201,7 @@ public class DocumentHandler {
         });
 
     }
-    
+
     private void handleRejectDocument(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String documentId = ctx.request().getParam("documentId");
