@@ -160,6 +160,15 @@ public interface IBuyerManager {
     public JsonArray buyerRequirementMatchList(String buyerRequirementId) throws CustomException;
 
     /**
+     * get buyer requirement match list
+     *
+     * @param buyerRequirement
+     * @return search list
+     * @throws CustomException
+     */
+    public JsonArray buyerRequirementMatchList(JsonObject buyerRequirement) throws CustomException;
+
+    /**
      * get buyer requirement share list
      *
      * @param buyerRequirementId

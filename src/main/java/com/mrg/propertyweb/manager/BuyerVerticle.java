@@ -115,10 +115,12 @@ public class BuyerVerticle extends AbstractVerticle {
                 case "buyer_requirement.list":
                     result = buyerRequirementList(req.getJsonObject("data"));
                     break;
+                case "buyer_requirement.match_list_by_id":
+                    result = buyerRequirementMatchListById(req.getJsonObject("data"));
+                    break;
                 case "buyer_requirement.match_list":
                     result = buyerRequirementMatchList(req.getJsonObject("data"));
                     break;
-
                 case "buyer_requirement.share":
                     result = buyerRequirementShare(req.getJsonObject("data"));
                     break;
@@ -214,8 +216,12 @@ public class BuyerVerticle extends AbstractVerticle {
         return new JsonArray(gson.toJson(result));
     }
 
-    private JsonArray buyerRequirementMatchList(JsonObject request) throws CustomException {
+    private JsonArray buyerRequirementMatchListById(JsonObject request) throws CustomException {
         return buyerManager.buyerRequirementMatchList(request.getString("buyerRequirementId"));
+    }
+
+    private JsonArray buyerRequirementMatchList(JsonObject request) throws CustomException {
+        return buyerManager.buyerRequirementMatchList(request);
     }
 
     private JsonObject buyerRequirementShare(JsonObject request) throws CustomException {

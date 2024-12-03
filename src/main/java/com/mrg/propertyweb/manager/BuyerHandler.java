@@ -60,7 +60,8 @@ public class BuyerHandler {
         subRouter.get("/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementGet);
         subRouter.post("/buyer_requirement/list").handler(this::handleBuyerRequirementList);
         subRouter.delete("/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementDelete);
-        subRouter.post("/buyer_requirement/:buyerRequirementId/search").handler(this::handleBuyerRequirementMatchList);
+        subRouter.post("/buyer_requirement/search").handler(this::handleBuyerRequirementMatchList);
+        subRouter.post("/buyer_requirement/:buyerRequirementId/search").handler(this::handleBuyerRequirementMatchListById);
         subRouter.put("/buyer_requirement/:buyerRequirementId/share").handler(this::handleBuyerRequirementShare);
         subRouter.put("/buyer_requirement/:buyerRequirementId/share/:pid").handler(this::handleBuyerRequirementShareInterest);
         subRouter.post("/buyer_requirement/:buyerRequirementId/share/list").handler(this::handleBuyerRequirementShareList);
@@ -336,11 +337,30 @@ public class BuyerHandler {
         });
     }
 
-    private void handleBuyerRequirementMatchList(RoutingContext ctx) {
+    private void handleBuyerRequirementMatchListById(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
         JsonObject reqObj = new JsonObject();
         reqObj.put("buyerRequirementId", buyerRequirementId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.match_list_by_id", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleBuyerRequirementMatchList(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
         JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.match_list", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {

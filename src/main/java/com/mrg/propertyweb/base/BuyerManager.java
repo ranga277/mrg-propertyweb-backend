@@ -779,6 +779,49 @@ public class BuyerManager implements IBuyerManager {
     }
 
     @Override
+    public JsonArray buyerRequirementMatchList(JsonObject buyerRequirement) throws CustomException {
+        daoBuyer = daoFactory.getBuyerDAO();
+        IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
+        try {
+
+            if (buyerRequirement == null) {
+                throw new InvalidInputException("Invalid input data");
+            }
+
+            String propertyClass = buyerRequirement.getString("propertyClass");
+
+            JsonArray result = new JsonArray();
+            switch (propertyClass) {
+                case DataUtil.PROPERTY_CLASS_APARTMENT: {
+                    DOApartmentBuyerRequirement apartmentBuyerRequirement = gson.fromJson(buyerRequirement.encode(), DOApartmentBuyerRequirement.class);
+                    result = new JsonArray(gson.toJson(daoApartmentBuyer.buyerRequirementMatchList(apartmentBuyerRequirement)));
+                    break;
+                }
+                case DataUtil.PROPERTY_CLASS_HOUSE:
+                    throw new NotImplementedException();
+//                    break;
+                case DataUtil.PROPERTY_CLASS_LAND:
+                    throw new NotImplementedException();
+//                    break;
+                case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
+                    throw new NotImplementedException();
+//                    break;
+                default:
+                    throw new InvalidInputException("Invalid property class. Property Class : " + propertyClass);
+            }
+
+            return result;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
     public JsonArray buyerRequirementShareList(String buyerRequirementId) throws CustomException {
         daoBuyer = daoFactory.getBuyerDAO();
         IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();

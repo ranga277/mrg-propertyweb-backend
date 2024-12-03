@@ -25,7 +25,12 @@ import com.mrg.propertyweb.dataobject.DOStatus;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.util.DataUtil;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -34,6 +39,27 @@ import java.util.List;
 public class SellerManager implements ISellerManager {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
+
+    private static final Map<String, Set<String>> STATE_TRANSITIONS = new HashMap<>();
+
+    static {
+        STATE_TRANSITIONS.put(DataUtil.STATUS_REGISTERED, Set.of(DataUtil.STATUS_ACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_ACTIVE_SELLER, DataUtil.STATUS_INACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE_SELLER, Set.of(DataUtil.STATUS_INACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE, DataUtil.STATUS_BUYER_ENGAGED));
+//      STATE_TRANSITIONS.put(DataUtil.STATUS_COMPLETED, Set.of());
+    }
+
+    private static final Map<String, String> STATUS_NAMES;
+
+    static {
+        Map<String, String> statusNames = new HashMap<>();
+        statusNames.put(DataUtil.STATUS_REGISTERED, "Registered");
+        statusNames.put(DataUtil.STATUS_ACTIVE, "Active");
+        statusNames.put(DataUtil.STATUS_INACTIVE, "Inactive");
+        statusNames.put(DataUtil.STATUS_ACTIVE_SELLER, "Active Seller");
+        STATUS_NAMES = Collections.unmodifiableMap(statusNames);
+    }
 
     IDAOFactory daoFactory;
     IDAOSeller daoSeller;
@@ -333,6 +359,7 @@ public class SellerManager implements ISellerManager {
         }
     }
 
+    /*
     private boolean isValidTransition(String from, String to) {
         switch (from) {
             case DataUtil.STATUS_REGISTERED:
@@ -392,6 +419,23 @@ public class SellerManager implements ISellerManager {
         }
         statusDetail.setCurrentStatus(currentStatus);
         statusDetail.setOtherStatuses(otherStatuses);
+        return statusDetail;
+    }*/
+    private boolean isValidTransition(String from, String to) {
+        return STATE_TRANSITIONS.getOrDefault(from, Set.of()).contains(to);
+    }
+
+    private DOStatusDetail getStatusDetail(String status) {
+
+        DOStatusDetail statusDetail = new DOStatusDetail();
+        DOStatus currentStatus = new DOStatus(STATUS_NAMES.get(status), status, false);
+        Set<String> allowedTransitions = STATE_TRANSITIONS.getOrDefault(status, Collections.emptySet());
+        List<DOStatus> otherStatuses = STATE_TRANSITIONS.keySet().stream()
+                .map(s -> new DOStatus(STATUS_NAMES.get(s), s, allowedTransitions.contains(s)))
+                .collect(Collectors.toList());
+        statusDetail.setCurrentStatus(currentStatus);
+        statusDetail.setOtherStatuses(new ArrayList<>(otherStatuses));
+
         return statusDetail;
     }
 
