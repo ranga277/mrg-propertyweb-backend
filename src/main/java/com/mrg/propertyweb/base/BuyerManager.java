@@ -48,6 +48,7 @@ public class BuyerManager implements IBuyerManager {
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
 
     private static final Map<String, Set<String>> STATE_TRANSITIONS = new HashMap<>();
+
     static {
         STATE_TRANSITIONS.put(DataUtil.STATUS_REGISTERED, Set.of(DataUtil.STATUS_ACTIVE));
         STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_BUYER_ENGAGED, DataUtil.STATUS_INACTIVE));
@@ -57,6 +58,7 @@ public class BuyerManager implements IBuyerManager {
     }
 
     private static final Map<String, String> STATUS_NAMES;
+
     static {
         Map<String, String> statusNames = new HashMap<>();
         statusNames.put(DataUtil.STATUS_REGISTERED, "Registered");
@@ -366,6 +368,7 @@ public class BuyerManager implements IBuyerManager {
         Set<String> allowedTransitions = STATE_TRANSITIONS.getOrDefault(status, Collections.emptySet());
 
         List<DOStatus> otherStatuses = STATE_TRANSITIONS.keySet().stream()
+                .filter(s -> !s.equals(status))
                 .map(s -> new DOStatus(STATUS_NAMES.get(s), s, allowedTransitions.contains(s)))
                 .collect(Collectors.toList());
 

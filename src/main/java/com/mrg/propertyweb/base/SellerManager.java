@@ -431,6 +431,7 @@ public class SellerManager implements ISellerManager {
         DOStatus currentStatus = new DOStatus(STATUS_NAMES.get(status), status, false);
         Set<String> allowedTransitions = STATE_TRANSITIONS.getOrDefault(status, Collections.emptySet());
         List<DOStatus> otherStatuses = STATE_TRANSITIONS.keySet().stream()
+                .filter(s -> !s.equals(status))
                 .map(s -> new DOStatus(STATUS_NAMES.get(s), s, allowedTransitions.contains(s)))
                 .collect(Collectors.toList());
         statusDetail.setCurrentStatus(currentStatus);
