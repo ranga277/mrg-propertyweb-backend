@@ -12,8 +12,10 @@ import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.exceptions.UnknownException;
 import com.mrg.propertyweb.base.ApartmentUnitManager;
 import com.mrg.propertyweb.dataobject.DOApartmentUnit;
+import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.AbstractVerticle;
@@ -90,7 +92,12 @@ public class ApartmentUnitVerticle extends AbstractVerticle {
                 case "apartment_unit.list":
                     result = apartmentUnitList(req.getJsonObject("data"));
                     break;
-
+                case "apartment_unit.set_status":
+                    result = apartmentUnitSetStatus(req.getJsonObject("data"));
+                    break;
+                case "apartment_unit.get_status":
+                    result = apartmentUnitGetStatus(req.getJsonObject("data"));
+                    break;
                 default:
                     throw new InvalidInputException("Invalid result");
             }
@@ -136,6 +143,18 @@ public class ApartmentUnitVerticle extends AbstractVerticle {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOApartmentUnit> result = apartmentUnitManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject apartmentUnitSetStatus(JsonObject request) throws CustomException {
+        DOApartmentUnit apartment = apartmentUnitManager.setStatus(request.getString("pid"), request.getString("status", ""));
+        JsonObject result = new JsonObject(gson.toJson(apartment));
+        return result;
+    }
+
+    private JsonObject apartmentUnitGetStatus(JsonObject request) throws CustomException {
+        DOStatusDetail buyer = apartmentUnitManager.getStatus(request.getString("pid"));
+        JsonObject result = new JsonObject(gson.toJson(buyer));
+        return result;
     }
 
 }

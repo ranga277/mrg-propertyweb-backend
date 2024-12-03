@@ -556,7 +556,7 @@ public class DAOProperty implements IDAOProperty {
                     + "promotionId:'" + promotionId + "', "
                     + "name:'" + activity.getName() + "', "
                     + "description:'" + activity.getDescription() + "', "
-                    + "status:'" + DataUtil.STATUS_NEW + "', "
+                    + "status:'" + DataUtil.STATUS_REGISTERED + "', "
                     + "createdAt:" + currentTime + ", "
                     + "updatedAt:0, "
                     + "deleted:false"

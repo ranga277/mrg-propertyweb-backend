@@ -84,7 +84,7 @@ public class DAOHouse implements IDAOHouse {
                     + "locationLatitude:" + house.getLocationLatitude() + ", "
                     + "locationLongitude:" + house.getLocationLongitude() + ", "
                     + "locationCity:'" + house.getLocationCity() + "', "
-                    + "status:'" + DataUtil.STATUS_NEW + "', "
+                    + "status:'" + DataUtil.STATUS_REGISTERED + "', "
                     + "propertyClass:'" + house.getPropertyClass() + "',"
                     + "sellerId:'" + house.getSellerId() + "', "
                     + "rentAgentId:'" + house.getRentAgentId() + "', "

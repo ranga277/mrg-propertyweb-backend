@@ -88,7 +88,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "locationLatitude:" + apartmentUnit.getLocationLatitude() + ", "
                     + "locationLongitude:" + apartmentUnit.getLocationLongitude() + ", "
                     + "locationCity:'" + apartmentUnit.getLocationCity() + "', "
-                    + "status:'" + DataUtil.STATUS_NEW + "', "
+                    + "status:'" + DataUtil.STATUS_REGISTERED + "', "
                     + "propertyClass:'" + apartmentUnit.getPropertyClass() + "',"
                     + "sellerId:'" + apartmentUnit.getSellerId() + "', "
                     + "rentAgentId:'" + apartmentUnit.getRentAgentId() + "', "
@@ -614,5 +614,51 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             throw new DatabaseException(ex.getMessage());
         }
 
+    }
+
+    @Override
+    public void setStatus(String pid, String status) throws CustomException {
+        try {
+            long currentTime = Instant.now().getEpochSecond();
+
+            String queryString = "MATCH (a:Property {pid:'" + pid + "'}) SET a.status = '" + status + "', a.updatedAt = " + currentTime + " RETURN a";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public String getStatus(String pid) throws CustomException {
+        try {
+            String queryString = "MATCH (a:Property) WHERE a.pid = '" + pid + "' RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    String sellerStatus = null;
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        sellerStatus = vData.get("status").asString();
+                        break;
+                    }
+                    return sellerStatus;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
     }
 }
