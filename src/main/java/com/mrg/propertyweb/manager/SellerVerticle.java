@@ -15,6 +15,7 @@ import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOSellerListItem;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.AbstractVerticle;
@@ -94,6 +95,9 @@ public class SellerVerticle extends AbstractVerticle {
                 case "seller.list":
                     result = sellerList(req.getJsonObject("data"));
                     break;
+                case "seller.get_status":
+                    result = sellerGetStatus(req.getJsonObject("data"));
+                    break;
 
                 default:
                     throw new InvalidInputException("Invalid result");
@@ -146,6 +150,12 @@ public class SellerVerticle extends AbstractVerticle {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOSellerListItem> result = sellerManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject sellerGetStatus(JsonObject request) throws CustomException {
+        DOStatusDetail seller = sellerManager.getStatus(request.getString("sellerId"));
+        JsonObject result = new JsonObject(gson.toJson(seller));
+        return result;
     }
 
 }

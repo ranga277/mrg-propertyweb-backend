@@ -17,6 +17,7 @@ import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOBuyerRequirementShare;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.AbstractVerticle;
@@ -96,6 +97,9 @@ public class BuyerVerticle extends AbstractVerticle {
                 case "buyer.list":
                     result = buyerList(req.getJsonObject("data"));
                     break;
+                case "buyer.get_status":
+                    result = buyerGetStatus(req.getJsonObject("data"));
+                    break;
                 case "buyer_requirement.create":
                     result = buyerRequirementCreate(req.getJsonObject("data"));
                     break;
@@ -111,10 +115,12 @@ public class BuyerVerticle extends AbstractVerticle {
                 case "buyer_requirement.list":
                     result = buyerRequirementList(req.getJsonObject("data"));
                     break;
+                case "buyer_requirement.match_list_by_id":
+                    result = buyerRequirementMatchListById(req.getJsonObject("data"));
+                    break;
                 case "buyer_requirement.match_list":
                     result = buyerRequirementMatchList(req.getJsonObject("data"));
                     break;
-
                 case "buyer_requirement.share":
                     result = buyerRequirementShare(req.getJsonObject("data"));
                     break;
@@ -156,7 +162,7 @@ public class BuyerVerticle extends AbstractVerticle {
     }
 
     private JsonObject setBuyerStatus(JsonObject request) throws CustomException {
-        DOBuyer buyer = buyerManager.setStatus(request.getString("buyerId"), request.getString("status",""));
+        DOBuyer buyer = buyerManager.setStatus(request.getString("buyerId"), request.getString("status", ""));
         JsonObject result = new JsonObject(gson.toJson(buyer));
         return result;
     }
@@ -178,6 +184,12 @@ public class BuyerVerticle extends AbstractVerticle {
         return new JsonArray(gson.toJson(result));
     }
 
+    private JsonObject buyerGetStatus(JsonObject request) throws CustomException {
+        DOStatusDetail buyer = buyerManager.getStatus(request.getString("buyerId"));
+        JsonObject result = new JsonObject(gson.toJson(buyer));
+        return result;
+    }
+
     private JsonObject buyerRequirementCreate(JsonObject request) throws CustomException {
         JsonObject result = buyerManager.createBuyerRequirement(request);
         return result;
@@ -189,12 +201,12 @@ public class BuyerVerticle extends AbstractVerticle {
     }
 
     private JsonObject buyerRequirementGet(JsonObject request) throws CustomException {
-        JsonObject buyerRequirement = buyerManager.getBuyerRequirement(request.getString("buyerId"), request.getString("buyerRequirementId"), request.getString("propertyClass"));
+        JsonObject buyerRequirement = buyerManager.getBuyerRequirement(request.getString("buyerRequirementId"), request.getString("propertyClass"));
         return buyerRequirement;
     }
 
     private JsonObject buyerRequirementDelete(JsonObject request) throws CustomException {
-        buyerManager.deleteBuyerRequirement(request.getString("buyerId"), request.getString("buyerRequirementId"), request.getString("propertyClass"));
+        buyerManager.deleteBuyerRequirement(request.getString("buyerRequirementId"), request.getString("propertyClass"));
         return new JsonObject();
     }
 
@@ -204,8 +216,12 @@ public class BuyerVerticle extends AbstractVerticle {
         return new JsonArray(gson.toJson(result));
     }
 
-    private JsonArray buyerRequirementMatchList(JsonObject request) throws CustomException {
+    private JsonArray buyerRequirementMatchListById(JsonObject request) throws CustomException {
         return buyerManager.buyerRequirementMatchList(request.getString("buyerRequirementId"));
+    }
+
+    private JsonArray buyerRequirementMatchList(JsonObject request) throws CustomException {
+        return buyerManager.buyerRequirementMatchList(request);
     }
 
     private JsonObject buyerRequirementShare(JsonObject request) throws CustomException {

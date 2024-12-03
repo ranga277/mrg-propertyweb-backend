@@ -6,6 +6,7 @@
 package com.mrg.propertyweb.manager;
 
 import com.mrg.propertyweb.util.EventBusMessageUtil;
+import com.mrg.propertyweb.util.JwtTokenUtil;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.DeliveryOptions;
@@ -14,6 +15,7 @@ import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
 import io.vertx.ext.web.handler.BodyHandler;
+import io.vertx.ext.web.handler.JWTAuthHandler;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -40,6 +42,8 @@ public class SellerHandler {
 
         subRouter = Router.router(vertx);
         subRouter.route().handler(BodyHandler.create());
+
+        subRouter.route(mountPoint + "/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
         subRouter.post(mountPoint + "/").handler(this::handleCreateSeller);
         subRouter.put(mountPoint + "/").handler(this::handleUpdateSeller);
         subRouter.get(mountPoint + "/:sellerId").handler(this::handleGetSeller);
@@ -47,6 +51,7 @@ public class SellerHandler {
         subRouter.delete(mountPoint + "/:sellerId").handler(this::handleDeleteSeller);
         subRouter.post(mountPoint + "/list").handler(this::handleSellerList);
         subRouter.post(mountPoint + "/count").handler(this::handleSellerCount);
+        subRouter.get(mountPoint + "/:sellerId/get_status").handler(this::handleSellerGetStatus);
     }
 
     public Router getSubRouter() {
@@ -190,5 +195,26 @@ public class SellerHandler {
                 ErrorResponse.internalError(ctx, res.cause());
             }
         });
+    }
+
+    private void handleSellerGetStatus(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String sellerId = ctx.request().getParam("sellerId");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("sellerId", sellerId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("seller.get_status", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
     }
 }

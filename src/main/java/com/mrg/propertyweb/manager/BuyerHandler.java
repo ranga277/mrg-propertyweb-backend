@@ -6,6 +6,7 @@
 package com.mrg.propertyweb.manager;
 
 import com.mrg.propertyweb.util.EventBusMessageUtil;
+import com.mrg.propertyweb.util.JwtTokenUtil;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.DeliveryOptions;
@@ -14,6 +15,7 @@ import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
 import io.vertx.ext.web.handler.BodyHandler;
+import io.vertx.ext.web.handler.JWTAuthHandler;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -40,6 +42,8 @@ public class BuyerHandler {
 
         subRouter = Router.router(vertx);
         subRouter.route().handler(BodyHandler.create());
+
+        subRouter.route("/buyers/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
         subRouter.post("/buyers/").handler(this::handleCreateBuyer);
         subRouter.put("/buyers/").handler(this::handleUpdateBuyer);
         subRouter.get("/buyers/:buyerId").handler(this::handleGetBuyer);
@@ -47,13 +51,17 @@ public class BuyerHandler {
         subRouter.delete("/buyers/:buyerId").handler(this::handleDeleteBuyer);
         subRouter.post("/buyers/list").handler(this::handleBuyerList);
         subRouter.post("/buyers/count").handler(this::handleBuyerCount);
-        subRouter.post("/buyers/:buyerId/buyer_requirement/").handler(this::handleCreateBuyerRequirement);
-        subRouter.put("/buyers/:buyerId/buyer_requirement/").handler(this::handleUpdateBuyerRequirement);
-        subRouter.get("/buyers/:buyerId/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementGet);
-        subRouter.post("/buyers/:buyerId/buyer_requirement/list").handler(this::handleBuyerRequirementList);
-        subRouter.delete("/buyers/:buyerId/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementDelete);
-        subRouter.post("/buyer_requirement/:buyerRequirementId/search").handler(this::handleBuyerRequirementMatchList);
+        subRouter.get("/buyers/:buyerId/get_status").handler(this::handleBuyerGetStatus);
 
+        subRouter.route("/buyer_requirement/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
+
+        subRouter.post("/buyer_requirement/").handler(this::handleCreateBuyerRequirement);
+        subRouter.put("/buyer_requirement/").handler(this::handleUpdateBuyerRequirement);
+        subRouter.get("/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementGet);
+        subRouter.post("/buyer_requirement/list").handler(this::handleBuyerRequirementList);
+        subRouter.delete("/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementDelete);
+        subRouter.post("/buyer_requirement/search").handler(this::handleBuyerRequirementMatchList);
+        subRouter.post("/buyer_requirement/:buyerRequirementId/search").handler(this::handleBuyerRequirementMatchListById);
         subRouter.put("/buyer_requirement/:buyerRequirementId/share").handler(this::handleBuyerRequirementShare);
         subRouter.put("/buyer_requirement/:buyerRequirementId/share/:pid").handler(this::handleBuyerRequirementShareInterest);
         subRouter.post("/buyer_requirement/:buyerRequirementId/share/list").handler(this::handleBuyerRequirementShareList);
@@ -203,11 +211,30 @@ public class BuyerHandler {
         });
     }
 
-    private void handleCreateBuyerRequirement(RoutingContext ctx) {
+    private void handleBuyerGetStatus(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String buyerId = ctx.request().getParam("buyerId");
-        JsonObject reqObj = ctx.body().asJsonObject();
+        JsonObject reqObj = new JsonObject();
         reqObj.put("buyerId", buyerId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer.get_status", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleCreateBuyerRequirement(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
         JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.create", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, res -> {
             if (res.succeeded()) {
@@ -226,9 +253,7 @@ public class BuyerHandler {
 
     private void handleUpdateBuyerRequirement(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
-        String buyerId = ctx.request().getParam("buyerId");
         JsonObject reqObj = ctx.body().asJsonObject();
-        reqObj.put("buyerId", buyerId);
         JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.update", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
@@ -247,11 +272,9 @@ public class BuyerHandler {
 
     private void handleBuyerRequirementGet(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
-        String buyerId = ctx.request().getParam("buyerId");
         String propertyClass = ctx.request().getParam("propertyClass");
         String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
         JsonObject reqObj = new JsonObject();
-        reqObj.put("buyerId", buyerId);
         reqObj.put("buyerRequirementId", buyerRequirementId);
         reqObj.put("propertyClass", propertyClass);
         JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.get", reqObj);
@@ -297,9 +320,7 @@ public class BuyerHandler {
 
     private void handleBuyerRequirementList(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
-        String buyerId = ctx.request().getParam("buyerId");
         JsonObject reqObj = ctx.body().asJsonObject();
-        reqObj.put("buyerId", buyerId);
         JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.list", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
@@ -316,11 +337,30 @@ public class BuyerHandler {
         });
     }
 
-    private void handleBuyerRequirementMatchList(RoutingContext ctx) {
+    private void handleBuyerRequirementMatchListById(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
         JsonObject reqObj = new JsonObject();
         reqObj.put("buyerRequirementId", buyerRequirementId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.match_list_by_id", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleBuyerRequirementMatchList(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
         JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.match_list", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {

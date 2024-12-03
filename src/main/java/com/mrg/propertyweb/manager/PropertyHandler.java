@@ -6,6 +6,7 @@
 package com.mrg.propertyweb.manager;
 
 import com.mrg.propertyweb.util.EventBusMessageUtil;
+import com.mrg.propertyweb.util.JwtTokenUtil;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.DeliveryOptions;
@@ -14,6 +15,7 @@ import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
 import io.vertx.ext.web.handler.BodyHandler;
+import io.vertx.ext.web.handler.JWTAuthHandler;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -38,6 +40,8 @@ public class PropertyHandler {
 
         subRouter = Router.router(vertx);
         subRouter.route().handler(BodyHandler.create());
+
+        subRouter.route(mountPoint + "/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
         subRouter.post(mountPoint + "/list").handler(this::handlePropertyList);
         subRouter.post(mountPoint + "/count").handler(this::handlePropertyCount);
         subRouter.put(mountPoint + "/:pid/set_status").handler(this::handlePropertySetStatus);

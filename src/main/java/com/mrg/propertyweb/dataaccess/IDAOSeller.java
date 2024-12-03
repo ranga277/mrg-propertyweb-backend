@@ -38,4 +38,6 @@ public interface IDAOSeller {
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
 
+    public String getStatus(String sellerId) throws CustomException;
+
 }

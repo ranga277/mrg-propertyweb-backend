@@ -21,9 +21,16 @@ import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOSellerListItem;
+import com.mrg.propertyweb.dataobject.DOStatus;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.util.DataUtil;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -32,6 +39,27 @@ import java.util.List;
 public class SellerManager implements ISellerManager {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
+
+    private static final Map<String, Set<String>> STATE_TRANSITIONS = new HashMap<>();
+
+    static {
+        STATE_TRANSITIONS.put(DataUtil.STATUS_REGISTERED, Set.of(DataUtil.STATUS_ACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_ACTIVE_SELLER, DataUtil.STATUS_INACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE_SELLER, Set.of(DataUtil.STATUS_INACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE, DataUtil.STATUS_BUYER_ENGAGED));
+//      STATE_TRANSITIONS.put(DataUtil.STATUS_COMPLETED, Set.of());
+    }
+
+    private static final Map<String, String> STATUS_NAMES;
+
+    static {
+        Map<String, String> statusNames = new HashMap<>();
+        statusNames.put(DataUtil.STATUS_REGISTERED, "Registered");
+        statusNames.put(DataUtil.STATUS_ACTIVE, "Active");
+        statusNames.put(DataUtil.STATUS_INACTIVE, "Inactive");
+        statusNames.put(DataUtil.STATUS_ACTIVE_SELLER, "Active Seller");
+        STATUS_NAMES = Collections.unmodifiableMap(statusNames);
+    }
 
     IDAOFactory daoFactory;
     IDAOSeller daoSeller;
@@ -331,6 +359,7 @@ public class SellerManager implements ISellerManager {
         }
     }
 
+    /*
     private boolean isValidTransition(String from, String to) {
         switch (from) {
             case DataUtil.STATUS_REGISTERED:
@@ -344,6 +373,70 @@ public class SellerManager implements ISellerManager {
             default:
                 return false;
         }
+    }
+
+    private DOStatusDetail getStatusDetail(String status) {
+        DOStatusDetail statusDetail = new DOStatusDetail();
+        DOStatus currentStatus = null;
+        ArrayList<DOStatus> otherStatuses = new ArrayList<>();
+        switch (status) {
+            case DataUtil.STATUS_REGISTERED:
+                currentStatus = new DOStatus("Registered", DataUtil.STATUS_REGISTERED, false);
+
+                //otherStatuses.add(new DOStatus("Registered", DataUtil.STATUS_REGISTERED, false));
+                otherStatuses.add(new DOStatus("Active", DataUtil.STATUS_ACTIVE, true));
+                otherStatuses.add(new DOStatus("Active Seller", DataUtil.STATUS_ACTIVE_SELLER, false));
+                otherStatuses.add(new DOStatus("Inactive", DataUtil.STATUS_INACTIVE, false));
+                break;
+            case DataUtil.STATUS_ACTIVE:
+
+                currentStatus = new DOStatus("Active", DataUtil.STATUS_ACTIVE, false);
+
+                otherStatuses.add(new DOStatus("Registered", DataUtil.STATUS_REGISTERED, false));
+                //otherStatuses.add(new DOStatus("Active", DataUtil.STATUS_ACTIVE, false));
+                otherStatuses.add(new DOStatus("Active Seller", DataUtil.STATUS_ACTIVE_SELLER, true));
+                otherStatuses.add(new DOStatus("Inactive", DataUtil.STATUS_INACTIVE, true));
+                break;
+            case DataUtil.STATUS_ACTIVE_SELLER:
+                currentStatus = new DOStatus("Active Seller", DataUtil.STATUS_ACTIVE_SELLER, false);
+
+                otherStatuses.add(new DOStatus("Registered", DataUtil.STATUS_REGISTERED, false));
+                otherStatuses.add(new DOStatus("Active", DataUtil.STATUS_ACTIVE, false));
+                //otherStatuses.add(new DOStatus("Active Seller", DataUtil.STATUS_ACTIVE_SELLER, false));
+                otherStatuses.add(new DOStatus("Inactive", DataUtil.STATUS_INACTIVE, true));
+                break;
+            case DataUtil.STATUS_INACTIVE:
+                currentStatus = new DOStatus("Inactive", DataUtil.STATUS_INACTIVE, false);
+
+                otherStatuses.add(new DOStatus("Registered", DataUtil.STATUS_REGISTERED, false));
+                otherStatuses.add(new DOStatus("Active", DataUtil.STATUS_ACTIVE, true));
+                otherStatuses.add(new DOStatus("Active Seller", DataUtil.STATUS_ACTIVE_SELLER, false));
+                //otherStatuses.add(new DOStatus("Inactive", DataUtil.STATUS_INACTIVE, false));
+
+                break;
+            default:
+                break;
+        }
+        statusDetail.setCurrentStatus(currentStatus);
+        statusDetail.setOtherStatuses(otherStatuses);
+        return statusDetail;
+    }*/
+    private boolean isValidTransition(String from, String to) {
+        return STATE_TRANSITIONS.getOrDefault(from, Set.of()).contains(to);
+    }
+
+    private DOStatusDetail getStatusDetail(String status) {
+
+        DOStatusDetail statusDetail = new DOStatusDetail();
+        DOStatus currentStatus = new DOStatus(STATUS_NAMES.get(status), status, false);
+        Set<String> allowedTransitions = STATE_TRANSITIONS.getOrDefault(status, Collections.emptySet());
+        List<DOStatus> otherStatuses = STATE_TRANSITIONS.keySet().stream()
+                .map(s -> new DOStatus(STATUS_NAMES.get(s), s, allowedTransitions.contains(s)))
+                .collect(Collectors.toList());
+        statusDetail.setCurrentStatus(currentStatus);
+        statusDetail.setOtherStatuses(new ArrayList<>(otherStatuses));
+
+        return statusDetail;
     }
 
     /**
@@ -427,6 +520,34 @@ public class SellerManager implements ISellerManager {
             countResult.setCount(daoSeller.count(filterData));
 
             return countResult;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOStatusDetail getStatus(String sellerId) throws CustomException {
+        daoSeller = daoFactory.getSellerDAO();
+        DOStatusDetail statusDetail = new DOStatusDetail();
+        try {
+
+            sellerId = InputValidatorUtil.validateStringProperty("Seller Id", sellerId);
+
+            if (!daoSeller.isExistsById(sellerId)) {
+                throw new DoesNotExistException("Seller Id does not exist. Seller Id : " + sellerId);
+            }
+            String sellerStatus = daoSeller.getStatus(sellerId);
+
+            if (sellerStatus != null) {
+                statusDetail = getStatusDetail(sellerStatus);
+            }
+
+            return statusDetail;
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

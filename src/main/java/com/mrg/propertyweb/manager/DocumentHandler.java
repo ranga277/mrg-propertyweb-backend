@@ -9,6 +9,7 @@ import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.EventBusMessageUtil;
+import com.mrg.propertyweb.util.JwtTokenUtil;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.DeliveryOptions;
@@ -18,6 +19,7 @@ import io.vertx.ext.web.FileUpload;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
 import io.vertx.ext.web.handler.BodyHandler;
+import io.vertx.ext.web.handler.JWTAuthHandler;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -47,6 +49,8 @@ public class DocumentHandler {
 
         subRouter = Router.router(vertx);
         subRouter.route().handler(BodyHandler.create());
+
+        subRouter.route(mountPoint + "/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
         subRouter.post(mountPoint + "/").handler(this::handleCreateDocument);
         subRouter.put(mountPoint + "/").handler(this::handleUpdateDocument);
         subRouter.put(mountPoint + "/:documentId/accept").handler(this::handleAcceptDocument);
@@ -56,6 +60,7 @@ public class DocumentHandler {
         subRouter.post(mountPoint + "/list").handler(this::handleDocumentList);
         subRouter.post(mountPoint + "/count").handler(this::handleDocumentCount);
         subRouter.post(mountPoint + "/:documentId/upload").handler(this::handleDocumentUpload);
+        subRouter.put(mountPoint + "/:documentId/set_status").handler(this::handleSetDocumentStatus);
     }
 
     public Router getSubRouter() {
@@ -197,7 +202,7 @@ public class DocumentHandler {
         });
 
     }
-    
+
     private void handleRejectDocument(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String documentId = ctx.request().getParam("documentId");
@@ -387,5 +392,25 @@ public class DocumentHandler {
                 }
             });
         }
+    }
+
+    private void handleSetDocumentStatus(RoutingContext ctx){
+        HttpServerResponse response = ctx.response();
+        String documentId = ctx.request().getParam("documentId");
+        JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("documentId", documentId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("document.set_status", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
     }
 }

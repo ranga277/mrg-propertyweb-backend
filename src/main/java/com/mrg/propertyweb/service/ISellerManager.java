@@ -9,6 +9,7 @@ import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOSellerListItem;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import java.util.ArrayList;
 import java.util.List;
@@ -86,5 +87,13 @@ public interface ISellerManager {
      * @throws CustomException
      */
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
+
+    /**
+     * 
+     * @param sellerId
+     * @return
+     * @throws CustomException 
+     */
+    public DOStatusDetail getStatus(String sellerId) throws CustomException;
 
 }

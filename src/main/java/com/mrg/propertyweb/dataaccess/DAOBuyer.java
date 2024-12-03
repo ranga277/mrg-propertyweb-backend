@@ -454,6 +454,31 @@ public class DAOBuyer implements IDAOBuyer {
     }
 
     @Override
+    public String getStatus(String buyerId) throws CustomException {
+        try {
+            String queryString = "MATCH (b:Buyer) WHERE b.buyerId = '" + buyerId + "' RETURN b";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    String sellerStatus = null;
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        sellerStatus = vData.get("status").asString();
+                        break;
+                    }
+                    return sellerStatus;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
     public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
         try {
 

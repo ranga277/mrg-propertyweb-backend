@@ -474,4 +474,29 @@ public class DAOSeller implements IDAOSeller {
 
     }
 
+    @Override
+    public String getStatus(String sellerId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:Seller) WHERE a.sellerId = '" + sellerId + "' RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    String sellerStatus = null;
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        sellerStatus = vData.get("status").asString();
+                        break;
+                    }
+                    return sellerStatus;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
 }

@@ -71,8 +71,8 @@ public class DAODataFillUtil {
         return value.isNull() ? false : value.asBoolean();
 
     }
-    
-     private static Double getAsDouble(Value value) {
+
+    private static Double getAsDouble(Value value) {
         return value.isNull() ? 0 : value.asDouble();
 
     }
@@ -601,6 +601,7 @@ public class DAODataFillUtil {
         property.setPropertyClass(getAsString(vData.get("propertyClass")));
         property.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
         property.setLocationLongitude(getAsDouble(vData.get("locationLongitude")));
+        property.setLocationCity(getAsString(vData.get("locationCity")));
         property.setSellerId(getAsString(vData.get("sellerId")));
         property.setRentAgentId(getAsString(vData.get("rentAgentId")));
         property.setSellAgentId(getAsString(vData.get("sellAgentId")));

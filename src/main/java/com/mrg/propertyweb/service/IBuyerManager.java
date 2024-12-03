@@ -11,6 +11,7 @@ import com.mrg.propertyweb.dataobject.DOBuyerListItem;
 import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOBuyerRequirementShare;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
@@ -92,10 +93,19 @@ public interface IBuyerManager {
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
 
     /**
+     * Get buyer status
+     *
+     * @param buyerId
+     * @return buyer status
+     * @throws CustomException
+     */
+    public DOStatusDetail getStatus(String buyerId) throws CustomException;
+
+    /**
      * Create Buyer Requirement
      *
      * @param buyerRequirement
-     * @return buyer details
+     * @return buyer requirement details
      * @throws CustomException
      */
     public JsonObject createBuyerRequirement(JsonObject buyerRequirement) throws CustomException;
@@ -104,7 +114,7 @@ public interface IBuyerManager {
      * Update Buyer Requirement
      *
      * @param buyerRequirement
-     * @return buyer details
+     * @return buyer requirement details
      * @throws CustomException
      */
     public JsonObject updateBuyerRequirement(JsonObject buyerRequirement) throws CustomException;
@@ -112,23 +122,21 @@ public interface IBuyerManager {
     /**
      * get Buyer details
      *
-     * @param buyerId
      * @param buyerRequirementId
      * @param type
-     * @return buyer details
+     * @return buyer requirement details
      * @throws CustomException
      */
-    public JsonObject getBuyerRequirement(String buyerId, String buyerRequirementId, String type) throws CustomException;
+    public JsonObject getBuyerRequirement(String buyerRequirementId, String type) throws CustomException;
 
     /**
      * delete Buyer Requirement
      *
-     * @param buyerId
      * @param buyerRequirementId
      * @param type
      * @throws CustomException
      */
-    public void deleteBuyerRequirement(String buyerId, String buyerRequirementId, String type) throws CustomException;
+    public void deleteBuyerRequirement(String buyerRequirementId, String type) throws CustomException;
 
     /**
      * get Buyer Requirement list
@@ -137,7 +145,7 @@ public interface IBuyerManager {
      * @param filterData
      * @param orderFields
      * @param isDescending
-     * @return buyer list
+     * @return buyer requirement list
      * @throws CustomException
      */
     public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
@@ -150,6 +158,15 @@ public interface IBuyerManager {
      * @throws CustomException
      */
     public JsonArray buyerRequirementMatchList(String buyerRequirementId) throws CustomException;
+
+    /**
+     * get buyer requirement match list
+     *
+     * @param buyerRequirement
+     * @return search list
+     * @throws CustomException
+     */
+    public JsonArray buyerRequirementMatchList(JsonObject buyerRequirement) throws CustomException;
 
     /**
      * get buyer requirement share list
