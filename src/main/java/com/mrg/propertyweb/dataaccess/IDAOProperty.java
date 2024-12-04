@@ -65,4 +65,8 @@ public interface IDAOProperty {
 
     public DOAgent getClosestAgent(String propertyClass, String transactionType, double longitude, double latitude) throws CustomException;
 
+    public void setStatus(String pid, String status) throws CustomException;
+
+    public String getStatus(String pid) throws CustomException;
+
 }

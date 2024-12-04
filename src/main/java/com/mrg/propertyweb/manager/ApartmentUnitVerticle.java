@@ -152,8 +152,8 @@ public class ApartmentUnitVerticle extends AbstractVerticle {
     }
 
     private JsonObject apartmentUnitGetStatus(JsonObject request) throws CustomException {
-        DOStatusDetail buyer = apartmentUnitManager.getStatus(request.getString("pid"));
-        JsonObject result = new JsonObject(gson.toJson(buyer));
+        DOStatusDetail status = apartmentUnitManager.getStatus(request.getString("pid"));
+        JsonObject result = new JsonObject(gson.toJson(status));
         return result;
     }
 

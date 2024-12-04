@@ -24,7 +24,6 @@ import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
-import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOStatus;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.service.IApartmentUnitManager;
@@ -518,17 +517,17 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
 
     @Override
     public DOApartmentUnit setStatus(String pid, String status) throws CustomException {
-
+        IDAOProperty daoProperty = daoFactory.getPropertyDAO();
         daoApartment = daoFactory.getApartmentUnitDAO();
         try {
 
-            if (!daoApartment.isExistsById(pid)) {
+            if (!daoProperty.isExistsById(pid)) {
                 throw new DoesNotExistException("Pid does not exist. Pid : " + pid);
             }
             status = InputValidatorUtil.validateStringProperty("Status", status);
             status = status.toUpperCase();
 
-            String currentStatus = daoApartment.getStatus(pid);
+            String currentStatus = daoProperty.getStatus(pid);
 
             boolean isValid = isValidTransition(currentStatus, status);
 
@@ -536,7 +535,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                 throw new InvalidInputException("Action not allowed in current status.");
             }
 
-            daoApartment.setStatus(pid, status);
+            daoProperty.setStatus(pid, status);
 
             return daoApartment.get(pid);
 
@@ -551,16 +550,16 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
 
     @Override
     public DOStatusDetail getStatus(String pid) throws CustomException {
-        daoApartment = daoFactory.getApartmentUnitDAO();
+        IDAOProperty daoProperty = daoFactory.getPropertyDAO();
         DOStatusDetail statusDetail = new DOStatusDetail();
         try {
 
             pid = InputValidatorUtil.validateStringProperty("Pid", pid);
 
-            if (!daoApartment.isExistsById(pid)) {
+            if (!daoProperty.isExistsById(pid)) {
                 throw new DoesNotExistException("Pid does not exist. Pid : " + pid);
             }
-            String status = daoApartment.getStatus(pid);
+            String status = daoProperty.getStatus(pid);
 
             if (status != null) {
                 statusDetail = getStatusDetail(status);
