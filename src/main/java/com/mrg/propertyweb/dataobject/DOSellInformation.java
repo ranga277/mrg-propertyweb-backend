@@ -11,20 +11,11 @@ package com.mrg.propertyweb.dataobject;
  */
 public class DOSellInformation {
 
-    private boolean exclusive;
     private String paymentStatus;
     private String deedStatus;
     private int managementFee;
     private boolean includingSinkingFund;
     private int sinkingFund;
-
-    public boolean isExclusive() {
-        return exclusive;
-    }
-
-    public void setExclusive(boolean exclusive) {
-        this.exclusive = exclusive;
-    }
 
     public String getPaymentStatus() {
         return paymentStatus;

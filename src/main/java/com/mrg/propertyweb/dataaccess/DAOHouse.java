@@ -95,6 +95,7 @@ public class DAOHouse implements IDAOHouse {
                     + "previewImageUrl:'" + house.getPreviewImageUrl() + "', "
                     + "managementFee:" + house.getManagementFee() + ", "
                     + "rentOrSell:'" + house.getRentOrSell() + "', "
+                    + "exclusive: " + house.isExclusive() + ", "
                     + "createdAt:" + currentTime + ", "
                     + "updatedAt:0, "
                     + "deleted:false"
@@ -102,7 +103,6 @@ public class DAOHouse implements IDAOHouse {
 
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getSellInformation() != null) {
                 qString += " ,(p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation  {"
-                        + "exclusive: " + house.getSellInformation().isExclusive() + ", "
                         + "paymentStatus:'" + house.getSellInformation().getPaymentStatus() + "',"
                         + "deedStatus:'" + house.getSellInformation().getDeedStatus() + "',"
                         + "managementFee:" + house.getSellInformation().getManagementFee() + ","
@@ -114,7 +114,6 @@ public class DAOHouse implements IDAOHouse {
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getRentInformation() != null) {
                 qString += " ,(p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation  {"
                         + "paymentStatus:'" + house.getRentInformation().getPaymentStatus() + "',"
-                        + "exclusive: " + house.getRentInformation().isExclusive() + ", "
                         + "onlyForeigners:" + house.getRentInformation().isOnlyForeigners() + ","
                         + "minimumTermMonths:" + house.getRentInformation().getMinimumTermMonths() + ","
                         + "rentInAdvanceMonth:" + house.getRentInformation().getRentInAdvanceMonth() + ","
@@ -263,11 +262,11 @@ public class DAOHouse implements IDAOHouse {
                     + "p.previewImageUrl='" + house.getPreviewImageUrl() + "', "
                     + "p.managementFee = " + house.getManagementFee() + ", "
                     + "p.rentOrSell = '" + house.getRentOrSell() + "', "
+                    + "p.exclusive = " + house.isExclusive() + ", "
                     + "p.updatedAt = " + currentTime;
 
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getSellInformation() != null) {
                 qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(:SellInformation  {"
-                        + "exclusive: " + house.getSellInformation().isExclusive() + ", "
                         + "paymentStatus:'" + house.getSellInformation().getPaymentStatus() + "',"
                         + "deedStatus:'" + house.getSellInformation().getDeedStatus() + "',"
                         + "managementFee:" + house.getSellInformation().getManagementFee() + ","
@@ -279,7 +278,6 @@ public class DAOHouse implements IDAOHouse {
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getRentInformation() != null) {
                 qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(:RentInformation  {"
                         + "paymentStatus:'" + house.getRentInformation().getPaymentStatus() + "',"
-                        + "exclusive: " + house.getRentInformation().isExclusive() + ", "
                         + "onlyForeigners:" + house.getRentInformation().isOnlyForeigners() + ","
                         + "minimumTermMonths:" + house.getRentInformation().getMinimumTermMonths() + ","
                         + "rentInAdvanceMonth:" + house.getRentInformation().getRentInAdvanceMonth() + ","

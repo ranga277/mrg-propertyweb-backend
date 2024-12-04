@@ -100,13 +100,13 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "managementFee:" + apartmentUnit.getManagementFee() + ", "
                     + "rentOrSell:'" + apartmentUnit.getRentOrSell() + "', "
                     + "createdAt:" + currentTime + ", "
+                    + "exclusive: " + apartmentUnit.isExclusive() + ", "
                     + "updatedAt:0, "
                     + "deleted:false"
                     + "} )";
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && apartmentUnit.getSellInformation() != null) {
                 qString += " ,(p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation  {"
-                        + "exclusive: " + apartmentUnit.getSellInformation().isExclusive() + ", "
                         + "paymentStatus:'" + apartmentUnit.getSellInformation().getPaymentStatus() + "',"
                         + "deedStatus:'" + apartmentUnit.getSellInformation().getDeedStatus() + "',"
                         + "managementFee:" + apartmentUnit.getSellInformation().getManagementFee() + ","
@@ -118,7 +118,6 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && apartmentUnit.getRentInformation() != null) {
                 qString += " ,(p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation  {"
                         + "paymentStatus:'" + apartmentUnit.getRentInformation().getPaymentStatus() + "',"
-                        + "exclusive: " + apartmentUnit.getRentInformation().isExclusive() + ", "
                         + "onlyForeigners:" + apartmentUnit.getRentInformation().isOnlyForeigners() + ","
                         + "minimumTermMonths:" + apartmentUnit.getRentInformation().getMinimumTermMonths() + ","
                         + "rentInAdvanceMonth:" + apartmentUnit.getRentInformation().getRentInAdvanceMonth() + ","
@@ -245,11 +244,11 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.previewImageUrl='" + apartmentUnit.getPreviewImageUrl() + "', "
                     + "p.managementFee = " + apartmentUnit.getManagementFee() + ", "
                     + "p.rentOrSell = '" + apartmentUnit.getRentOrSell() + "', "
+                    + "p.exclusive = " + apartmentUnit.isExclusive() + ", "
                     + "p.updatedAt = " + currentTime;
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && apartmentUnit.getSellInformation() != null) {
                 qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(:SellInformation  {"
-                        + "exclusive: " + apartmentUnit.getSellInformation().isExclusive() + ", "
                         + "paymentStatus:'" + apartmentUnit.getSellInformation().getPaymentStatus() + "',"
                         + "deedStatus:'" + apartmentUnit.getSellInformation().getDeedStatus() + "',"
                         + "managementFee:" + apartmentUnit.getSellInformation().getManagementFee() + ","
@@ -261,7 +260,6 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && apartmentUnit.getRentInformation() != null) {
                 qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(:RentInformation  {"
                         + "paymentStatus:'" + apartmentUnit.getRentInformation().getPaymentStatus() + "',"
-                        + "exclusive: " + apartmentUnit.getRentInformation().isExclusive() + ", "
                         + "onlyForeigners:" + apartmentUnit.getRentInformation().isOnlyForeigners() + ","
                         + "minimumTermMonths:" + apartmentUnit.getRentInformation().getMinimumTermMonths() + ","
                         + "rentInAdvanceMonth:" + apartmentUnit.getRentInformation().getRentInAdvanceMonth() + ","

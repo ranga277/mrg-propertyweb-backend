@@ -124,6 +124,7 @@ public class DAODataFillUtil {
         house.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
         house.setManagementFee(getAsInt(vProperty.get("managementFee")));
         house.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
+        house.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         house.setStatus(getAsString(vProperty.get("status")));
         house.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         house.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
@@ -190,6 +191,7 @@ public class DAODataFillUtil {
         apartmentUnit.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
         apartmentUnit.setManagementFee(getAsInt(vProperty.get("managementFee")));
         apartmentUnit.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
+        apartmentUnit.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
@@ -235,6 +237,7 @@ public class DAODataFillUtil {
         apartmentUnit.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
         apartmentUnit.setManagementFee(getAsInt(vProperty.get("managementFee")));
         apartmentUnit.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
+        apartmentUnit.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
@@ -521,7 +524,6 @@ public class DAODataFillUtil {
 
     public static DOSellInformation getSellInformation(Value vData) {
         DOSellInformation sellInformation = new DOSellInformation();
-        sellInformation.setExclusive(getAsBoolean(vData.get("exclusive")));
         sellInformation.setDeedStatus(getAsString(vData.get("deedStatus")));
         sellInformation.setPaymentStatus(getAsString(vData.get("paymentStatus")));
         sellInformation.setManagementFee(getAsInt(vData.get("managementFee")));
@@ -533,7 +535,6 @@ public class DAODataFillUtil {
     public static DORentInformation getRentInformation(Value vData) {
         DORentInformation rentInformation = new DORentInformation();
         rentInformation.setPaymentStatus(getAsString(vData.get("paymentStatus")));
-        rentInformation.setExclusive(getAsBoolean(vData.get("exclusive")));
         rentInformation.setIncludeManagementFee(getAsBoolean(vData.get("includeManagementFee")));
         rentInformation.setMinimumTermMonths(getAsInt(vData.get("minimumTermMonths")));
         rentInformation.setOnlyForeigners(getAsBoolean(vData.get("onlyForeigners")));
@@ -611,6 +612,7 @@ public class DAODataFillUtil {
         property.setPreviewImageUrl(getAsString(vData.get("previewImageUrl")));
         property.setManagementFee(getAsInt(vData.get("managementFee")));
         property.setRentOrSell(getAsString(vData.get("rentOrSell")));
+        property.setExclusive(getAsBoolean(vData.get("exclusive")));
         property.setStatus(getAsString(vData.get("status")));
         property.setCreatedAt(getAsLong(vData.get("createdAt")));
         property.setUpdatedAt(getAsLong(vData.get("updatedAt")));
