@@ -53,22 +53,21 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "CREATE (ct:CommunicationTrail {communicationTrailId:'" + id + "', type:'" + communicationTrail.getType() + "',propertyId :'" + communicationTrail.getPropertyId() + "', action:'" + communicationTrail.getAction() + "', text:'" + communicationTrail.getText() + "', createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } )"
-                    + " -[:HAS_PROPERTY]->(p:Property  {pid:'" + communicationTrail.getPropertyId() + "'} )";
+            String queryString = "CREATE (ct:CommunicationTrail {communicationTrailId:'" + id + "', type:'" + communicationTrail.getType() + "',propertyId :'" + communicationTrail.getPropertyId() + "',owenerId :'" + communicationTrail.getOwnerId() + "',ownerName :'" + communicationTrail.getOwnerName() + "',action :'" + communicationTrail.getAction() + "',comment :'" + communicationTrail.getComment() + "', actionAt : " + communicationTrail.getActionAt() + ", createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } )"
+                    + " -[:" + DAOCommonDataUtil.R_PROPERTY + "]->(p:Property  {pid:'" + communicationTrail.getPropertyId() + "'} )";
+
+            for (DODocument attachment : communicationTrail.getAttachments()) {
+                queryString += " WITH ct MATCH (at:Document {documentId: '" + attachment.getDocumentId() + "'}) CREATE (ct)-[:" + DAOCommonDataUtil.R_ATTACHMENT + "]->(at)";
+            }
+
+            String qString = queryString;
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(qString);
                     return null;
                 });
 
-                for (DODocument document : communicationTrail.getDocuments()) {
-                    String sqlDocument = "MATCH (a:CommunicationTrail {communicationTrailId: '" + id + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
-                    session.executeWrite(tx -> {
-                        tx.run(sqlDocument);
-                        return null;
-                    });
-                }
             }
 
             return id;
@@ -93,7 +92,7 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (cm:CommunicationTrail {communicationTrailId:'" + communicationTrail.getCommunicationTrailId() + "'}) SET cm.type = '" + communicationTrail.getType() + "', cm.action = '" + communicationTrail.getAction() + "',cm.text = '" + communicationTrail.getText() + "', cm.updatedAt = " + currentTime + " RETURN cm";
+            String queryString = "MATCH (cm:CommunicationTrail {communicationTrailId:'" + communicationTrail.getCommunicationTrailId() + "'}) SET cm.type = '" + communicationTrail.getType() + "',cm.ownerId = '" + communicationTrail.getOwnerId() + "',cm.ownerName = '" + communicationTrail.getOwnerName() + "',cm.action = '" + communicationTrail.getAction() + "',cm.comment = '" + communicationTrail.getComment() + "',cm.actionAt = " + communicationTrail.getActionAt() + ", cm.updatedAt = " + currentTime + " RETURN cm";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -101,14 +100,14 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
                     return null;
                 });
 
-                String deleteQueryDocument = "MATCH (a:CommunicationTrail {communicationTrailId: '" + communicationTrail.getCommunicationTrailId() + "'}) -[r:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) DELETE r";
+                String deleteQueryDocument = "MATCH (a:CommunicationTrail {communicationTrailId: '" + communicationTrail.getCommunicationTrailId() + "'}) -[r:" + DAOCommonDataUtil.R_ATTACHMENT + "]-(d:Document) DELETE r";
                 session.executeWrite(tx -> {
                     tx.run(deleteQueryDocument);
                     return null;
                 });
 
-                for (DODocument document : communicationTrail.getDocuments()) {
-                    String sqlDocument = "MATCH (a:CommunicationTrail {communicationTrailId: '" + communicationTrail.getCommunicationTrailId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
+                for (DODocument document : communicationTrail.getAttachments()) {
+                    String sqlDocument = "MATCH (a:CommunicationTrail {communicationTrailId: '" + communicationTrail.getCommunicationTrailId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_ATTACHMENT + "]->(d)";
                     session.executeWrite(tx -> {
                         tx.run(sqlDocument);
                         return null;
@@ -148,11 +147,11 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
 
                     if (communicationTrail != null) {
 
-                        String queryString2 = "MATCH (a:CommunicationTrail {communicationTrailId: '" + communicationTrailId + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
+                        String queryString2 = "MATCH (a:CommunicationTrail {communicationTrailId: '" + communicationTrailId + "'}) -[:" + DAOCommonDataUtil.R_ATTACHMENT + "]-(d:Document) RETURN d";
                         Result result2 = (Result) tx.run(queryString2);
                         while (result2.hasNext()) {
                             Value vData2 = result2.next().fields().get(0).value();
-                            communicationTrail.getDocuments().add(DAODataFillUtil.getDocument(vData2));
+                            communicationTrail.getAttachments().add(DAODataFillUtil.getDocument(vData2));
                         }
                     }
                     return communicationTrail;
@@ -279,11 +278,11 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
                         DOCommunicationTrail communicationTrail;
                         Value vData = result.next().fields().get(0).value();
                         communicationTrail = DAODataFillUtil.getCommunicationTrail(vData);
-                        String queryString2 = "MATCH (a:CommunicationTrail {communicationTrailId: '" + communicationTrail.getCommunicationTrailId() + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
+                        String queryString2 = "MATCH (a:CommunicationTrail {communicationTrailId: '" + communicationTrail.getCommunicationTrailId() + "'}) -[:" + DAOCommonDataUtil.R_ATTACHMENT + "]-(d:Document) RETURN d";
                         Result result2 = (Result) tx.run(queryString2);
                         while (result2.hasNext()) {
                             Value vData2 = result2.next().fields().get(0).value();
-                            communicationTrail.getDocuments().add(DAODataFillUtil.getDocument(vData2));
+                            communicationTrail.getAttachments().add(DAODataFillUtil.getDocument(vData2));
                         }
 
                         list.add(communicationTrail);
@@ -378,4 +377,77 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
             throw new DatabaseException(ex.getMessage());
         }
     }
+
+    /**
+     *
+     * @param propertyId
+     * @param filterData
+     * @param orderFields
+     * @param isDescending
+     * @return
+     * @throws CustomException
+     */
+    @Override
+    public ArrayList<DOCommunicationTrail> listByProperty(String propertyId, List<DOPropertyFilter> filterData,
+            ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+
+        try {
+
+            String label = "CommunicationTrail";
+            String queryString = "MATCH (a:" + label + ") WHERE a.deleted = false and a.propertyId= '" + propertyId + "' ";
+
+            String whereClause = "";
+            if (filterData != null && !filterData.isEmpty()) {
+                whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
+            }
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " AND " + whereClause;
+            }
+            queryString = queryString + " RETURN a ";
+
+            if (orderFields != null && !orderFields.isEmpty()) {
+                String orderStr = String.join(",a.", orderFields);
+                queryString = queryString + "ORDER BY a." + orderStr;
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            } else {
+                queryString = queryString + "ORDER BY a.pid";
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            }
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<DOCommunicationTrail> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        DOCommunicationTrail communicationTrail;
+                        Value vData = result.next().fields().get(0).value();
+                        communicationTrail = DAODataFillUtil.getCommunicationTrail(vData);
+                        String queryString2 = "MATCH (a:CommunicationTrail {communicationTrailId: '" + communicationTrail.getCommunicationTrailId() + "'}) -[:" + DAOCommonDataUtil.R_ATTACHMENT + "]-(d:Document) RETURN d";
+                        Result result2 = (Result) tx.run(queryString2);
+                        while (result2.hasNext()) {
+                            Value vData2 = result2.next().fields().get(0).value();
+                            communicationTrail.getAttachments().add(DAODataFillUtil.getDocument(vData2));
+                        }
+
+                        list.add(communicationTrail);
+                    }
+                    return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
 }

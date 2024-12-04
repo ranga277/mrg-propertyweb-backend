@@ -12,6 +12,7 @@ import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
@@ -697,9 +698,8 @@ public class DAOProperty implements IDAOProperty {
             throw new DatabaseException(ex.getMessage());
         }
     }
-    
-    
-        @Override
+
+    @Override
     public void setStatus(String pid, String status) throws CustomException {
         try {
             long currentTime = Instant.now().getEpochSecond();
@@ -737,6 +737,34 @@ public class DAOProperty implements IDAOProperty {
                     return sellerStatus;
                 });
             }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOBuyer> buyerList(String pid) throws CustomException {
+        try {
+
+            String queryString = "MATCH (br:BuyerRequirement)-[r:" + DAOCommonDataUtil.R_SHARE + "]->(p:Property{pid:'" + pid + "'}) MATCH (b:Buyer {buyerId: br.buyerId}) RETURN DISTINCT b";
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<DOBuyer> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        list.add(DAODataFillUtil.getBuyer(vData));
+                    }
+                    return list;
+                });
+            }
+
         } catch (CustomException ex) {
             throw ex;
         } catch (Exception ex) {

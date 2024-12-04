@@ -7,6 +7,7 @@ package com.mrg.propertyweb.service;
 
 import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
@@ -72,5 +73,7 @@ public interface IPropertyManager {
     public void deleteActivity(String pid, String promotionId, String activityId) throws CustomException;
 
     public DOAgent getClosestLocation(String propertyClass, String transactionType, double longitude, double latitude) throws CustomException;
+
+    public ArrayList<DOBuyer> buyerList(String pid) throws CustomException;
 
 }

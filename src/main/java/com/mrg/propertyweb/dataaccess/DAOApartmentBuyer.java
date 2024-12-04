@@ -10,7 +10,6 @@ import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
-import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOApartmentUnitShare;
 import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dbmanager.IDbFactory;

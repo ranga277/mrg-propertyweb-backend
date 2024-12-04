@@ -33,4 +33,6 @@ public interface IDAOCommunicationTrail {
 
     public boolean isPropertyExistsById(String pid) throws CustomException;
 
+    public ArrayList<DOCommunicationTrail> listByProperty(String propertyId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+
 }

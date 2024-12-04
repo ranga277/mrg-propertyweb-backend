@@ -47,4 +47,7 @@ public class DAOCommonDataUtil {
 
     public final static String R_SHARE = "R_SHARE";
 
+    public final static String R_PROPERTY = "R_PROPERTY";
+    public final static String R_ATTACHMENT = "R_ATTACHMENT";
+
 }

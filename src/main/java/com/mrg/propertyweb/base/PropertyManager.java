@@ -18,6 +18,7 @@ import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
@@ -518,6 +519,29 @@ public class PropertyManager implements IPropertyManager {
             }
 
             return daoProperty.getClosestAgent(propertyClass, transactionType, longitude, latitude);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOBuyer> buyerList(String pid) throws CustomException {
+
+        daoProperty = daoFactory.getPropertyDAO();
+        try {
+
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            return daoProperty.buyerList(pid);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

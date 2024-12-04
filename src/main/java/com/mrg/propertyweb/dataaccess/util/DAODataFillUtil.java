@@ -424,9 +424,12 @@ public class DAODataFillUtil {
         DOCommunicationTrail communicationTrail = new DOCommunicationTrail();
         communicationTrail.setCommunicationTrailId(getAsString(vData.get("communicationTrailId")));
         communicationTrail.setPropertyId(getAsString(vData.get("propertyId")));
-        communicationTrail.setAction(getAsString(vData.get("action")));
+        communicationTrail.setOwnerId(getAsString(vData.get("ownerId")));
+        communicationTrail.setOwnerName(getAsString(vData.get("ownerName")));
         communicationTrail.setType(getAsString(vData.get("type")));
-        communicationTrail.setText(getAsString(vData.get("text")));
+        communicationTrail.setAction(getAsString(vData.get("action")));
+        communicationTrail.setActionAt(getAsLong(vData.get("actionAt")));
+        communicationTrail.setComment(getAsString(vData.get("comment")));
         communicationTrail.setCreatedAt(getAsLong(vData.get("createdAt")));
         communicationTrail.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return communicationTrail;

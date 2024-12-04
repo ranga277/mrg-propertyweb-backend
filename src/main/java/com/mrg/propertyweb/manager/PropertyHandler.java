@@ -56,6 +56,7 @@ public class PropertyHandler {
         subRouter.post(mountPoint + "/:pid/promotion/count").handler(this::handlePromotiontCount);
 
         subRouter.post(mountPoint + "/get_closest_agent").handler(this::handleGetClosestAgent);
+        subRouter.post(mountPoint + "/:pid/buyer_list").handler(this::handlePropertyBuyerList);
 
     }
 
@@ -288,5 +289,26 @@ public class PropertyHandler {
             }
         });
 
+    }
+
+    private void handlePropertyBuyerList(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        String pid = ctx.request().getParam("pid");
+        reqObj.put("pid", pid);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.buyer_list", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
     }
 }
