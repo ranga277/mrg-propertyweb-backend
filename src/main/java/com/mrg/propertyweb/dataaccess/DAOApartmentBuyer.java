@@ -60,15 +60,29 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + " -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->"
                     + "(abr:ApartmentBuyerRequirement  {"
                     + "preferedProjectId:'" + buyerRequirement.getPreferedProjectId() + "', "
-                    + "furnishing:" + gson.toJson(buyerRequirement.getFurnishing()) + ", "
                     + "lookForOther:" + buyerRequirement.isLookForOther() + ", "
-                    + "noOfRooms:" + buyerRequirement.getNoOfRooms() + ", "
+                    + "rentOrBuyingCostFilter:" + buyerRequirement.isRentOrBuyingCostFilter() + ", "
                     + "rentOrBuyingCostMin:" + buyerRequirement.getRentOrBuyingCostMin() + ", "
                     + "rentOrBuyingCostMax:" + buyerRequirement.getRentOrBuyingCostMax() + ", "
-                    + "noOfAttachedBathrooms:" + buyerRequirement.getNoOfAttachedBathrooms() + ", "
+                    + "sqftAreaFilter:" + buyerRequirement.isSqftAreaFilter() + ", "
                     + "sqftAreaMin:" + buyerRequirement.getSqftAreaMin() + ", "
                     + "sqftAreaMax:" + buyerRequirement.getSqftAreaMax() + ", "
-                    + "noOfParkings:" + buyerRequirement.getNoOfParkings()
+                    + "foreignersOnly:" + buyerRequirement.isForeignersOnly() + ", "
+                    + "furnishing:" + gson.toJson(buyerRequirement.getFurnishing()) + ", "
+                    + "noOfRoomsFilter:" + buyerRequirement.isNoOfRoomsFilter() + ", "
+                    + "noOfRooms:" + buyerRequirement.getNoOfRooms() + ", "
+                    + "noOfAttachedBathroomsFilter:" + buyerRequirement.isNoOfAttachedBathroomsFilter() + ", "
+                    + "noOfAttachedBathrooms:" + buyerRequirement.getNoOfAttachedBathrooms() + ", "
+                    + "noOfParkingsFilter:" + buyerRequirement.isNoOfParkingsFilter() + ", "
+                    + "noOfParkings:" + buyerRequirement.getNoOfParkings() + ", "
+                    + "unitDirectionFilter:" + buyerRequirement.isUnitDirectionFilter() + ", "
+                    + "unitDirection:" + gson.toJson(buyerRequirement.getUnitDirection()) + ", "
+                    + "conditionFilter:" + buyerRequirement.isConditionFilter() + ", "
+                    + "condition:" + gson.toJson(buyerRequirement.getCondition()) + ", "
+                    + "viewsFilter:" + buyerRequirement.isViewsFilter() + ", "
+                    + "views:" + gson.toJson(buyerRequirement.getViews()) + ", "
+                    + "maidsRoom:" + buyerRequirement.isMaidsRoom() + ", "
+                    + "maidToiletAndBathroom:" + buyerRequirement.isMaidToiletAndBathroom()
                     + "})";
 
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
@@ -113,15 +127,29 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
             qString += " CREATE (br) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->(:ApartmentBuyerRequirement  {"
                     + "preferedProjectId:'" + buyerRequirement.getPreferedProjectId() + "', "
-                    + "furnishing:" + gson.toJson(buyerRequirement.getFurnishing()) + ", "
                     + "lookForOther:" + buyerRequirement.isLookForOther() + ", "
-                    + "noOfRooms:" + buyerRequirement.getNoOfRooms() + ", "
+                    + "rentOrBuyingCostFilter:" + buyerRequirement.isRentOrBuyingCostFilter() + ", "
                     + "rentOrBuyingCostMin:" + buyerRequirement.getRentOrBuyingCostMin() + ", "
                     + "rentOrBuyingCostMax:" + buyerRequirement.getRentOrBuyingCostMax() + ", "
-                    + "noOfAttachedBathrooms:" + buyerRequirement.getNoOfAttachedBathrooms() + ", "
+                    + "sqftAreaFilter:" + buyerRequirement.isSqftAreaFilter() + ", "
                     + "sqftAreaMin:" + buyerRequirement.getSqftAreaMin() + ", "
                     + "sqftAreaMax:" + buyerRequirement.getSqftAreaMax() + ", "
-                    + "noOfParkings:" + buyerRequirement.getNoOfParkings()
+                    + "foreignersOnly:" + buyerRequirement.isForeignersOnly() + ", "
+                    + "furnishing:" + gson.toJson(buyerRequirement.getFurnishing()) + ", "
+                    + "noOfRoomsFilter:" + buyerRequirement.isNoOfRoomsFilter() + ", "
+                    + "noOfRooms:" + buyerRequirement.getNoOfRooms() + ", "
+                    + "noOfAttachedBathroomsFilter:" + buyerRequirement.isNoOfAttachedBathroomsFilter() + ", "
+                    + "noOfAttachedBathrooms:" + buyerRequirement.getNoOfAttachedBathrooms() + ", "
+                    + "noOfParkingsFilter:" + buyerRequirement.isNoOfParkingsFilter() + ", "
+                    + "noOfParkings:" + buyerRequirement.getNoOfParkings() + ", "
+                    + "unitDirectionFilter:" + buyerRequirement.isUnitDirectionFilter() + ", "
+                    + "unitDirection:" + gson.toJson(buyerRequirement.getUnitDirection()) + ", "
+                    + "conditionFilter:" + buyerRequirement.isConditionFilter() + ", "
+                    + "condition:" + gson.toJson(buyerRequirement.getCondition()) + ", "
+                    + "viewsFilter:" + buyerRequirement.isViewsFilter() + ", "
+                    + "views:" + gson.toJson(buyerRequirement.getViews()) + ", "
+                    + "maidsRoom:" + buyerRequirement.isMaidsRoom() + ", "
+                    + "maidToiletAndBathroom:" + buyerRequirement.isMaidToiletAndBathroom()
                     + "} )";
 
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {

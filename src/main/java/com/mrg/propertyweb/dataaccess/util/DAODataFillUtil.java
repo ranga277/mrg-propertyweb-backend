@@ -572,18 +572,40 @@ public class DAODataFillUtil {
         apartmentBuyerRequirement.setCreatedAt(getAsLong(vDataBuyerRequirement.get("createdAt")));
         apartmentBuyerRequirement.setUpdatedAt(getAsLong(vDataBuyerRequirement.get("updatedAt")));
 
-        apartmentBuyerRequirement.setNoOfRooms(getAsInt(vDataApartmentBuyerRequirement.get("noOfRooms")));
-        apartmentBuyerRequirement.setNoOfParkings(getAsInt(vDataApartmentBuyerRequirement.get("noOfParkings")));
-        apartmentBuyerRequirement.setNoOfAttachedBathrooms(getAsInt(vDataApartmentBuyerRequirement.get("noOfAttachedBathrooms")));
-        apartmentBuyerRequirement.setRentOrBuyingCostMax(getAsDouble(vDataApartmentBuyerRequirement.get("rentOrBuyingCostMax")));
-        apartmentBuyerRequirement.setRentOrBuyingCostMin(getAsDouble(vDataApartmentBuyerRequirement.get("rentOrBuyingCostMin")));
-        apartmentBuyerRequirement.setSqftAreaMin(getAsDouble(vDataApartmentBuyerRequirement.get("sqftAreaMin")));
-        apartmentBuyerRequirement.setSqftAreaMax(getAsDouble(vDataApartmentBuyerRequirement.get("sqftAreaMax")));
         apartmentBuyerRequirement.setPreferedProjectId(getAsString(vDataApartmentBuyerRequirement.get("preferedProjectId")));
         apartmentBuyerRequirement.setLookForOther(getAsBoolean(vDataApartmentBuyerRequirement.get("lookForOther")));
+        apartmentBuyerRequirement.setRentOrBuyingCostFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("rentOrBuyingCostFilter")));
+        apartmentBuyerRequirement.setRentOrBuyingCostMax(getAsDouble(vDataApartmentBuyerRequirement.get("rentOrBuyingCostMax")));
+        apartmentBuyerRequirement.setRentOrBuyingCostMin(getAsDouble(vDataApartmentBuyerRequirement.get("rentOrBuyingCostMin")));
+        apartmentBuyerRequirement.setSqftAreaFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("sqftAreaFilter")));
+        apartmentBuyerRequirement.setSqftAreaMin(getAsDouble(vDataApartmentBuyerRequirement.get("sqftAreaMin")));
+        apartmentBuyerRequirement.setSqftAreaMax(getAsDouble(vDataApartmentBuyerRequirement.get("sqftAreaMax")));
 
+        apartmentBuyerRequirement.setForeignersOnly(getAsBoolean(vDataApartmentBuyerRequirement.get("foreignersOnly")));
         List<String> furnishing = vDataApartmentBuyerRequirement.get("furnishing").asList(val -> val.asString());
         apartmentBuyerRequirement.setFurnishing(new ArrayList<>(furnishing));
+
+        apartmentBuyerRequirement.setNoOfRoomsFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("noOfRoomsFilter")));
+        apartmentBuyerRequirement.setNoOfRooms(getAsInt(vDataApartmentBuyerRequirement.get("noOfRooms")));
+        apartmentBuyerRequirement.setNoOfAttachedBathroomsFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("noOfAttachedBathroomsFilter")));
+        apartmentBuyerRequirement.setNoOfAttachedBathrooms(getAsInt(vDataApartmentBuyerRequirement.get("noOfAttachedBathrooms")));
+        apartmentBuyerRequirement.setNoOfParkingsFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("noOfParkingsFilter")));
+        apartmentBuyerRequirement.setNoOfParkings(getAsInt(vDataApartmentBuyerRequirement.get("noOfParkings")));
+
+        apartmentBuyerRequirement.setUnitDirectionFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("unitDirectionFilter")));
+        List<String> unitDirection = vDataApartmentBuyerRequirement.get("unitDirection").asList(val -> val.asString());
+        apartmentBuyerRequirement.setUnitDirection(new ArrayList<>(unitDirection));
+
+        apartmentBuyerRequirement.setConditionFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("conditionFilter")));
+        List<String> condition = vDataApartmentBuyerRequirement.get("condition").asList(val -> val.asString());
+        apartmentBuyerRequirement.setCondition(new ArrayList<>(condition));
+
+        apartmentBuyerRequirement.setViewsFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("viewsFilter")));
+        List<String> views = vDataApartmentBuyerRequirement.get("views").asList(val -> val.asString());
+        apartmentBuyerRequirement.setViews(new ArrayList<>(views));
+
+        apartmentBuyerRequirement.setMaidsRoom(getAsBoolean(vDataApartmentBuyerRequirement.get("maidsRoom")));
+        apartmentBuyerRequirement.setMaidToiletAndBathroom(getAsBoolean(vDataApartmentBuyerRequirement.get("maidToiletAndBathroom")));
 
         return apartmentBuyerRequirement;
     }
