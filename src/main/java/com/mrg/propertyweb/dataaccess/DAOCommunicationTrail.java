@@ -53,7 +53,7 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "CREATE (ct:CommunicationTrail {communicationTrailId:'" + id + "', type:'" + communicationTrail.getType() + "',propertyId :'" + communicationTrail.getPropertyId() + "',owenerId :'" + communicationTrail.getOwnerId() + "',ownerName :'" + communicationTrail.getOwnerName() + "',action :'" + communicationTrail.getAction() + "',comment :'" + communicationTrail.getComment() + "', actionAt : " + communicationTrail.getActionAt() + ", createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } )"
+            String queryString = "CREATE (ct:CommunicationTrail {communicationTrailId:'" + id + "', type:'" + communicationTrail.getType() + "',propertyId :'" + communicationTrail.getPropertyId() + "',ownerId :'" + communicationTrail.getOwnerId() + "',ownerName :'" + communicationTrail.getOwnerName() + "',action :'" + communicationTrail.getAction() + "',comment :'" + communicationTrail.getComment() + "', actionAt : " + communicationTrail.getActionAt() + ", createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } )"
                     + " -[:" + DAOCommonDataUtil.R_PROPERTY + "]->(p:Property  {pid:'" + communicationTrail.getPropertyId() + "'} )";
 
             for (DODocument attachment : communicationTrail.getAttachments()) {
