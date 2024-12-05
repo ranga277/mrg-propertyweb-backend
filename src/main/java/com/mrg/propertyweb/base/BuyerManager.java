@@ -18,12 +18,14 @@ import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.service.IBuyerManager;
 import com.mrg.propertyweb.dataaccess.IDAOBuyer;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
+import com.mrg.propertyweb.dataaccess.IDAOHouseBuyer;
 import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
 import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOBuyerRequirementShare;
 import com.mrg.propertyweb.dataobject.DODocument;
+import com.mrg.propertyweb.dataobject.DOHouseBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOStatus;
@@ -481,6 +483,8 @@ public class BuyerManager implements IBuyerManager {
 
         daoBuyer = daoFactory.getBuyerDAO();
         IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
+        IDAOHouseBuyer daoHouseBuyer = daoFactory.getHouseBuyerDAO();
+
         try {
             if (buyerRequirement == null) {
                 throw new InvalidInputException("Invalid input data");
@@ -510,14 +514,21 @@ public class BuyerManager implements IBuyerManager {
                     if (!daoBuyer.isExistsById(buyerId)) {
                         throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
                     }
-
                     String buyerRequirementId = daoApartmentBuyer.createBuyerRequirement(apartmentBuyerRequirement);
                     result = new JsonObject(gson.toJson(daoApartmentBuyer.getBuyerRequirement(buyerRequirementId)));
                     break;
                 }
-                case DataUtil.PROPERTY_CLASS_HOUSE:
-                    throw new NotImplementedException();
-//                    break;
+                case DataUtil.PROPERTY_CLASS_HOUSE: {
+                    DOHouseBuyerRequirement houseBuyerRequirement = gson.fromJson(buyerRequirement.encode(), DOHouseBuyerRequirement.class);
+                    String buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", houseBuyerRequirement.getBuyerId());
+                    if (!daoBuyer.isExistsById(buyerId)) {
+                        throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
+                    }
+                    String buyerRequirementId = daoHouseBuyer.createBuyerRequirement(houseBuyerRequirement);
+                    result = new JsonObject(gson.toJson(daoHouseBuyer.getBuyerRequirement(buyerRequirementId)));
+                    break;
+                }
+
                 case DataUtil.PROPERTY_CLASS_LAND:
                     throw new NotImplementedException();
 //                    break;

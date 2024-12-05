@@ -25,6 +25,7 @@ import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DODistance;
 import com.mrg.propertyweb.dataobject.DOHouse;
+import com.mrg.propertyweb.dataobject.DOHouseBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOHouseFloor;
 import com.mrg.propertyweb.dataobject.DOLand;
 import com.mrg.propertyweb.dataobject.DOLocation;
@@ -676,6 +677,50 @@ public class DAODataFillUtil {
         predefinedDocument.setDocumentDescription(getAsString(vData.get("documentDescription")));
         predefinedDocument.setCreatedAt(getAsLong(vData.get("createdAt")));
         return predefinedDocument;
+    }
+
+    public static DOHouseBuyerRequirement getHouseBuyerRequirement(Value vDataBuyerRequirement, Value vDataHouseBuyerRequirement) {
+        DOHouseBuyerRequirement houseBuyerRequirement = new DOHouseBuyerRequirement();
+        houseBuyerRequirement.setBuyerRequirementId(getAsString(vDataBuyerRequirement.get("buyerRequirementId")));
+        houseBuyerRequirement.setBuyerId(getAsString(vDataBuyerRequirement.get("buyerId")));
+        houseBuyerRequirement.setName(getAsString(vDataBuyerRequirement.get("name")));
+        houseBuyerRequirement.setPropertyClass(getAsString(vDataBuyerRequirement.get("propertyClass")));
+        houseBuyerRequirement.setTransactionType(getAsString(vDataBuyerRequirement.get("transactionType")));
+        houseBuyerRequirement.setCreatedAt(getAsLong(vDataBuyerRequirement.get("createdAt")));
+        houseBuyerRequirement.setUpdatedAt(getAsLong(vDataBuyerRequirement.get("updatedAt")));
+
+        houseBuyerRequirement.setSqftAreaFilter(getAsBoolean(vDataHouseBuyerRequirement.get("sqftAreaFilter")));
+        houseBuyerRequirement.setSqftAreaMin(getAsDouble(vDataHouseBuyerRequirement.get("sqftAreaMin")));
+        houseBuyerRequirement.setSqftAreaMax(getAsDouble(vDataHouseBuyerRequirement.get("sqftAreaMax")));
+        houseBuyerRequirement.setLandAreaPerchFilter(getAsBoolean(vDataHouseBuyerRequirement.get("landAreaPerchFilter")));
+        houseBuyerRequirement.setLandAreaPerchMax(getAsDouble(vDataHouseBuyerRequirement.get("landAreaPerchMin")));
+        houseBuyerRequirement.setLandAreaPerchMin(getAsDouble(vDataHouseBuyerRequirement.get("landAreaPerchMax")));
+        houseBuyerRequirement.setRentOrBuyingCostFilter(getAsBoolean(vDataHouseBuyerRequirement.get("rentOrBuyingCostFilter")));
+        houseBuyerRequirement.setRentOrBuyingCostMax(getAsDouble(vDataHouseBuyerRequirement.get("rentOrBuyingCostMax")));
+        houseBuyerRequirement.setRentOrBuyingCostMin(getAsDouble(vDataHouseBuyerRequirement.get("rentOrBuyingCostMin")));
+        houseBuyerRequirement.setForeignersOnly(getAsBoolean(vDataHouseBuyerRequirement.get("foreignersOnly")));
+        houseBuyerRequirement.setElectricityFilter(getAsBoolean(vDataHouseBuyerRequirement.get("electricityFilter")));
+        List<String> electricity = vDataHouseBuyerRequirement.get("electricity").asList(val -> val.asString());
+        houseBuyerRequirement.setElectricity(new ArrayList<>(electricity));
+        List<String> furnishing = vDataHouseBuyerRequirement.get("furnishing").asList(val -> val.asString());
+        houseBuyerRequirement.setFurnishing(new ArrayList<>(furnishing));
+        houseBuyerRequirement.setHotWater(getAsBoolean(vDataHouseBuyerRequirement.get("hotWater")));
+        houseBuyerRequirement.setMaidsRoom(getAsBoolean(vDataHouseBuyerRequirement.get("maidsRoom")));
+        houseBuyerRequirement.setMaidToiletAndBathroom(getAsBoolean(vDataHouseBuyerRequirement.get("maidToiletAndBathroom")));
+        houseBuyerRequirement.setNoOfFloorsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfFloorsFilter")));
+        houseBuyerRequirement.setNoOfFloors(getAsInt(vDataHouseBuyerRequirement.get("noOfFloors")));
+        houseBuyerRequirement.setNoOfRoomsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfRoomsFilter")));
+        houseBuyerRequirement.setNoOfRooms(getAsInt(vDataHouseBuyerRequirement.get("noOfRooms")));
+        houseBuyerRequirement.setNoOfBathRoomsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfBathRoomsFilter")));
+        houseBuyerRequirement.setNoOfBathRooms(getAsInt(vDataHouseBuyerRequirement.get("noOfBathRooms")));
+        houseBuyerRequirement.setNoOfParkingsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfParkingsFilter")));
+        houseBuyerRequirement.setNoOfCoveredParkings(getAsInt(vDataHouseBuyerRequirement.get("noOfCoveredParkings")));
+        houseBuyerRequirement.setNoOfUnCoveredParkings(getAsInt(vDataHouseBuyerRequirement.get("noOfUnCoveredParkings")));
+        houseBuyerRequirement.setHouseDirectionFilter(getAsBoolean(vDataHouseBuyerRequirement.get("houseDirectionFilter")));
+        List<String> houseDirection = vDataHouseBuyerRequirement.get("houseDirection").asList(val -> val.asString());
+        houseBuyerRequirement.setHouseDirection(new ArrayList<>(houseDirection));
+
+        return houseBuyerRequirement;
     }
 
 }
