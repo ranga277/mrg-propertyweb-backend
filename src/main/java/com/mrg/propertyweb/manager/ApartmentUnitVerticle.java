@@ -12,7 +12,6 @@ import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.exceptions.UnknownException;
 import com.mrg.propertyweb.base.ApartmentUnitManager;
 import com.mrg.propertyweb.dataobject.DOApartmentUnit;
-import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;

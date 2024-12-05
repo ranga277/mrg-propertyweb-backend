@@ -16,14 +16,22 @@ import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.service.IAgentManager;
 import com.mrg.propertyweb.dataaccess.IDAOAgent;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
+import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOLocation;
+import com.mrg.propertyweb.dataobject.DOStatus;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.util.DataUtil;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -32,6 +40,27 @@ import java.util.List;
 public class AgentManager implements IAgentManager {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
+
+    private static final Map<String, Set<String>> STATE_TRANSITIONS = new HashMap<>();
+
+    static {
+        STATE_TRANSITIONS.put(DataUtil.STATUS_REGISTERED, Set.of(DataUtil.STATUS_ACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_ACTIVE_SELLER, DataUtil.STATUS_INACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE_SELLER, Set.of(DataUtil.STATUS_INACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE, DataUtil.STATUS_BUYER_ENGAGED));
+//      STATE_TRANSITIONS.put(DataUtil.STATUS_COMPLETED, Set.of());
+    }
+
+    private static final Map<String, String> STATUS_NAMES;
+
+    static {
+        Map<String, String> statusNames = new HashMap<>();
+        statusNames.put(DataUtil.STATUS_REGISTERED, "Registered");
+        statusNames.put(DataUtil.STATUS_ACTIVE, "Active");
+        statusNames.put(DataUtil.STATUS_INACTIVE, "Inactive");
+        statusNames.put(DataUtil.STATUS_ACTIVE_SELLER, "Active Seller");
+        STATUS_NAMES = Collections.unmodifiableMap(statusNames);
+    }
 
     IDAOFactory daoFactory;
     IDAOAgent daoAgent;
@@ -461,4 +490,85 @@ public class AgentManager implements IAgentManager {
         }
     }
 
+    private boolean isValidTransition(String from, String to) {
+        return STATE_TRANSITIONS.getOrDefault(from, Set.of()).contains(to);
+    }
+
+    private DOStatusDetail getStatusDetail(String status) {
+
+        DOStatusDetail statusDetail = new DOStatusDetail();
+        DOStatus currentStatus = new DOStatus(STATUS_NAMES.get(status), status, false);
+        Set<String> allowedTransitions = STATE_TRANSITIONS.getOrDefault(status, Collections.emptySet());
+        List<DOStatus> otherStatuses = STATE_TRANSITIONS.keySet().stream()
+                .filter(s -> !s.equals(status))
+                .map(s -> new DOStatus(STATUS_NAMES.get(s), s, allowedTransitions.contains(s)))
+                .collect(Collectors.toList());
+        statusDetail.setCurrentStatus(currentStatus);
+        statusDetail.setOtherStatuses(new ArrayList<>(otherStatuses));
+
+        return statusDetail;
+    }
+
+    @Override
+    public DOAgent setStatus(String agentId, String status) throws CustomException {
+        IDAOProperty daoProperty = daoFactory.getPropertyDAO();
+        daoAgent = daoFactory.getAgentDAO();
+        try {
+
+            agentId = InputValidatorUtil.validateStringProperty("Agent Id", agentId);
+
+            if (!daoAgent.isExistsById(agentId)) {
+                throw new DoesNotExistException("Agent Id does not exist. Agent Id : " + agentId);
+            }
+            status = InputValidatorUtil.validateStringProperty("Status", status);
+            status = status.toUpperCase();
+
+            String currentStatus = daoProperty.getStatus(agentId);
+
+            boolean isValid = isValidTransition(currentStatus, status);
+
+            if (!isValid) {
+                throw new InvalidInputException("Action not allowed in current status.");
+            }
+
+            daoProperty.setStatus(agentId, status);
+
+            return daoAgent.get(agentId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOStatusDetail getStatus(String agentId) throws CustomException {
+        daoAgent = daoFactory.getAgentDAO();
+        DOStatusDetail statusDetail = new DOStatusDetail();
+        try {
+
+            agentId = InputValidatorUtil.validateStringProperty("Agent Id", agentId);
+
+            if (!daoAgent.isExistsById(agentId)) {
+                throw new DoesNotExistException("Agent Id does not exist. Agent Id : " + agentId);
+            }
+            String status = daoAgent.getStatus(agentId);
+
+            if (status != null) {
+                statusDetail = getStatusDetail(status);
+            }
+
+            return statusDetail;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
 }

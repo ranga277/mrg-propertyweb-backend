@@ -109,7 +109,7 @@ public class DAOStaff implements IDAOStaff {
             long currentTime = Instant.now().getEpochSecond();
 
             String queryString = "MATCH (a:Staff {staffId:'" + staff.getStaffId() + "'}) SET a.fullName = '" + staff.getFullName() + "', a.mobileNumber = '" + staff.getMobileNumber()
-                    + "', a.email = '" + staff.getEmail() + "',a.whatsAppNumber='" + staff.getWhatsAppNumber() + "', a.idNumber = '" + staff.getIdNumber() + "', a.address = '" + staff.getAddress()+ "' , a.type = '" + staff.getType() + "', a.propertyClass = '" + staff.getPropertyClass() + "', a.transactionType = '" + staff.getTransactionType() + "', a.updatedAt = " + currentTime + " RETURN a";
+                    + "', a.email = '" + staff.getEmail() + "',a.whatsAppNumber='" + staff.getWhatsAppNumber() + "', a.idNumber = '" + staff.getIdNumber() + "', a.address = '" + staff.getAddress() + "' , a.type = '" + staff.getType() + "', a.propertyClass = '" + staff.getPropertyClass() + "', a.transactionType = '" + staff.getTransactionType() + "', a.updatedAt = " + currentTime + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -119,7 +119,7 @@ public class DAOStaff implements IDAOStaff {
 
                 for (DOLocation allocateArea : staff.getAllocateAreas()) {
                     String allocateAreaId = UUID.randomUUID().toString();
-                    String sqlAllocateArea = "MATCH (a:Staff {staffId: '" + staff.getStaffId()+ "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
+                    String sqlAllocateArea = "MATCH (a:Staff {staffId: '" + staff.getStaffId() + "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
                             + ", radius:" + allocateArea.getRadius() + ",cities:" + gson.toJson(allocateArea.getCities()) + "} )";
                     session.executeWrite(tx -> {
                         tx.run(sqlAllocateArea);
@@ -128,7 +128,7 @@ public class DAOStaff implements IDAOStaff {
                 }
 
                 for (DODocument document : staff.getDocuments()) {
-                    String sqlDocument = "MATCH (a:Staff {staffId: '" + staff.getStaffId()+ "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
+                    String sqlDocument = "MATCH (a:Staff {staffId: '" + staff.getStaffId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
                     session.executeWrite(tx -> {
                         tx.run(sqlDocument);
                         return null;
@@ -522,6 +522,52 @@ public class DAOStaff implements IDAOStaff {
             throw new DatabaseException(ex.getMessage());
         }
 
+    }
+
+    @Override
+    public void setStatus(String staffId, String status) throws CustomException {
+        try {
+            long currentTime = Instant.now().getEpochSecond();
+
+            String queryString = "MATCH (a:Staff {staffId:'" + staffId + "'}) SET a.status = '" + status + "', a.updatedAt = " + currentTime + " RETURN a";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public String getStatus(String staffId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:Staff) WHERE a.staffId = '" + staffId + "' RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    String sellerStatus = null;
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        sellerStatus = vData.get("status").asString();
+                        break;
+                    }
+                    return sellerStatus;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
     }
 
 }

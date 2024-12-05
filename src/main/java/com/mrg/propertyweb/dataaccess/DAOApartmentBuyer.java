@@ -275,23 +275,28 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             String queryString = "MATCH (au:ApartmentUnit)-[HAS_PROPERTY]-> (p:Property) WHERE p.deleted = false ";
             String locationString = "";
             String afterQuery = "";
-            if (apartmentBuyerRequirement.getNoOfRooms() >= 0) {
+
+            if (apartmentBuyerRequirement.isSqftAreaFilter()) {
+
+                if (apartmentBuyerRequirement.getSqftAreaMin() > 0) {
+                    queryString += " and au.unitAreaSqft >=" + apartmentBuyerRequirement.getSqftAreaMin();
+                }
+
+                if (apartmentBuyerRequirement.getSqftAreaMax() > 0) {
+                    queryString += " and au.unitAreaSqft <=" + apartmentBuyerRequirement.getSqftAreaMax();
+                }
+            }
+
+            if (apartmentBuyerRequirement.isNoOfRoomsFilter()) {
                 queryString += " and au.noOfRooms =" + apartmentBuyerRequirement.getNoOfRooms();
             }
 
-            if (apartmentBuyerRequirement.getNoOfParkings() >= 0) {
+            if (apartmentBuyerRequirement.isNoOfParkingsFilter()) {
                 queryString += " and au.noOfParkings =" + apartmentBuyerRequirement.getNoOfParkings();
             }
 
-//            if (apartmentBuyerRequirement.getNoOfAttachedBathrooms() >= 0) {
-//                queryString += " and au.noOfAttachedBathrooms =" + apartmentBuyerRequirement.getNoOfAttachedBathrooms();
-//            }
-            if (apartmentBuyerRequirement.getSqftAreaMin() > 0) {
-                queryString += " and au.unitAreaSqft >=" + apartmentBuyerRequirement.getSqftAreaMin();
-            }
-
-            if (apartmentBuyerRequirement.getSqftAreaMax() > 0) {
-                queryString += " and au.unitAreaSqft <=" + apartmentBuyerRequirement.getSqftAreaMax();
+            if (apartmentBuyerRequirement.isNoOfAttachedBathroomsFilter()) {
+                queryString += " and au.noOfAttachedBathrooms =" + apartmentBuyerRequirement.getNoOfAttachedBathrooms();
             }
 
             if (!apartmentBuyerRequirement.getFurnishing().isEmpty()) {
@@ -345,7 +350,6 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
                         org.neo4j.driver.Record record = result.next();
-
                         // Extract property and apartment unit nodes
                         Value propertyValue = record.get("p");
                         Value apartmentUnitValue = record.get("au");

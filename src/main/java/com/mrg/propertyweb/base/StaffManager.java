@@ -14,15 +14,23 @@ import org.apache.logging.log4j.Logger;
 import com.mrg.propertyweb.dataaccess.Neo4jDbDAOFactory;
 import com.mrg.propertyweb.util.InputValidatorUtil;
 import com.mrg.propertyweb.dataaccess.IDAOFactory;
+import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.service.IStaffManager;
 import com.mrg.propertyweb.dataobject.DOStaff;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOLocation;
+import com.mrg.propertyweb.dataobject.DOStatus;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.util.DataUtil;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -32,6 +40,26 @@ public class StaffManager implements IStaffManager {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
 
+    private static final Map<String, Set<String>> STATE_TRANSITIONS = new HashMap<>();
+
+    static {
+        STATE_TRANSITIONS.put(DataUtil.STATUS_REGISTERED, Set.of(DataUtil.STATUS_ACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_ACTIVE_SELLER, DataUtil.STATUS_INACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE_SELLER, Set.of(DataUtil.STATUS_INACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE, DataUtil.STATUS_BUYER_ENGAGED));
+//      STATE_TRANSITIONS.put(DataUtil.STATUS_COMPLETED, Set.of());
+    }
+
+    private static final Map<String, String> STATUS_NAMES;
+
+    static {
+        Map<String, String> statusNames = new HashMap<>();
+        statusNames.put(DataUtil.STATUS_REGISTERED, "Registered");
+        statusNames.put(DataUtil.STATUS_ACTIVE, "Active");
+        statusNames.put(DataUtil.STATUS_INACTIVE, "Inactive");
+        statusNames.put(DataUtil.STATUS_ACTIVE_SELLER, "Active Seller");
+        STATUS_NAMES = Collections.unmodifiableMap(statusNames);
+    }
     IDbFactory dbFactory;
     IDAOFactory daoFactory;
     IDAOStaff daoStaff;
@@ -182,8 +210,8 @@ public class StaffManager implements IStaffManager {
 
             String email = InputValidatorUtil.fillDefaultPropertyValues(staff.getEmail());
             staff.setEmail(email);
-            
-             String type = InputValidatorUtil.fillDefaultPropertyValues(staff.getType());
+
+            String type = InputValidatorUtil.fillDefaultPropertyValues(staff.getType());
             staff.setType(type);
 
             String idNumber = InputValidatorUtil.validateStringProperty("Id Number", staff.getIdNumber());
@@ -449,6 +477,89 @@ public class StaffManager implements IStaffManager {
             countResult.setCount(daoStaff.count(filterData));
 
             return countResult;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    private boolean isValidTransition(String from, String to) {
+        return STATE_TRANSITIONS.getOrDefault(from, Set.of()).contains(to);
+    }
+
+    private DOStatusDetail getStatusDetail(String status) {
+
+        DOStatusDetail statusDetail = new DOStatusDetail();
+        DOStatus currentStatus = new DOStatus(STATUS_NAMES.get(status), status, false);
+        Set<String> allowedTransitions = STATE_TRANSITIONS.getOrDefault(status, Collections.emptySet());
+        List<DOStatus> otherStatuses = STATE_TRANSITIONS.keySet().stream()
+                .filter(s -> !s.equals(status))
+                .map(s -> new DOStatus(STATUS_NAMES.get(s), s, allowedTransitions.contains(s)))
+                .collect(Collectors.toList());
+        statusDetail.setCurrentStatus(currentStatus);
+        statusDetail.setOtherStatuses(new ArrayList<>(otherStatuses));
+
+        return statusDetail;
+    }
+
+    @Override
+    public DOStaff setStatus(String staffId, String status) throws CustomException {
+        IDAOProperty daoProperty = daoFactory.getPropertyDAO();
+        daoStaff = daoFactory.getStaffDAO();
+        try {
+
+            staffId = InputValidatorUtil.validateStringProperty("Staff Id", staffId);
+
+            if (!daoStaff.isExistsById(staffId)) {
+                throw new DoesNotExistException("Staff Id does not exist. Staff Id : " + staffId);
+            }
+
+            status = InputValidatorUtil.validateStringProperty("Status", status);
+            status = status.toUpperCase();
+
+            String currentStatus = daoProperty.getStatus(staffId);
+
+            boolean isValid = isValidTransition(currentStatus, status);
+
+            if (!isValid) {
+                throw new InvalidInputException("Action not allowed in current status.");
+            }
+
+            daoProperty.setStatus(staffId, status);
+
+            return daoStaff.get(staffId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOStatusDetail getStatus(String staffId) throws CustomException {
+        daoStaff = daoFactory.getStaffDAO();
+        DOStatusDetail statusDetail = new DOStatusDetail();
+        try {
+
+            staffId = InputValidatorUtil.validateStringProperty("Staff Id", staffId);
+
+            if (!daoStaff.isExistsById(staffId)) {
+                throw new DoesNotExistException("Staff Id does not exist. Staff Id : " + staffId);
+            }
+            String status = daoStaff.getStatus(staffId);
+
+            if (status != null) {
+                statusDetail = getStatusDetail(status);
+            }
+
+            return statusDetail;
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

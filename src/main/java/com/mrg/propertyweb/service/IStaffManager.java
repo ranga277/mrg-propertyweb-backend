@@ -8,6 +8,7 @@ package com.mrg.propertyweb.service;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOStaff;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import java.util.ArrayList;
 import java.util.List;
@@ -94,4 +95,20 @@ public interface IStaffManager {
      */
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
 
+    /**
+     *
+     * @param staffId
+     * @param status
+     * @return
+     * @throws CustomException
+     */
+    public DOStaff setStatus(String staffId, String status) throws CustomException;
+
+    /**
+     *
+     * @param staffId
+     * @return
+     * @throws CustomException
+     */
+    public DOStatusDetail getStatus(String staffId) throws CustomException;
 }

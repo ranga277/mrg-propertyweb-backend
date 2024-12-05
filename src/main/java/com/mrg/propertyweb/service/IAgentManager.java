@@ -9,6 +9,7 @@ import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import java.util.ArrayList;
 import java.util.List;
@@ -95,4 +96,21 @@ public interface IAgentManager {
      */
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
 
+    
+      /**
+     *
+     * @param agentId
+     * @param status
+     * @return
+     * @throws CustomException
+     */
+    public DOAgent setStatus(String agentId, String status) throws CustomException;
+
+    /**
+     *
+     * @param agentId
+     * @return
+     * @throws CustomException
+     */
+    public DOStatusDetail getStatus(String agentId) throws CustomException;
 }
