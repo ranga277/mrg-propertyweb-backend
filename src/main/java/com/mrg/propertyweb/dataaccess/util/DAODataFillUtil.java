@@ -7,6 +7,7 @@ package com.mrg.propertyweb.dataaccess.util;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
+import com.google.gson.reflect.TypeToken;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOAccount;
 import com.mrg.propertyweb.dataobject.DOActivity;
@@ -78,6 +79,10 @@ public class DAODataFillUtil {
 
     }
 
+    public static List<String> getAsListString(Value value) {
+        return value.isNull() ? new ArrayList<>() : value.asList(val -> val.asString());
+    }
+
     public static DOAccount getAccount(Value vData) {
         DOAccount account = new DOAccount();
         account.setId(getAsString(vData.get("accountId")));
@@ -136,15 +141,44 @@ public class DAODataFillUtil {
         house.setHouseAreaSqft(getAsDouble(vHouse.get("houseAreaSqft")));
         house.setLandAreaPerch(getAsDouble(vHouse.get("landAreaPerch")));
         house.setHouseDirection(getAsString(vHouse.get("houseDirection")));
+        house.setNoOfFloors(getAsInt(vHouse.get("noOfFloors")));
         house.setNoOfOtherBathrooms(getAsInt(vHouse.get("noOfOtherBathrooms")));
         house.setNoOfCoveredParkings(getAsInt(vHouse.get("noOfCoveredParkings")));
         house.setNoOfUnCoveredParkings(getAsInt(vHouse.get("noOfUnCoveredParkings")));
-        house.setFurniture(getAsString(vHouse.get("furniture")));
-        house.setUnitDirection(getAsString(vHouse.get("unitDirection")));
-        house.setCondition(getAsString(vHouse.get("condition")));
-        house.setViews(getAsString(vHouse.get("views")));
-        house.setMaidRoom(getAsBoolean(vHouse.get("maidRoom")));
-        house.setMaidToiletAndBathroom(getAsBoolean(vHouse.get("maidToiletAndBathroom")));
+        List<String> furnishing = getAsListString(vHouse.get("furnishing"));
+        house.setFurnishing(new ArrayList<>(furnishing));
+        String indoorFeaturesJson = getAsString(vHouse.get("indoorFeatures"));
+        List<DOSelect> indoorFeatures = (indoorFeaturesJson != null && !indoorFeaturesJson.isEmpty())
+                ? gson.fromJson(indoorFeaturesJson, new TypeToken<ArrayList<DOSelect>>() {
+                }.getType())
+                : new ArrayList<>();
+        house.setIndoorFeatures(new ArrayList<>(indoorFeatures));
+
+        List<String> indoorFeaturesArr = getAsListString(vHouse.get("indoorFeaturesArr"));
+        house.setIndoorFeaturesArr(new ArrayList<>(indoorFeaturesArr));
+
+        String otherAmenitiesJson = getAsString(vHouse.get("otherAmenities"));
+        List<DOSelect> otherAmenities = (otherAmenitiesJson != null && !otherAmenitiesJson.isEmpty())
+                ? gson.fromJson(otherAmenitiesJson, new TypeToken<ArrayList<DOSelect>>() {
+                }.getType())
+                : new ArrayList<>();
+        house.setOtherAmenities(new ArrayList<>(otherAmenities));
+
+        List<String> otherAmenitiesArr = getAsListString(vHouse.get("otherAmenitiesArr"));
+        house.setOtherAmenitiesArr(new ArrayList<>(otherAmenitiesArr));
+
+        String sportingAndRecreationalJson = getAsString(vHouse.get("sportingAndRecreational"));
+        List<DOSelect> sportingAndRecreational = (sportingAndRecreationalJson != null && !sportingAndRecreationalJson.isEmpty())
+                ? gson.fromJson(sportingAndRecreationalJson, new TypeToken<ArrayList<DOSelect>>() {
+                }.getType())
+                : new ArrayList<>();
+        house.setSportingAndRecreational(new ArrayList<>(sportingAndRecreational));
+
+        List<String> sportingAndRecreationalArr = getAsListString(vHouse.get("sportingAndRecreationalArr"));
+        house.setSportingAndRecreationalArr(new ArrayList<>(sportingAndRecreationalArr));
+
+        house.setHotWater(getAsString(vHouse.get("hotWater")));
+        house.setElectricity(getAsString(vHouse.get("electricity")));
         house.setInspectionPersonName(getAsString(vHouse.get("inspectionPersonName")));
         house.setInspectionPersonContact(getAsString(vHouse.get("inspectionPersonContact")));
         house.setInspectionInstruction(getAsString(vHouse.get("inspectionInstruction")));
@@ -540,6 +574,7 @@ public class DAODataFillUtil {
         DORentInformation rentInformation = new DORentInformation();
         rentInformation.setPaymentStatus(getAsString(vData.get("paymentStatus")));
         rentInformation.setIncludeManagementFee(getAsBoolean(vData.get("includeManagementFee")));
+        rentInformation.setManagementFee(getAsInt(vData.get("managementFee")));
         rentInformation.setMinimumTermMonths(getAsInt(vData.get("minimumTermMonths")));
         rentInformation.setOnlyForeigners(getAsBoolean(vData.get("onlyForeigners")));
         rentInformation.setRentFee(getAsInt(vData.get("rentFee")));

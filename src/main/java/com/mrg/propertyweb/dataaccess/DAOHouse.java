@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.google.gson.Gson;
 import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -15,7 +16,6 @@ import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOHouseFloor;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
-import com.mrg.propertyweb.dataobject.DOSelect;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
@@ -38,9 +38,11 @@ public class DAOHouse implements IDAOHouse {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
     IDbFactory dbFactory;
+    Gson gson;
 
     DAOHouse(IDbFactory db) {
         dbFactory = db;
+        gson = new Gson();
     }
 
     /**
@@ -63,19 +65,23 @@ public class DAOHouse implements IDAOHouse {
                     + "name:'" + house.getName() + "', "
                     + "address:'" + house.getAddress() + "', "
                     + "description:'" + house.getDescription() + "', "
-                    + "unitDirection:'" + house.getUnitDirection() + "', "
-                    + "condition:'" + house.getCondition() + "', "
-                    + "views:'" + house.getViews() + "', "
-                    + "maidRoom:" + house.isMaidRoom() + ", "
-                    + "maidToiletAndBathroom:" + house.isMaidToiletAndBathroom() + ", "
                     + "houseAreaSqft:" + house.getHouseAreaSqft() + ", "
                     + "landAreaPerch:" + house.getLandAreaPerch() + ", "
                     + "houseDirection:'" + house.getHouseDirection() + "', "
+                    + "noOfFloors:" + house.getNoOfFloors() + ", "
                     + "noOfOtherBathrooms:" + house.getNoOfOtherBathrooms() + ", "
                     + "noOfCoveredParkings:" + house.getNoOfCoveredParkings() + ", "
                     + "noOfUnCoveredParkings:" + house.getNoOfUnCoveredParkings() + ", "
-                    + "furniture:'" + house.getFurniture() + "', "
+                    + "furnishing:" + gson.toJson(house.getFurnishing()) + ", "
                     + "inspectionPersonName:'" + house.getInspectionPersonName() + "', "
+                    + "hotWater:'" + house.getHotWater() + "', "
+                    + "electricity:'" + house.getElectricity() + "', "
+                    + "indoorFeatures:'" + gson.toJson(house.getIndoorFeatures()) + "', "
+                    + "indoorFeaturesArr:" + gson.toJson(house.getIndoorFeaturesArr()) + ", "
+                    + "otherAmenities:'" + gson.toJson(house.getOtherAmenities()) + "', "
+                    + "otherAmenitiesArr:" + gson.toJson(house.getOtherAmenitiesArr()) + ", "
+                    + "sportingAndRecreational:'" + gson.toJson(house.getSportingAndRecreational()) + "', "
+                    + "sportingAndRecreationalArr:" + gson.toJson(house.getSportingAndRecreationalArr()) + ", "
                     + "inspectionPersonContact:'" + house.getInspectionPersonContact() + "', "
                     + "inspectionInstruction:'" + house.getInspectionInstruction() + "' "
                     + "})"
@@ -167,12 +173,23 @@ public class DAOHouse implements IDAOHouse {
                 }
             }
 
-            if (!house.getFacilities().isEmpty()) {
-                for (DOSelect facilty : house.getFacilities()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_FACILITIE + "]->(:Select  {name:'" + facilty.getName() + "', selected:" + facilty.isSelected() + ", checkBoxVisible:" + facilty.isCheckBoxVisible() + "} )";
-                }
-            }
-
+//            if (!house.getIndoorFeatures().isEmpty()) {
+//                for (DOSelect indoorFeature : house.getIndoorFeatures()) {
+//                    qString += ",(h) -[:" + DAOCommonDataUtil.R_INDOOR_FEATURES + "]->(:Select  {name:'" + indoorFeature.getName() + "', selected:" + indoorFeature.isSelected() + ", checkBoxVisible:" + indoorFeature.isCheckBoxVisible() + "} )";
+//                }
+//            }
+//
+//            if (!house.getOtherAmenities().isEmpty()) {
+//                for (DOSelect otherAmenitie : house.getOtherAmenities()) {
+//                    qString += ",(h) -[:" + DAOCommonDataUtil.R_OTHER_AMENITIES + "]->(:Select  {name:'" + otherAmenitie.getName() + "', selected:" + otherAmenitie.isSelected() + ", checkBoxVisible:" + otherAmenitie.isCheckBoxVisible() + "} )";
+//                }
+//            }
+//
+//            if (!house.getSportingAndRecreational().isEmpty()) {
+//                for (DOSelect sportingAndRecreational : house.getSportingAndRecreational()) {
+//                    qString += ",(h) -[:" + DAOCommonDataUtil.R_SPORTING_AND_RECREATIONAL + "]->(:Select  {name:'" + sportingAndRecreational.getName() + "', selected:" + sportingAndRecreational.isSelected() + ", checkBoxVisible:" + sportingAndRecreational.isCheckBoxVisible() + "} )";
+//                }
+//            }
             if (!house.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : house.getAttachedPhotos()) {
                     qString += " WITH h MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (h)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
@@ -220,7 +237,9 @@ public class DAOHouse implements IDAOHouse {
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(d4:Distance)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(d5:Distance)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(fl:HouseFloor)"
-                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_FACILITIE + "]->(f:Select)"
+                    //                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_INDOOR_FEATURES + "]->(if:Select)"
+                    //                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_OTHER_AMENITIES + "]->(oa:Select)"
+                    //                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_SPORTING_AND_RECREATIONAL + "]->(sr:Select)"
                     + " OPTIONAL MATCH (h) -[r_s:" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)"
                     + " OPTIONAL MATCH (h) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
                     + " OPTIONAL MATCH (h) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document)"
@@ -228,24 +247,28 @@ public class DAOHouse implements IDAOHouse {
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
                     + " WHERE d.predefined = false "
                     + " DELETE r_ap,r_d,r_s "
-                    + " DETACH DELETE  d1,d2,d3,d4,d5,fl,f,r,si";
+                    + " DETACH DELETE  d1,d2,d3,d4,d5,fl,r,si";
 
             String qString = "MATCH (h:House {pid:'" + house.getPid() + "'}),(p:Property {pid:'" + house.getPid() + "'}) "
                     + "SET  h.name = '" + house.getName() + "', "
                     + "h.address = '" + house.getAddress() + "', "
                     + "h.description = '" + house.getDescription() + "', "
-                    + "h.furniture = '" + house.getFurniture() + "', "
-                    + "h.views = '" + house.getViews() + "', "
-                    + "h.unitDirection = '" + house.getUnitDirection() + "', "
-                    + "h.condition = '" + house.getCondition() + "', "
-                    + "h.maidRoom = " + house.isMaidRoom() + ", "
-                    + "h.maidToiletAndBathroom = " + house.isMaidToiletAndBathroom() + ", "
+                    + "h.furnishing = " + gson.toJson(house.getFurnishing()) + ", "
                     + "h.houseAreaSqft = " + house.getHouseAreaSqft() + ", "
                     + "h.landAreaPerch = " + house.getLandAreaPerch() + ", "
                     + "h.houseDirection = '" + house.getHouseDirection() + "', "
+                    + "h.noOfFloors = " + house.getNoOfFloors() + ", "
                     + "h.noOfOtherBathrooms = " + house.getNoOfOtherBathrooms() + ", "
                     + "h.noOfCoveredParkings = " + house.getNoOfCoveredParkings() + ", "
                     + "h.noOfUnCoveredParkings = " + house.getNoOfUnCoveredParkings() + ", "
+                    + "h.hotWater = '" + house.getHotWater() + "', "
+                    + "h.electricity = '" + house.getElectricity() + "', "
+                    + "h.indoorFeatures = " + gson.toJson(house.getIndoorFeatures()) + ", "
+                    + "h.indoorFeaturesArr = " + gson.toJson(house.getIndoorFeaturesArr()) + ", "
+                    + "h.otherAmenities = " + gson.toJson(house.getOtherAmenities()) + ", "
+                    + "h.otherAmenitiesArr = " + gson.toJson(house.getOtherAmenitiesArr()) + ", "
+                    + "h.sportingAndRecreational = " + gson.toJson(house.getSportingAndRecreational()) + ", "
+                    + "h.sportingAndRecreationalArr = " + gson.toJson(house.getSportingAndRecreationalArr()) + ", "
                     + "h.inspectionPersonName = '" + house.getInspectionPersonName() + "', "
                     + "h.inspectionInstruction = '" + house.getInspectionInstruction() + "', "
                     + "h.inspectionPersonContact = '" + house.getInspectionPersonContact() + "', "
@@ -323,12 +346,23 @@ public class DAOHouse implements IDAOHouse {
                 }
             }
 
-            if (!house.getFacilities().isEmpty()) {
-                for (DOSelect facilty : house.getFacilities()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_FACILITIE + "]->(:Select  {name:'" + facilty.getName() + "', selected:" + facilty.isSelected() + ", checkBoxVisible:" + facilty.isCheckBoxVisible() + "} )";
-                }
-            }
-
+//            if (!house.getIndoorFeatures().isEmpty()) {
+//                for (DOSelect indoorFeature : house.getIndoorFeatures()) {
+//                    qString += ",(h) -[:" + DAOCommonDataUtil.R_INDOOR_FEATURES + "]->(:Select  {name:'" + indoorFeature.getName() + "', selected:" + indoorFeature.isSelected() + ", checkBoxVisible:" + indoorFeature.isCheckBoxVisible() + "} )";
+//                }
+//            }
+//
+//            if (!house.getOtherAmenities().isEmpty()) {
+//                for (DOSelect otherAmenitie : house.getOtherAmenities()) {
+//                    qString += ",(h) -[:" + DAOCommonDataUtil.R_OTHER_AMENITIES + "]->(:Select  {name:'" + otherAmenitie.getName() + "', selected:" + otherAmenitie.isSelected() + ", checkBoxVisible:" + otherAmenitie.isCheckBoxVisible() + "} )";
+//                }
+//            }
+//
+//            if (!house.getSportingAndRecreational().isEmpty()) {
+//                for (DOSelect sportingAndRecreational : house.getSportingAndRecreational()) {
+//                    qString += ",(h) -[:" + DAOCommonDataUtil.R_SPORTING_AND_RECREATIONAL + "]->(:Select  {name:'" + sportingAndRecreational.getName() + "', selected:" + sportingAndRecreational.isSelected() + ", checkBoxVisible:" + sportingAndRecreational.isCheckBoxVisible() + "} )";
+//                }
+//            }
             if (!house.getDocuments().isEmpty()) {
                 for (DODocument document : house.getDocuments()) {
                     qString += " WITH h MATCH (dc:Document {documentId: '" + document.getDocumentId() + "'}) SET dc.referenceId = '" + document.getReferenceId() + "', dc.remark = '" + document.getRemark() + "', dc.name = '" + document.getName() + "',dc.description = '" + document.getDescription() + "',dc.type = '" + document.getType() + "' ,dc.sortIndex = " + document.getSortIndex() + ", dc.updatedAt = " + currentTime + " CREATE (h)-[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(dc) ";
@@ -448,13 +482,26 @@ public class DAOHouse implements IDAOHouse {
                             house.getFloors().add(DAODataFillUtil.getHouseFloor(vData));
                         }
 
-                        String facilityQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_FACILITIE + "]-(s:Select) RETURN s";
-                        result = (Result) tx.run(facilityQueryString);
-                        while (result.hasNext()) {
-                            Value vData = result.next().fields().get(0).value();
-                            house.getFacilities().add(DAODataFillUtil.getSelect(vData));
-                        }
-
+//                        String facilityQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_INDOOR_FEATURES + "]-(s1:Select) RETURN s1";
+//                        result = (Result) tx.run(facilityQueryString);
+//                        while (result.hasNext()) {
+//                            Value vData = result.next().fields().get(0).value();
+//                            house.getIndoorFeatures().add(DAODataFillUtil.getSelect(vData));
+//                        }
+//
+//                        facilityQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_OTHER_AMENITIES + "]-(s2:Select) RETURN s2";
+//                        result = (Result) tx.run(facilityQueryString);
+//                        while (result.hasNext()) {
+//                            Value vData = result.next().fields().get(0).value();
+//                            house.getOtherAmenities().add(DAODataFillUtil.getSelect(vData));
+//                        }
+//
+//                        facilityQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_SPORTING_AND_RECREATIONAL + "]-(s3:Select) RETURN s3";
+//                        result = (Result) tx.run(facilityQueryString);
+//                        while (result.hasNext()) {
+//                            Value vData = result.next().fields().get(0).value();
+//                            house.getSportingAndRecreational().add(DAODataFillUtil.getSelect(vData));
+//                        }
                         String attachPhotosQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]-(d:Document) RETURN d order by d.sortIndex";
                         result = (Result) tx.run(attachPhotosQueryString);
                         while (result.hasNext()) {

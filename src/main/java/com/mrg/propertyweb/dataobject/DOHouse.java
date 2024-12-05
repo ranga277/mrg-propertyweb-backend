@@ -16,11 +16,6 @@ public class DOHouse extends DOProperty {
     private String name;
     private String address;
     private String description;
-    private String unitDirection;
-    private String condition;
-    private String views;
-    private boolean maidRoom;
-    private boolean maidToiletAndBathroom;
     private ArrayList<DODistance> landmarks = new ArrayList<>();
     private ArrayList<DODistance> towns = new ArrayList<>();
     private ArrayList<DODistance> busStops = new ArrayList<>();
@@ -29,12 +24,20 @@ public class DOHouse extends DOProperty {
     private double houseAreaSqft;
     private double landAreaPerch;
     private String houseDirection;
+    private int noOfFloors;
     private ArrayList<DOHouseFloor> floors = new ArrayList<>();
     private int noOfOtherBathrooms;
     private int noOfCoveredParkings;
     private int noOfUnCoveredParkings;
-    private String furniture;
-    private ArrayList<DOSelect> facilities = new ArrayList<>();
+    private ArrayList<String> furnishing = new ArrayList<>();
+    private String hotWater;
+    private String electricity;
+    private ArrayList<DOSelect> indoorFeatures = new ArrayList<>();
+    private ArrayList<String> indoorFeaturesArr = new ArrayList<>();
+    private ArrayList<DOSelect> otherAmenities = new ArrayList<>();
+    private ArrayList<String> otherAmenitiesArr = new ArrayList<>();
+    private ArrayList<DOSelect> sportingAndRecreational = new ArrayList<>();
+    private ArrayList<String> sportingAndRecreationalArr = new ArrayList<>();
     private ArrayList<DODocument> attachedPhotos = new ArrayList<>();
     private String inspectionPersonName;
     private String inspectionPersonContact;
@@ -62,46 +65,6 @@ public class DOHouse extends DOProperty {
 
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    public String getUnitDirection() {
-        return unitDirection;
-    }
-
-    public void setUnitDirection(String unitDirection) {
-        this.unitDirection = unitDirection;
-    }
-
-    public String getCondition() {
-        return condition;
-    }
-
-    public void setCondition(String condition) {
-        this.condition = condition;
-    }
-
-    public String getViews() {
-        return views;
-    }
-
-    public void setViews(String views) {
-        this.views = views;
-    }
-
-    public boolean isMaidRoom() {
-        return maidRoom;
-    }
-
-    public void setMaidRoom(boolean maidRoom) {
-        this.maidRoom = maidRoom;
-    }
-
-    public boolean isMaidToiletAndBathroom() {
-        return maidToiletAndBathroom;
-    }
-
-    public void setMaidToiletAndBathroom(boolean maidToiletAndBathroom) {
-        this.maidToiletAndBathroom = maidToiletAndBathroom;
     }
 
     public ArrayList<DODistance> getLandmarks() {
@@ -168,6 +131,14 @@ public class DOHouse extends DOProperty {
         this.houseDirection = houseDirection;
     }
 
+    public int getNoOfFloors() {
+        return noOfFloors;
+    }
+
+    public void setNoOfFloors(int noOfFloors) {
+        this.noOfFloors = noOfFloors;
+    }
+
     public ArrayList<DOHouseFloor> getFloors() {
         return floors;
     }
@@ -200,12 +171,76 @@ public class DOHouse extends DOProperty {
         this.noOfUnCoveredParkings = noOfUnCoveredParkings;
     }
 
-    public String getFurniture() {
-        return furniture;
+    public ArrayList<String> getFurnishing() {
+        return furnishing;
     }
 
-    public void setFurniture(String furniture) {
-        this.furniture = furniture;
+    public void setFurnishing(ArrayList<String> furnishing) {
+        this.furnishing = furnishing;
+    }
+
+    public String getHotWater() {
+        return hotWater;
+    }
+
+    public void setHotWater(String hotWater) {
+        this.hotWater = hotWater;
+    }
+
+    public String getElectricity() {
+        return electricity;
+    }
+
+    public void setElectricity(String electricity) {
+        this.electricity = electricity;
+    }
+
+    public ArrayList<DOSelect> getIndoorFeatures() {
+        return indoorFeatures;
+    }
+
+    public void setIndoorFeatures(ArrayList<DOSelect> indoorFeatures) {
+        this.indoorFeatures = indoorFeatures;
+    }
+
+    public ArrayList<String> getIndoorFeaturesArr() {
+        return indoorFeaturesArr;
+    }
+
+    public void setIndoorFeaturesArr(ArrayList<String> indoorFeaturesArr) {
+        this.indoorFeaturesArr = indoorFeaturesArr;
+    }
+
+    public ArrayList<DOSelect> getOtherAmenities() {
+        return otherAmenities;
+    }
+
+    public void setOtherAmenities(ArrayList<DOSelect> otherAmenities) {
+        this.otherAmenities = otherAmenities;
+    }
+
+    public ArrayList<String> getOtherAmenitiesArr() {
+        return otherAmenitiesArr;
+    }
+
+    public void setOtherAmenitiesArr(ArrayList<String> otherAmenitiesArr) {
+        this.otherAmenitiesArr = otherAmenitiesArr;
+    }
+
+    public ArrayList<DOSelect> getSportingAndRecreational() {
+        return sportingAndRecreational;
+    }
+
+    public void setSportingAndRecreational(ArrayList<DOSelect> sportingAndRecreational) {
+        this.sportingAndRecreational = sportingAndRecreational;
+    }
+
+    public ArrayList<String> getSportingAndRecreationalArr() {
+        return sportingAndRecreationalArr;
+    }
+
+    public void setSportingAndRecreationalArr(ArrayList<String> sportingAndRecreationalArr) {
+        this.sportingAndRecreationalArr = sportingAndRecreationalArr;
     }
 
     public ArrayList<DODocument> getAttachedPhotos() {
@@ -214,14 +249,6 @@ public class DOHouse extends DOProperty {
 
     public void setAttachedPhotos(ArrayList<DODocument> attachedPhotos) {
         this.attachedPhotos = attachedPhotos;
-    }
-
-    public ArrayList<DOSelect> getFacilities() {
-        return facilities;
-    }
-
-    public void setFacilities(ArrayList<DOSelect> facilities) {
-        this.facilities = facilities;
     }
 
     public String getInspectionPersonName() {

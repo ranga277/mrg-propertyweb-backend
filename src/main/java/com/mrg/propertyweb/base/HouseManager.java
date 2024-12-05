@@ -25,9 +25,11 @@ import com.mrg.propertyweb.dataaccess.IDAOSeller;
 import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
+import com.mrg.propertyweb.dataobject.DOSelect;
 import com.mrg.propertyweb.dataobject.DOStatus;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.util.DataUtil;
+import io.vertx.core.json.JsonArray;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -163,17 +165,29 @@ public class HouseManager implements IHouseManager {
             String note = InputValidatorUtil.fillDefaultPropertyValues(house.getNote());
             house.setNote(note);
 
-            String furniture = InputValidatorUtil.fillDefaultPropertyValues(house.getFurniture());
-            house.setFurniture(furniture);
+            ArrayList<String> indoorFeaturesArr = new ArrayList<>();
+            for (DOSelect indoorFeature : house.getIndoorFeatures()) {
+                if (indoorFeature.isSelected()) {
+                    indoorFeaturesArr.add(indoorFeature.getName());
+                }
+            }
+            house.setIndoorFeaturesArr(indoorFeaturesArr);
 
-            String unitDirection = InputValidatorUtil.fillDefaultPropertyValues(house.getUnitDirection());
-            house.setUnitDirection(unitDirection);
+            ArrayList<String> otherAmenitiesArr = new ArrayList<>();
+            for (DOSelect otherAmenity : house.getOtherAmenities()) {
+                if (otherAmenity.isSelected()) {
+                    otherAmenitiesArr.add(otherAmenity.getName());
+                }
+            }
+            house.setOtherAmenitiesArr(otherAmenitiesArr);
 
-            String condition = InputValidatorUtil.fillDefaultPropertyValues(house.getCondition());
-            house.setCondition(condition);
-
-            String views = InputValidatorUtil.fillDefaultPropertyValues(house.getViews());
-            house.setViews(views);
+            ArrayList<String> sportingAndRecreationalArr = new ArrayList<>();
+            for (DOSelect sportingAndRecreational : house.getSportingAndRecreational()) {
+                if (sportingAndRecreational.isSelected()) {
+                    sportingAndRecreationalArr.add(sportingAndRecreational.getName());
+                }
+            }
+            house.setSportingAndRecreationalArr(sportingAndRecreationalArr);
 
             String previewImageUrl = "";
             ArrayList<DODocument> attachedPhotos = house.getAttachedPhotos();
@@ -275,9 +289,6 @@ public class HouseManager implements IHouseManager {
             String description = InputValidatorUtil.fillDefaultPropertyValues(house.getDescription());
             house.setDescription(description);
 
-            String furniture = InputValidatorUtil.fillDefaultPropertyValues(house.getFurniture());
-            house.setFurniture(furniture);
-
             String sellerId = InputValidatorUtil.validateStringProperty("Seller Id", house.getSellerId());
             house.setSellerId(sellerId);
 
@@ -300,14 +311,30 @@ public class HouseManager implements IHouseManager {
             String note = InputValidatorUtil.fillDefaultPropertyValues(house.getNote());
             house.setNote(note);
 
-            String unitDirection = InputValidatorUtil.fillDefaultPropertyValues(house.getUnitDirection());
-            house.setUnitDirection(unitDirection);
+            ArrayList<String> indoorFeaturesArr = new ArrayList<>();
+            for (DOSelect indoorFeature : house.getIndoorFeatures()) {
+                if (indoorFeature.isSelected()) {
+                    indoorFeaturesArr.add(indoorFeature.getName());
+                }
+            }
+            house.setIndoorFeaturesArr(indoorFeaturesArr);
 
-            String condition = InputValidatorUtil.fillDefaultPropertyValues(house.getCondition());
-            house.setCondition(condition);
+            ArrayList<String> otherAmenitiesArr = new ArrayList<>();
+            for (DOSelect otherAmenity : house.getOtherAmenities()) {
+                if (otherAmenity.isSelected()) {
+                    otherAmenitiesArr.add(otherAmenity.getName());
+                }
+            }
 
-            String views = InputValidatorUtil.fillDefaultPropertyValues(house.getViews());
-            house.setViews(views);
+            house.setOtherAmenitiesArr(otherAmenitiesArr);
+
+            ArrayList<String> sportingAndRecreationalArr = new ArrayList<>();
+            for (DOSelect sportingAndRecreational : house.getSportingAndRecreational()) {
+                if (sportingAndRecreational.isSelected()) {
+                    sportingAndRecreationalArr.add(sportingAndRecreational.getName());
+                }
+            }
+            house.setSportingAndRecreationalArr(sportingAndRecreationalArr);
 
             String previewImageUrl = "";
             ArrayList<DODocument> attachedPhotos = house.getAttachedPhotos();
@@ -516,7 +543,7 @@ public class HouseManager implements IHouseManager {
 
     @Override
     public DOStatusDetail getStatus(String pid) throws CustomException {
-        
+
         IDAOProperty daoProperty = daoFactory.getPropertyDAO();
         DOStatusDetail statusDetail = new DOStatusDetail();
         try {
