@@ -155,7 +155,7 @@ public class AgentManager implements IAgentManager {
 
             ArrayList<DODocument> documents = agent.getDocuments();
             if (documents == null || documents.isEmpty()) {
-                throw new InvalidInputException("Invalid input data. document ids are Empty.");
+                //throw new InvalidInputException("Invalid input data. document ids are Empty.");
             } else {
                 for (DODocument document : documents) {
                     String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
@@ -269,7 +269,7 @@ public class AgentManager implements IAgentManager {
 
             ArrayList<DODocument> documents = agent.getDocuments();
             if (documents == null || documents.isEmpty()) {
-                throw new InvalidInputException("Invalid input data. document ids are Empty.");
+               // throw new InvalidInputException("Invalid input data. document ids are Empty.");
             } else {
                 for (DODocument document : documents) {
                     String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());

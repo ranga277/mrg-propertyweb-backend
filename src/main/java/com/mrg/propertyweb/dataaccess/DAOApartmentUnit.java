@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.google.gson.Gson;
 import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -37,6 +38,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
     IDbFactory dbFactory;
+    Gson gson = new Gson();
 
     DAOApartmentUnit(IDbFactory db) {
         dbFactory = db;
@@ -75,6 +77,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "furniture:'" + apartmentUnit.getFurniture() + "', "
                     + "noOfParkings:" + apartmentUnit.getNoOfParkings() + ", "
                     + "views:'" + apartmentUnit.getViews() + "', "
+                    + "views:" + gson.toJson(apartmentUnit.getViews()) + ", "
                     + "unitDirection:'" + apartmentUnit.getUnitDirection() + "', "
                     + "condition:'" + apartmentUnit.getCondition() + "', "
                     + "maidRoom:" + apartmentUnit.isMaidRoom() + ", "
@@ -109,9 +112,12 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                 qString += " ,(p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation  {"
                         + "paymentStatus:'" + apartmentUnit.getSellInformation().getPaymentStatus() + "',"
                         + "deedStatus:'" + apartmentUnit.getSellInformation().getDeedStatus() + "',"
+                        + "price:" + apartmentUnit.getSellInformation().getPrice() + ","
+                        + "includeManagementFee: " + apartmentUnit.getSellInformation().isIncludeManagementFee() + ", "
                         + "managementFee:" + apartmentUnit.getSellInformation().getManagementFee() + ","
+                        + "negotiable: " + apartmentUnit.getSellInformation().isNegotiable() + ", "
                         + "includingSinkingFund: " + apartmentUnit.getSellInformation().isIncludingSinkingFund() + ", "
-                        + "sinkingFund:" + apartmentUnit.getSellInformation().getSinkingFund() + ""
+                        + "sinkingFund:" + apartmentUnit.getSellInformation().getSinkingFund() + " "
                         + "} )";
             }
 
@@ -222,7 +228,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "au.unitAreaSqft = " + apartmentUnit.getUnitAreaSqft() + ", "
                     + "au.noOfBalconies = " + apartmentUnit.getNoOfBalconies() + ", "
                     + "au.furniture = '" + apartmentUnit.getFurniture() + "', "
-                    + "au.views = '" + apartmentUnit.getViews() + "', "
+                    + "views:" + gson.toJson(apartmentUnit.getViews()) + ", "
                     + "au.unitDirection = '" + apartmentUnit.getUnitDirection() + "', "
                     + "au.condition = '" + apartmentUnit.getCondition() + "', "
                     + "au.maidRoom = " + apartmentUnit.isMaidRoom() + ", "
@@ -251,7 +257,10 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                 qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(:SellInformation  {"
                         + "paymentStatus:'" + apartmentUnit.getSellInformation().getPaymentStatus() + "',"
                         + "deedStatus:'" + apartmentUnit.getSellInformation().getDeedStatus() + "',"
+                        + "price:" + apartmentUnit.getSellInformation().getPrice() + ","
+                        + "includeManagementFee: " + apartmentUnit.getSellInformation().isIncludeManagementFee() + ", "
                         + "managementFee:" + apartmentUnit.getSellInformation().getManagementFee() + ","
+                        + "negotiable: " + apartmentUnit.getSellInformation().isNegotiable() + ", "
                         + "includingSinkingFund: " + apartmentUnit.getSellInformation().isIncludingSinkingFund() + ", "
                         + "sinkingFund:" + apartmentUnit.getSellInformation().getSinkingFund() + " "
                         + "} )";

@@ -141,8 +141,8 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             String condition = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getCondition());
             apartmentUnit.setCondition(condition);
 
-            String views = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getViews());
-            apartmentUnit.setViews(views);
+            //String views = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getViews());
+            //apartmentUnit.setViews(views);
 
             String occupation = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOccupation());
             apartmentUnit.setOccupation(occupation);
@@ -289,8 +289,8 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             String condition = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getCondition());
             apartmentUnit.setCondition(condition);
 
-            String views = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getViews());
-            apartmentUnit.setViews(views);
+            //String views = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getViews());
+            //apartmentUnit.setViews(views);
 
             String occupation = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOccupation());
             apartmentUnit.setOccupation(occupation);

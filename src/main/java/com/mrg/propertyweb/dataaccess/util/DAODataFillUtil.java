@@ -246,7 +246,8 @@ public class DAODataFillUtil {
         apartmentUnit.setNoOfParkings(getAsInt(vApartmentUnit.get("noOfParkings")));
         apartmentUnit.setUnitDirection(getAsString(vApartmentUnit.get("unitDirection")));
         apartmentUnit.setCondition(getAsString(vApartmentUnit.get("condition")));
-        apartmentUnit.setViews(getAsString(vApartmentUnit.get("views")));
+        List<String> views = vApartmentUnit.get("views").asList(val -> val.asString());
+        apartmentUnit.setViews(new ArrayList<>(views));
         apartmentUnit.setMaidRoom(getAsBoolean(vApartmentUnit.get("maidRoom")));
         apartmentUnit.setMaidToiletAndBathroom(getAsBoolean(vApartmentUnit.get("maidToiletAndBathroom")));
         apartmentUnit.setInspectionPersonName(getAsString(vApartmentUnit.get("inspectionPersonName")));
@@ -292,7 +293,8 @@ public class DAODataFillUtil {
         apartmentUnit.setNoOfParkings(getAsInt(vApartmentUnit.get("noOfParkings")));
         apartmentUnit.setUnitDirection(getAsString(vApartmentUnit.get("unitDirection")));
         apartmentUnit.setCondition(getAsString(vApartmentUnit.get("condition")));
-        apartmentUnit.setViews(getAsString(vApartmentUnit.get("views")));
+        List<String> views = vApartmentUnit.get("views").asList(val -> val.asString());
+        apartmentUnit.setViews(new ArrayList<>(views));
         apartmentUnit.setMaidRoom(getAsBoolean(vApartmentUnit.get("maidRoom")));
         apartmentUnit.setMaidToiletAndBathroom(getAsBoolean(vApartmentUnit.get("maidToiletAndBathroom")));
         apartmentUnit.setInspectionPersonName(getAsString(vApartmentUnit.get("inspectionPersonName")));
@@ -564,6 +566,9 @@ public class DAODataFillUtil {
         DOSellInformation sellInformation = new DOSellInformation();
         sellInformation.setDeedStatus(getAsString(vData.get("deedStatus")));
         sellInformation.setPaymentStatus(getAsString(vData.get("paymentStatus")));
+        sellInformation.setPrice(getAsDouble(vData.get("price")));
+        sellInformation.setIncludeManagementFee(getAsBoolean(vData.get("includeManagementFee")));
+        sellInformation.setNegotiable(getAsBoolean(vData.get("negotiable")));
         sellInformation.setManagementFee(getAsInt(vData.get("managementFee")));
         sellInformation.setIncludingSinkingFund(getAsBoolean(vData.get("includingSinkingFund")));
         sellInformation.setSinkingFund(getAsInt(vData.get("sinkingFund")));
