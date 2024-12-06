@@ -143,7 +143,6 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
 
             //String views = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getViews());
             //apartmentUnit.setViews(views);
-
             String occupation = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOccupation());
             apartmentUnit.setOccupation(occupation);
 
@@ -167,7 +166,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                     document.setDocumentId(documentId);
 
                     DODocument documentExists = daoDocument.get(documentId);
-                    if (documentExists != null && documentExists.getSortIndex() == 0) {
+                    if (documentExists != null && document.getSortIndex() == 0) {
                         previewImageUrl = "/media?thumb=true&mediaId=" + documentId;
                     }
 
@@ -291,7 +290,6 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
 
             //String views = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getViews());
             //apartmentUnit.setViews(views);
-
             String occupation = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOccupation());
             apartmentUnit.setOccupation(occupation);
 
@@ -315,7 +313,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                     document.setDocumentId(documentId);
 
                     DODocument documentExists = daoDocument.get(documentId);
-                    if (documentExists != null && documentExists.getSortIndex() == 0) {
+                    if (documentExists != null && document.getSortIndex() == 0) {
                         previewImageUrl = "/media?thumb=true&mediaId=" + documentId;
                     }
                 }
