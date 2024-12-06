@@ -56,7 +56,7 @@ public class DAOBuyer implements IDAOBuyer {
 
             long currentTime = Instant.now().getEpochSecond();
             String queryString = "CREATE (a:Buyer {buyerId:'" + id + "', fullName:'" + buyer.getFullName() + "', email:'" + buyer.getEmail() + "',mobileNumber:'" + buyer.getMobileNumber()
-                    + "',whatsAppNumber:'" + buyer.getWhatsAppNumber() + "',address:'" + buyer.getAddress() + "',city:'" + buyer.getCity() + "',country:'" + buyer.getCountry() + "',idNumber:'" + buyer.getIdNumber() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+                    + "',whatsAppNumber:'" + buyer.getWhatsAppNumber() + "',address:'" + buyer.getAddress() + "',city:'" + buyer.getCity() + "',country:'" + buyer.getCountry() + "',idNumber:'" + buyer.getIdNumber() + "', status:'" + DataUtil.STATUS_REGISTERED + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {

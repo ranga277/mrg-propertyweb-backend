@@ -40,7 +40,7 @@ public class DataUtil {
     public final static String STATUS_ACTIVE_SELLER = "ACTIVE_SELLER";
     public final static String STATUS_BUYER_ENGAGED = "BUYER_ENGAGED";
     public final static String STATUS_RETIRE = "RETIRE";
-    public final static String STATUS_REMOVE_FROM_SERV = "REMOVE_FROM_SERV";
+    public final static String STATUS_REMOVE_FROM_SERVICE = "REMOVE_FROM_SERVICE";
 
     public final static String STATUS_ACTIVE_F_L1 = "ACTIVE_F_L1";
     public final static String STATUS_ACTIVE_F_L2 = "ACTIVE_F_L2";

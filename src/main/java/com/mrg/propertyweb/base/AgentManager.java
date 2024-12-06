@@ -16,7 +16,6 @@ import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.service.IAgentManager;
 import com.mrg.propertyweb.dataaccess.IDAOAgent;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
-import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DODocument;
@@ -515,7 +514,6 @@ public class AgentManager implements IAgentManager {
 
     @Override
     public void setStatus(String agentId, String status) throws CustomException {
-        IDAOProperty daoProperty = daoFactory.getPropertyDAO();
         daoAgent = daoFactory.getAgentDAO();
         try {
 
@@ -527,7 +525,7 @@ public class AgentManager implements IAgentManager {
             status = InputValidatorUtil.validateStringProperty("Status", status);
             status = status.toUpperCase();
 
-            String currentStatus = daoProperty.getStatus(agentId);
+            String currentStatus = daoAgent.getStatus(agentId);
 
             boolean isValid = isValidTransition(currentStatus, status);
 
@@ -535,7 +533,7 @@ public class AgentManager implements IAgentManager {
                 throw new InvalidInputException("Action not allowed in current status.");
             }
 
-            daoProperty.setStatus(agentId, status);
+            daoAgent.setStatus(agentId, status);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
