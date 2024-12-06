@@ -14,7 +14,6 @@ import org.apache.logging.log4j.Logger;
 import com.mrg.propertyweb.dataaccess.Neo4jDbDAOFactory;
 import com.mrg.propertyweb.util.InputValidatorUtil;
 import com.mrg.propertyweb.dataaccess.IDAOFactory;
-import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.service.IStaffManager;
@@ -44,10 +43,10 @@ public class StaffManager implements IStaffManager {
 
     static {
         STATE_TRANSITIONS.put(DataUtil.STATUS_REGISTERED, Set.of(DataUtil.STATUS_ACTIVE));
-        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_RETIRE, DataUtil.STATUS_INACTIVE, DataUtil.STATUS_REMOVE_FROM_SERV));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_RETIRE, DataUtil.STATUS_INACTIVE, DataUtil.STATUS_REMOVE_FROM_SERVICE));
         STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE));
         STATE_TRANSITIONS.put(DataUtil.STATUS_RETIRE, Set.of());
-        STATE_TRANSITIONS.put(DataUtil.STATUS_REMOVE_FROM_SERV, Set.of());
+        STATE_TRANSITIONS.put(DataUtil.STATUS_REMOVE_FROM_SERVICE, Set.of());
     }
 
     private static final Map<String, String> STATUS_NAMES;
@@ -58,7 +57,7 @@ public class StaffManager implements IStaffManager {
         statusNames.put(DataUtil.STATUS_ACTIVE, "Active");
         statusNames.put(DataUtil.STATUS_INACTIVE, "Inactive");
         statusNames.put(DataUtil.STATUS_RETIRE, "Retire");
-        statusNames.put(DataUtil.STATUS_REMOVE_FROM_SERV, "Remove from Serv");
+        statusNames.put(DataUtil.STATUS_REMOVE_FROM_SERVICE, "Remove from service");
         STATUS_NAMES = Collections.unmodifiableMap(statusNames);
     }
     IDbFactory dbFactory;
@@ -509,7 +508,6 @@ public class StaffManager implements IStaffManager {
 
     @Override
     public void setStatus(String staffId, String status) throws CustomException {
-        IDAOProperty daoProperty = daoFactory.getPropertyDAO();
         daoStaff = daoFactory.getStaffDAO();
         try {
 
@@ -522,7 +520,7 @@ public class StaffManager implements IStaffManager {
             status = InputValidatorUtil.validateStringProperty("Status", status);
             status = status.toUpperCase();
 
-            String currentStatus = daoProperty.getStatus(staffId);
+            String currentStatus = daoStaff.getStatus(staffId);
 
             boolean isValid = isValidTransition(currentStatus, status);
 
@@ -530,7 +528,7 @@ public class StaffManager implements IStaffManager {
                 throw new InvalidInputException("Action not allowed in current status.");
             }
 
-            daoProperty.setStatus(staffId, status);
+            daoStaff.setStatus(staffId, status);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
