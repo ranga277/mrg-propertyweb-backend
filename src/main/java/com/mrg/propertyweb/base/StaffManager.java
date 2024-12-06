@@ -46,7 +46,8 @@ public class StaffManager implements IStaffManager {
         STATE_TRANSITIONS.put(DataUtil.STATUS_REGISTERED, Set.of(DataUtil.STATUS_ACTIVE));
         STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_RETIRE, DataUtil.STATUS_INACTIVE, DataUtil.STATUS_REMOVE_FROM_SERV));
         STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE));
-//      STATE_TRANSITIONS.put(DataUtil.STATUS_COMPLETED, Set.of());
+        STATE_TRANSITIONS.put(DataUtil.STATUS_RETIRE, Set.of());
+        STATE_TRANSITIONS.put(DataUtil.STATUS_REMOVE_FROM_SERV, Set.of());
     }
 
     private static final Map<String, String> STATUS_NAMES;

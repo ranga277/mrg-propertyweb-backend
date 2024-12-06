@@ -58,7 +58,7 @@ public class DAOStaff implements IDAOStaff {
 
             long currentTime = Instant.now().getEpochSecond();
             String queryString = "CREATE (a:Staff {staffId:'" + id + "', fullName:'" + staff.getFullName() + "', email:'" + staff.getEmail() + "',mobileNumber:'" + staff.getMobileNumber()
-                    + "',whatsAppNumber:'" + staff.getWhatsAppNumber() + "',address:'" + staff.getAddress() + "',idNumber:'" + staff.getIdNumber() + "',propertyClass:'" + staff.getPropertyClass() + "',transactionType:'" + staff.getTransactionType() + "',type:'" + staff.getType() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+                    + "',whatsAppNumber:'" + staff.getWhatsAppNumber() + "',address:'" + staff.getAddress() + "',idNumber:'" + staff.getIdNumber() + "',propertyClass:'" + staff.getPropertyClass() + "',transactionType:'" + staff.getTransactionType() + "',type:'" + staff.getType() + "', status:'" + DataUtil.STATUS_REGISTERED + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
