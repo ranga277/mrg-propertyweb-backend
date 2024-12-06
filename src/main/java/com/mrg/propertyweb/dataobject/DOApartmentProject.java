@@ -14,6 +14,8 @@ import java.util.ArrayList;
 public class DOApartmentProject extends DOApartmentProjectListItem {
 
     private String additionalNotes;
+    private String garbageCollection;
+    private String petFriendly;
     private boolean waterSump;
     private boolean pressurePump;
     private ArrayList<DODistance> landmarks = new ArrayList<>();
@@ -34,6 +36,22 @@ public class DOApartmentProject extends DOApartmentProjectListItem {
 
     public void setAdditionalNotes(String additionalNotes) {
         this.additionalNotes = additionalNotes;
+    }
+
+    public String getGarbageCollection() {
+        return garbageCollection;
+    }
+
+    public void setGarbageCollection(String garbageCollection) {
+        this.garbageCollection = garbageCollection;
+    }
+
+    public String getPetFriendly() {
+        return petFriendly;
+    }
+
+    public void setPetFriendly(String petFriendly) {
+        this.petFriendly = petFriendly;
     }
 
     public boolean isWaterSump() {
