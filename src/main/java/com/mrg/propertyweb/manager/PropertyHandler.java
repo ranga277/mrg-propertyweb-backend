@@ -45,6 +45,7 @@ public class PropertyHandler {
         subRouter.post(mountPoint + "/list").handler(this::handlePropertyList);
         subRouter.post(mountPoint + "/count").handler(this::handlePropertyCount);
         subRouter.put(mountPoint + "/:pid/set_status").handler(this::handlePropertySetStatus);
+        subRouter.get(mountPoint + "/:pid/get_status").handler(this::handlePropertyGetStatus);
 
         subRouter.post(mountPoint + "/predefined_document/").handler(this::handleCreatePredefinedDocument);
 
@@ -112,7 +113,7 @@ public class PropertyHandler {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
                 if (msgResult.getBoolean("success")) {
-                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                    response.setStatusCode(204).end();
                 } else {
                     ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
                 }
@@ -121,6 +122,27 @@ public class PropertyHandler {
                 ErrorResponse.internalError(ctx, res.cause());
             }
         });
+    }
+
+    private void handlePropertyGetStatus(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String pid = ctx.request().getParam("pid");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("pid", pid);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.get_status", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
     }
 
     private void handleCreatePromotion(RoutingContext ctx) {

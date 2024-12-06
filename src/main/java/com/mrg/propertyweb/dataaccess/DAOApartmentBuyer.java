@@ -286,6 +286,17 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     queryString += " and au.unitAreaSqft <=" + apartmentBuyerRequirement.getSqftAreaMax();
                 }
             }
+            
+             if (apartmentBuyerRequirement.isRentOrBuyingCostFilter()) {
+
+                if (apartmentBuyerRequirement.getRentOrBuyingCostMin()> 0) {
+                    queryString += " and p.managementFee >=" + apartmentBuyerRequirement.getRentOrBuyingCostMin();
+                }
+
+                if (apartmentBuyerRequirement.getRentOrBuyingCostMax() > 0) {
+                    queryString += " and p.managementFee <=" + apartmentBuyerRequirement.getRentOrBuyingCostMax();
+                }
+            }
 
             if (apartmentBuyerRequirement.isNoOfRoomsFilter()) {
                 queryString += " and au.noOfRooms =" + apartmentBuyerRequirement.getNoOfRooms();

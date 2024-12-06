@@ -48,16 +48,6 @@ public interface ISellerManager {
     public DOSeller get(String sellerId) throws CustomException;
 
     /**
-     * Seller set status
-     *
-     * @param sellerId
-     * @param status
-     * @return seller details
-     * @throws CustomException
-     */
-    public DOSeller setStatus(String sellerId, String status) throws CustomException;
-
-    /**
      * delete seller
      *
      * @param sellerId
@@ -89,10 +79,19 @@ public interface ISellerManager {
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
 
     /**
-     * 
+     * Seller set status
+     *
+     * @param sellerId
+     * @param status
+     * @throws CustomException
+     */
+    public void setStatus(String sellerId, String status) throws CustomException;
+
+    /**
+     *
      * @param sellerId
      * @return
-     * @throws CustomException 
+     * @throws CustomException
      */
     public DOStatusDetail getStatus(String sellerId) throws CustomException;
 

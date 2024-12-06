@@ -230,7 +230,7 @@ public class StaffHandler {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
                 if (msgResult.getBoolean("success")) {
-                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                    response.setStatusCode(204).end();
                 } else {
                     ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
                 }

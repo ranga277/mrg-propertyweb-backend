@@ -39,6 +39,13 @@ public class DataUtil {
 
     public final static String STATUS_ACTIVE_SELLER = "ACTIVE_SELLER";
     public final static String STATUS_BUYER_ENGAGED = "BUYER_ENGAGED";
+    public final static String STATUS_RETIRE = "RETIRE";
+    public final static String STATUS_REMOVE_FROM_SERV = "REMOVE_FROM_SERV";
+
+    public final static String STATUS_ACTIVE_F_L1 = "ACTIVE_F_L1";
+    public final static String STATUS_ACTIVE_F_L2 = "ACTIVE_F_L2";
+    public final static String STATUS_AGREEMENT_TERMINATED = "AGREEMENT_TERMINATED";
+    public final static String STATUS_NEW_AGREEMENT_SIGNED = "NEW_AGREEMENT_SIGNED";
 
     public final static String ACCOUNT_TYPE_STAFF = "STAFF";
     public final static String ACCOUNT_TYPE_AGENT = "AGENT";

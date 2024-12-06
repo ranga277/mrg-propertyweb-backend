@@ -162,9 +162,8 @@ public class BuyerVerticle extends AbstractVerticle {
     }
 
     private JsonObject setBuyerStatus(JsonObject request) throws CustomException {
-        DOBuyer buyer = buyerManager.setStatus(request.getString("buyerId"), request.getString("status", ""));
-        JsonObject result = new JsonObject(gson.toJson(buyer));
-        return result;
+        buyerManager.setStatus(request.getString("buyerId"), request.getString("status", ""));
+        return new JsonObject();
     }
 
     private JsonObject buyerDelete(JsonObject request) throws CustomException {

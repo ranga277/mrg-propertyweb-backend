@@ -291,11 +291,10 @@ public class BuyerManager implements IBuyerManager {
      *
      * @param buyerId
      * @param status
-     * @return buyer details
      * @throws CustomException
      */
     @Override
-    public DOBuyer setStatus(String buyerId, String status) throws CustomException {
+    public void setStatus(String buyerId, String status) throws CustomException {
 
         daoBuyer = daoFactory.getBuyerDAO();
         try {
@@ -318,8 +317,6 @@ public class BuyerManager implements IBuyerManager {
             }
 
             daoBuyer.setStatus(buyerId, status);
-
-            return daoBuyer.get(buyerId);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

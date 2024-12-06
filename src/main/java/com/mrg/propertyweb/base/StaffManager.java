@@ -44,9 +44,8 @@ public class StaffManager implements IStaffManager {
 
     static {
         STATE_TRANSITIONS.put(DataUtil.STATUS_REGISTERED, Set.of(DataUtil.STATUS_ACTIVE));
-        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_ACTIVE_SELLER, DataUtil.STATUS_INACTIVE));
-        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE_SELLER, Set.of(DataUtil.STATUS_INACTIVE));
-        STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE, DataUtil.STATUS_BUYER_ENGAGED));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_RETIRE, DataUtil.STATUS_INACTIVE, DataUtil.STATUS_REMOVE_FROM_SERV));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE));
 //      STATE_TRANSITIONS.put(DataUtil.STATUS_COMPLETED, Set.of());
     }
 
@@ -57,7 +56,8 @@ public class StaffManager implements IStaffManager {
         statusNames.put(DataUtil.STATUS_REGISTERED, "Registered");
         statusNames.put(DataUtil.STATUS_ACTIVE, "Active");
         statusNames.put(DataUtil.STATUS_INACTIVE, "Inactive");
-        statusNames.put(DataUtil.STATUS_ACTIVE_SELLER, "Active Seller");
+        statusNames.put(DataUtil.STATUS_RETIRE, "Retire");
+        statusNames.put(DataUtil.STATUS_REMOVE_FROM_SERV, "Remove from Serv");
         STATUS_NAMES = Collections.unmodifiableMap(statusNames);
     }
     IDbFactory dbFactory;
@@ -507,7 +507,7 @@ public class StaffManager implements IStaffManager {
     }
 
     @Override
-    public DOStaff setStatus(String staffId, String status) throws CustomException {
+    public void setStatus(String staffId, String status) throws CustomException {
         IDAOProperty daoProperty = daoFactory.getPropertyDAO();
         daoStaff = daoFactory.getStaffDAO();
         try {
@@ -530,8 +530,6 @@ public class StaffManager implements IStaffManager {
             }
 
             daoProperty.setStatus(staffId, status);
-
-            return daoStaff.get(staffId);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

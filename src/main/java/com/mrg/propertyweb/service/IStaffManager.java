@@ -99,10 +99,9 @@ public interface IStaffManager {
      *
      * @param staffId
      * @param status
-     * @return
      * @throws CustomException
      */
-    public DOStaff setStatus(String staffId, String status) throws CustomException;
+    public void setStatus(String staffId, String status) throws CustomException;
 
     /**
      *

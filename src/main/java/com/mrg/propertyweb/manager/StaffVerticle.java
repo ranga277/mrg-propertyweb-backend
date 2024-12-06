@@ -163,9 +163,8 @@ public class StaffVerticle extends AbstractVerticle {
     }
 
     private JsonObject staffSetStatus(JsonObject request) throws CustomException {
-        DOStaff staff = staffManager.setStatus(request.getString("staffId"), request.getString("status", ""));
-        JsonObject result = new JsonObject(gson.toJson(staff));
-        return result;
+        staffManager.setStatus(request.getString("staffId"), request.getString("status", ""));
+        return new JsonObject();
     }
 
     private JsonObject staffGetStatus(JsonObject request) throws CustomException {

@@ -164,9 +164,8 @@ public class AgentVerticle extends AbstractVerticle {
     }
 
     private JsonObject agentSetStatus(JsonObject request) throws CustomException {
-        DOAgent agent = agentManager.setStatus(request.getString("agentId"), request.getString("status", ""));
-        JsonObject result = new JsonObject(gson.toJson(agent));
-        return result;
+        agentManager.setStatus(request.getString("agentId"), request.getString("status", ""));
+        return new JsonObject();
     }
 
     private JsonObject agentGetStatus(JsonObject request) throws CustomException {

@@ -78,21 +78,4 @@ public interface IApartmentUnitManager {
      */
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
 
-    /**
-     *
-     * @param pid
-     * @param status
-     * @return
-     * @throws CustomException
-     */
-    public DOApartmentUnit setStatus(String pid, String status) throws CustomException;
-
-    /**
-     *
-     * @param pid
-     * @return
-     * @throws CustomException
-     */
-    public DOStatusDetail getStatus(String pid) throws CustomException;
-
 }

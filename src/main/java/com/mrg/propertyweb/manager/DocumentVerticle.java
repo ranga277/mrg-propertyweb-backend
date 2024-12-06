@@ -99,7 +99,9 @@ public class DocumentVerticle extends AbstractVerticle {
                 case "document.upload":
                     result = documentUpload(req.getJsonObject("data"));
                     break;
-
+                case "document.set_status":
+                    result = documentSetStatus(req.getJsonObject("data"));
+                    break;
                 default:
                     throw new InvalidInputException("Invalid result");
             }
@@ -161,6 +163,11 @@ public class DocumentVerticle extends AbstractVerticle {
     private JsonObject documentUpload(JsonObject request) throws CustomException {
         DODocument result = documentManager.upload(request.getString("documentId"), request.getString("uploadedFileName"), request.getString("contentType"), request.getString("mediaType", ""));
         return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonObject documentSetStatus(JsonObject request) throws CustomException {
+        documentManager.setStatus(request.getString("documentId"), request.getString("status", ""));
+        return new JsonObject();
     }
 
 }

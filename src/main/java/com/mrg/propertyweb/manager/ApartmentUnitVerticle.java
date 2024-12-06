@@ -91,12 +91,6 @@ public class ApartmentUnitVerticle extends AbstractVerticle {
                 case "apartment_unit.list":
                     result = apartmentUnitList(req.getJsonObject("data"));
                     break;
-                case "apartment_unit.set_status":
-                    result = apartmentUnitSetStatus(req.getJsonObject("data"));
-                    break;
-                case "apartment_unit.get_status":
-                    result = apartmentUnitGetStatus(req.getJsonObject("data"));
-                    break;
                 default:
                     throw new InvalidInputException("Invalid result");
             }
@@ -142,18 +136,6 @@ public class ApartmentUnitVerticle extends AbstractVerticle {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOApartmentUnit> result = apartmentUnitManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
-    }
-
-    private JsonObject apartmentUnitSetStatus(JsonObject request) throws CustomException {
-        DOApartmentUnit apartment = apartmentUnitManager.setStatus(request.getString("pid"), request.getString("status", ""));
-        JsonObject result = new JsonObject(gson.toJson(apartment));
-        return result;
-    }
-
-    private JsonObject apartmentUnitGetStatus(JsonObject request) throws CustomException {
-        DOStatusDetail status = apartmentUnitManager.getStatus(request.getString("pid"));
-        JsonObject result = new JsonObject(gson.toJson(status));
-        return result;
     }
 
 }

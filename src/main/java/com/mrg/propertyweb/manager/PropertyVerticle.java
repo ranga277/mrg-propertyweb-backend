@@ -18,6 +18,7 @@ import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.AbstractVerticle;
@@ -84,6 +85,9 @@ public class PropertyVerticle extends AbstractVerticle {
                 case "property.set_status":
                     result = propertySetStatus(req.getJsonObject("data"));
                     break;
+                case "property.get_status":
+                    result = propertyGetStatus(req.getJsonObject("data"));
+                    break;
                 case "property.create_predefined_document":
                     result = createPredefinedDocument(req.getJsonObject("data"));
                     break;
@@ -136,8 +140,14 @@ public class PropertyVerticle extends AbstractVerticle {
     }
 
     private JsonObject propertySetStatus(JsonObject request) throws CustomException {
-        DOProperty result = propertyManager.setPropertyStatus(request.getString("pid"), request.getString("status", ""));
-        return new JsonObject(gson.toJson(result));
+        propertyManager.setStatus(request.getString("pid"), request.getString("status", ""));
+        return new JsonObject();
+    }
+
+    private JsonObject propertyGetStatus(JsonObject request) throws CustomException {
+        DOStatusDetail seller = propertyManager.getStatus(request.getString("pid"));
+        JsonObject result = new JsonObject(gson.toJson(seller));
+        return result;
     }
 
     private JsonObject createPredefinedDocument(JsonObject request) throws CustomException {

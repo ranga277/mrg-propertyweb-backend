@@ -101,10 +101,9 @@ public interface IAgentManager {
      *
      * @param agentId
      * @param status
-     * @return
      * @throws CustomException
      */
-    public DOAgent setStatus(String agentId, String status) throws CustomException;
+    public void setStatus(String agentId, String status) throws CustomException;
 
     /**
      *

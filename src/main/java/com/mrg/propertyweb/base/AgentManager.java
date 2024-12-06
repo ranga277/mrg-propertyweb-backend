@@ -44,10 +44,12 @@ public class AgentManager implements IAgentManager {
     private static final Map<String, Set<String>> STATE_TRANSITIONS = new HashMap<>();
 
     static {
-        STATE_TRANSITIONS.put(DataUtil.STATUS_REGISTERED, Set.of(DataUtil.STATUS_ACTIVE));
-        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_ACTIVE_SELLER, DataUtil.STATUS_INACTIVE));
-        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE_SELLER, Set.of(DataUtil.STATUS_INACTIVE));
-        STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE, DataUtil.STATUS_BUYER_ENGAGED));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_REGISTERED, Set.of(DataUtil.STATUS_ACTIVE_F_L1));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE_F_L1, Set.of(DataUtil.STATUS_ACTIVE_F_L2, DataUtil.STATUS_INACTIVE, DataUtil.STATUS_AGREEMENT_TERMINATED));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_AGREEMENT_TERMINATED, Set.of(DataUtil.STATUS_NEW_AGREEMENT_SIGNED));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE, DataUtil.STATUS_ACTIVE_F_L1));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_NEW_AGREEMENT_SIGNED, Set.of(DataUtil.STATUS_ACTIVE, DataUtil.STATUS_ACTIVE_F_L1));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE_F_L2, Set.of(DataUtil.STATUS_AGREEMENT_TERMINATED, DataUtil.STATUS_INACTIVE));
 //      STATE_TRANSITIONS.put(DataUtil.STATUS_COMPLETED, Set.of());
     }
 
@@ -56,9 +58,11 @@ public class AgentManager implements IAgentManager {
     static {
         Map<String, String> statusNames = new HashMap<>();
         statusNames.put(DataUtil.STATUS_REGISTERED, "Registered");
-        statusNames.put(DataUtil.STATUS_ACTIVE, "Active");
+        statusNames.put(DataUtil.STATUS_ACTIVE_F_L1, "Active F L1");
+        statusNames.put(DataUtil.STATUS_ACTIVE_F_L2, "Active F L2");
+        statusNames.put(DataUtil.STATUS_AGREEMENT_TERMINATED, "Agreement terminated");
+        statusNames.put(DataUtil.STATUS_NEW_AGREEMENT_SIGNED, "New agreement signed");
         statusNames.put(DataUtil.STATUS_INACTIVE, "Inactive");
-        statusNames.put(DataUtil.STATUS_ACTIVE_SELLER, "Active Seller");
         STATUS_NAMES = Collections.unmodifiableMap(statusNames);
     }
 
@@ -510,7 +514,7 @@ public class AgentManager implements IAgentManager {
     }
 
     @Override
-    public DOAgent setStatus(String agentId, String status) throws CustomException {
+    public void setStatus(String agentId, String status) throws CustomException {
         IDAOProperty daoProperty = daoFactory.getPropertyDAO();
         daoAgent = daoFactory.getAgentDAO();
         try {
@@ -532,8 +536,6 @@ public class AgentManager implements IAgentManager {
             }
 
             daoProperty.setStatus(agentId, status);
-
-            return daoAgent.get(agentId);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
