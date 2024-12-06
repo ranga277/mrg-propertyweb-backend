@@ -57,9 +57,25 @@ public class DAOApartmentProject implements IDAOApartmentProject {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String qString = "CREATE (ap:ApartmentProject {projectId:'" + id + "', type:'" + project.getType() + "', status:'" + DataUtil.STATUS_NEW + "', name:'" + project.getName() + "',company:'" + project.getCompany()
-                    + "',address:'" + project.getAddress() + "',contractor:'" + project.getContractor() + "',additionalNotes:'" + project.getAdditionalNotes() + "',standByGenerator:'" + project.getStandByGenerator()
-                    + "',locationLatitude:" + project.getLocationLatitude() + ",locationLongitude:" + project.getLocationLongitude() + ",locationCity:'" + project.getLocationCity() + "',waterSump:" + project.isWaterSump() + ",pressurePump:" + project.isPressurePump() + ", createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } )"
+            String qString = "CREATE (ap:ApartmentProject "
+                    + "{projectId:'" + id
+                    + "', type:'" + project.getType()
+                    + "', status:'" + DataUtil.STATUS_NEW
+                    + "', name:'" + project.getName()
+                    + "',company:'" + project.getCompany()
+                    + "',address:'" + project.getAddress()
+                    + "',contractor:'" + project.getContractor()
+                    + "',additionalNotes:'" + project.getAdditionalNotes()
+                    + "',garbageCollection:'" + project.getGarbageCollection()
+                    + "',petFriendly:'" + project.getPetFriendly()
+                    + "',standByGenerator:'" + project.getStandByGenerator()
+                    + "',locationLatitude:" + project.getLocationLatitude()
+                    + ",locationLongitude:" + project.getLocationLongitude()
+                    + ",locationCity:'" + project.getLocationCity()
+                    + "',waterSump:" + project.isWaterSump()
+                    + ",pressurePump:" + project.isPressurePump()
+                    + ", createdAt : " + currentTime
+                    + ", updatedAt : 0 , deleted : false } )"
                     + " -[:" + DAOCommonDataUtil.R_PROJECT + "]->(p:Project  {projectId:'" + id + "', type:'" + project.getType() + "'} )";
 
             if (!project.getLandmarks().isEmpty()) {
@@ -158,9 +174,20 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                     + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_DEED + "]->(s4:Select)"
                     + " DETACH DELETE d1,d2,d3,d4,d5,t,s1,s2,s3,s4";
 
-            String qString = "MATCH (ap:ApartmentProject {projectId:'" + project.getProjectId() + "'}) SET ap.name = '" + project.getName() + "', ap.company = '" + project.getCompany()
-                    + "', ap.address = '" + project.getAddress() + "', ap.contractor = '" + project.getContractor() + "', ap.additionalNotes = '" + project.getAdditionalNotes() + "', ap.standByGenerator = '" + project.getStandByGenerator()
-                    + "',ap.locationLatitude = " + project.getLocationLatitude() + ",ap.locationLongitude = " + project.getLocationLongitude() + ",ap.locationCity = '" + project.getLocationCity() + "',ap.waterSump = " + project.isWaterSump() + ",ap.pressurePump = " + project.isPressurePump() + ", ap.updatedAt = " + currentTime;
+            String qString = "MATCH (ap:ApartmentProject {projectId:'" + project.getProjectId() + "'}) SET ap.name = '" + project.getName()
+                    + "', ap.company = '" + project.getCompany()
+                    + "', ap.address = '" + project.getAddress()
+                    + "', ap.contractor = '" + project.getContractor()
+                    + "', ap.additionalNotes = '" + project.getAdditionalNotes()
+                    + "', ap.garbageCollection = '" + project.getGarbageCollection()
+                    + "', ap.petFriendly = '" + project.getPetFriendly()
+                    + "', ap.standByGenerator = '" + project.getStandByGenerator()
+                    + "',ap.locationLatitude = " + project.getLocationLatitude()
+                    + ",ap.locationLongitude = " + project.getLocationLongitude()
+                    + ",ap.locationCity = '" + project.getLocationCity()
+                    + "',ap.waterSump = " + project.isWaterSump()
+                    + ",ap.pressurePump = " + project.isPressurePump()
+                    + ", ap.updatedAt = " + currentTime;
 
             String qs = "";
             if (!project.getLandmarks().isEmpty()) {

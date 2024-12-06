@@ -14,6 +14,7 @@ import com.mrg.propertyweb.base.ApartmentUnitManager;
 import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.AbstractVerticle;
@@ -90,7 +91,6 @@ public class ApartmentUnitVerticle extends AbstractVerticle {
                 case "apartment_unit.list":
                     result = apartmentUnitList(req.getJsonObject("data"));
                     break;
-
                 default:
                     throw new InvalidInputException("Invalid result");
             }

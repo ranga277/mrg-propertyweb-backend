@@ -83,9 +83,6 @@ public class SellerVerticle extends AbstractVerticle {
                 case "seller.get":
                     result = sellerGet(req.getJsonObject("data"));
                     break;
-                case "seller.set_status":
-                    result = sellerSetStatus(req.getJsonObject("data"));
-                    break;
                 case "seller.delete":
                     result = sellerDelete(req.getJsonObject("data"));
                     break;
@@ -94,6 +91,9 @@ public class SellerVerticle extends AbstractVerticle {
                     break;
                 case "seller.list":
                     result = sellerList(req.getJsonObject("data"));
+                    break;
+                case "seller.set_status":
+                    result = sellerSetStatus(req.getJsonObject("data"));
                     break;
                 case "seller.get_status":
                     result = sellerGetStatus(req.getJsonObject("data"));
@@ -129,12 +129,6 @@ public class SellerVerticle extends AbstractVerticle {
         return result;
     }
 
-    private JsonObject sellerSetStatus(JsonObject request) throws CustomException {
-        DOSeller seller = sellerManager.setStatus(request.getString("sellerId"), request.getString("status", ""));
-        JsonObject result = new JsonObject(gson.toJson(seller));
-        return result;
-    }
-
     private JsonObject sellerDelete(JsonObject request) throws CustomException {
         sellerManager.delete(request.getString("sellerId"));
         return new JsonObject();
@@ -150,6 +144,11 @@ public class SellerVerticle extends AbstractVerticle {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOSellerListItem> result = sellerManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject sellerSetStatus(JsonObject request) throws CustomException {
+        sellerManager.setStatus(request.getString("sellerId"), request.getString("status", ""));
+        return new JsonObject();
     }
 
     private JsonObject sellerGetStatus(JsonObject request) throws CustomException {

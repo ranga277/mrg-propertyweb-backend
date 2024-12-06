@@ -56,10 +56,9 @@ public interface IBuyerManager {
      *
      * @param buyerId
      * @param status
-     * @return buyer details
      * @throws CustomException
      */
-    public DOBuyer setStatus(String buyerId, String status) throws CustomException;
+    public void setStatus(String buyerId, String status) throws CustomException;
 
     /**
      * delete buyer

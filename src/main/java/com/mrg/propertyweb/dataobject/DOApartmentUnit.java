@@ -27,7 +27,6 @@ public class DOApartmentUnit extends DOProperty {
     private int noOfBalconies;
     private String unitDirection;
     private String condition;
-    private String views;
     private String furniture;
     private boolean maidRoom;
     private boolean maidToiletAndBathroom;
@@ -38,6 +37,7 @@ public class DOApartmentUnit extends DOProperty {
     private String occupation;
     private String inspectionPersonName;
     private String inspectionPersonContact;
+    private ArrayList<String> views = new ArrayList<>();
 
     public String getProjectId() {
         return projectId;
@@ -151,14 +151,6 @@ public class DOApartmentUnit extends DOProperty {
         this.condition = condition;
     }
 
-    public String getViews() {
-        return views;
-    }
-
-    public void setViews(String views) {
-        this.views = views;
-    }
-
     public String getFurniture() {
         return furniture;
     }
@@ -237,6 +229,14 @@ public class DOApartmentUnit extends DOProperty {
 
     public void setInspectionPersonContact(String inspectionPersonContact) {
         this.inspectionPersonContact = inspectionPersonContact;
+    }
+
+    public ArrayList<String> getViews() {
+        return views;
+    }
+
+    public void setViews(ArrayList<String> views) {
+        this.views = views;
     }
 
 }

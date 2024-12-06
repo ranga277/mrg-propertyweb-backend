@@ -90,7 +90,9 @@ public class CommunicationTrailVerticle extends AbstractVerticle {
                 case "communication_trail.list":
                     result = communicationTrailList(req.getJsonObject("data"));
                     break;
-
+                case "communication_trail.property":
+                    result = communicationTrailPropertyList(req.getJsonObject("data"));
+                    break;
                 default:
                     throw new InvalidInputException("Invalid result");
             }
@@ -135,6 +137,12 @@ public class CommunicationTrailVerticle extends AbstractVerticle {
     private JsonArray communicationTrailList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOCommunicationTrail> result = communicationTrailManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
+        return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonArray communicationTrailPropertyList(JsonObject request) throws CustomException {
+        DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
+        ArrayList<DOCommunicationTrail> result = communicationTrailManager.listByProperty(request.getString("propertyId", ""), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
     }
 

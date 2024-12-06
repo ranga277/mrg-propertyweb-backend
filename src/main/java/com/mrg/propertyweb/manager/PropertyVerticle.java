@@ -12,11 +12,13 @@ import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.exceptions.UnknownException;
 import com.mrg.propertyweb.base.PropertyManager;
 import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.AbstractVerticle;
@@ -83,6 +85,9 @@ public class PropertyVerticle extends AbstractVerticle {
                 case "property.set_status":
                     result = propertySetStatus(req.getJsonObject("data"));
                     break;
+                case "property.get_status":
+                    result = propertyGetStatus(req.getJsonObject("data"));
+                    break;
                 case "property.create_predefined_document":
                     result = createPredefinedDocument(req.getJsonObject("data"));
                     break;
@@ -106,6 +111,9 @@ public class PropertyVerticle extends AbstractVerticle {
                     break;
                 case "property.get_closest_agent":
                     result = getClosestAgent(req.getJsonObject("data"));
+                    break;
+                case "property.buyer_list":
+                    result = buyerList(req.getJsonObject("data"));
                     break;
 
                 default:
@@ -132,8 +140,14 @@ public class PropertyVerticle extends AbstractVerticle {
     }
 
     private JsonObject propertySetStatus(JsonObject request) throws CustomException {
-        DOProperty result = propertyManager.setPropertyStatus(request.getString("pid"), request.getString("status", ""));
-        return new JsonObject(gson.toJson(result));
+        propertyManager.setStatus(request.getString("pid"), request.getString("status", ""));
+        return new JsonObject();
+    }
+
+    private JsonObject propertyGetStatus(JsonObject request) throws CustomException {
+        DOStatusDetail seller = propertyManager.getStatus(request.getString("pid"));
+        JsonObject result = new JsonObject(gson.toJson(seller));
+        return result;
     }
 
     private JsonObject createPredefinedDocument(JsonObject request) throws CustomException {
@@ -178,6 +192,11 @@ public class PropertyVerticle extends AbstractVerticle {
     private JsonObject getClosestAgent(JsonObject request) throws CustomException {
         DOAgent result = propertyManager.getClosestLocation(request.getString("propertyClass"), request.getString("transactionType"), request.getDouble("longitude"), request.getDouble("latitude"));
         return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonArray buyerList(JsonObject request) throws CustomException {
+        ArrayList<DOBuyer> result = propertyManager.buyerList(request.getString("pid"));
+        return new JsonArray(gson.toJson(result));
     }
 
 }

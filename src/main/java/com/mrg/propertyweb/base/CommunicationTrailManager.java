@@ -16,6 +16,7 @@ import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.service.ICommunicationTrailManager;
 import com.mrg.propertyweb.dataaccess.IDAOCommunicationTrail;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
+import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
@@ -62,29 +63,40 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
             String propertyId = InputValidatorUtil.validateStringProperty("Property Id", communicationTrail.getPropertyId());
             communicationTrail.setPropertyId(propertyId);
 
-            String action = InputValidatorUtil.validateStringProperty("Action", communicationTrail.getAction());
-            communicationTrail.setAction(action);
-
             String type = InputValidatorUtil.validateStringProperty("Type", communicationTrail.getType());
             communicationTrail.setType(type);
-
-            String text = InputValidatorUtil.fillDefaultPropertyValues(communicationTrail.getText());
-            communicationTrail.setText(text);
 
             if (!daoCommunicationTrail.isPropertyExistsById(propertyId)) {
                 throw new DoesNotExistException("Property does not exist. Property Id : " + propertyId);
             }
 
-            ArrayList<DODocument> documents = communicationTrail.getDocuments();
-            if (documents != null && !documents.isEmpty()) {
-                for (DODocument document : documents) {
-                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
-                    document.setDocumentId(documentId);
+            String comment = InputValidatorUtil.fillDefaultPropertyValues(communicationTrail.getComment());
+            communicationTrail.setComment(comment);
 
-                    if (!daoDocument.isExistsById(documentId)) {
-                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+            String ownerId = InputValidatorUtil.fillDefaultPropertyValues(communicationTrail.getOwnerId());
+            communicationTrail.setOwnerId(ownerId);
+
+            String ownerName = InputValidatorUtil.fillDefaultPropertyValues(communicationTrail.getOwnerName());
+            communicationTrail.setOwnerName(ownerName);
+
+            String action = InputValidatorUtil.fillDefaultPropertyValues(communicationTrail.getAction());
+            communicationTrail.setAction(action);
+
+            if (communicationTrail.getAttachments() != null && !communicationTrail.getAttachments().isEmpty()) {
+
+                ArrayList<DODocument> documents = communicationTrail.getAttachments();
+                if (documents != null && !documents.isEmpty()) {
+                    for (DODocument document : documents) {
+                        String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                        document.setDocumentId(documentId);
+
+                        if (!daoDocument.isExistsById(documentId)) {
+                            throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                        }
                     }
+
                 }
+
             }
 
             String communicationTrailId = daoCommunicationTrail.create(communicationTrail);
@@ -123,29 +135,40 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
             String communicationTrailId = InputValidatorUtil.validateStringProperty("Communication Trail Id", communicationTrail.getCommunicationTrailId());
             communicationTrail.setCommunicationTrailId(communicationTrailId);
 
-            String action = InputValidatorUtil.validateStringProperty("Action", communicationTrail.getAction());
-            communicationTrail.setAction(action);
-
             String type = InputValidatorUtil.validateStringProperty("Type", communicationTrail.getType());
             communicationTrail.setType(type);
 
-            String text = InputValidatorUtil.fillDefaultPropertyValues(communicationTrail.getText());
-            communicationTrail.setText(text);
+            String comment = InputValidatorUtil.fillDefaultPropertyValues(communicationTrail.getComment());
+            communicationTrail.setComment(comment);
+
+            String ownerId = InputValidatorUtil.fillDefaultPropertyValues(communicationTrail.getOwnerId());
+            communicationTrail.setOwnerId(ownerId);
+
+            String ownerName = InputValidatorUtil.fillDefaultPropertyValues(communicationTrail.getOwnerName());
+            communicationTrail.setOwnerName(ownerName);
+
+            String action = InputValidatorUtil.fillDefaultPropertyValues(communicationTrail.getAction());
+            communicationTrail.setAction(action);
 
             if (!daoCommunicationTrail.isExistsById(communicationTrailId)) {
                 throw new DoesNotExistException("Communication Trail Id does not exist. Communication Trail Id : " + communicationTrailId);
             }
 
-            ArrayList<DODocument> documents = communicationTrail.getDocuments();
-            if (documents != null && !documents.isEmpty()) {
-                for (DODocument document : documents) {
-                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
-                    document.setDocumentId(documentId);
+            if (communicationTrail.getAttachments() != null && !communicationTrail.getAttachments().isEmpty()) {
 
-                    if (!daoDocument.isExistsById(documentId)) {
-                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                ArrayList<DODocument> documents = communicationTrail.getAttachments();
+                if (documents != null && !documents.isEmpty()) {
+                    for (DODocument document : documents) {
+                        String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                        document.setDocumentId(documentId);
+
+                        if (!daoDocument.isExistsById(documentId)) {
+                            throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                        }
                     }
+
                 }
+
             }
 
             daoCommunicationTrail.update(communicationTrail);
@@ -272,6 +295,28 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
             countResult.setCount(daoCommunicationTrail.count(filterData));
 
             return countResult;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+    
+    @Override
+    public ArrayList<DOCommunicationTrail> listByProperty(String propertyId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+
+        daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
+        IDAOProperty daoProperty = daoFactory.getPropertyDAO();
+        try {
+
+            propertyId = InputValidatorUtil.validateStringProperty("Property Id", propertyId);
+            if(!daoProperty.isExistsById(propertyId)){
+                throw new DoesNotExistException("Property Id does not exist. Property Id : " + propertyId);
+            }
+            return daoCommunicationTrail.listByProperty(propertyId, filterData, orderFields, isDescending);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

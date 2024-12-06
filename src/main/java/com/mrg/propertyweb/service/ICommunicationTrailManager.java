@@ -75,5 +75,17 @@ public interface ICommunicationTrailManager {
      * @throws CustomException
      */
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
+    
+    /**
+     *  get CommunicationTrail list by Project Id
+     * 
+     * @param propertyId
+     * @param filterData
+     * @param orderFields
+     * @param isDescending
+     * @return
+     * @throws CustomException 
+     */
+    public ArrayList<DOCommunicationTrail> listByProperty(String propertyId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
 }

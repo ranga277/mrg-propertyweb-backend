@@ -8,6 +8,7 @@ package com.mrg.propertyweb.service;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import java.util.ArrayList;
 import java.util.List;

@@ -41,10 +41,15 @@ public class DAOCommonDataUtil {
     public final static String R_ACTIVITY = "R_ACTIVITY";
 
     public final static String R_FLOOR = "R_FLOOR";
-    public final static String R_FACILITIE = "R_FACILITIE";
+    public final static String R_INDOOR_FEATURES = "R_INDOOR_FEATURES";
+    public final static String R_OTHER_AMENITIES = "R_OTHER_AMENITIES";
+    public final static String R_SPORTING_AND_RECREATIONAL = "R_SPORTING_AND_RECREATIONAL";
 
     public final static String R_ALLOCATE_AREA = "R_ALLOCATE_AREA";
 
     public final static String R_SHARE = "R_SHARE";
+
+    public final static String R_PROPERTY = "R_PROPERTY";
+    public final static String R_ATTACHMENT = "R_ATTACHMENT";
 
 }

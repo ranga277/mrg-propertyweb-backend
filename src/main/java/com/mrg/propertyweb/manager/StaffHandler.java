@@ -52,6 +52,8 @@ public class StaffHandler {
         subRouter.delete(mountPoint + "/:staffId").handler(this::handleDeleteStaff);
         subRouter.post(mountPoint + "/list").handler(this::handleStaffList);
         subRouter.post(mountPoint + "/count").handler(this::handleStaffCount);
+        subRouter.put(mountPoint + "/:staffId/set_status").handler(this::handleStaffSetStatus);
+        subRouter.get(mountPoint + "/:staffId/get_status").handler(this::handleStaffGetStatus);
     }
 
     public Router getSubRouter() {
@@ -216,5 +218,47 @@ public class StaffHandler {
                 ErrorResponse.internalError(ctx, res.cause());
             }
         });
+    }
+
+    private void handleStaffSetStatus(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String staffId = ctx.request().getParam("staffId");
+        JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("staffId", staffId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("staff.set_status", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.setStatusCode(204).end();
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleStaffGetStatus(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String staffId = ctx.request().getParam("staffId");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("staffId", staffId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("staff.get_status", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
     }
 }

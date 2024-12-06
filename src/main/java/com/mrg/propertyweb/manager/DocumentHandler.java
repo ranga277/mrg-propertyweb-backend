@@ -394,7 +394,7 @@ public class DocumentHandler {
         }
     }
 
-    private void handleSetDocumentStatus(RoutingContext ctx){
+    private void handleSetDocumentStatus(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String documentId = ctx.request().getParam("documentId");
         JsonObject reqObj = ctx.body().asJsonObject();
@@ -404,7 +404,7 @@ public class DocumentHandler {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
                 if (msgResult.getBoolean("success")) {
-                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                    response.setStatusCode(204).end();
                 } else {
                     ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
                 }

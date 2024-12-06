@@ -15,6 +15,7 @@ import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.AbstractVerticle;
@@ -97,7 +98,12 @@ public class AgentVerticle extends AbstractVerticle {
                 case "agent.list":
                     result = agentList(req.getJsonObject("data"));
                     break;
-
+                case "agent.set_status":
+                    result = agentSetStatus(req.getJsonObject("data"));
+                    break;
+                case "agent.get_status":
+                    result = agentGetStatus(req.getJsonObject("data"));
+                    break;
                 default:
                     throw new InvalidInputException("Invalid result");
             }
@@ -157,4 +163,14 @@ public class AgentVerticle extends AbstractVerticle {
         return new JsonArray(gson.toJson(result));
     }
 
+    private JsonObject agentSetStatus(JsonObject request) throws CustomException {
+        agentManager.setStatus(request.getString("agentId"), request.getString("status", ""));
+        return new JsonObject();
+    }
+
+    private JsonObject agentGetStatus(JsonObject request) throws CustomException {
+        DOStatusDetail status = agentManager.getStatus(request.getString("agentId"));
+        JsonObject result = new JsonObject(gson.toJson(status));
+        return result;
+    }
 }

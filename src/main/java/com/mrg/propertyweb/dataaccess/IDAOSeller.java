@@ -24,8 +24,6 @@ public interface IDAOSeller {
 
     public DOSeller get(String sellerId) throws CustomException;
 
-    public void setStatus(String sellerId, String status) throws CustomException;
-
     public void delete(String sellerId) throws CustomException;
 
     public boolean isExistsById(String sellerId) throws CustomException;
@@ -37,6 +35,8 @@ public interface IDAOSeller {
     public ArrayList<DOSellerListItem> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
+
+    public void setStatus(String sellerId, String status) throws CustomException;
 
     public String getStatus(String sellerId) throws CustomException;
 

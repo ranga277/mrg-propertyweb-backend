@@ -18,12 +18,20 @@ import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
+import com.mrg.propertyweb.dataobject.DOStatus;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.service.IPropertyManager;
 import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.InputValidatorUtil;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -32,7 +40,35 @@ import com.mrg.propertyweb.util.InputValidatorUtil;
 public class PropertyManager implements IPropertyManager {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
+    private static final Map<String, Set<String>> STATE_TRANSITIONS = new HashMap<>();
 
+    static {
+        STATE_TRANSITIONS.put(DataUtil.STATUS_REGISTERED, Set.of(DataUtil.STATUS_PENDING));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_PENDING, Set.of(DataUtil.STATUS_READY_TO_SELL, DataUtil.STATUS_INACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_READY_TO_SELL, Set.of(DataUtil.STATUS_SALE_CONFIRMED));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_SALE_CONFIRMED, Set.of(DataUtil.STATUS_TRANSACTION_PENDING, DataUtil.STATUS_BUYER_DECLINED));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_TRANSACTION_PENDING, Set.of(DataUtil.STATUS_TRANSACTION_COMPLETED, DataUtil.STATUS_BUYER_DECLINED));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_TRANSACTION_COMPLETED, Set.of(DataUtil.STATUS_SOLD));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_SOLD, Set.of());
+        STATE_TRANSITIONS.put(DataUtil.STATUS_BUYER_DECLINED, Set.of(DataUtil.STATUS_READY_TO_SELL));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of());
+    }
+
+    private static final Map<String, String> STATUS_NAMES;
+
+    static {
+        Map<String, String> statusNames = new HashMap<>();
+        statusNames.put(DataUtil.STATUS_REGISTERED, "Registered");
+        statusNames.put(DataUtil.STATUS_PENDING, "Pending");
+        statusNames.put(DataUtil.STATUS_READY_TO_SELL, "Ready to sell");
+        statusNames.put(DataUtil.STATUS_SALE_CONFIRMED, "Sale confirmed");
+        statusNames.put(DataUtil.STATUS_TRANSACTION_PENDING, "Transaction Pending");
+        statusNames.put(DataUtil.STATUS_TRANSACTION_COMPLETED, "Transaction completed");
+        statusNames.put(DataUtil.STATUS_SOLD, "Sold");
+        statusNames.put(DataUtil.STATUS_INACTIVE, "Inactive");
+        statusNames.put(DataUtil.STATUS_BUYER_DECLINED, "Buyer Declined");
+        STATUS_NAMES = Collections.unmodifiableMap(statusNames);
+    }
     IDAOFactory daoFactory;
     IDAOProperty daoProperty;
 
@@ -109,38 +145,46 @@ public class PropertyManager implements IPropertyManager {
         }
     }
 
-    /**
-     *
-     * set property status
-     *
-     * @param propertyId
-     * @param status
-     * @return property count
-     * @throws CustomException
-     */
+    private boolean isValidTransition(String from, String to) {
+        return STATE_TRANSITIONS.getOrDefault(from, Set.of()).contains(to);
+    }
+
+    private DOStatusDetail getStatusDetail(String status) {
+
+        DOStatusDetail statusDetail = new DOStatusDetail();
+        DOStatus currentStatus = new DOStatus(STATUS_NAMES.get(status), status, false);
+        Set<String> allowedTransitions = STATE_TRANSITIONS.getOrDefault(status, Collections.emptySet());
+        List<DOStatus> otherStatuses = STATE_TRANSITIONS.keySet().stream()
+                .filter(s -> !s.equals(status))
+                .map(s -> new DOStatus(STATUS_NAMES.get(s), s, allowedTransitions.contains(s)))
+                .collect(Collectors.toList());
+        statusDetail.setCurrentStatus(currentStatus);
+        statusDetail.setOtherStatuses(new ArrayList<>(otherStatuses));
+
+        return statusDetail;
+    }
+
     @Override
-    public DOProperty setPropertyStatus(String propertyId, String status) throws CustomException {
+    public void setStatus(String pid, String status) throws CustomException {
 
         daoProperty = daoFactory.getPropertyDAO();
         try {
 
-            if (!daoProperty.isExistsById(propertyId)) {
-                throw new DoesNotExistException("Pid does not exist. pid : " + propertyId);
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. Pid : " + pid);
             }
-
             status = InputValidatorUtil.validateStringProperty("Status", status);
             status = status.toUpperCase();
 
-            DOProperty property = daoProperty.getProperty(propertyId);
+            String currentStatus = daoProperty.getStatus(pid);
 
-            boolean isValid = isValidTransition(property.getStatus(), status);
+            boolean isValid = isValidTransition(currentStatus, status);
 
             if (!isValid) {
                 throw new InvalidInputException("Action not allowed in current status.");
             }
 
-            daoProperty.setPropertyStatus(propertyId, status);
-            return daoProperty.getProperty(propertyId);
+            daoProperty.setStatus(pid, status);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -151,27 +195,31 @@ public class PropertyManager implements IPropertyManager {
         }
     }
 
-    private boolean isValidTransition(String from, String to) {
-        switch (from) {
-            case DataUtil.STATUS_NEW:
-                return to.equals(DataUtil.STATUS_PENDING);
-            case DataUtil.STATUS_PENDING:
-                return to.equals(DataUtil.STATUS_READY_TO_SELL) || to.equals(DataUtil.STATUS_INACTIVE);
-            case DataUtil.STATUS_READY_TO_SELL:
-                return to.equals(DataUtil.STATUS_INACTIVE) || to.equals(DataUtil.STATUS_SALE_CONFIRMED);
-            case DataUtil.STATUS_SALE_CONFIRMED:
-                return to.equals(DataUtil.STATUS_TRANSACTION_PENDING) || to.equals(DataUtil.STATUS_BUYER_DECLINED);
-            case DataUtil.STATUS_TRANSACTION_PENDING:
-                return to.equals(DataUtil.STATUS_BUYER_DECLINED) || to.equals(DataUtil.STATUS_TRANSACTION_COMPLETED);
-            case DataUtil.STATUS_BUYER_DECLINED:
-                return to.equals(DataUtil.STATUS_READY_TO_SELL);
-            case DataUtil.STATUS_TRANSACTION_COMPLETED:
-                return to.equals(DataUtil.STATUS_SOLD);
-            case DataUtil.STATUS_INACTIVE:
-            case DataUtil.STATUS_SOLD:
-                return false;
-            default:
-                return false;
+    @Override
+    public DOStatusDetail getStatus(String pid) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        DOStatusDetail statusDetail = new DOStatusDetail();
+        try {
+
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. Pid : " + pid);
+            }
+            String status = daoProperty.getStatus(pid);
+
+            if (status != null) {
+                statusDetail = getStatusDetail(status);
+            }
+
+            return statusDetail;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
         }
     }
 
@@ -518,6 +566,29 @@ public class PropertyManager implements IPropertyManager {
             }
 
             return daoProperty.getClosestAgent(propertyClass, transactionType, longitude, latitude);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOBuyer> buyerList(String pid) throws CustomException {
+
+        daoProperty = daoFactory.getPropertyDAO();
+        try {
+
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            return daoProperty.buyerList(pid);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

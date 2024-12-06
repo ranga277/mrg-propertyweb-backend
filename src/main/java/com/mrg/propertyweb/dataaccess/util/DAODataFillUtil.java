@@ -7,6 +7,7 @@ package com.mrg.propertyweb.dataaccess.util;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
+import com.google.gson.reflect.TypeToken;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOAccount;
 import com.mrg.propertyweb.dataobject.DOActivity;
@@ -25,6 +26,7 @@ import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DODistance;
 import com.mrg.propertyweb.dataobject.DOHouse;
+import com.mrg.propertyweb.dataobject.DOHouseBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOHouseFloor;
 import com.mrg.propertyweb.dataobject.DOLand;
 import com.mrg.propertyweb.dataobject.DOLocation;
@@ -77,6 +79,10 @@ public class DAODataFillUtil {
 
     }
 
+    public static List<String> getAsListString(Value value) {
+        return value.isNull() ? new ArrayList<>() : value.asList(val -> val.asString());
+    }
+
     public static DOAccount getAccount(Value vData) {
         DOAccount account = new DOAccount();
         account.setId(getAsString(vData.get("accountId")));
@@ -124,6 +130,7 @@ public class DAODataFillUtil {
         house.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
         house.setManagementFee(getAsInt(vProperty.get("managementFee")));
         house.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
+        house.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         house.setStatus(getAsString(vProperty.get("status")));
         house.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         house.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
@@ -134,15 +141,44 @@ public class DAODataFillUtil {
         house.setHouseAreaSqft(getAsDouble(vHouse.get("houseAreaSqft")));
         house.setLandAreaPerch(getAsDouble(vHouse.get("landAreaPerch")));
         house.setHouseDirection(getAsString(vHouse.get("houseDirection")));
+        house.setNoOfFloors(getAsInt(vHouse.get("noOfFloors")));
         house.setNoOfOtherBathrooms(getAsInt(vHouse.get("noOfOtherBathrooms")));
         house.setNoOfCoveredParkings(getAsInt(vHouse.get("noOfCoveredParkings")));
         house.setNoOfUnCoveredParkings(getAsInt(vHouse.get("noOfUnCoveredParkings")));
-        house.setFurniture(getAsString(vHouse.get("furniture")));
-        house.setUnitDirection(getAsString(vHouse.get("unitDirection")));
-        house.setCondition(getAsString(vHouse.get("condition")));
-        house.setViews(getAsString(vHouse.get("views")));
-        house.setMaidRoom(getAsBoolean(vHouse.get("maidRoom")));
-        house.setMaidToiletAndBathroom(getAsBoolean(vHouse.get("maidToiletAndBathroom")));
+        List<String> furnishing = getAsListString(vHouse.get("furnishing"));
+        house.setFurnishing(new ArrayList<>(furnishing));
+        String indoorFeaturesJson = getAsString(vHouse.get("indoorFeatures"));
+        List<DOSelect> indoorFeatures = (indoorFeaturesJson != null && !indoorFeaturesJson.isEmpty())
+                ? gson.fromJson(indoorFeaturesJson, new TypeToken<ArrayList<DOSelect>>() {
+                }.getType())
+                : new ArrayList<>();
+        house.setIndoorFeatures(new ArrayList<>(indoorFeatures));
+
+        List<String> indoorFeaturesArr = getAsListString(vHouse.get("indoorFeaturesArr"));
+        house.setIndoorFeaturesArr(new ArrayList<>(indoorFeaturesArr));
+
+        String otherAmenitiesJson = getAsString(vHouse.get("otherAmenities"));
+        List<DOSelect> otherAmenities = (otherAmenitiesJson != null && !otherAmenitiesJson.isEmpty())
+                ? gson.fromJson(otherAmenitiesJson, new TypeToken<ArrayList<DOSelect>>() {
+                }.getType())
+                : new ArrayList<>();
+        house.setOtherAmenities(new ArrayList<>(otherAmenities));
+
+        List<String> otherAmenitiesArr = getAsListString(vHouse.get("otherAmenitiesArr"));
+        house.setOtherAmenitiesArr(new ArrayList<>(otherAmenitiesArr));
+
+        String sportingAndRecreationalJson = getAsString(vHouse.get("sportingAndRecreational"));
+        List<DOSelect> sportingAndRecreational = (sportingAndRecreationalJson != null && !sportingAndRecreationalJson.isEmpty())
+                ? gson.fromJson(sportingAndRecreationalJson, new TypeToken<ArrayList<DOSelect>>() {
+                }.getType())
+                : new ArrayList<>();
+        house.setSportingAndRecreational(new ArrayList<>(sportingAndRecreational));
+
+        List<String> sportingAndRecreationalArr = getAsListString(vHouse.get("sportingAndRecreationalArr"));
+        house.setSportingAndRecreationalArr(new ArrayList<>(sportingAndRecreationalArr));
+
+        house.setHotWater(getAsString(vHouse.get("hotWater")));
+        house.setElectricity(getAsString(vHouse.get("electricity")));
         house.setInspectionPersonName(getAsString(vHouse.get("inspectionPersonName")));
         house.setInspectionPersonContact(getAsString(vHouse.get("inspectionPersonContact")));
         house.setInspectionInstruction(getAsString(vHouse.get("inspectionInstruction")));
@@ -190,6 +226,7 @@ public class DAODataFillUtil {
         apartmentUnit.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
         apartmentUnit.setManagementFee(getAsInt(vProperty.get("managementFee")));
         apartmentUnit.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
+        apartmentUnit.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
@@ -209,7 +246,8 @@ public class DAODataFillUtil {
         apartmentUnit.setNoOfParkings(getAsInt(vApartmentUnit.get("noOfParkings")));
         apartmentUnit.setUnitDirection(getAsString(vApartmentUnit.get("unitDirection")));
         apartmentUnit.setCondition(getAsString(vApartmentUnit.get("condition")));
-        apartmentUnit.setViews(getAsString(vApartmentUnit.get("views")));
+        List<String> views = vApartmentUnit.get("views").asList(val -> val.asString());
+        apartmentUnit.setViews(new ArrayList<>(views));
         apartmentUnit.setMaidRoom(getAsBoolean(vApartmentUnit.get("maidRoom")));
         apartmentUnit.setMaidToiletAndBathroom(getAsBoolean(vApartmentUnit.get("maidToiletAndBathroom")));
         apartmentUnit.setInspectionPersonName(getAsString(vApartmentUnit.get("inspectionPersonName")));
@@ -235,6 +273,7 @@ public class DAODataFillUtil {
         apartmentUnit.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
         apartmentUnit.setManagementFee(getAsInt(vProperty.get("managementFee")));
         apartmentUnit.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
+        apartmentUnit.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
@@ -254,7 +293,8 @@ public class DAODataFillUtil {
         apartmentUnit.setNoOfParkings(getAsInt(vApartmentUnit.get("noOfParkings")));
         apartmentUnit.setUnitDirection(getAsString(vApartmentUnit.get("unitDirection")));
         apartmentUnit.setCondition(getAsString(vApartmentUnit.get("condition")));
-        apartmentUnit.setViews(getAsString(vApartmentUnit.get("views")));
+        List<String> views = vApartmentUnit.get("views").asList(val -> val.asString());
+        apartmentUnit.setViews(new ArrayList<>(views));
         apartmentUnit.setMaidRoom(getAsBoolean(vApartmentUnit.get("maidRoom")));
         apartmentUnit.setMaidToiletAndBathroom(getAsBoolean(vApartmentUnit.get("maidToiletAndBathroom")));
         apartmentUnit.setInspectionPersonName(getAsString(vApartmentUnit.get("inspectionPersonName")));
@@ -421,9 +461,12 @@ public class DAODataFillUtil {
         DOCommunicationTrail communicationTrail = new DOCommunicationTrail();
         communicationTrail.setCommunicationTrailId(getAsString(vData.get("communicationTrailId")));
         communicationTrail.setPropertyId(getAsString(vData.get("propertyId")));
-        communicationTrail.setAction(getAsString(vData.get("action")));
+        communicationTrail.setOwnerId(getAsString(vData.get("ownerId")));
+        communicationTrail.setOwnerName(getAsString(vData.get("ownerName")));
         communicationTrail.setType(getAsString(vData.get("type")));
-        communicationTrail.setText(getAsString(vData.get("text")));
+        communicationTrail.setAction(getAsString(vData.get("action")));
+        communicationTrail.setActionAt(getAsLong(vData.get("actionAt")));
+        communicationTrail.setComment(getAsString(vData.get("comment")));
         communicationTrail.setCreatedAt(getAsLong(vData.get("createdAt")));
         communicationTrail.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return communicationTrail;
@@ -460,9 +503,12 @@ public class DAODataFillUtil {
         project.setUpdatedAt(getAsLong(vData.get("updatedAt")));
 
         project.setContractor(getAsString(vData.get("contractor")));
-        project.setAdditionalNotes(getAsString(vData.get("additionalNotes")));
-        project.setStandByGenerator(getAsString(vData.get("standByGenerator")));
 
+        project.setAdditionalNotes(getAsString(vData.get("additionalNotes")));
+        project.setGarbageCollection(getAsString(vData.get("garbageCollection")));
+        project.setPetFriendly(getAsString(vData.get("petFriendly")));
+
+        project.setStandByGenerator(getAsString(vData.get("standByGenerator")));
         project.setWaterSump(getAsBoolean(vData.get("waterSump")));
         project.setPressurePump(getAsBoolean(vData.get("pressurePump")));
 
@@ -521,9 +567,11 @@ public class DAODataFillUtil {
 
     public static DOSellInformation getSellInformation(Value vData) {
         DOSellInformation sellInformation = new DOSellInformation();
-        sellInformation.setExclusive(getAsBoolean(vData.get("exclusive")));
         sellInformation.setDeedStatus(getAsString(vData.get("deedStatus")));
         sellInformation.setPaymentStatus(getAsString(vData.get("paymentStatus")));
+        sellInformation.setPrice(getAsDouble(vData.get("price")));
+        sellInformation.setIncludeManagementFee(getAsBoolean(vData.get("includeManagementFee")));
+        sellInformation.setNegotiable(getAsBoolean(vData.get("negotiable")));
         sellInformation.setManagementFee(getAsInt(vData.get("managementFee")));
         sellInformation.setIncludingSinkingFund(getAsBoolean(vData.get("includingSinkingFund")));
         sellInformation.setSinkingFund(getAsInt(vData.get("sinkingFund")));
@@ -533,8 +581,8 @@ public class DAODataFillUtil {
     public static DORentInformation getRentInformation(Value vData) {
         DORentInformation rentInformation = new DORentInformation();
         rentInformation.setPaymentStatus(getAsString(vData.get("paymentStatus")));
-        rentInformation.setExclusive(getAsBoolean(vData.get("exclusive")));
         rentInformation.setIncludeManagementFee(getAsBoolean(vData.get("includeManagementFee")));
+        rentInformation.setManagementFee(getAsInt(vData.get("managementFee")));
         rentInformation.setMinimumTermMonths(getAsInt(vData.get("minimumTermMonths")));
         rentInformation.setOnlyForeigners(getAsBoolean(vData.get("onlyForeigners")));
         rentInformation.setRentFee(getAsInt(vData.get("rentFee")));
@@ -568,18 +616,40 @@ public class DAODataFillUtil {
         apartmentBuyerRequirement.setCreatedAt(getAsLong(vDataBuyerRequirement.get("createdAt")));
         apartmentBuyerRequirement.setUpdatedAt(getAsLong(vDataBuyerRequirement.get("updatedAt")));
 
-        apartmentBuyerRequirement.setNoOfRooms(getAsInt(vDataApartmentBuyerRequirement.get("noOfRooms")));
-        apartmentBuyerRequirement.setNoOfParkings(getAsInt(vDataApartmentBuyerRequirement.get("noOfParkings")));
-        apartmentBuyerRequirement.setNoOfAttachedBathrooms(getAsInt(vDataApartmentBuyerRequirement.get("noOfAttachedBathrooms")));
-        apartmentBuyerRequirement.setRentOrBuyingCostMax(getAsDouble(vDataApartmentBuyerRequirement.get("rentOrBuyingCostMax")));
-        apartmentBuyerRequirement.setRentOrBuyingCostMin(getAsDouble(vDataApartmentBuyerRequirement.get("rentOrBuyingCostMin")));
-        apartmentBuyerRequirement.setSqftAreaMin(getAsDouble(vDataApartmentBuyerRequirement.get("sqftAreaMin")));
-        apartmentBuyerRequirement.setSqftAreaMax(getAsDouble(vDataApartmentBuyerRequirement.get("sqftAreaMax")));
         apartmentBuyerRequirement.setPreferedProjectId(getAsString(vDataApartmentBuyerRequirement.get("preferedProjectId")));
         apartmentBuyerRequirement.setLookForOther(getAsBoolean(vDataApartmentBuyerRequirement.get("lookForOther")));
+        apartmentBuyerRequirement.setRentOrBuyingCostFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("rentOrBuyingCostFilter")));
+        apartmentBuyerRequirement.setRentOrBuyingCostMax(getAsDouble(vDataApartmentBuyerRequirement.get("rentOrBuyingCostMax")));
+        apartmentBuyerRequirement.setRentOrBuyingCostMin(getAsDouble(vDataApartmentBuyerRequirement.get("rentOrBuyingCostMin")));
+        apartmentBuyerRequirement.setSqftAreaFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("sqftAreaFilter")));
+        apartmentBuyerRequirement.setSqftAreaMin(getAsDouble(vDataApartmentBuyerRequirement.get("sqftAreaMin")));
+        apartmentBuyerRequirement.setSqftAreaMax(getAsDouble(vDataApartmentBuyerRequirement.get("sqftAreaMax")));
 
+        apartmentBuyerRequirement.setForeignersOnly(getAsBoolean(vDataApartmentBuyerRequirement.get("foreignersOnly")));
         List<String> furnishing = vDataApartmentBuyerRequirement.get("furnishing").asList(val -> val.asString());
         apartmentBuyerRequirement.setFurnishing(new ArrayList<>(furnishing));
+
+        apartmentBuyerRequirement.setNoOfRoomsFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("noOfRoomsFilter")));
+        apartmentBuyerRequirement.setNoOfRooms(getAsInt(vDataApartmentBuyerRequirement.get("noOfRooms")));
+        apartmentBuyerRequirement.setNoOfAttachedBathroomsFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("noOfAttachedBathroomsFilter")));
+        apartmentBuyerRequirement.setNoOfAttachedBathrooms(getAsInt(vDataApartmentBuyerRequirement.get("noOfAttachedBathrooms")));
+        apartmentBuyerRequirement.setNoOfParkingsFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("noOfParkingsFilter")));
+        apartmentBuyerRequirement.setNoOfParkings(getAsInt(vDataApartmentBuyerRequirement.get("noOfParkings")));
+
+        apartmentBuyerRequirement.setUnitDirectionFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("unitDirectionFilter")));
+        List<String> unitDirection = vDataApartmentBuyerRequirement.get("unitDirection").asList(val -> val.asString());
+        apartmentBuyerRequirement.setUnitDirection(new ArrayList<>(unitDirection));
+
+        apartmentBuyerRequirement.setConditionFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("conditionFilter")));
+        List<String> condition = vDataApartmentBuyerRequirement.get("condition").asList(val -> val.asString());
+        apartmentBuyerRequirement.setCondition(new ArrayList<>(condition));
+
+        apartmentBuyerRequirement.setViewsFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("viewsFilter")));
+        List<String> views = vDataApartmentBuyerRequirement.get("views").asList(val -> val.asString());
+        apartmentBuyerRequirement.setViews(new ArrayList<>(views));
+
+        apartmentBuyerRequirement.setMaidsRoom(getAsBoolean(vDataApartmentBuyerRequirement.get("maidsRoom")));
+        apartmentBuyerRequirement.setMaidToiletAndBathroom(getAsBoolean(vDataApartmentBuyerRequirement.get("maidToiletAndBathroom")));
 
         return apartmentBuyerRequirement;
     }
@@ -611,6 +681,7 @@ public class DAODataFillUtil {
         property.setPreviewImageUrl(getAsString(vData.get("previewImageUrl")));
         property.setManagementFee(getAsInt(vData.get("managementFee")));
         property.setRentOrSell(getAsString(vData.get("rentOrSell")));
+        property.setExclusive(getAsBoolean(vData.get("exclusive")));
         property.setStatus(getAsString(vData.get("status")));
         property.setCreatedAt(getAsLong(vData.get("createdAt")));
         property.setUpdatedAt(getAsLong(vData.get("updatedAt")));
@@ -649,6 +720,50 @@ public class DAODataFillUtil {
         predefinedDocument.setDocumentDescription(getAsString(vData.get("documentDescription")));
         predefinedDocument.setCreatedAt(getAsLong(vData.get("createdAt")));
         return predefinedDocument;
+    }
+
+    public static DOHouseBuyerRequirement getHouseBuyerRequirement(Value vDataBuyerRequirement, Value vDataHouseBuyerRequirement) {
+        DOHouseBuyerRequirement houseBuyerRequirement = new DOHouseBuyerRequirement();
+        houseBuyerRequirement.setBuyerRequirementId(getAsString(vDataBuyerRequirement.get("buyerRequirementId")));
+        houseBuyerRequirement.setBuyerId(getAsString(vDataBuyerRequirement.get("buyerId")));
+        houseBuyerRequirement.setName(getAsString(vDataBuyerRequirement.get("name")));
+        houseBuyerRequirement.setPropertyClass(getAsString(vDataBuyerRequirement.get("propertyClass")));
+        houseBuyerRequirement.setTransactionType(getAsString(vDataBuyerRequirement.get("transactionType")));
+        houseBuyerRequirement.setCreatedAt(getAsLong(vDataBuyerRequirement.get("createdAt")));
+        houseBuyerRequirement.setUpdatedAt(getAsLong(vDataBuyerRequirement.get("updatedAt")));
+
+        houseBuyerRequirement.setSqftAreaFilter(getAsBoolean(vDataHouseBuyerRequirement.get("sqftAreaFilter")));
+        houseBuyerRequirement.setSqftAreaMin(getAsDouble(vDataHouseBuyerRequirement.get("sqftAreaMin")));
+        houseBuyerRequirement.setSqftAreaMax(getAsDouble(vDataHouseBuyerRequirement.get("sqftAreaMax")));
+        houseBuyerRequirement.setLandAreaPerchFilter(getAsBoolean(vDataHouseBuyerRequirement.get("landAreaPerchFilter")));
+        houseBuyerRequirement.setLandAreaPerchMax(getAsDouble(vDataHouseBuyerRequirement.get("landAreaPerchMin")));
+        houseBuyerRequirement.setLandAreaPerchMin(getAsDouble(vDataHouseBuyerRequirement.get("landAreaPerchMax")));
+        houseBuyerRequirement.setRentOrBuyingCostFilter(getAsBoolean(vDataHouseBuyerRequirement.get("rentOrBuyingCostFilter")));
+        houseBuyerRequirement.setRentOrBuyingCostMax(getAsDouble(vDataHouseBuyerRequirement.get("rentOrBuyingCostMax")));
+        houseBuyerRequirement.setRentOrBuyingCostMin(getAsDouble(vDataHouseBuyerRequirement.get("rentOrBuyingCostMin")));
+        houseBuyerRequirement.setForeignersOnly(getAsBoolean(vDataHouseBuyerRequirement.get("foreignersOnly")));
+        houseBuyerRequirement.setElectricityFilter(getAsBoolean(vDataHouseBuyerRequirement.get("electricityFilter")));
+        List<String> electricity = vDataHouseBuyerRequirement.get("electricity").asList(val -> val.asString());
+        houseBuyerRequirement.setElectricity(new ArrayList<>(electricity));
+        List<String> furnishing = vDataHouseBuyerRequirement.get("furnishing").asList(val -> val.asString());
+        houseBuyerRequirement.setFurnishing(new ArrayList<>(furnishing));
+        houseBuyerRequirement.setHotWater(getAsBoolean(vDataHouseBuyerRequirement.get("hotWater")));
+        houseBuyerRequirement.setMaidsRoom(getAsBoolean(vDataHouseBuyerRequirement.get("maidsRoom")));
+        houseBuyerRequirement.setMaidToiletAndBathroom(getAsBoolean(vDataHouseBuyerRequirement.get("maidToiletAndBathroom")));
+        houseBuyerRequirement.setNoOfFloorsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfFloorsFilter")));
+        houseBuyerRequirement.setNoOfFloors(getAsInt(vDataHouseBuyerRequirement.get("noOfFloors")));
+        houseBuyerRequirement.setNoOfRoomsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfRoomsFilter")));
+        houseBuyerRequirement.setNoOfRooms(getAsInt(vDataHouseBuyerRequirement.get("noOfRooms")));
+        houseBuyerRequirement.setNoOfBathRoomsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfBathRoomsFilter")));
+        houseBuyerRequirement.setNoOfBathRooms(getAsInt(vDataHouseBuyerRequirement.get("noOfBathRooms")));
+        houseBuyerRequirement.setNoOfParkingsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfParkingsFilter")));
+        houseBuyerRequirement.setNoOfCoveredParkings(getAsInt(vDataHouseBuyerRequirement.get("noOfCoveredParkings")));
+        houseBuyerRequirement.setNoOfUnCoveredParkings(getAsInt(vDataHouseBuyerRequirement.get("noOfUnCoveredParkings")));
+        houseBuyerRequirement.setHouseDirectionFilter(getAsBoolean(vDataHouseBuyerRequirement.get("houseDirectionFilter")));
+        List<String> houseDirection = vDataHouseBuyerRequirement.get("houseDirection").asList(val -> val.asString());
+        houseBuyerRequirement.setHouseDirection(new ArrayList<>(houseDirection));
+
+        return houseBuyerRequirement;
     }
 
 }

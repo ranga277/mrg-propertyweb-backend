@@ -52,7 +52,7 @@ public class DAOLand implements IDAOLand {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "CREATE (h:Land {pid:'" + id + "', propertyClass:'" + land.getPropertyClass()+ "', status:'" + DataUtil.STATUS_NEW + "', description:'" + land.getDescription() + "',location:'" + land.getLocation() + "',size:" + land.getSize() + ", createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } )"
+            String queryString = "CREATE (h:Land {pid:'" + id + "', propertyClass:'" + land.getPropertyClass()+ "', status:'" + DataUtil.STATUS_REGISTERED + "', description:'" + land.getDescription() + "',location:'" + land.getLocation() + "',size:" + land.getSize() + ", createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } )"
                     + " -[:HAS_PROPERTY]->(p:Property  {pid:'" + id + "', propertyClass:'" + land.getPropertyClass()+ "'} )";
 
             try (Session session = dbFactory.getSession()) {

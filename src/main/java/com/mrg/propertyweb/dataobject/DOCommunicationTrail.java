@@ -15,10 +15,13 @@ public class DOCommunicationTrail {
 
     private String communicationTrailId;
     private String propertyId;
+    private String ownerId;
+    private String ownerName;
     private String type;
     private String action;
-    private String text;
-    private ArrayList<DODocument> documents = new ArrayList<>();
+    private String comment;
+    private long actionAt;
+    private ArrayList<DODocument> attachments = new ArrayList<>();
     private long createdAt;
     private long updatedAt;
 
@@ -38,6 +41,22 @@ public class DOCommunicationTrail {
         this.propertyId = propertyId;
     }
 
+    public String getOwnerId() {
+        return ownerId;
+    }
+
+    public void setOwnerId(String ownerId) {
+        this.ownerId = ownerId;
+    }
+
+    public String getOwnerName() {
+        return ownerName;
+    }
+
+    public void setOwnerName(String ownerName) {
+        this.ownerName = ownerName;
+    }
+
     public String getType() {
         return type;
     }
@@ -54,20 +73,28 @@ public class DOCommunicationTrail {
         this.action = action;
     }
 
-    public String getText() {
-        return text;
+    public String getComment() {
+        return comment;
     }
 
-    public void setText(String text) {
-        this.text = text;
+    public void setComment(String comment) {
+        this.comment = comment;
     }
 
-    public ArrayList<DODocument> getDocuments() {
-        return documents;
+    public long getActionAt() {
+        return actionAt;
     }
 
-    public void setDocuments(ArrayList<DODocument> documents) {
-        this.documents = documents;
+    public void setActionAt(long actionAt) {
+        this.actionAt = actionAt;
+    }
+
+    public ArrayList<DODocument> getAttachments() {
+        return attachments;
+    }
+
+    public void setAttachments(ArrayList<DODocument> attachments) {
+        this.attachments = attachments;
     }
 
     public long getCreatedAt() {

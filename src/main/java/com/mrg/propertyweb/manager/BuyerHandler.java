@@ -47,14 +47,12 @@ public class BuyerHandler {
         subRouter.post("/buyers/").handler(this::handleCreateBuyer);
         subRouter.put("/buyers/").handler(this::handleUpdateBuyer);
         subRouter.get("/buyers/:buyerId").handler(this::handleGetBuyer);
-        subRouter.put("/buyers/:buyerId/set_status").handler(this::handleSetBuyerStatus);
         subRouter.delete("/buyers/:buyerId").handler(this::handleDeleteBuyer);
         subRouter.post("/buyers/list").handler(this::handleBuyerList);
         subRouter.post("/buyers/count").handler(this::handleBuyerCount);
+        subRouter.put("/buyers/:buyerId/set_status").handler(this::handleSetBuyerStatus);
         subRouter.get("/buyers/:buyerId/get_status").handler(this::handleBuyerGetStatus);
-
         subRouter.route("/buyer_requirement/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
-
         subRouter.post("/buyer_requirement/").handler(this::handleCreateBuyerRequirement);
         subRouter.put("/buyer_requirement/").handler(this::handleUpdateBuyerRequirement);
         subRouter.get("/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementGet);
@@ -131,27 +129,6 @@ public class BuyerHandler {
 
     }
 
-    private void handleSetBuyerStatus(RoutingContext ctx) {
-        HttpServerResponse response = ctx.response();
-        String buyerId = ctx.request().getParam("buyerId");
-        JsonObject reqObj = ctx.body().asJsonObject();
-        reqObj.put("buyerId", buyerId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("buyer.set_status", reqObj);
-        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
-            if (res.succeeded()) {
-                JsonObject msgResult = (JsonObject) res.result().body();
-                if (msgResult.getBoolean("success")) {
-                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
-                } else {
-                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
-                }
-            } else {
-                ErrorResponse.internalError(ctx, res.cause());
-            }
-        });
-
-    }
-
     private void handleDeleteBuyer(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String buyerId = ctx.request().getParam("buyerId");
@@ -209,6 +186,27 @@ public class BuyerHandler {
                 ErrorResponse.internalError(ctx, res.cause());
             }
         });
+    }
+
+    private void handleSetBuyerStatus(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String buyerId = ctx.request().getParam("buyerId");
+        JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("buyerId", buyerId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer.set_status", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.setStatusCode(204).end();
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
     }
 
     private void handleBuyerGetStatus(RoutingContext ctx) {

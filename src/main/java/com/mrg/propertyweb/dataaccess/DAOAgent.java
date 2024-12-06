@@ -59,7 +59,7 @@ public class DAOAgent implements IDAOAgent {
 
             long currentTime = Instant.now().getEpochSecond();
             String queryString = "CREATE (a:Agent {agentId:'" + id + "', fullName:'" + agent.getFullName() + "', email:'" + agent.getEmail() + "',mobileNumber:'" + agent.getMobileNumber()
-                    + "',whatsAppNumber:'" + agent.getWhatsAppNumber() + "',address:'" + agent.getAddress() + "',idNumber:'" + agent.getIdNumber() + "',propertyClass:'" + agent.getPropertyClass() + "',transactionType:'" + agent.getTransactionType() + "', status:'" + DataUtil.STATUS_ACTIVE + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+                    + "',whatsAppNumber:'" + agent.getWhatsAppNumber() + "',address:'" + agent.getAddress() + "',idNumber:'" + agent.getIdNumber() + "',propertyClass:'" + agent.getPropertyClass() + "',transactionType:'" + agent.getTransactionType() + "', status:'" + DataUtil.STATUS_REGISTERED + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -535,4 +535,49 @@ public class DAOAgent implements IDAOAgent {
 
     }
 
+    @Override
+    public void setStatus(String agentId, String status) throws CustomException {
+        try {
+            long currentTime = Instant.now().getEpochSecond();
+
+            String queryString = "MATCH (a:Agent {agentId:'" + agentId + "'}) SET a.status = '" + status + "', a.updatedAt = " + currentTime + " RETURN a";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public String getStatus(String agentId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:Agent) WHERE a.agentId = '" + agentId + "' RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    String sellerStatus = null;
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        sellerStatus = vData.get("status").asString();
+                        break;
+                    }
+                    return sellerStatus;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
 }

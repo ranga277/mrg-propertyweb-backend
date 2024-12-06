@@ -14,6 +14,7 @@ import com.mrg.propertyweb.base.StaffManager;
 import com.mrg.propertyweb.dataobject.DOStaff;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.AbstractVerticle;
@@ -96,7 +97,12 @@ public class StaffVerticle extends AbstractVerticle {
                 case "staff.list":
                     result = staffList(req.getJsonObject("data"));
                     break;
-
+                case "staff.set_status":
+                    result = staffSetStatus(req.getJsonObject("data"));
+                    break;
+                case "staff.get_status":
+                    result = staffGetStatus(req.getJsonObject("data"));
+                    break;
                 default:
                     throw new InvalidInputException("Invalid result");
             }
@@ -156,4 +162,14 @@ public class StaffVerticle extends AbstractVerticle {
         return new JsonArray(gson.toJson(result));
     }
 
+    private JsonObject staffSetStatus(JsonObject request) throws CustomException {
+        staffManager.setStatus(request.getString("staffId"), request.getString("status", ""));
+        return new JsonObject();
+    }
+
+    private JsonObject staffGetStatus(JsonObject request) throws CustomException {
+        DOStatusDetail status = staffManager.getStatus(request.getString("staffId"));
+        JsonObject result = new JsonObject(gson.toJson(status));
+        return result;
+    }
 }

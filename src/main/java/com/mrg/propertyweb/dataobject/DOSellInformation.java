@@ -11,20 +11,14 @@ package com.mrg.propertyweb.dataobject;
  */
 public class DOSellInformation {
 
-    private boolean exclusive;
     private String paymentStatus;
     private String deedStatus;
+    private double price;
+    private boolean includeManagementFee;
     private int managementFee;
+    private boolean negotiable;
     private boolean includingSinkingFund;
     private int sinkingFund;
-
-    public boolean isExclusive() {
-        return exclusive;
-    }
-
-    public void setExclusive(boolean exclusive) {
-        this.exclusive = exclusive;
-    }
 
     public String getPaymentStatus() {
         return paymentStatus;
@@ -42,12 +36,36 @@ public class DOSellInformation {
         this.deedStatus = deedStatus;
     }
 
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    public boolean isIncludeManagementFee() {
+        return includeManagementFee;
+    }
+
+    public void setIncludeManagementFee(boolean includeManagementFee) {
+        this.includeManagementFee = includeManagementFee;
+    }
+
     public int getManagementFee() {
         return managementFee;
     }
 
     public void setManagementFee(int managementFee) {
         this.managementFee = managementFee;
+    }
+
+    public boolean isNegotiable() {
+        return negotiable;
+    }
+
+    public void setNegotiable(boolean negotiable) {
+        this.negotiable = negotiable;
     }
 
     public boolean isIncludingSinkingFund() {

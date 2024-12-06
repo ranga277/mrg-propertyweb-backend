@@ -12,7 +12,6 @@ package com.mrg.propertyweb.dataobject;
 public class DORentInformation {
 
     private String paymentStatus;
-    private boolean exclusive;
     private boolean onlyForeigners;
     private int minimumTermMonths;
     private int rentInAdvanceMonth;
@@ -30,14 +29,6 @@ public class DORentInformation {
 
     public void setPaymentStatus(String paymentStatus) {
         this.paymentStatus = paymentStatus;
-    }
-
-    public boolean isExclusive() {
-        return exclusive;
-    }
-
-    public void setExclusive(boolean exclusive) {
-        this.exclusive = exclusive;
     }
 
     public boolean isOnlyForeigners() {

@@ -50,6 +50,7 @@ public class CommunicationTrailHandler {
         subRouter.delete(mountPoint + "/:communicationTrailId").handler(this::handleDeleteCommunicationTrail);
         subRouter.post(mountPoint + "/list").handler(this::handleCommunicationTrailList);
         subRouter.post(mountPoint + "/count").handler(this::handleCommunicationTrailCount);
+        subRouter.post(mountPoint + "/project/:propertyId/list").handler(this::handlePropertyCommunicationTrail);
     }
 
     public Router getSubRouter() {
@@ -173,4 +174,26 @@ public class CommunicationTrailHandler {
             }
         });
     }
+
+    private void handlePropertyCommunicationTrail(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        String propertyId = ctx.request().getParam("propertyId");
+        reqObj.put("propertyId", propertyId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("communication_trail.property", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
 }

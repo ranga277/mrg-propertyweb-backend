@@ -27,6 +27,7 @@ public class DOProperty {
     private double locationLongitude;
     private String locationCity;
     private int managementFee;
+    private boolean exclusive;
     private String rentOrSell;
     private DORentInformation rentInformation;
     private DOSellInformation sellInformation;
@@ -153,6 +154,14 @@ public class DOProperty {
 
     public void setRentOrSell(String rentOrSell) {
         this.rentOrSell = rentOrSell;
+    }
+
+    public boolean isExclusive() {
+        return exclusive;
+    }
+
+    public void setExclusive(boolean exclusive) {
+        this.exclusive = exclusive;
     }
 
     public DORentInformation getRentInformation() {

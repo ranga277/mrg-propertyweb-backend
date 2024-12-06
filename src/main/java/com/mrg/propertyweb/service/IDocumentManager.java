@@ -102,10 +102,17 @@ public interface IDocumentManager {
      * @param documentId
      * @param uploadedFileName
      * @param contentType
+     * @param mediaType
      * @return
      * @throws CustomException
      */
     public DODocument upload(String documentId, String uploadedFileName, String contentType, String mediaType) throws CustomException;
 
-    public DODocument setStatus(String documentId, String status) throws CustomException;
+    /**
+     *
+     * @param documentId
+     * @param status
+     * @throws CustomException
+     */
+    public void setStatus(String documentId, String status) throws CustomException;
 }
