@@ -228,7 +228,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "au.unitAreaSqft = " + apartmentUnit.getUnitAreaSqft() + ", "
                     + "au.noOfBalconies = " + apartmentUnit.getNoOfBalconies() + ", "
                     + "au.furniture = '" + apartmentUnit.getFurniture() + "', "
-                    + "views:" + gson.toJson(apartmentUnit.getViews()) + ", "
+                    + "au.views =" + gson.toJson(apartmentUnit.getViews()) + ", "
                     + "au.unitDirection = '" + apartmentUnit.getUnitDirection() + "', "
                     + "au.condition = '" + apartmentUnit.getCondition() + "', "
                     + "au.maidRoom = " + apartmentUnit.isMaidRoom() + ", "
