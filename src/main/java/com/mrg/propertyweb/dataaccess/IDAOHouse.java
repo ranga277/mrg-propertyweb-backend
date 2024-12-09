@@ -18,9 +18,9 @@ import java.util.List;
  */
 public interface IDAOHouse {
 
-    public String create(DOHouse house, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException;
+    public String create(DOHouse house, ArrayList<DOPredefinedDocument> predefinedDocuments, int noOfRooms, int noOfBathRooms) throws CustomException;
 
-    public void update(DOHouse house) throws CustomException;
+    public void update(DOHouse house, int noOfRooms, int noOfBathRooms) throws CustomException;
 
     public DOHouse get(String pid) throws CustomException;
 

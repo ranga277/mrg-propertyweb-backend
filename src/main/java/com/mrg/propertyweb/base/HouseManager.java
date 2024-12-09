@@ -24,6 +24,7 @@ import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
 import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DODocument;
+import com.mrg.propertyweb.dataobject.DOHouseFloor;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOSelect;
 import com.mrg.propertyweb.dataobject.DOStatus;
@@ -143,6 +144,9 @@ public class HouseManager implements IHouseManager {
             String description = InputValidatorUtil.fillDefaultPropertyValues(house.getDescription());
             house.setDescription(description);
 
+            String localAuthorityArea = InputValidatorUtil.fillDefaultPropertyValues(house.getLocalAuthorityArea());
+            house.setLocalAuthorityArea(localAuthorityArea);
+
             String sellerId = InputValidatorUtil.validateStringProperty("Seller Id", house.getSellerId());
             house.setSellerId(sellerId);
 
@@ -164,6 +168,15 @@ public class HouseManager implements IHouseManager {
 
             String note = InputValidatorUtil.fillDefaultPropertyValues(house.getNote());
             house.setNote(note);
+
+            String condition = InputValidatorUtil.fillDefaultPropertyValues(house.getCondition());
+            house.setCondition(condition);
+
+            String accessRoad = InputValidatorUtil.fillDefaultPropertyValues(house.getAccessRoad());
+            house.setAccessRoad(accessRoad);
+
+            String application = InputValidatorUtil.fillDefaultPropertyValues(house.getApplication());
+            house.setApplication(application);
 
             ArrayList<String> indoorFeaturesArr = new ArrayList<>();
             for (DOSelect indoorFeature : house.getIndoorFeatures()) {
@@ -197,7 +210,7 @@ public class HouseManager implements IHouseManager {
                     document.setDocumentId(documentId);
 
                     DODocument documentExists = daoDocument.get(documentId);
-                    if (documentExists != null && documentExists.getSortIndex() == 0) {
+                    if (documentExists != null && document.getSortIndex() == 0) {
                         previewImageUrl = "/media?thumb=true&mediaId=" + documentId;
                     }
                 }
@@ -211,9 +224,17 @@ public class HouseManager implements IHouseManager {
             house.setPid(pid);
             house.setName(name);
 
+            int noOfBathRooms = 0;
+            int noOfRooms = 0;
+
+            for (DOHouseFloor floor : house.getFloors()) {
+                noOfBathRooms += floor.getNoOfAttachedBathrooms();
+                noOfRooms += floor.getNoOfBedRooms();
+            }
+
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, house.getRentOrSell());
 
-            daoHouse.create(house, predefinedDocuments);
+            daoHouse.create(house, predefinedDocuments, noOfRooms, noOfBathRooms);
 
             DOHouse propertyData = daoHouse.get(pid);
 
@@ -289,6 +310,9 @@ public class HouseManager implements IHouseManager {
             String description = InputValidatorUtil.fillDefaultPropertyValues(house.getDescription());
             house.setDescription(description);
 
+            String localAuthorityArea = InputValidatorUtil.fillDefaultPropertyValues(house.getLocalAuthorityArea());
+            house.setLocalAuthorityArea(localAuthorityArea);
+
             String sellerId = InputValidatorUtil.validateStringProperty("Seller Id", house.getSellerId());
             house.setSellerId(sellerId);
 
@@ -310,6 +334,15 @@ public class HouseManager implements IHouseManager {
 
             String note = InputValidatorUtil.fillDefaultPropertyValues(house.getNote());
             house.setNote(note);
+
+            String condition = InputValidatorUtil.fillDefaultPropertyValues(house.getCondition());
+            house.setCondition(condition);
+
+            String accessRoad = InputValidatorUtil.fillDefaultPropertyValues(house.getAccessRoad());
+            house.setAccessRoad(accessRoad);
+
+            String application = InputValidatorUtil.fillDefaultPropertyValues(house.getApplication());
+            house.setApplication(application);
 
             ArrayList<String> indoorFeaturesArr = new ArrayList<>();
             for (DOSelect indoorFeature : house.getIndoorFeatures()) {
@@ -344,14 +377,22 @@ public class HouseManager implements IHouseManager {
                     document.setDocumentId(documentId);
 
                     DODocument documentExists = daoDocument.get(documentId);
-                    if (documentExists != null && documentExists.getSortIndex() == 0) {
+                    if (documentExists != null && document.getSortIndex() == 0) {
                         previewImageUrl = "/media?thumb=true&mediaId=" + documentId;
                     }
                 }
             }
             house.setPreviewImageUrl(previewImageUrl);
 
-            daoHouse.update(house);
+            int noOfBathRooms = 0;
+            int noOfRooms = 0;
+
+            for (DOHouseFloor floor : house.getFloors()) {
+                noOfBathRooms += floor.getNoOfAttachedBathrooms();
+                noOfRooms += floor.getNoOfBedRooms();
+            }
+
+            daoHouse.update(house, noOfRooms, noOfBathRooms);
             DOHouse propertyData = daoHouse.get(pid);
 
             return propertyData;

@@ -10,10 +10,13 @@ import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOHouseBuyerRequirement;
+import com.mrg.propertyweb.dataobject.DOHouseShare;
 import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.DatabaseException;
+import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -62,12 +65,16 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     + "landAreaPerchFilter:" + buyerRequirement.isLandAreaPerchFilter() + ", "
                     + "landAreaPerchMin:" + buyerRequirement.getLandAreaPerchMin() + ", "
                     + "landAreaPerchMax:" + buyerRequirement.getLandAreaPerchMax() + ", "
-                    + "rentOrBuyingCostFilter:" + buyerRequirement.isRentOrBuyingCostFilter() + ", "
-                    + "rentOrBuyingCostMin:" + buyerRequirement.getRentOrBuyingCostMin() + ", "
-                    + "rentOrBuyingCostMax:" + buyerRequirement.getRentOrBuyingCostMax() + ", "
+                    + "budgetFilter:" + buyerRequirement.isBudgetFilter() + ", "
+                    + "budgetMin:" + buyerRequirement.getBudgetMin() + ", "
+                    + "budgetMax:" + buyerRequirement.getBudgetMax() + ", "
                     + "foreignersOnly:" + buyerRequirement.isForeignersOnly() + ", "
-                    + "electricityFilter:" + buyerRequirement.isElectricityFilter() + ", "
                     + "electricity:" + gson.toJson(buyerRequirement.getElectricity()) + ", "
+                    + "condition:" + gson.toJson(buyerRequirement.getCondition()) + ", "
+                    + "application:" + gson.toJson(buyerRequirement.getApplication()) + ", "
+                    + "houseDirection:" + gson.toJson(buyerRequirement.getHouseDirection()) + ", "
+                    + "views:" + gson.toJson(buyerRequirement.getViews()) + ", "
+                    + "accessRoad:" + gson.toJson(buyerRequirement.getAccessRoad()) + ", "
                     + "furnishing:" + gson.toJson(buyerRequirement.getFurnishing()) + ", "
                     + "hotWater:" + buyerRequirement.isHotWater() + ", "
                     + "maidsRoom:" + buyerRequirement.isMaidsRoom() + ", "
@@ -76,13 +83,11 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     + "noOfFloors:" + buyerRequirement.getNoOfFloors() + ", "
                     + "noOfRoomsFilter:" + buyerRequirement.isNoOfRoomsFilter() + ", "
                     + "noOfRooms:" + buyerRequirement.getNoOfRooms() + ", "
-                    + "noOfBathRoomsFilter:" + buyerRequirement.isNoOfBathRoomsFilter() + ", "
-                    + "noOfBathRooms:" + buyerRequirement.getNoOfBathRooms() + ", "
+                    + "noOfAttachedBathRoomsFilter:" + buyerRequirement.isNoOfAttachedBathRoomsFilter() + ", "
+                    + "noOfAttachedBathRooms:" + buyerRequirement.getNoOfAttachedBathRooms() + ", "
                     + "noOfParkingsFilter:" + buyerRequirement.isNoOfParkingsFilter() + ", "
                     + "noOfCoveredParkings:" + buyerRequirement.getNoOfCoveredParkings() + ", "
-                    + "noOfUnCoveredParkings:" + buyerRequirement.getNoOfUnCoveredParkings() + ", "
-                    + "houseDirectionFilter:" + buyerRequirement.isHouseDirectionFilter() + ", "
-                    + "houseDirection:" + gson.toJson(buyerRequirement.getHouseDirection())
+                    + "noOfUnCoveredParkings:" + buyerRequirement.getNoOfUnCoveredParkings() + " "
                     + "})";
 
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
@@ -132,12 +137,16 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     + "landAreaPerchFilter:" + buyerRequirement.isLandAreaPerchFilter() + ", "
                     + "landAreaPerchMin:" + buyerRequirement.getLandAreaPerchMin() + ", "
                     + "landAreaPerchMax:" + buyerRequirement.getLandAreaPerchMax() + ", "
-                    + "rentOrBuyingCostFilter:" + buyerRequirement.isRentOrBuyingCostFilter() + ", "
-                    + "rentOrBuyingCostMin:" + buyerRequirement.getRentOrBuyingCostMin() + ", "
-                    + "rentOrBuyingCostMax:" + buyerRequirement.getRentOrBuyingCostMax() + ", "
+                    + "budgetFilter:" + buyerRequirement.isBudgetFilter() + ", "
+                    + "budgetMin:" + buyerRequirement.getBudgetMin() + ", "
+                    + "budgetMax:" + buyerRequirement.getBudgetMax() + ", "
                     + "foreignersOnly:" + buyerRequirement.isForeignersOnly() + ", "
-                    + "electricityFilter:" + buyerRequirement.isElectricityFilter() + ", "
                     + "electricity:" + gson.toJson(buyerRequirement.getElectricity()) + ", "
+                    + "condition:" + gson.toJson(buyerRequirement.getCondition()) + ", "
+                    + "application:" + gson.toJson(buyerRequirement.getApplication()) + ", "
+                    + "houseDirection:" + gson.toJson(buyerRequirement.getHouseDirection()) + ", "
+                    + "views:" + gson.toJson(buyerRequirement.getViews()) + ", "
+                    + "accessRoad:" + gson.toJson(buyerRequirement.getAccessRoad()) + ", "
                     + "furnishing:" + gson.toJson(buyerRequirement.getFurnishing()) + ", "
                     + "hotWater:" + buyerRequirement.isHotWater() + ", "
                     + "maidsRoom:" + buyerRequirement.isMaidsRoom() + ", "
@@ -146,13 +155,11 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     + "noOfFloors:" + buyerRequirement.getNoOfFloors() + ", "
                     + "noOfRoomsFilter:" + buyerRequirement.isNoOfRoomsFilter() + ", "
                     + "noOfRooms:" + buyerRequirement.getNoOfRooms() + ", "
-                    + "noOfBathRoomsFilter:" + buyerRequirement.isNoOfBathRoomsFilter() + ", "
-                    + "noOfBathRooms:" + buyerRequirement.getNoOfBathRooms() + ", "
+                    + "noOfAttachedBathRoomsFilter:" + buyerRequirement.isNoOfAttachedBathRoomsFilter() + ", "
+                    + "noOfAttachedBathRooms:" + buyerRequirement.getNoOfAttachedBathRooms() + ", "
                     + "noOfParkingsFilter:" + buyerRequirement.isNoOfParkingsFilter() + ", "
                     + "noOfCoveredParkings:" + buyerRequirement.getNoOfCoveredParkings() + ", "
-                    + "noOfUnCoveredParkings:" + buyerRequirement.getNoOfUnCoveredParkings() + ", "
-                    + "houseDirectionFilter:" + buyerRequirement.isHouseDirectionFilter() + ", "
-                    + "houseDirection:" + gson.toJson(buyerRequirement.getHouseDirection())
+                    + "noOfUnCoveredParkings:" + buyerRequirement.getNoOfUnCoveredParkings() + " "
                     + "} )";
 
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
@@ -191,7 +198,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
-                    DOHouseBuyerRequirement apartmentBuyerRequirement = null;
+                    DOHouseBuyerRequirement houseBuyerRequirement = null;
                     Value vDataBuyerRequirement = null;
                     Result result = (Result) tx.run(queryString);
                     while (result.hasNext()) {
@@ -200,25 +207,25 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     }
                     if (vDataBuyerRequirement != null) {
 
-                        String apartmentBuyerRequirementQueryString = "MATCH (br:BuyerRequirement {buyerRequirementId: '" + buyerRequirementId + "'}) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]-(abr:HouseBuyerRequirement) RETURN abr";
-                        result = (Result) tx.run(apartmentBuyerRequirementQueryString);
+                        String houseBuyerRequirementQueryString = "MATCH (br:BuyerRequirement {buyerRequirementId: '" + buyerRequirementId + "'}) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]-(abr:HouseBuyerRequirement) RETURN abr";
+                        result = (Result) tx.run(houseBuyerRequirementQueryString);
                         while (result.hasNext()) {
                             Value vDataHouseBuyerRequirement = result.next().fields().get(0).value();
-                            apartmentBuyerRequirement = DAODataFillUtil.getHouseBuyerRequirement(vDataBuyerRequirement, vDataHouseBuyerRequirement);
+                            houseBuyerRequirement = DAODataFillUtil.getHouseBuyerRequirement(vDataBuyerRequirement, vDataHouseBuyerRequirement);
                             break;
                         }
 
-                        if (apartmentBuyerRequirement != null) {
+                        if (houseBuyerRequirement != null) {
                             String locationQueryString = "MATCH (br:BuyerRequirement {buyerRequirementId: '" + buyerRequirementId + "'}) -[:" + DAOCommonDataUtil.R_LOCATION + "]-(l:Location) RETURN l";
                             result = (Result) tx.run(locationQueryString);
                             while (result.hasNext()) {
                                 Value vData = result.next().fields().get(0).value();
-                                apartmentBuyerRequirement.getAcceptableLocations().add(DAODataFillUtil.getLocation(vData));
+                                houseBuyerRequirement.getAcceptableLocations().add(DAODataFillUtil.getLocation(vData));
                             }
                         }
                     }
 
-                    return apartmentBuyerRequirement;
+                    return houseBuyerRequirement;
                 });
             }
         } catch (CustomException ex) {
@@ -263,6 +270,206 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     return false;
                 });
             }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOHouseShare> buyerRequirementMatchList(DOHouseBuyerRequirement houseBuyerRequirement) throws CustomException {
+        try {
+
+            String queryString = "  MATCH (h:House)-[HAS_PROPERTY]-> (p:Property) ";
+            String locationString = "";
+            String afterQuery = "";
+
+            if (houseBuyerRequirement.getTransactionType().equals(DataUtil.TRANSACTION_TYPE_BUY)) {
+                queryString += "  MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation)  ";
+            }
+
+            if (houseBuyerRequirement.getTransactionType().equals(DataUtil.TRANSACTION_TYPE_RENT)) {
+                queryString += "  MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)  ";
+            }
+
+            queryString += " WHERE p.deleted = false ";
+
+            if (houseBuyerRequirement.isSqftAreaFilter()) {
+
+                if (houseBuyerRequirement.getSqftAreaMin() > 0) {
+                    queryString += " and h.houseAreaSqft >=" + houseBuyerRequirement.getSqftAreaMin();
+                }
+
+                if (houseBuyerRequirement.getSqftAreaMax() > 0) {
+                    queryString += " and h.houseAreaSqft <=" + houseBuyerRequirement.getSqftAreaMax();
+                }
+            }
+
+            if (houseBuyerRequirement.isLandAreaPerchFilter()) {
+
+                if (houseBuyerRequirement.getLandAreaPerchMin() > 0) {
+                    queryString += " and h.landAreaPerch >=" + houseBuyerRequirement.getLandAreaPerchMin();
+                }
+
+                if (houseBuyerRequirement.getLandAreaPerchMax() > 0) {
+                    queryString += " and h.landAreaPerch <=" + houseBuyerRequirement.getLandAreaPerchMax();
+                }
+            }
+
+            if (!houseBuyerRequirement.getFurnishing().isEmpty()) {
+                queryString += " and h.furniture in " + gson.toJson(houseBuyerRequirement.getFurnishing());
+            }
+
+            if (houseBuyerRequirement.isNoOfParkingsFilter()) {
+                queryString += " and h.noOfCoveredParkings = " + houseBuyerRequirement.getNoOfCoveredParkings() + " and  h.noOfUnCoveredParkings = " + houseBuyerRequirement.getNoOfUnCoveredParkings();
+            }
+
+            if (houseBuyerRequirement.isNoOfAttachedBathRoomsFilter()) {
+                queryString += " and h.noOfBathRooms = " + houseBuyerRequirement.getNoOfAttachedBathRooms();
+            }
+
+            if (houseBuyerRequirement.isNoOfRoomsFilter()) {
+                queryString += " and h.noOfRooms = " + houseBuyerRequirement.getNoOfRooms();
+            }
+
+            if (houseBuyerRequirement.isNoOfFloorsFilter()) {
+                queryString += " and h.noOfFloors = " + houseBuyerRequirement.getNoOfFloors();
+            }
+
+            if (!houseBuyerRequirement.getHouseDirection().isEmpty()) {
+                queryString += " and h.houseDirection in " + gson.toJson(houseBuyerRequirement.getHouseDirection());
+            }
+
+            if (!houseBuyerRequirement.getElectricity().isEmpty()) {
+                queryString += " and h.electricity in " + gson.toJson(houseBuyerRequirement.getElectricity());
+            }
+
+            if (!houseBuyerRequirement.getCondition().isEmpty()) {
+                queryString += " and h.condition in " + gson.toJson(houseBuyerRequirement.getCondition());
+            }
+
+            if (!houseBuyerRequirement.getApplication().isEmpty()) {
+                queryString += " and h.application in " + gson.toJson(houseBuyerRequirement.getApplication());
+            }
+
+            if (!houseBuyerRequirement.getViews().isEmpty()) {
+                queryString += "and any(view in " + gson.toJson(houseBuyerRequirement.getViews()) + " where view in h.views) ";
+            }
+
+            if (!houseBuyerRequirement.getAccessRoad().isEmpty()) {
+                queryString += " and h.accessRoad in " + gson.toJson(houseBuyerRequirement.getAccessRoad());
+            }
+
+            if (houseBuyerRequirement.isHotWater()) {
+                queryString += " and h.hotWater is not null and h.hotWater <> '' ";
+            }
+
+            if (houseBuyerRequirement.isMaidsRoom()) {
+                queryString += " and 'Maid Room' in h.indoorFeaturesArr ";
+            }
+
+            if (houseBuyerRequirement.isMaidToiletAndBathroom()) {
+                queryString += " and 'Maid Toilet' in h.indoorFeaturesArr ";
+            }
+
+            if (houseBuyerRequirement.getTransactionType().equals(DataUtil.TRANSACTION_TYPE_BUY)) {
+                queryString += " and coalesce(s.price, 0) + coalesce(s.managementFee, 0) <= " + houseBuyerRequirement.getBudgetMax() + " and coalesce(s.price, 0) + coalesce(s.managementFee, 0) >= " + houseBuyerRequirement.getBudgetMin();
+            }
+
+            if (houseBuyerRequirement.getTransactionType().equals(DataUtil.TRANSACTION_TYPE_RENT)) {
+                queryString += " and coalesce(r.rentFee, 0) + coalesce(r.managementFee, 0) <= " + houseBuyerRequirement.getBudgetMax() + " and coalesce(r.rentFee, 0) + coalesce(r.managementFee, 0) >= " + houseBuyerRequirement.getBudgetMin();
+
+                if (houseBuyerRequirement.isForeignersOnly()) {
+                    queryString += " and r.onlyForeigners = true ";
+                }
+            }
+
+            ArrayList<String> rentOrSell = new ArrayList<>();
+            switch (houseBuyerRequirement.getTransactionType()) {
+                case DataUtil.TRANSACTION_TYPE_BUY:
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
+                    break;
+                case DataUtil.TRANSACTION_TYPE_RENT:
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_RENT);
+                    break;
+                case DataUtil.TRANSACTION_TYPE_BOTH:
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_RENT);
+                    break;
+                default:
+                    break;
+            }
+
+            if (!rentOrSell.isEmpty()) {
+                queryString += " and p.rentOrSell in " + gson.toJson(rentOrSell);
+            }
+
+            if (!houseBuyerRequirement.getAcceptableLocations().isEmpty()) {
+                for (DOLocation acceptableLocation : houseBuyerRequirement.getAcceptableLocations()) {
+                    locationString += " , point({latitude: " + acceptableLocation.getLatitude() + ", longitude: " + acceptableLocation.getLongitude() + "})";
+                }
+                locationString = locationString.replaceFirst(",", " WITH [") + "] AS centers ";
+
+                afterQuery = " UNWIND centers AS center "
+                        + " WITH h,p, center, point.distance(point({latitude: p.locationLatitude, longitude: p.locationLongitude}), center) AS distance "
+                        + " WHERE distance <=  " + houseBuyerRequirement.getAcceptableLocations().get(0).getRadius() * 1000 + " ";
+            }
+
+            queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement) RETURN h,p,r";
+            System.out.println(queryString);
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<DOHouseShare> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        org.neo4j.driver.Record record = result.next();
+                        // Extract property and house unit nodes
+                        Value propertyValue = record.get("p");
+                        Value houseValue = record.get("h");
+                        Value shareData = record.get("r");
+                        list.add(DAODataFillUtil.getHouseShare(houseValue, propertyValue, shareData));
+                    }
+                    return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOHouseShare> buyerRequirementShareList(String buyerRequirementId) throws CustomException {
+        try {
+
+            String queryString = "MATCH (br:BuyerRequirement{buyerRequirementId:'" + buyerRequirementId + "'})-[r:R_SHARE]->(p:Property)-[HAS_PROPERTY]-(h:House) RETURN h,p,r";
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<DOHouseShare> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        org.neo4j.driver.Record record = result.next();
+                        Value propertyValue = record.get("p");
+                        Value houseValue = record.get("h");
+                        Value shareData = record.get("r");
+                        list.add(DAODataFillUtil.getHouseShare(houseValue, propertyValue, shareData));
+                    }
+                    return list;
+                });
+            }
+
         } catch (CustomException ex) {
             throw ex;
         } catch (Exception ex) {
