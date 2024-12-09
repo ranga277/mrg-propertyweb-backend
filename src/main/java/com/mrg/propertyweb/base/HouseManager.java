@@ -30,7 +30,6 @@ import com.mrg.propertyweb.dataobject.DOSelect;
 import com.mrg.propertyweb.dataobject.DOStatus;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.util.DataUtil;
-import io.vertx.core.json.JsonArray;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -548,66 +547,4 @@ public class HouseManager implements IHouseManager {
         return statusDetail;
     }
 
-    @Override
-    public DOHouse setStatus(String pid, String status) throws CustomException {
-
-        daoHouse = daoFactory.getHouseDAO();
-        IDAOProperty daoProperty = daoFactory.getPropertyDAO();
-        try {
-
-            if (!daoProperty.isExistsById(pid)) {
-                throw new DoesNotExistException("Pid does not exist. Pid : " + pid);
-            }
-            status = InputValidatorUtil.validateStringProperty("Status", status);
-            status = status.toUpperCase();
-
-            String currentStatus = daoProperty.getStatus(pid);
-
-            boolean isValid = isValidTransition(currentStatus, status);
-
-            if (!isValid) {
-                throw new InvalidInputException("Action not allowed in current status.");
-            }
-
-            daoProperty.setStatus(pid, status);
-
-            return daoHouse.get(pid);
-
-        } catch (CustomException ex) {
-            logger.error(ex.getMessage());
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new UnknownException(ex.getMessage());
-        }
-    }
-
-    @Override
-    public DOStatusDetail getStatus(String pid) throws CustomException {
-
-        IDAOProperty daoProperty = daoFactory.getPropertyDAO();
-        DOStatusDetail statusDetail = new DOStatusDetail();
-        try {
-
-            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
-
-            if (!daoProperty.isExistsById(pid)) {
-                throw new DoesNotExistException("Pid does not exist. Pid : " + pid);
-            }
-            String status = daoProperty.getStatus(pid);
-
-            if (status != null) {
-                statusDetail = getStatusDetail(status);
-            }
-
-            return statusDetail;
-
-        } catch (CustomException ex) {
-            logger.error(ex.getMessage());
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new UnknownException(ex.getMessage());
-        }
-    }
 }

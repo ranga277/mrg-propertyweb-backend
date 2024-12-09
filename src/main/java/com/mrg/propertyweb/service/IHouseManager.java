@@ -78,21 +78,4 @@ public interface IHouseManager {
      */
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
 
-    /**
-     *
-     * @param pid
-     * @param status
-     * @return
-     * @throws CustomException
-     */
-    public DOHouse setStatus(String pid, String status) throws CustomException;
-
-    /**
-     *
-     * @param pid
-     * @return
-     * @throws CustomException
-     */
-    public DOStatusDetail getStatus(String pid) throws CustomException;
-
 }

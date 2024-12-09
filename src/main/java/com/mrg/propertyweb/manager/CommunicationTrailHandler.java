@@ -50,7 +50,7 @@ public class CommunicationTrailHandler {
         subRouter.delete(mountPoint + "/:communicationTrailId").handler(this::handleDeleteCommunicationTrail);
         subRouter.post(mountPoint + "/list").handler(this::handleCommunicationTrailList);
         subRouter.post(mountPoint + "/count").handler(this::handleCommunicationTrailCount);
-        subRouter.post(mountPoint + "/project/:propertyId/list").handler(this::handlePropertyCommunicationTrail);
+        subRouter.post(mountPoint + "/property/:propertyId/list").handler(this::handlePropertyCommunicationTrail);
     }
 
     public Router getSubRouter() {

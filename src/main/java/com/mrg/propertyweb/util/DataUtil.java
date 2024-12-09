@@ -75,5 +75,8 @@ public class DataUtil {
     public final static String PROPERTY_CLASS_HOUSE = "HOUSE";
     public final static String PROPERTY_CLASS_LAND = "LAND";
     public final static String PROPERTY_CLASS_COMMERCIAL_PROPERTY = "COMMERCIAL_PROPERTY";
+    
+     public final static String ACTION_STATE = "State";
+     public final static String SYS_PROPERTY = "SYS_PROPERTY";
 
 }

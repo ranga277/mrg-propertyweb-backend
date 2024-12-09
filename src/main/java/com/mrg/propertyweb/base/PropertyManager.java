@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.base;
 
+import com.mrg.propertyweb.dataaccess.IDAOCommunicationTrail;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.*;
 import org.apache.logging.log4j.LogManager;
@@ -19,6 +20,7 @@ import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOBuyer;
+import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
@@ -27,6 +29,7 @@ import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.service.IPropertyManager;
 import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.InputValidatorUtil;
+import java.time.Instant;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -168,6 +171,7 @@ public class PropertyManager implements IPropertyManager {
     public void setStatus(String pid, String status) throws CustomException {
 
         daoProperty = daoFactory.getPropertyDAO();
+        IDAOCommunicationTrail daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
         try {
 
             if (!daoProperty.isExistsById(pid)) {
@@ -185,6 +189,15 @@ public class PropertyManager implements IPropertyManager {
             }
 
             daoProperty.setStatus(pid, status);
+            DOCommunicationTrail communicationTrail = new DOCommunicationTrail();
+            communicationTrail.setPropertyId(pid);
+            communicationTrail.setOwnerId("System");
+            communicationTrail.setType(DataUtil.SYS_PROPERTY);
+            communicationTrail.setAction(DataUtil.ACTION_STATE);
+            communicationTrail.setComment(status);
+            communicationTrail.setOwnerName("");
+            communicationTrail.setActionAt(Instant.now().getEpochSecond());
+            daoCommunicationTrail.create(communicationTrail);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
