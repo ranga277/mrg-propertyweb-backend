@@ -63,6 +63,7 @@ public class DataUtil {
     public static String MEDIA_BASE_PATH = "";
     public static String GOOGLE_API_URL = "";
     public static String GOOGLE_API_KEY = "";
+    public static String BACKEND_TOKEN = "";
     public final static String MEDIA_TYPE_FILE = "file";
     public final static String MEDIA_TYPE_URL = "url";
 

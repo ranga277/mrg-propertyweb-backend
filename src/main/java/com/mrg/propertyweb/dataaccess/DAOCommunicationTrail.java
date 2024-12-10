@@ -53,9 +53,7 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "CREATE (ct:CommunicationTrail {communicationTrailId:'" + id + "', type:'" + communicationTrail.getType() + "',propertyId :'" + communicationTrail.getPropertyId() + "',ownerId :'" + communicationTrail.getOwnerId() + "',ownerName :'" + communicationTrail.getOwnerName() + "',action :'" + communicationTrail.getAction() + "',comment :'" + communicationTrail.getComment() + "', actionAt : " + communicationTrail.getActionAt() + ", createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } )"
-                    + " -[:" + DAOCommonDataUtil.R_PROPERTY + "]->(p:Property  {pid:'" + communicationTrail.getPropertyId() + "'} )";
-
+            String queryString = "CREATE (ct:CommunicationTrail {communicationTrailId:'" + id + "', type:'" + communicationTrail.getType() + "',propertyId :'" + communicationTrail.getPropertyId() + "',ownerId :'" + communicationTrail.getOwnerId() + "',ownerName :'" + communicationTrail.getOwnerName() + "',action :'" + communicationTrail.getAction() + "',comment :'" + communicationTrail.getComment() + "', actionAt : " + communicationTrail.getActionAt() + ", createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } ) WITH ct MATCH (p:Property  {pid:'" + communicationTrail.getPropertyId() + "'} ) CREATE (p) -[:" + DAOCommonDataUtil.R_PROPERTY + "]->(at) ";
             for (DODocument attachment : communicationTrail.getAttachments()) {
                 queryString += " WITH ct MATCH (at:Document {documentId: '" + attachment.getDocumentId() + "'}) CREATE (ct)-[:" + DAOCommonDataUtil.R_ATTACHMENT + "]->(at)";
             }

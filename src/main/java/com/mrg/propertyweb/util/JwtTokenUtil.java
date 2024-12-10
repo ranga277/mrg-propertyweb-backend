@@ -22,7 +22,7 @@ import io.vertx.ext.auth.jwt.JWTAuthOptions;
  */
 public class JwtTokenUtil {
 
-    String SECRET = "smsa2p-token-secret-eba91803-2379-4b0e-9d59-52a1d5e39869";
+    String SECRET = "propertyweb-token-secret-eba91803-2379-4b0e-9d59-52a1d5e39869";
     Vertx vertx;
     JWTAuth jwtAuth;
     int accessTokenExpiretion = 60000;//600

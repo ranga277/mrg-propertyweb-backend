@@ -166,7 +166,8 @@ public class MainVerticle extends AbstractVerticle {
                         DataUtil.ALLOWED_TYPES_STR = config.getString("allowed_types_str", "jpg,jpeg,png,webp,pdf,wav,mp3,mp4,mkv,avi");
                         DataUtil.MEDIA_BASE_PATH = config.getString("media_base_path", "D:\\spk\\propertyweb");
                         DataUtil.GOOGLE_API_URL = config.getString("google_api_url", "https://maps.googleapis.com/maps/api/");
-                        DataUtil.GOOGLE_API_KEY = config.getString("google_api_key", "AIzaSyBcB0cX7GejTv7fKZIiVaU_9tl15PpX1wY");
+                        DataUtil.GOOGLE_API_KEY = config.getString("google_api_key", "");
+                        DataUtil.BACKEND_TOKEN = config.getString("backend_token", "");
 
                         DatabaseConfig dbConfig = new DatabaseConfig();
                         dbConfig.setDb(dbName);
