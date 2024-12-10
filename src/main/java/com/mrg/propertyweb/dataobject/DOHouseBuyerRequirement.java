@@ -20,12 +20,16 @@ public class DOHouseBuyerRequirement extends DOBuyerRequirement {
     private boolean landAreaPerchFilter;
     private double landAreaPerchMin;
     private double landAreaPerchMax;
-    private boolean rentOrBuyingCostFilter;
-    private double rentOrBuyingCostMin;
-    private double rentOrBuyingCostMax;
+    private boolean budgetFilter;
+    private double budgetMin;
+    private double budgetMax;
     private boolean foreignersOnly;
-    private boolean electricityFilter;
     private ArrayList<String> electricity = new ArrayList<>();
+    private ArrayList<String> condition = new ArrayList<>();
+    private ArrayList<String> application = new ArrayList<>();
+    private ArrayList<String> houseDirection = new ArrayList<>();
+    private ArrayList<String> views = new ArrayList<>();
+    private ArrayList<String> accessRoad = new ArrayList<>();
     private ArrayList<String> furnishing = new ArrayList<>();
     private boolean hotWater;
     private boolean maidsRoom;
@@ -34,13 +38,11 @@ public class DOHouseBuyerRequirement extends DOBuyerRequirement {
     private int noOfFloors;
     private boolean noOfRoomsFilter;
     private int noOfRooms;
-    private boolean noOfBathRoomsFilter;
-    private int noOfBathRooms;
+    private boolean noOfAttachedBathRoomsFilter;
+    private int noOfAttachedBathRooms;
     private boolean noOfParkingsFilter;
     private int noOfCoveredParkings;
     private int noOfUnCoveredParkings;
-    private boolean houseDirectionFilter;
-    private ArrayList<String> houseDirection = new ArrayList<>();
 
     public ArrayList<DOLocation> getAcceptableLocations() {
         return acceptableLocations;
@@ -98,28 +100,28 @@ public class DOHouseBuyerRequirement extends DOBuyerRequirement {
         this.landAreaPerchMax = landAreaPerchMax;
     }
 
-    public boolean isRentOrBuyingCostFilter() {
-        return rentOrBuyingCostFilter;
+    public boolean isBudgetFilter() {
+        return budgetFilter;
     }
 
-    public void setRentOrBuyingCostFilter(boolean rentOrBuyingCostFilter) {
-        this.rentOrBuyingCostFilter = rentOrBuyingCostFilter;
+    public void setBudgetFilter(boolean budgetFilter) {
+        this.budgetFilter = budgetFilter;
     }
 
-    public double getRentOrBuyingCostMin() {
-        return rentOrBuyingCostMin;
+    public double getBudgetMin() {
+        return budgetMin;
     }
 
-    public void setRentOrBuyingCostMin(double rentOrBuyingCostMin) {
-        this.rentOrBuyingCostMin = rentOrBuyingCostMin;
+    public void setBudgetMin(double budgetMin) {
+        this.budgetMin = budgetMin;
     }
 
-    public double getRentOrBuyingCostMax() {
-        return rentOrBuyingCostMax;
+    public double getBudgetMax() {
+        return budgetMax;
     }
 
-    public void setRentOrBuyingCostMax(double rentOrBuyingCostMax) {
-        this.rentOrBuyingCostMax = rentOrBuyingCostMax;
+    public void setBudgetMax(double budgetMax) {
+        this.budgetMax = budgetMax;
     }
 
     public boolean isForeignersOnly() {
@@ -130,20 +132,52 @@ public class DOHouseBuyerRequirement extends DOBuyerRequirement {
         this.foreignersOnly = foreignersOnly;
     }
 
-    public boolean isElectricityFilter() {
-        return electricityFilter;
-    }
-
-    public void setElectricityFilter(boolean electricityFilter) {
-        this.electricityFilter = electricityFilter;
-    }
-
     public ArrayList<String> getElectricity() {
         return electricity;
     }
 
     public void setElectricity(ArrayList<String> electricity) {
         this.electricity = electricity;
+    }
+
+    public ArrayList<String> getCondition() {
+        return condition;
+    }
+
+    public void setCondition(ArrayList<String> condition) {
+        this.condition = condition;
+    }
+
+    public ArrayList<String> getApplication() {
+        return application;
+    }
+
+    public void setApplication(ArrayList<String> application) {
+        this.application = application;
+    }
+
+    public ArrayList<String> getHouseDirection() {
+        return houseDirection;
+    }
+
+    public void setHouseDirection(ArrayList<String> houseDirection) {
+        this.houseDirection = houseDirection;
+    }
+
+    public ArrayList<String> getViews() {
+        return views;
+    }
+
+    public void setViews(ArrayList<String> views) {
+        this.views = views;
+    }
+
+    public ArrayList<String> getAccessRoad() {
+        return accessRoad;
+    }
+
+    public void setAccessRoad(ArrayList<String> accessRoad) {
+        this.accessRoad = accessRoad;
     }
 
     public ArrayList<String> getFurnishing() {
@@ -210,20 +244,20 @@ public class DOHouseBuyerRequirement extends DOBuyerRequirement {
         this.noOfRooms = noOfRooms;
     }
 
-    public boolean isNoOfBathRoomsFilter() {
-        return noOfBathRoomsFilter;
+    public boolean isNoOfAttachedBathRoomsFilter() {
+        return noOfAttachedBathRoomsFilter;
     }
 
-    public void setNoOfBathRoomsFilter(boolean noOfBathRoomsFilter) {
-        this.noOfBathRoomsFilter = noOfBathRoomsFilter;
+    public void setNoOfAttachedBathRoomsFilter(boolean noOfAttachedBathRoomsFilter) {
+        this.noOfAttachedBathRoomsFilter = noOfAttachedBathRoomsFilter;
     }
 
-    public int getNoOfBathRooms() {
-        return noOfBathRooms;
+    public int getNoOfAttachedBathRooms() {
+        return noOfAttachedBathRooms;
     }
 
-    public void setNoOfBathRooms(int noOfBathRooms) {
-        this.noOfBathRooms = noOfBathRooms;
+    public void setNoOfAttachedBathRooms(int noOfAttachedBathRooms) {
+        this.noOfAttachedBathRooms = noOfAttachedBathRooms;
     }
 
     public boolean isNoOfParkingsFilter() {
@@ -249,24 +283,5 @@ public class DOHouseBuyerRequirement extends DOBuyerRequirement {
     public void setNoOfUnCoveredParkings(int noOfUnCoveredParkings) {
         this.noOfUnCoveredParkings = noOfUnCoveredParkings;
     }
-
-    public boolean isHouseDirectionFilter() {
-        return houseDirectionFilter;
-    }
-
-    public void setHouseDirectionFilter(boolean houseDirectionFilter) {
-        this.houseDirectionFilter = houseDirectionFilter;
-    }
-
-    public ArrayList<String> getHouseDirection() {
-        return houseDirection;
-    }
-
-    public void setHouseDirection(ArrayList<String> houseDirection) {
-        this.houseDirection = houseDirection;
-    }
-
-   
-    
 
 }

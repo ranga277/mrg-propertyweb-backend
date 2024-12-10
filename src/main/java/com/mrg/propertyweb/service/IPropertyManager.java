@@ -15,6 +15,7 @@ import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
+import io.vertx.core.json.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -90,5 +91,13 @@ public interface IPropertyManager {
      * @throws CustomException
      */
     public DOStatusDetail getStatus(String pid) throws CustomException;
+
+    /**
+     *
+     * @param pid
+     * @return
+     * @throws CustomException
+     */
+    public JsonObject getProperty(String pid) throws CustomException;
 
 }

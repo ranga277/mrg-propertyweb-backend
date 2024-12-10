@@ -16,31 +16,24 @@ public class DOApartmentBuyerRequirement extends DOBuyerRequirement {
     private ArrayList<DOLocation> acceptableLocations = new ArrayList<>();
     private String preferedProjectId;
     private boolean lookForOther;
-    private boolean rentOrBuyingCostFilter;
-    private double rentOrBuyingCostMin;
-    private double rentOrBuyingCostMax;
     private boolean sqftAreaFilter;
     private double sqftAreaMin;
     private double sqftAreaMax;
+    private boolean budgetFilter;
+    private double budgetMin;
+    private double budgetMax;
     private boolean foreignersOnly;
+    private ArrayList<String> condition = new ArrayList<>();
+    private ArrayList<String> unitDirection = new ArrayList<>();
     private ArrayList<String> furnishing = new ArrayList<>();
+    private ArrayList<String> occupation = new ArrayList<>();
+    private ArrayList<String> views = new ArrayList<>();
     private boolean noOfRoomsFilter;
     private int noOfRooms;
     private boolean noOfAttachedBathroomsFilter;
     private int noOfAttachedBathrooms;
-
     private boolean noOfParkingsFilter;
     private int noOfParkings;
-
-    private boolean unitDirectionFilter;
-    private ArrayList<String> unitDirection = new ArrayList<>();
-
-    private boolean conditionFilter;
-    private ArrayList<String> condition = new ArrayList<>();
-
-    private boolean viewsFilter;
-    private ArrayList<String> views = new ArrayList<>();
-
     private boolean maidsRoom;
     private boolean maidToiletAndBathroom;
 
@@ -68,30 +61,6 @@ public class DOApartmentBuyerRequirement extends DOBuyerRequirement {
         this.lookForOther = lookForOther;
     }
 
-    public boolean isRentOrBuyingCostFilter() {
-        return rentOrBuyingCostFilter;
-    }
-
-    public void setRentOrBuyingCostFilter(boolean rentOrBuyingCostFilter) {
-        this.rentOrBuyingCostFilter = rentOrBuyingCostFilter;
-    }
-
-    public double getRentOrBuyingCostMin() {
-        return rentOrBuyingCostMin;
-    }
-
-    public void setRentOrBuyingCostMin(double rentOrBuyingCostMin) {
-        this.rentOrBuyingCostMin = rentOrBuyingCostMin;
-    }
-
-    public double getRentOrBuyingCostMax() {
-        return rentOrBuyingCostMax;
-    }
-
-    public void setRentOrBuyingCostMax(double rentOrBuyingCostMax) {
-        this.rentOrBuyingCostMax = rentOrBuyingCostMax;
-    }
-
     public boolean isSqftAreaFilter() {
         return sqftAreaFilter;
     }
@@ -116,6 +85,30 @@ public class DOApartmentBuyerRequirement extends DOBuyerRequirement {
         this.sqftAreaMax = sqftAreaMax;
     }
 
+    public boolean isBudgetFilter() {
+        return budgetFilter;
+    }
+
+    public void setBudgetFilter(boolean budgetFilter) {
+        this.budgetFilter = budgetFilter;
+    }
+
+    public double getBudgetMin() {
+        return budgetMin;
+    }
+
+    public void setBudgetMin(double budgetMin) {
+        this.budgetMin = budgetMin;
+    }
+
+    public double getBudgetMax() {
+        return budgetMax;
+    }
+
+    public void setBudgetMax(double budgetMax) {
+        this.budgetMax = budgetMax;
+    }
+
     public boolean isForeignersOnly() {
         return foreignersOnly;
     }
@@ -124,12 +117,44 @@ public class DOApartmentBuyerRequirement extends DOBuyerRequirement {
         this.foreignersOnly = foreignersOnly;
     }
 
+    public ArrayList<String> getCondition() {
+        return condition;
+    }
+
+    public void setCondition(ArrayList<String> condition) {
+        this.condition = condition;
+    }
+
+    public ArrayList<String> getUnitDirection() {
+        return unitDirection;
+    }
+
+    public void setUnitDirection(ArrayList<String> unitDirection) {
+        this.unitDirection = unitDirection;
+    }
+
     public ArrayList<String> getFurnishing() {
         return furnishing;
     }
 
     public void setFurnishing(ArrayList<String> furnishing) {
         this.furnishing = furnishing;
+    }
+
+    public ArrayList<String> getOccupation() {
+        return occupation;
+    }
+
+    public void setOccupation(ArrayList<String> occupation) {
+        this.occupation = occupation;
+    }
+
+    public ArrayList<String> getViews() {
+        return views;
+    }
+
+    public void setViews(ArrayList<String> views) {
+        this.views = views;
     }
 
     public boolean isNoOfRoomsFilter() {
@@ -178,54 +203,6 @@ public class DOApartmentBuyerRequirement extends DOBuyerRequirement {
 
     public void setNoOfParkings(int noOfParkings) {
         this.noOfParkings = noOfParkings;
-    }
-
-    public boolean isUnitDirectionFilter() {
-        return unitDirectionFilter;
-    }
-
-    public void setUnitDirectionFilter(boolean unitDirectionFilter) {
-        this.unitDirectionFilter = unitDirectionFilter;
-    }
-
-    public ArrayList<String> getUnitDirection() {
-        return unitDirection;
-    }
-
-    public void setUnitDirection(ArrayList<String> unitDirection) {
-        this.unitDirection = unitDirection;
-    }
-
-    public boolean isConditionFilter() {
-        return conditionFilter;
-    }
-
-    public void setConditionFilter(boolean conditionFilter) {
-        this.conditionFilter = conditionFilter;
-    }
-
-    public ArrayList<String> getCondition() {
-        return condition;
-    }
-
-    public void setCondition(ArrayList<String> condition) {
-        this.condition = condition;
-    }
-
-    public boolean isViewsFilter() {
-        return viewsFilter;
-    }
-
-    public void setViewsFilter(boolean viewsFilter) {
-        this.viewsFilter = viewsFilter;
-    }
-
-    public ArrayList<String> getViews() {
-        return views;
-    }
-
-    public void setViews(ArrayList<String> views) {
-        this.views = views;
     }
 
     public boolean isMaidsRoom() {

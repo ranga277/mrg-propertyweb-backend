@@ -14,6 +14,7 @@ import com.mrg.propertyweb.dataobject.DOApartmentUnitShare;
 import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.DatabaseException;
+import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -61,26 +62,24 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + "(abr:ApartmentBuyerRequirement  {"
                     + "preferedProjectId:'" + buyerRequirement.getPreferedProjectId() + "', "
                     + "lookForOther:" + buyerRequirement.isLookForOther() + ", "
-                    + "rentOrBuyingCostFilter:" + buyerRequirement.isRentOrBuyingCostFilter() + ", "
-                    + "rentOrBuyingCostMin:" + buyerRequirement.getRentOrBuyingCostMin() + ", "
-                    + "rentOrBuyingCostMax:" + buyerRequirement.getRentOrBuyingCostMax() + ", "
+                    + "budgetFilter:" + buyerRequirement.isBudgetFilter() + ", "
+                    + "budgetMin:" + buyerRequirement.getBudgetMin() + ", "
+                    + "budgetMax:" + buyerRequirement.getBudgetMax() + ", "
                     + "sqftAreaFilter:" + buyerRequirement.isSqftAreaFilter() + ", "
                     + "sqftAreaMin:" + buyerRequirement.getSqftAreaMin() + ", "
                     + "sqftAreaMax:" + buyerRequirement.getSqftAreaMax() + ", "
                     + "foreignersOnly:" + buyerRequirement.isForeignersOnly() + ", "
+                    + "condition:" + gson.toJson(buyerRequirement.getCondition()) + ", "
+                    + "unitDirection:" + gson.toJson(buyerRequirement.getUnitDirection()) + ", "
                     + "furnishing:" + gson.toJson(buyerRequirement.getFurnishing()) + ", "
+                    + "occupation:" + gson.toJson(buyerRequirement.getOccupation()) + ", "
+                    + "views:" + gson.toJson(buyerRequirement.getViews()) + ", "
                     + "noOfRoomsFilter:" + buyerRequirement.isNoOfRoomsFilter() + ", "
                     + "noOfRooms:" + buyerRequirement.getNoOfRooms() + ", "
                     + "noOfAttachedBathroomsFilter:" + buyerRequirement.isNoOfAttachedBathroomsFilter() + ", "
                     + "noOfAttachedBathrooms:" + buyerRequirement.getNoOfAttachedBathrooms() + ", "
                     + "noOfParkingsFilter:" + buyerRequirement.isNoOfParkingsFilter() + ", "
                     + "noOfParkings:" + buyerRequirement.getNoOfParkings() + ", "
-                    + "unitDirectionFilter:" + buyerRequirement.isUnitDirectionFilter() + ", "
-                    + "unitDirection:" + gson.toJson(buyerRequirement.getUnitDirection()) + ", "
-                    + "conditionFilter:" + buyerRequirement.isConditionFilter() + ", "
-                    + "condition:" + gson.toJson(buyerRequirement.getCondition()) + ", "
-                    + "viewsFilter:" + buyerRequirement.isViewsFilter() + ", "
-                    + "views:" + gson.toJson(buyerRequirement.getViews()) + ", "
                     + "maidsRoom:" + buyerRequirement.isMaidsRoom() + ", "
                     + "maidToiletAndBathroom:" + buyerRequirement.isMaidToiletAndBathroom()
                     + "})";
@@ -128,26 +127,24 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             qString += " CREATE (br) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->(:ApartmentBuyerRequirement  {"
                     + "preferedProjectId:'" + buyerRequirement.getPreferedProjectId() + "', "
                     + "lookForOther:" + buyerRequirement.isLookForOther() + ", "
-                    + "rentOrBuyingCostFilter:" + buyerRequirement.isRentOrBuyingCostFilter() + ", "
-                    + "rentOrBuyingCostMin:" + buyerRequirement.getRentOrBuyingCostMin() + ", "
-                    + "rentOrBuyingCostMax:" + buyerRequirement.getRentOrBuyingCostMax() + ", "
+                    + "budgetFilter:" + buyerRequirement.isBudgetFilter() + ", "
+                    + "budgetMin:" + buyerRequirement.getBudgetMin() + ", "
+                    + "budgetMax:" + buyerRequirement.getBudgetMax() + ", "
                     + "sqftAreaFilter:" + buyerRequirement.isSqftAreaFilter() + ", "
                     + "sqftAreaMin:" + buyerRequirement.getSqftAreaMin() + ", "
                     + "sqftAreaMax:" + buyerRequirement.getSqftAreaMax() + ", "
                     + "foreignersOnly:" + buyerRequirement.isForeignersOnly() + ", "
+                    + "condition:" + gson.toJson(buyerRequirement.getCondition()) + ", "
+                    + "unitDirection:" + gson.toJson(buyerRequirement.getUnitDirection()) + ", "
                     + "furnishing:" + gson.toJson(buyerRequirement.getFurnishing()) + ", "
+                    + "occupation:" + gson.toJson(buyerRequirement.getOccupation()) + ", "
+                    + "views:" + gson.toJson(buyerRequirement.getViews()) + ", "
                     + "noOfRoomsFilter:" + buyerRequirement.isNoOfRoomsFilter() + ", "
                     + "noOfRooms:" + buyerRequirement.getNoOfRooms() + ", "
                     + "noOfAttachedBathroomsFilter:" + buyerRequirement.isNoOfAttachedBathroomsFilter() + ", "
                     + "noOfAttachedBathrooms:" + buyerRequirement.getNoOfAttachedBathrooms() + ", "
                     + "noOfParkingsFilter:" + buyerRequirement.isNoOfParkingsFilter() + ", "
                     + "noOfParkings:" + buyerRequirement.getNoOfParkings() + ", "
-                    + "unitDirectionFilter:" + buyerRequirement.isUnitDirectionFilter() + ", "
-                    + "unitDirection:" + gson.toJson(buyerRequirement.getUnitDirection()) + ", "
-                    + "conditionFilter:" + buyerRequirement.isConditionFilter() + ", "
-                    + "condition:" + gson.toJson(buyerRequirement.getCondition()) + ", "
-                    + "viewsFilter:" + buyerRequirement.isViewsFilter() + ", "
-                    + "views:" + gson.toJson(buyerRequirement.getViews()) + ", "
                     + "maidsRoom:" + buyerRequirement.isMaidsRoom() + ", "
                     + "maidToiletAndBathroom:" + buyerRequirement.isMaidToiletAndBathroom()
                     + "} )";
@@ -272,9 +269,46 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
     public ArrayList<DOApartmentUnitShare> buyerRequirementMatchList(DOApartmentBuyerRequirement apartmentBuyerRequirement) throws CustomException {
         try {
 
-            String queryString = "MATCH (au:ApartmentUnit)-[HAS_PROPERTY]-> (p:Property) WHERE p.deleted = false ";
+            String queryString = "MATCH (au:ApartmentUnit)-[HAS_PROPERTY]-> (p:Property)";
             String locationString = "";
             String afterQuery = "";
+
+            ArrayList<String> rentOrSell = new ArrayList<>();
+            switch (apartmentBuyerRequirement.getTransactionType()) {
+                case DataUtil.TRANSACTION_TYPE_BUY:
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
+                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(si:SellInformation) WHERE p.deleted = false";
+
+                    if (apartmentBuyerRequirement.isBudgetFilter()) {
+
+                        if (apartmentBuyerRequirement.getSqftAreaMin() > 0) {
+                            queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) >=" + apartmentBuyerRequirement.getBudgetMin();
+                        }
+
+                        if (apartmentBuyerRequirement.getSqftAreaMax() > 0) {
+                            queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) <=" + apartmentBuyerRequirement.getBudgetMax();
+                        }
+                    }
+
+                    break;
+                case DataUtil.TRANSACTION_TYPE_RENT:
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_RENT);
+                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ri:RentInformation) WHERE p.deleted = false";
+                    if (apartmentBuyerRequirement.isBudgetFilter()) {
+
+                        if (apartmentBuyerRequirement.getSqftAreaMin() > 0) {
+                            queryString += " and coalesce(ri.rentFee,0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) >=" + apartmentBuyerRequirement.getBudgetMin();
+                        }
+
+                        if (apartmentBuyerRequirement.getSqftAreaMax() > 0) {
+                            queryString += " and coalesce(ri.rentFee, 0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) <=" + apartmentBuyerRequirement.getBudgetMax();
+                        }
+                    }
+                    break;
+                default:
+                    throw new InvalidInputException("Invalid Transaction Type. Transaction Type : " + apartmentBuyerRequirement.getTransactionType());
+
+            }
 
             if (apartmentBuyerRequirement.isSqftAreaFilter()) {
 
@@ -285,17 +319,6 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                 if (apartmentBuyerRequirement.getSqftAreaMax() > 0) {
                     queryString += " and au.unitAreaSqft <=" + apartmentBuyerRequirement.getSqftAreaMax();
                 }
-            }
-            
-             if (apartmentBuyerRequirement.isRentOrBuyingCostFilter()) {
-
-//                if (apartmentBuyerRequirement.getRentOrBuyingCostMin()> 0) {
-//                    queryString += " and p.managementFee >=" + apartmentBuyerRequirement.getRentOrBuyingCostMin();
-//                }
-//
-//                if (apartmentBuyerRequirement.getRentOrBuyingCostMax() > 0) {
-//                    queryString += " and p.managementFee <=" + apartmentBuyerRequirement.getRentOrBuyingCostMax();
-//                }
             }
 
             if (apartmentBuyerRequirement.isNoOfRoomsFilter()) {
@@ -310,24 +333,27 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                 queryString += " and au.noOfAttachedBathrooms =" + apartmentBuyerRequirement.getNoOfAttachedBathrooms();
             }
 
+            if (apartmentBuyerRequirement.isMaidsRoom()) {
+                queryString += " and au.maidRoom =" + apartmentBuyerRequirement.isMaidsRoom();
+            }
+            if (apartmentBuyerRequirement.isMaidToiletAndBathroom()) {
+                queryString += " and au.maidToiletAndBathroom =" + apartmentBuyerRequirement.isMaidToiletAndBathroom();
+            }
+
+            if (!apartmentBuyerRequirement.getCondition().isEmpty()) {
+                queryString += " and au.condition in " + gson.toJson(apartmentBuyerRequirement.getCondition());
+            }
+            if (!apartmentBuyerRequirement.getUnitDirection().isEmpty()) {
+                queryString += " and au.unitDirection in " + gson.toJson(apartmentBuyerRequirement.getUnitDirection());
+            }
             if (!apartmentBuyerRequirement.getFurnishing().isEmpty()) {
                 queryString += " and au.furniture in " + gson.toJson(apartmentBuyerRequirement.getFurnishing());
             }
-
-            ArrayList<String> rentOrSell = new ArrayList<>();
-            switch (apartmentBuyerRequirement.getTransactionType()) {
-                case DataUtil.TRANSACTION_TYPE_BUY:
-                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
-                    break;
-                case DataUtil.TRANSACTION_TYPE_RENT:
-                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_RENT);
-                    break;
-                case DataUtil.TRANSACTION_TYPE_BOTH:
-                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
-                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_RENT);
-                    break;
-                default:
-                    break;
+            if (!apartmentBuyerRequirement.getOccupation().isEmpty()) {
+                queryString += " and au.occupation in " + gson.toJson(apartmentBuyerRequirement.getOccupation());
+            }
+            if (!apartmentBuyerRequirement.getViews().isEmpty()) {
+                queryString += " and any(views in " + gson.toJson(apartmentBuyerRequirement.getViews()) + " where views in au.views)";
             }
 
             if (!rentOrSell.isEmpty()) {
@@ -343,8 +369,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     }
                     locationString = locationString.replaceFirst(",", " WITH [") + "] AS centers ";
 
-                    afterQuery = " UNWIND centers AS center "
-                            + " WITH au,p, center, point.distance(point({latitude: p.locationLatitude, longitude: p.locationLongitude}), center) AS distance "
+                    afterQuery = " UNWIND centers AS center WITH au,p, center, point.distance(point({latitude: p.locationLatitude, longitude: p.locationLongitude}), center) AS distance "
                             + " WHERE distance <=  " + apartmentBuyerRequirement.getAcceptableLocations().get(0).getRadius() * 1000 + " ";
                 }
             }

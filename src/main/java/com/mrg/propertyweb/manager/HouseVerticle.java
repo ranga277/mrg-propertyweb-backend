@@ -14,7 +14,6 @@ import com.mrg.propertyweb.base.HouseManager;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
-import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.AbstractVerticle;
@@ -91,12 +90,6 @@ public class HouseVerticle extends AbstractVerticle {
                 case "house.list":
                     result = houseList(req.getJsonObject("data"));
                     break;
-                case "house.set_status":
-                    result = houseSetStatus(req.getJsonObject("data"));
-                    break;
-                case "house.get_status":
-                    result = houseGetStatus(req.getJsonObject("data"));
-                    break;
                 default:
                     throw new InvalidInputException("Invalid result");
             }
@@ -142,18 +135,6 @@ public class HouseVerticle extends AbstractVerticle {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOHouse> result = houseManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
-    }
-
-    private JsonObject houseSetStatus(JsonObject request) throws CustomException {
-        DOHouse house = houseManager.setStatus(request.getString("pid"), request.getString("status", ""));
-        JsonObject result = new JsonObject(gson.toJson(house));
-        return result;
-    }
-
-    private JsonObject houseGetStatus(JsonObject request) throws CustomException {
-        DOStatusDetail status = houseManager.getStatus(request.getString("pid"));
-        JsonObject result = new JsonObject(gson.toJson(status));
-        return result;
     }
 
 }

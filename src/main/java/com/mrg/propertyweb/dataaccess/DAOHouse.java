@@ -50,11 +50,13 @@ public class DAOHouse implements IDAOHouse {
      *
      * @param house
      * @param predefinedDocuments
+     * @param noOfRooms
+     * @param noOfBathRooms
      * @return id
      * @throws CustomException
      */
     @Override
-    public String create(DOHouse house, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException {
+    public String create(DOHouse house, ArrayList<DOPredefinedDocument> predefinedDocuments, int noOfRooms, int noOfBathRooms) throws CustomException {
 
         try {
 
@@ -65,6 +67,7 @@ public class DAOHouse implements IDAOHouse {
                     + "name:'" + house.getName() + "', "
                     + "address:'" + house.getAddress() + "', "
                     + "description:'" + house.getDescription() + "', "
+                    + "localAuthorityArea:'" + house.getLocalAuthorityArea() + "', "
                     + "houseAreaSqft:" + house.getHouseAreaSqft() + ", "
                     + "landAreaPerch:" + house.getLandAreaPerch() + ", "
                     + "houseDirection:'" + house.getHouseDirection() + "', "
@@ -72,10 +75,17 @@ public class DAOHouse implements IDAOHouse {
                     + "noOfOtherBathrooms:" + house.getNoOfOtherBathrooms() + ", "
                     + "noOfCoveredParkings:" + house.getNoOfCoveredParkings() + ", "
                     + "noOfUnCoveredParkings:" + house.getNoOfUnCoveredParkings() + ", "
-                    + "furnishing:" + gson.toJson(house.getFurnishing()) + ", "
+                    + "furniture:'" + house.getFurniture() + "', "
                     + "inspectionPersonName:'" + house.getInspectionPersonName() + "', "
                     + "hotWater:'" + house.getHotWater() + "', "
                     + "electricity:'" + house.getElectricity() + "', "
+                    + "condition:'" + house.getCondition() + "', "
+                    + "accessRoad:'" + house.getAccessRoad() + "', "
+                    + "roadWidth:" + house.getRoadWidth() + ", "
+                    + "application:'" + house.getApplication() + "', "
+                    + "views:" + gson.toJson(house.getViews()) + ", "
+                    + "noOfRooms:" + noOfRooms + ", "
+                    + "noOfBathRooms:" + noOfBathRooms + ", "
                     + "indoorFeatures:'" + gson.toJson(house.getIndoorFeatures()) + "', "
                     + "indoorFeaturesArr:" + gson.toJson(house.getIndoorFeaturesArr()) + ", "
                     + "otherAmenities:'" + gson.toJson(house.getOtherAmenities()) + "', "
@@ -222,15 +232,17 @@ public class DAOHouse implements IDAOHouse {
      * House update
      *
      * @param house
+     * @param noOfRooms
+     * @param noOfBathRooms
      * @throws CustomException
      */
     @Override
-    public void update(DOHouse house) throws CustomException {
+    public void update(DOHouse house, int noOfRooms, int noOfBathRooms) throws CustomException {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String deleteQString = "MATCH (h:House {pid:'" + house.getPid() + "'})"
+            String deleteQString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_TOWN + "]->(d2:Distance)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(d3:Distance)"
@@ -243,8 +255,8 @@ public class DAOHouse implements IDAOHouse {
                     + " OPTIONAL MATCH (h) -[r_s:" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)"
                     + " OPTIONAL MATCH (h) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
                     + " OPTIONAL MATCH (h) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document)"
-                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation)"
-                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
+                    + " OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation)"
+                    + " OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
                     + " WHERE d.predefined = false "
                     + " DELETE r_ap,r_d,r_s "
                     + " DETACH DELETE  d1,d2,d3,d4,d5,fl,r,si";
@@ -253,7 +265,8 @@ public class DAOHouse implements IDAOHouse {
                     + "SET  h.name = '" + house.getName() + "', "
                     + "h.address = '" + house.getAddress() + "', "
                     + "h.description = '" + house.getDescription() + "', "
-                    + "h.furnishing = " + gson.toJson(house.getFurnishing()) + ", "
+                    + "h.localAuthorityArea = '" + house.getLocalAuthorityArea() + "', "
+                    + "h.furniture = '" + house.getFurniture() + "', "
                     + "h.houseAreaSqft = " + house.getHouseAreaSqft() + ", "
                     + "h.landAreaPerch = " + house.getLandAreaPerch() + ", "
                     + "h.houseDirection = '" + house.getHouseDirection() + "', "
@@ -263,11 +276,18 @@ public class DAOHouse implements IDAOHouse {
                     + "h.noOfUnCoveredParkings = " + house.getNoOfUnCoveredParkings() + ", "
                     + "h.hotWater = '" + house.getHotWater() + "', "
                     + "h.electricity = '" + house.getElectricity() + "', "
-                    + "h.indoorFeatures = " + gson.toJson(house.getIndoorFeatures()) + ", "
+                    + "h.condition = '" + house.getCondition() + "', "
+                    + "h.accessRoad = '" + house.getAccessRoad() + "', "
+                    + "h.roadWidth = " + house.getRoadWidth() + ", "
+                    + "h.application = '" + house.getApplication() + "', "
+                    + "h.views = " + gson.toJson(house.getViews()) + ", "
+                    + "h.noOfRooms = " + noOfRooms + ", "
+                    + "h.noOfBathRooms = " + noOfBathRooms + ", "
+                    + "h.indoorFeatures = '" + gson.toJson(house.getIndoorFeatures()) + "', "
                     + "h.indoorFeaturesArr = " + gson.toJson(house.getIndoorFeaturesArr()) + ", "
-                    + "h.otherAmenities = " + gson.toJson(house.getOtherAmenities()) + ", "
+                    + "h.otherAmenities = '" + gson.toJson(house.getOtherAmenities()) + "', "
                     + "h.otherAmenitiesArr = " + gson.toJson(house.getOtherAmenitiesArr()) + ", "
-                    + "h.sportingAndRecreational = " + gson.toJson(house.getSportingAndRecreational()) + ", "
+                    + "h.sportingAndRecreational = '" + gson.toJson(house.getSportingAndRecreational()) + "', "
                     + "h.sportingAndRecreationalArr = " + gson.toJson(house.getSportingAndRecreationalArr()) + ", "
                     + "h.inspectionPersonName = '" + house.getInspectionPersonName() + "', "
                     + "h.inspectionInstruction = '" + house.getInspectionInstruction() + "', "

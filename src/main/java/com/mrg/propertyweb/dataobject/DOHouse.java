@@ -16,6 +16,7 @@ public class DOHouse extends DOProperty {
     private String name;
     private String address;
     private String description;
+    private String localAuthorityArea;
     private ArrayList<DODistance> landmarks = new ArrayList<>();
     private ArrayList<DODistance> towns = new ArrayList<>();
     private ArrayList<DODistance> busStops = new ArrayList<>();
@@ -24,12 +25,17 @@ public class DOHouse extends DOProperty {
     private double houseAreaSqft;
     private double landAreaPerch;
     private String houseDirection;
+    private String condition;
+    private String accessRoad;
+    private double roadWidth;
+    private String application;
+    private ArrayList<String> views = new ArrayList<>();
     private int noOfFloors;
     private ArrayList<DOHouseFloor> floors = new ArrayList<>();
     private int noOfOtherBathrooms;
     private int noOfCoveredParkings;
     private int noOfUnCoveredParkings;
-    private ArrayList<String> furnishing = new ArrayList<>();
+    private String furniture;
     private String hotWater;
     private String electricity;
     private ArrayList<DOSelect> indoorFeatures = new ArrayList<>();
@@ -65,6 +71,14 @@ public class DOHouse extends DOProperty {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getLocalAuthorityArea() {
+        return localAuthorityArea;
+    }
+
+    public void setLocalAuthorityArea(String localAuthorityArea) {
+        this.localAuthorityArea = localAuthorityArea;
     }
 
     public ArrayList<DODistance> getLandmarks() {
@@ -131,6 +145,46 @@ public class DOHouse extends DOProperty {
         this.houseDirection = houseDirection;
     }
 
+    public String getCondition() {
+        return condition;
+    }
+
+    public void setCondition(String condition) {
+        this.condition = condition;
+    }
+
+    public String getAccessRoad() {
+        return accessRoad;
+    }
+
+    public void setAccessRoad(String accessRoad) {
+        this.accessRoad = accessRoad;
+    }
+
+    public double getRoadWidth() {
+        return roadWidth;
+    }
+
+    public void setRoadWidth(double roadWidth) {
+        this.roadWidth = roadWidth;
+    }
+
+    public String getApplication() {
+        return application;
+    }
+
+    public void setApplication(String application) {
+        this.application = application;
+    }
+
+    public ArrayList<String> getViews() {
+        return views;
+    }
+
+    public void setViews(ArrayList<String> views) {
+        this.views = views;
+    }
+
     public int getNoOfFloors() {
         return noOfFloors;
     }
@@ -171,12 +225,12 @@ public class DOHouse extends DOProperty {
         this.noOfUnCoveredParkings = noOfUnCoveredParkings;
     }
 
-    public ArrayList<String> getFurnishing() {
-        return furnishing;
+    public String getFurniture() {
+        return furniture;
     }
 
-    public void setFurnishing(ArrayList<String> furnishing) {
-        this.furnishing = furnishing;
+    public void setFurniture(String furniture) {
+        this.furniture = furniture;
     }
 
     public String getHotWater() {

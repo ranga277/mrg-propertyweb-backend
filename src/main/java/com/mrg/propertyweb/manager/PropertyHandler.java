@@ -44,6 +44,7 @@ public class PropertyHandler {
         subRouter.route(mountPoint + "/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
         subRouter.post(mountPoint + "/list").handler(this::handlePropertyList);
         subRouter.post(mountPoint + "/count").handler(this::handlePropertyCount);
+        subRouter.get(mountPoint + "/:pid").handler(this::handlePropertyGet);
         subRouter.put(mountPoint + "/:pid/set_status").handler(this::handlePropertySetStatus);
         subRouter.get(mountPoint + "/:pid/get_status").handler(this::handlePropertyGetStatus);
 
@@ -103,6 +104,27 @@ public class PropertyHandler {
         });
     }
 
+    private void handlePropertyGetStatus(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String pid = ctx.request().getParam("pid");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("pid", pid);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.get_status", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
     private void handlePropertySetStatus(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String pid = ctx.request().getParam("pid");
@@ -124,12 +146,12 @@ public class PropertyHandler {
         });
     }
 
-    private void handlePropertyGetStatus(RoutingContext ctx) {
+    private void handlePropertyGet(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String pid = ctx.request().getParam("pid");
         JsonObject reqObj = new JsonObject();
         reqObj.put("pid", pid);
-        JsonObject msg = EventBusMessageUtil.buildMessage("property.get_status", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.get", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();

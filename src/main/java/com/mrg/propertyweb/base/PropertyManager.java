@@ -5,12 +5,16 @@
  */
 package com.mrg.propertyweb.base;
 
+import com.google.gson.Gson;
+import com.mrg.propertyweb.dataaccess.IDAOApartmentUnit;
+import com.mrg.propertyweb.dataaccess.IDAOCommunicationTrail;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.mrg.propertyweb.dataaccess.Neo4jDbDAOFactory;
 import com.mrg.propertyweb.dataaccess.IDAOFactory;
+import com.mrg.propertyweb.dataaccess.IDAOHouse;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import java.util.ArrayList;
@@ -19,6 +23,7 @@ import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOBuyer;
+import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
@@ -27,6 +32,8 @@ import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.service.IPropertyManager;
 import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.InputValidatorUtil;
+import io.vertx.core.json.JsonObject;
+import java.time.Instant;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -71,6 +78,7 @@ public class PropertyManager implements IPropertyManager {
     }
     IDAOFactory daoFactory;
     IDAOProperty daoProperty;
+    Gson gson;
 
     /**
      * Constructor
@@ -80,6 +88,7 @@ public class PropertyManager implements IPropertyManager {
      */
     public PropertyManager(IDbFactory db) {
         daoFactory = new Neo4jDbDAOFactory(db);
+        gson = new Gson();
     }
 
     /**
@@ -168,6 +177,7 @@ public class PropertyManager implements IPropertyManager {
     public void setStatus(String pid, String status) throws CustomException {
 
         daoProperty = daoFactory.getPropertyDAO();
+        IDAOCommunicationTrail daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
         try {
 
             if (!daoProperty.isExistsById(pid)) {
@@ -185,6 +195,15 @@ public class PropertyManager implements IPropertyManager {
             }
 
             daoProperty.setStatus(pid, status);
+            DOCommunicationTrail communicationTrail = new DOCommunicationTrail();
+            communicationTrail.setPropertyId(pid);
+            communicationTrail.setOwnerId("System");
+            communicationTrail.setType(DataUtil.SYS_PROPERTY);
+            communicationTrail.setAction(DataUtil.ACTION_STATE);
+            communicationTrail.setComment(status);
+            communicationTrail.setOwnerName("");
+            communicationTrail.setActionAt(Instant.now().getEpochSecond());
+            daoCommunicationTrail.create(communicationTrail);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -598,4 +617,51 @@ public class PropertyManager implements IPropertyManager {
             throw new UnknownException(ex.getMessage());
         }
     }
+
+    @Override
+    public JsonObject getProperty(String pid) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        IDAOApartmentUnit daoApartment = daoFactory.getApartmentUnitDAO();
+        IDAOHouse daoHouse = daoFactory.getHouseDAO();
+
+        try {
+
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            DOProperty property = daoProperty.getProperty(pid);
+
+            if (property == null) {
+                throw new DoesNotExistException("Pid does not exist. Pid : " + pid);
+            }
+
+            JsonObject result = new JsonObject();
+            switch (property.getPropertyClass()) {
+                case DataUtil.PROPERTY_CLASS_APARTMENT: {
+                    result = new JsonObject(gson.toJson(daoApartment.get(pid)));
+                    break;
+                }
+                case DataUtil.PROPERTY_CLASS_HOUSE:
+                    result = new JsonObject(gson.toJson(daoHouse.get(pid)));
+                    break;
+                case DataUtil.PROPERTY_CLASS_LAND:
+                    throw new NotImplementedException();
+//                    break;
+                case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
+                    throw new NotImplementedException();
+//                    break;
+                default:
+                //throw new InvalidInputException("Invalid property class. Property Class : " + buyerRequirement.getPropertyClass());
+            }
+
+            return result;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
 }
