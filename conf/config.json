@@ -1,7 +1,12 @@
 {
     "db_url": "",
     "db_name": "",
-    "db_username": "",
+    "db_accountname": "",
     "db_password": "",
-    "http.port": 8082
+    "http.port": 8082,
+    "allowed_types_str": "jpg,jpeg,png,webp,pdf,wav,mp3,mp4,mkv,avi",
+    "media_base_path": "",
+    "google_api_url": "https://maps.googleapis.com/maps/api/",
+    "google_api_key": "",
+    "backend_token": ""
 }
