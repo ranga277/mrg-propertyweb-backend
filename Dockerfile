@@ -8,7 +8,7 @@ ENV artifact ${artifactid}-${version}-fat.jar
 ENV vertical_home /home/mrg
 
 RUN apt-get update && \
-    apt-get install -y --quiet openjdk-17-jdk && \
+    apt-get install -y --quiet openjdk-18-jdk && \
     apt-get install -y --quiet net-tools curl telnet dnsutils sudo curl git htop procps net-tools vim
     
 ENV JAVA_OPTS="-Xms1g -Xmx1g"
