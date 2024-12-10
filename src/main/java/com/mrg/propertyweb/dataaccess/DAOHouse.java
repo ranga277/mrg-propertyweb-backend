@@ -433,7 +433,7 @@ public class DAOHouse implements IDAOHouse {
     @Override
     public DOHouse get(String pid) throws CustomException {
         try {
-            String queryString = "MATCH (h:House )-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,s WHERE h.pid = '" + pid + "' RETURN h,p,s ";
+            String queryString = "MATCH (h:House )-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)  OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH h,p,s,sa,ra WHERE h.pid = '" + pid + "' RETURN h,p,s,sa,ra ";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
@@ -445,9 +445,20 @@ public class DAOHouse implements IDAOHouse {
                         Value propertyValue = record.get("p");
                         Value houseValue = record.get("h");
                         Value sellerValue = record.get("s");
+                        Value sellAgentValue = record.get("sa");
+                        Value rentAgentValue = record.get("ra");
                         house = DAODataFillUtil.getHouse(houseValue, propertyValue);
                         if (!sellerValue.isNull()) {
                             house.setSellerName(sellerValue.get("fullName").asString());
+                        }
+                        if (!sellAgentValue.isNull()) {
+                            house.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            house.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
+                        }
+
+                        if (!rentAgentValue.isNull()) {
+                            house.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            house.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
                         }
 
 //                        break;
@@ -636,10 +647,10 @@ public class DAOHouse implements IDAOHouse {
         try {
 
             String label = "House";
-            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,s,s.fullName as sellerName WHERE p.deleted = false ";
+            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH h,p,s,sa,ra,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName WHERE p.deleted = false ";
 
-            String[] values = {"h", "p", "s"};
-            String[] optional = {"sellerName"};
+            String[] values = {"h", "p", "s", "sa", "ra"};
+            String[] optional = {"sellerName", "rentAgentName", "sellAgentName"};
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
@@ -647,7 +658,7 @@ public class DAOHouse implements IDAOHouse {
             if (!whereClause.isEmpty()) {
                 queryString = queryString + " AND " + whereClause;
             }
-            queryString = queryString + " RETURN h,p,s ";
+            queryString = queryString + " RETURN h,p,s,sa,ra ";
 
             String odrStr = "";
             if (orderFields != null && !orderFields.isEmpty()) {
@@ -675,9 +686,20 @@ public class DAOHouse implements IDAOHouse {
                         Value propertyValue = record.get("p");
                         Value houseValue = record.get("h");
                         Value sellerValue = record.get("s");
+                        Value sellAgentValue = record.get("sa");
+                        Value rentAgentValue = record.get("ra");
                         house = DAODataFillUtil.getHouse(houseValue, propertyValue);
                         if (!sellerValue.isNull()) {
                             house.setSellerName(sellerValue.get("fullName").asString());
+                        }
+                        if (!sellAgentValue.isNull()) {
+                            house.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            house.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
+                        }
+
+                        if (!rentAgentValue.isNull()) {
+                            house.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            house.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
                         }
                         list.add(house);
                     }

@@ -348,7 +348,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
     @Override
     public DOApartmentUnit get(String pid) throws CustomException {
         try {
-            String queryString = "MATCH (au:ApartmentUnit )-[HAS_PROPERTY]-> (p:Property)  OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH  au,p,s,pr WHERE au.pid = '" + pid + "' RETURN au,p,s,pr";
+            String queryString = "MATCH (au:ApartmentUnit )-[HAS_PROPERTY]-> (p:Property)  OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH  au,p,s,pr,sa,ra WHERE au.pid = '" + pid + "' RETURN au,p,s,pr,sa,ra";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
@@ -362,6 +362,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         Value apartmentUnitValue = record.get("au");
                         Value apartmentProjectValue = record.get("pr");
                         Value sellerValue = record.get("s");
+                        Value sellAgentValue = record.get("sa");
+                        Value rentAgentValue = record.get("ra");
                         apartmentUnit = DAODataFillUtil.getApartmentUnit(apartmentUnitValue, propertyValue);
                         if (!apartmentProjectValue.isNull()) {
                             apartmentUnit.setProjectName(apartmentProjectValue.get("name").asString());
@@ -370,6 +372,15 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                             apartmentUnit.setSellerName(sellerValue.get("fullName").asString());
                         }
 
+                        if (!sellAgentValue.isNull()) {
+                            apartmentUnit.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            apartmentUnit.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
+                        }
+
+                        if (!rentAgentValue.isNull()) {
+                            apartmentUnit.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            apartmentUnit.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
+                        }
                         break;
                     }
                     if (apartmentUnit != null) {
@@ -508,10 +519,10 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
         try {
 
             String label = "ApartmentUnit ";
-            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH au,p,pr,s,pr.name AS projectName,s.fullName as sellerName  WHERE p.deleted = false ";
+            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)  OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH au,p,pr,s,ra,sa,pr.name AS projectName,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName  WHERE p.deleted = false ";
 
-            String[] values = {"au", "p", "pr", "s"};
-            String[] optional = {"projectName", "sellerName"};
+            String[] values = {"au", "p", "pr", "s", "sa", "ra"};
+            String[] optional = {"projectName", "sellerName", "rentAgentName", "sellAgentName"};
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
@@ -519,7 +530,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             if (!whereClause.isEmpty()) {
                 queryString = queryString + " AND " + whereClause;
             }
-            queryString = queryString + " RETURN au,p,s,pr ";
+            queryString = queryString + " RETURN au,p,s,pr,sa,ra ";
 
             String odrStr = "";
             if (orderFields != null && !orderFields.isEmpty()) {
@@ -550,12 +561,24 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         Value apartmentUnitValue = record.get("au");
                         Value apartmentProjectValue = record.get("pr");
                         Value sellerValue = record.get("s");
+                        Value sellAgentValue = record.get("sa");
+                        Value rentAgentValue = record.get("ra");
                         apartmentUnit = DAODataFillUtil.getApartmentUnit(apartmentUnitValue, propertyValue);
                         if (!apartmentProjectValue.isNull()) {
                             apartmentUnit.setProjectName(apartmentProjectValue.get("name").asString());
                         }
                         if (!sellerValue.isNull()) {
                             apartmentUnit.setSellerName(sellerValue.get("fullName").asString());
+                        }
+
+                        if (!sellAgentValue.isNull()) {
+                            apartmentUnit.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            apartmentUnit.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
+                        }
+
+                        if (!rentAgentValue.isNull()) {
+                            apartmentUnit.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            apartmentUnit.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
                         }
                         list.add(apartmentUnit);
                     }
