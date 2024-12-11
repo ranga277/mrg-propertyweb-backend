@@ -20,7 +20,9 @@ import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -58,12 +60,37 @@ public class DAOAgent implements IDAOAgent {
             String id = UUID.randomUUID().toString();
 
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:Agent {agentId:'" + id + "', fullName:'" + agent.getFullName() + "', email:'" + agent.getEmail() + "',mobileNumber:'" + agent.getMobileNumber()
-                    + "',whatsAppNumber:'" + agent.getWhatsAppNumber() + "',address:'" + agent.getAddress() + "',idNumber:'" + agent.getIdNumber() + "',propertyClass:'" + agent.getPropertyClass() + "',transactionType:'" + agent.getTransactionType() + "', status:'" + DataUtil.STATUS_REGISTERED + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("agentId", id);
+            params.put("fullName", agent.getFullName());
+            params.put("email", agent.getEmail());
+            params.put("mobileNumber", agent.getMobileNumber());
+            params.put("whatsAppNumber", agent.getWhatsAppNumber());
+            params.put("address", agent.getAddress());
+            params.put("propertyClass", agent.getPropertyClass());
+            params.put("transactionType", agent.getTransactionType());
+            params.put("idNumber", agent.getIdNumber());
+            params.put("status", DataUtil.STATUS_REGISTERED);
+            params.put("createdAt", currentTime);
+
+            String queryString = "CREATE (a:Agent {"
+                    + "agentId:$agentId,"
+                    + "fullName:$fullName,"
+                    + "email:$email,"
+                    + "mobileNumber:$mobileNumber,"
+                    + "whatsAppNumber:$whatsAppNumber,"
+                    + "address:$address,"
+                    + "idNumber:$idNumber,"
+                    + "propertyClass:$propertyClass,"
+                    + "transactionType:$transactionType,"
+                    + "status:$status,"
+                    + "createdAt:$createdAt,"
+                    + "updatedAt:0} )";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(queryString, params);
                     return null;
                 });
 
@@ -108,17 +135,44 @@ public class DAOAgent implements IDAOAgent {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Agent {agentId:'" + agent.getAgentId() + "'}) SET a.fullName = '" + agent.getFullName() + "', a.mobileNumber = '" + agent.getMobileNumber()
-                    + "', a.email = '" + agent.getEmail() + "',a.whatsAppNumber='" + agent.getWhatsAppNumber() + "', a.idNumber = '" + agent.getIdNumber() + "', a.address = '" + agent.getAddress() + "', a.propertyClass = '" + agent.getPropertyClass() + "', a.transactionType = '" + agent.getTransactionType() + "', a.updatedAt = " + currentTime + " RETURN a";
+            Map<String, Object> params = new HashMap<>();
+            params.put("agentId", agent.getAgentId());
+            params.put("fullName", agent.getFullName());
+            params.put("email", agent.getEmail());
+            params.put("mobileNumber", agent.getMobileNumber());
+            params.put("whatsAppNumber", agent.getWhatsAppNumber());
+            params.put("address", agent.getAddress());
+            params.put("propertyClass", agent.getPropertyClass());
+            params.put("transactionType", agent.getTransactionType());
+            params.put("idNumber", agent.getIdNumber());
+            params.put("updatedAt", currentTime);
+
+            String deleteQString = "MATCH (a:Agent {agentId:'" + agent.getAgentId() + "'})"
+                    + " OPTIONAL MATCH (a) -[r:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document)"
+                    + " OPTIONAL MATCH (a) -[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]-(l:AllocateArea)"
+                    + " DELETE r DETACH DELETE l";
+
+            String queryString = "MATCH (a:Agent {agentId:$agentId}) SET "
+                    + "a.fullName = $fullName,"
+                    + "a.mobileNumber = $mobileNumber,"
+                    + "a.email = $email,"
+                    + "a.whatsAppNumber= $whatsAppNumber,"
+                    + "a.idNumber = $idNumber,"
+                    + "a.address = $address,"
+                    + "a.propertyClass = $propertyClass,"
+                    + "a.transactionType = $transactionType,"
+                    + "a.updatedAt = $updatedAt"
+                    + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
+
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(deleteQString);
                     return null;
                 });
-                String deleteQueryString = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}) -[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]-(z:AllocateArea) DETACH DELETE z";
+
                 session.executeWrite(tx -> {
-                    tx.run(deleteQueryString);
+                    tx.run(queryString, params);
                     return null;
                 });
 
@@ -131,12 +185,6 @@ public class DAOAgent implements IDAOAgent {
                         return null;
                     });
                 }
-
-                String deleteQueryDocument = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}) -[r:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) DELETE r";
-                session.executeWrite(tx -> {
-                    tx.run(deleteQueryDocument);
-                    return null;
-                });
 
                 for (DODocument document : agent.getDocuments()) {
                     String sqlDocument = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";

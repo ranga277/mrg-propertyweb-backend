@@ -21,7 +21,9 @@ import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -61,83 +63,145 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
 
             long currentTime = Instant.now().getEpochSecond();
 
+            Map<String, Object> params = new HashMap<>();
+            params.put("pid", id);
+            params.put("projectId", apartmentUnit.getProjectId());
+            params.put("unitNo", apartmentUnit.getUnitNo());
+            params.put("noOfUnitsOnFloor", apartmentUnit.getNoOfUnitsOnFloor());
+            params.put("towerNoOrName", apartmentUnit.getTowerNoOrName());
+            params.put("floorNo", apartmentUnit.getFloorNo());
+            params.put("noOfRooms", apartmentUnit.getNoOfRooms());
+            params.put("noOfACs", apartmentUnit.getNoOfACs());
+            params.put("noOfAttachedBathrooms", apartmentUnit.getNoOfAttachedBathrooms());
+            params.put("noOfCommonBathrooms", apartmentUnit.getNoOfCommonBathrooms());
+            params.put("unitAreaSqft", apartmentUnit.getUnitAreaSqft());
+            params.put("noOfBalconies", apartmentUnit.getNoOfBalconies());
+            params.put("furniture", apartmentUnit.getFurniture());
+            params.put("noOfParkings", apartmentUnit.getNoOfParkings());
+            params.put("views", apartmentUnit.getViews());
+            params.put("unitDirection", apartmentUnit.getUnitDirection());
+            params.put("condition", apartmentUnit.getCondition());
+            params.put("maidRoom", apartmentUnit.isMaidRoom());
+            params.put("maidToiletAndBathroom", apartmentUnit.isMaidToiletAndBathroom());
+            params.put("inspectionPersonName", apartmentUnit.getInspectionPersonName());
+            params.put("inspectionPersonContact", apartmentUnit.getInspectionPersonContact());
+            params.put("occupation", apartmentUnit.getOccupation());
+            params.put("locationLatitude", apartmentUnit.getLocationLatitude());
+            params.put("locationLongitude", apartmentUnit.getLocationLongitude());
+            params.put("locationCity", apartmentUnit.getLocationCity());
+            params.put("propertyClass", apartmentUnit.getPropertyClass());
+            params.put("sellerId", apartmentUnit.getSellerId());
+            params.put("rentAgentId", apartmentUnit.getRentAgentId());
+            params.put("sellAgentId", apartmentUnit.getSellAgentId());
+            params.put("ownership", apartmentUnit.getOwnership());
+            params.put("owners", apartmentUnit.getOwners());
+            params.put("note", apartmentUnit.getNote());
+            params.put("previewImageUrl", apartmentUnit.getPreviewImageUrl());
+            params.put("managementFee", apartmentUnit.getManagementFee());
+            params.put("rentOrSell", apartmentUnit.getRentOrSell());
+            params.put("exclusive", apartmentUnit.isExclusive());
+            params.put("status", DataUtil.STATUS_REGISTERED);
+            params.put("createdAt", currentTime);
+
             String qString = "CREATE (au:ApartmentUnit {"
-                    + "pid:'" + id + "', "
-                    + "projectId:'" + apartmentUnit.getProjectId() + "', "
-                    + "unitNo:'" + apartmentUnit.getUnitNo() + "', "
-                    + "noOfUnitsOnFloor:" + apartmentUnit.getNoOfUnitsOnFloor() + ", "
-                    + "towerNoOrName:'" + apartmentUnit.getTowerNoOrName() + "', "
-                    + "floorNo:" + apartmentUnit.getFloorNo() + ", "
-                    + "noOfRooms:" + apartmentUnit.getNoOfRooms() + ", "
-                    + "noOfACs:" + apartmentUnit.getNoOfACs() + ", "
-                    + "noOfAttachedBathrooms:" + apartmentUnit.getNoOfAttachedBathrooms() + ", "
-                    + "noOfCommonBathrooms:" + apartmentUnit.getNoOfCommonBathrooms() + ", "
-                    + "unitAreaSqft:" + apartmentUnit.getUnitAreaSqft() + ", "
-                    + "noOfBalconies:" + apartmentUnit.getNoOfBalconies() + ", "
-                    + "furniture:'" + apartmentUnit.getFurniture() + "', "
-                    + "noOfParkings:" + apartmentUnit.getNoOfParkings() + ", "
-                    + "views:'" + apartmentUnit.getViews() + "', "
-                    + "views:" + gson.toJson(apartmentUnit.getViews()) + ", "
-                    + "unitDirection:'" + apartmentUnit.getUnitDirection() + "', "
-                    + "condition:'" + apartmentUnit.getCondition() + "', "
-                    + "maidRoom:" + apartmentUnit.isMaidRoom() + ", "
-                    + "maidToiletAndBathroom:" + apartmentUnit.isMaidToiletAndBathroom() + ", "
-                    + "inspectionPersonName:'" + apartmentUnit.getInspectionPersonName() + "', "
-                    + "inspectionPersonContact:'" + apartmentUnit.getInspectionPersonContact() + "', "
-                    + "occupation:'" + apartmentUnit.getOccupation() + "' "
+                    + "pid:$pid,"
+                    + "projectId:$projectId,"
+                    + "unitNo:$unitNo,"
+                    + "noOfUnitsOnFloor:$noOfUnitsOnFloor,"
+                    + "towerNoOrName:$towerNoOrName,"
+                    + "floorNo:$floorNo,"
+                    + "noOfRooms:$noOfRooms,"
+                    + "noOfACs:$noOfACs,"
+                    + "noOfAttachedBathrooms:$noOfAttachedBathrooms,"
+                    + "noOfCommonBathrooms:$noOfCommonBathrooms,"
+                    + "unitAreaSqft:$unitAreaSqft,"
+                    + "noOfBalconies:$noOfBalconies,"
+                    + "furniture:$furniture,"
+                    + "noOfParkings:$noOfParkings,"
+                    + "views:$views,"
+                    + "unitDirection:$unitDirection,"
+                    + "condition:$condition,"
+                    + "maidRoom:$maidRoom,"
+                    + "maidToiletAndBathroom:$maidToiletAndBathroom,"
+                    + "inspectionPersonName:$inspectionPersonName,"
+                    + "inspectionPersonContact:$inspectionPersonContact,"
+                    + "occupation:$occupation"
                     + "})"
                     + " -[:HAS_PROPERTY]->(p:Property  {"
-                    + "pid:'" + id + "', "
-                    + "locationLatitude:" + apartmentUnit.getLocationLatitude() + ", "
-                    + "locationLongitude:" + apartmentUnit.getLocationLongitude() + ", "
-                    + "locationCity:'" + apartmentUnit.getLocationCity() + "', "
-                    + "status:'" + DataUtil.STATUS_REGISTERED + "', "
-                    + "propertyClass:'" + apartmentUnit.getPropertyClass() + "',"
-                    + "sellerId:'" + apartmentUnit.getSellerId() + "', "
-                    + "rentAgentId:'" + apartmentUnit.getRentAgentId() + "', "
-                    + "sellAgentId:'" + apartmentUnit.getSellAgentId() + "', "
-                    + "ownership:'" + apartmentUnit.getOwnership() + "', "
-                    + "owners:'" + apartmentUnit.getOwners() + "', "
-                    + "note:'" + apartmentUnit.getNote() + "', "
-                    + "previewImageUrl:'" + apartmentUnit.getPreviewImageUrl() + "', "
-                    + "managementFee:" + apartmentUnit.getManagementFee() + ", "
-                    + "rentOrSell:'" + apartmentUnit.getRentOrSell() + "', "
-                    + "createdAt:" + currentTime + ", "
-                    + "exclusive: " + apartmentUnit.isExclusive() + ", "
-                    + "updatedAt:0, "
+                    + "pid:$pid, "
+                    + "locationLatitude:$locationLatitude,"
+                    + "locationLongitude:$locationLongitude,"
+                    + "locationCity:$locationCity,"
+                    + "status:$status,"
+                    + "propertyClass:$propertyClass,"
+                    + "sellerId:$sellerId,"
+                    + "rentAgentId:$rentAgentId,"
+                    + "sellAgentId:$sellAgentId,"
+                    + "ownership:$ownership,"
+                    + "owners:$owners,"
+                    + "note:$note,"
+                    + "previewImageUrl:$previewImageUrl,"
+                    + "managementFee:$managementFee,"
+                    + "rentOrSell:$rentOrSell,"
+                    + "createdAt:$createdAt,"
+                    + "exclusive: $exclusive,"
+                    + "updatedAt:0,"
                     + "deleted:false"
                     + "} )";
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && apartmentUnit.getSellInformation() != null) {
+
+                params.put("paymentStatusSI", apartmentUnit.getSellInformation().getPaymentStatus());
+                params.put("deedStatusSI", apartmentUnit.getSellInformation().getPaymentStatus());
+                params.put("priceSI", apartmentUnit.getSellInformation().getPrice());
+                params.put("includeManagementFeeSI", apartmentUnit.getSellInformation().isIncludeManagementFee());
+                params.put("managementFeeSI", apartmentUnit.getSellInformation().getManagementFee());
+                params.put("negotiableSI", apartmentUnit.getSellInformation().isNegotiable());
+                params.put("includingSinkingFundSI", apartmentUnit.getSellInformation().isIncludingSinkingFund());
+                params.put("sinkingFundSI", apartmentUnit.getSellInformation().getSinkingFund());
+
                 qString += " ,(p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation  {"
-                        + "paymentStatus:'" + apartmentUnit.getSellInformation().getPaymentStatus() + "',"
-                        + "deedStatus:'" + apartmentUnit.getSellInformation().getDeedStatus() + "',"
-                        + "price:" + apartmentUnit.getSellInformation().getPrice() + ","
-                        + "includeManagementFee: " + apartmentUnit.getSellInformation().isIncludeManagementFee() + ", "
-                        + "managementFee:" + apartmentUnit.getSellInformation().getManagementFee() + ","
-                        + "negotiable: " + apartmentUnit.getSellInformation().isNegotiable() + ", "
-                        + "includingSinkingFund: " + apartmentUnit.getSellInformation().isIncludingSinkingFund() + ", "
-                        + "sinkingFund:" + apartmentUnit.getSellInformation().getSinkingFund() + " "
+                        + "paymentStatus:$paymentStatusSI,"
+                        + "deedStatus:$deedStatusSI,"
+                        + "price:$priceSI,"
+                        + "includeManagementFee:$includeManagementFeeSI,"
+                        + "managementFee:$managementFeeSI,"
+                        + "negotiable:$negotiableSI,"
+                        + "includingSinkingFund:$includingSinkingFundSI,"
+                        + "sinkingFund:$sinkingFundSI"
                         + "} )";
             }
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && apartmentUnit.getRentInformation() != null) {
+
+                params.put("paymentStatusRI", apartmentUnit.getRentInformation().getPaymentStatus());
+                params.put("onlyForeignersRI", apartmentUnit.getRentInformation().isOnlyForeigners());
+                params.put("minimumTermMonthsRI", apartmentUnit.getRentInformation().getMinimumTermMonths());
+                params.put("rentInAdvanceMonthRI", apartmentUnit.getRentInformation().getRentInAdvanceMonth());
+                params.put("securityDepositRI", apartmentUnit.getRentInformation().getSecurityDeposit());
+                params.put("rentFeeRI", apartmentUnit.getRentInformation().getRentFee());
+                params.put("includeManagementFeeRI", apartmentUnit.getRentInformation().isIncludeManagementFee());
+                params.put("managementFeeRI", apartmentUnit.getRentInformation().getManagementFee());
+                params.put("negotiableRI", apartmentUnit.getRentInformation().isNegotiable());
+                params.put("includingSinkingFundRI", apartmentUnit.getRentInformation().isIncludingSinkingFund());
+                params.put("sinkingFundRI", apartmentUnit.getRentInformation().getSinkingFund());
+
                 qString += " ,(p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation  {"
-                        + "paymentStatus:'" + apartmentUnit.getRentInformation().getPaymentStatus() + "',"
-                        + "onlyForeigners:" + apartmentUnit.getRentInformation().isOnlyForeigners() + ","
-                        + "minimumTermMonths:" + apartmentUnit.getRentInformation().getMinimumTermMonths() + ","
-                        + "rentInAdvanceMonth:" + apartmentUnit.getRentInformation().getRentInAdvanceMonth() + ","
-                        + "securityDeposit:" + apartmentUnit.getRentInformation().getSecurityDeposit() + ","
-                        + "rentFee:" + apartmentUnit.getRentInformation().getRentFee() + ","
-                        + "includeManagementFee:" + apartmentUnit.getRentInformation().isIncludeManagementFee() + ","
-                        + "managementFee:" + apartmentUnit.getRentInformation().getManagementFee() + ","
-                        + "negotiable: " + apartmentUnit.getRentInformation().isNegotiable() + ", "
-                        + "includingSinkingFund: " + apartmentUnit.getRentInformation().isIncludingSinkingFund() + ", "
-                        + "sinkingFund:" + apartmentUnit.getRentInformation().getSinkingFund() + ""
+                        + "paymentStatus:$paymentStatusRI,"
+                        + "onlyForeigners:$onlyForeignersRI,"
+                        + "minimumTermMonths:$minimumTermMonthsRI,"
+                        + "rentInAdvanceMonth:$rentInAdvanceMonthRI,"
+                        + "securityDeposit:$securityDepositRI,"
+                        + "rentFee:$rentFeeRI,"
+                        + "includeManagementFee:$includeManagementFeeRI,"
+                        + "managementFee:$managementFeeRI,"
+                        + "negotiable:$negotiableRI,"
+                        + "includingSinkingFund:$includingSinkingFundRI,"
+                        + "sinkingFund:$sinkingFundRI"
                         + "} )";
             }
 
-            if (!predefinedDocuments.isEmpty()) {
+            if (predefinedDocuments != null && !predefinedDocuments.isEmpty()) {
                 for (int i = 0; i < predefinedDocuments.size(); i++) {
                     DOPredefinedDocument predefinedDocument = predefinedDocuments.get(i);
                     String preferedId = UUID.randomUUID().toString();
@@ -145,37 +209,37 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                 }
             }
 
-            if (!apartmentUnit.getParkings().isEmpty()) {
+            if (apartmentUnit.getParkings() != null && !apartmentUnit.getParkings().isEmpty()) {
                 for (DOApartmentUnitParking apartmentUnitParking : apartmentUnit.getParkings()) {
                     qString += ",(au) -[:" + DAOCommonDataUtil.R_PARKING + "]->(:ApartmentUnitParking  {covered:'" + apartmentUnitParking.getCovered() + "', identification:'" + apartmentUnitParking.getIdentification() + "'} )";
                 }
             }
 
             String layoutQuery = "";
-            if (!apartmentUnit.getUnitLayouts().isEmpty()) {
+            if (apartmentUnit.getUnitLayouts() != null && !apartmentUnit.getUnitLayouts().isEmpty()) {
                 for (DODocument unitLayout : apartmentUnit.getUnitLayouts()) {
                     layoutQuery += " WITH au MATCH (lo:Document {documentId: '" + unitLayout.getDocumentId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_UNIT_LAYOUT + "]->(lo)";
                 }
             }
 
-            if (!apartmentUnit.getAttachedPhotos().isEmpty()) {
+            if (apartmentUnit.getAttachedPhotos() != null && !apartmentUnit.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : apartmentUnit.getAttachedPhotos()) {
                     layoutQuery += " WITH au MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (au)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
                 }
             }
 
-            if (!apartmentUnit.getSellerId().isEmpty()) {
-                layoutQuery += "  WITH au MATCH (s:Seller {sellerId:'" + apartmentUnit.getSellerId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
+            if (apartmentUnit.getSellerId() != null && !apartmentUnit.getSellerId().isEmpty()) {
+                layoutQuery += "  WITH au MATCH (s:Seller {sellerId:$sellerId}) CREATE (au)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
             }
 
-            if (!apartmentUnit.getProjectId().isEmpty()) {
-                layoutQuery += "  WITH au MATCH (pr:ApartmentProject {projectId:'" + apartmentUnit.getProjectId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_PROJECT + "]->(pr)";
+            if (apartmentUnit.getProjectId() != null && !apartmentUnit.getProjectId().isEmpty()) {
+                layoutQuery += "  WITH au MATCH (pr:ApartmentProject {projectId:$projectId}) CREATE (au)-[:" + DAOCommonDataUtil.R_PROJECT + "]->(pr)";
             }
 
             final String queryString = qString + layoutQuery;
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(queryString, params);
                     return null;
                 });
             }
@@ -201,7 +265,47 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
-            String deleteQString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'})-[HAS_PROPERTY]-> (pr:Property) "
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("pid", apartmentUnit.getPid());
+            params.put("projectId", apartmentUnit.getProjectId());
+            params.put("unitNo", apartmentUnit.getUnitNo());
+            params.put("noOfUnitsOnFloor", apartmentUnit.getNoOfUnitsOnFloor());
+            params.put("towerNoOrName", apartmentUnit.getTowerNoOrName());
+            params.put("floorNo", apartmentUnit.getFloorNo());
+            params.put("noOfRooms", apartmentUnit.getNoOfRooms());
+            params.put("noOfACs", apartmentUnit.getNoOfACs());
+            params.put("noOfAttachedBathrooms", apartmentUnit.getNoOfAttachedBathrooms());
+            params.put("noOfCommonBathrooms", apartmentUnit.getNoOfCommonBathrooms());
+            params.put("unitAreaSqft", apartmentUnit.getUnitAreaSqft());
+            params.put("noOfBalconies", apartmentUnit.getNoOfBalconies());
+            params.put("furniture", apartmentUnit.getFurniture());
+            params.put("noOfParkings", apartmentUnit.getNoOfParkings());
+            params.put("views", apartmentUnit.getViews());
+            params.put("unitDirection", apartmentUnit.getUnitDirection());
+            params.put("condition", apartmentUnit.getCondition());
+            params.put("maidRoom", apartmentUnit.isMaidRoom());
+            params.put("maidToiletAndBathroom", apartmentUnit.isMaidToiletAndBathroom());
+            params.put("inspectionPersonName", apartmentUnit.getInspectionPersonName());
+            params.put("inspectionPersonContact", apartmentUnit.getInspectionPersonContact());
+            params.put("occupation", apartmentUnit.getOccupation());
+            params.put("locationLatitude", apartmentUnit.getLocationLatitude());
+            params.put("locationLongitude", apartmentUnit.getLocationLongitude());
+            params.put("locationCity", apartmentUnit.getLocationCity());
+            params.put("propertyClass", apartmentUnit.getPropertyClass());
+            params.put("sellerId", apartmentUnit.getSellerId());
+            params.put("rentAgentId", apartmentUnit.getRentAgentId());
+            params.put("sellAgentId", apartmentUnit.getSellAgentId());
+            params.put("ownership", apartmentUnit.getOwnership());
+            params.put("owners", apartmentUnit.getOwners());
+            params.put("note", apartmentUnit.getNote());
+            params.put("previewImageUrl", apartmentUnit.getPreviewImageUrl());
+            params.put("managementFee", apartmentUnit.getManagementFee());
+            params.put("rentOrSell", apartmentUnit.getRentOrSell());
+            params.put("exclusive", apartmentUnit.isExclusive());
+            params.put("updatedAt", currentTime);
+
+            String deleteQString = "MATCH (au:ApartmentUnit {pid:$pid})-[HAS_PROPERTY]-> (pr:Property) "
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_PARKING + "]-(p:ApartmentUnitParking)"
                     + " OPTIONAL MATCH (au) -[r_ul:" + DAOCommonDataUtil.R_UNIT_LAYOUT + "]->(ul:Document)"
                     + " OPTIONAL MATCH (au) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
@@ -213,117 +317,140 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + " DELETE r_ul,r_ap,r_d,r_p,r_s "
                     + " DETACH DELETE p,ri,si";
 
-            String qString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'}),(p:Property {pid:'" + apartmentUnit.getPid() + "'}) "
-                    + "SET  au.projectId = '" + apartmentUnit.getProjectId() + "', "
-                    + "au.unitNo = '" + apartmentUnit.getUnitNo() + "', "
-                    + "au.noOfUnitsOnFloor = " + apartmentUnit.getNoOfUnitsOnFloor() + ", "
-                    + "au.towerNoOrName = '" + apartmentUnit.getTowerNoOrName() + "', "
-                    + "au.floorNo = " + apartmentUnit.getFloorNo() + ", "
-                    + "au.noOfRooms = " + apartmentUnit.getNoOfRooms() + ", "
-                    + "au.noOfACs = " + apartmentUnit.getNoOfACs() + ", "
-                    + "au.noOfAttachedBathrooms = " + apartmentUnit.getNoOfAttachedBathrooms() + ", "
-                    + "au.noOfCommonBathrooms = " + apartmentUnit.getNoOfCommonBathrooms() + ", "
-                    + "au.unitAreaSqft = " + apartmentUnit.getUnitAreaSqft() + ", "
-                    + "au.noOfBalconies = " + apartmentUnit.getNoOfBalconies() + ", "
-                    + "au.furniture = '" + apartmentUnit.getFurniture() + "', "
-                    + "au.views =" + gson.toJson(apartmentUnit.getViews()) + ", "
-                    + "au.unitDirection = '" + apartmentUnit.getUnitDirection() + "', "
-                    + "au.condition = '" + apartmentUnit.getCondition() + "', "
-                    + "au.maidRoom = " + apartmentUnit.isMaidRoom() + ", "
-                    + "au.maidToiletAndBathroom = " + apartmentUnit.isMaidToiletAndBathroom() + ", "
-                    + "au.noOfParkings = " + apartmentUnit.getNoOfParkings() + ", "
-                    + "au.inspectionPersonName = '" + apartmentUnit.getInspectionPersonName() + "', "
-                    + "au.occupation = '" + apartmentUnit.getOccupation() + "', "
-                    + "au.inspectionPersonContact = '" + apartmentUnit.getInspectionPersonContact() + "', "
-                    + "p.sellerId = '" + apartmentUnit.getSellerId() + "', "
-                    + "p.locationLatitude = " + apartmentUnit.getLocationLatitude() + ", "
-                    + "p.locationLongitude = " + apartmentUnit.getLocationLongitude() + ", "
-                    + "p.locationCity = '" + apartmentUnit.getLocationCity() + "', "
-                    + "p.rentAgentId = '" + apartmentUnit.getRentAgentId() + "', "
-                    + "p.sellAgentId = '" + apartmentUnit.getSellAgentId() + "', "
-                    + "p.ownership = '" + apartmentUnit.getOwnership() + "', "
-                    + "p.owners = '" + apartmentUnit.getOwners() + "', "
-                    + "p.note = '" + apartmentUnit.getNote() + "', "
-                    + "p.propertyClass = '" + apartmentUnit.getPropertyClass() + "', "
-                    + "p.previewImageUrl='" + apartmentUnit.getPreviewImageUrl() + "', "
-                    + "p.managementFee = " + apartmentUnit.getManagementFee() + ", "
-                    + "p.rentOrSell = '" + apartmentUnit.getRentOrSell() + "', "
-                    + "p.exclusive = " + apartmentUnit.isExclusive() + ", "
-                    + "p.updatedAt = " + currentTime;
+            String qString = "MATCH (au:ApartmentUnit {pid:$pid})-[HAS_PROPERTY]-> (p:Property) "
+                    + "SET  au.projectId = $projectId,"
+                    + "au.unitNo = $unitNo,"
+                    + "au.noOfUnitsOnFloor = $noOfUnitsOnFloor,"
+                    + "au.towerNoOrName = $towerNoOrName,"
+                    + "au.floorNo = $floorNo,"
+                    + "au.noOfRooms = $noOfRooms,"
+                    + "au.noOfACs = $noOfACs,"
+                    + "au.noOfAttachedBathrooms = $noOfAttachedBathrooms,"
+                    + "au.noOfCommonBathrooms = $noOfCommonBathrooms,"
+                    + "au.unitAreaSqft = $unitAreaSqft,"
+                    + "au.noOfBalconies = $noOfBalconies,"
+                    + "au.furniture = $furniture,"
+                    + "au.views =$views,"
+                    + "au.unitDirection =$unitDirection,"
+                    + "au.condition = $condition,"
+                    + "au.maidRoom = $maidRoom,"
+                    + "au.maidToiletAndBathroom = $maidToiletAndBathroom,"
+                    + "au.noOfParkings = $noOfParkings,"
+                    + "au.inspectionPersonName = $inspectionPersonName,"
+                    + "au.occupation = $occupation,"
+                    + "au.inspectionPersonContact = $inspectionPersonContact,"
+                    + "p.sellerId = $sellerId,"
+                    + "p.locationLatitude = $locationLatitude,"
+                    + "p.locationLongitude = $locationLongitude,"
+                    + "p.locationCity = $locationCity,"
+                    + "p.rentAgentId = $rentAgentId,"
+                    + "p.sellAgentId = $sellAgentId,"
+                    + "p.ownership = $ownership,"
+                    + "p.owners = $owners,"
+                    + "p.note = $note,"
+                    + "p.propertyClass = $propertyClass,"
+                    + "p.previewImageUrl = $previewImageUrl,"
+                    + "p.managementFee = $managementFee,"
+                    + "p.rentOrSell = $rentOrSell,"
+                    + "p.exclusive = $exclusive, "
+                    + "p.updatedAt = $updatedAt";
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && apartmentUnit.getSellInformation() != null) {
-                qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(:SellInformation  {"
-                        + "paymentStatus:'" + apartmentUnit.getSellInformation().getPaymentStatus() + "',"
-                        + "deedStatus:'" + apartmentUnit.getSellInformation().getDeedStatus() + "',"
-                        + "price:" + apartmentUnit.getSellInformation().getPrice() + ","
-                        + "includeManagementFee: " + apartmentUnit.getSellInformation().isIncludeManagementFee() + ", "
-                        + "managementFee:" + apartmentUnit.getSellInformation().getManagementFee() + ","
-                        + "negotiable: " + apartmentUnit.getSellInformation().isNegotiable() + ", "
-                        + "includingSinkingFund: " + apartmentUnit.getSellInformation().isIncludingSinkingFund() + ", "
-                        + "sinkingFund:" + apartmentUnit.getSellInformation().getSinkingFund() + " "
+
+                params.put("paymentStatusSI", apartmentUnit.getSellInformation().getPaymentStatus());
+                params.put("deedStatusSI", apartmentUnit.getSellInformation().getPaymentStatus());
+                params.put("priceSI", apartmentUnit.getSellInformation().getPrice());
+                params.put("includeManagementFeeSI", apartmentUnit.getSellInformation().isIncludeManagementFee());
+                params.put("managementFeeSI", apartmentUnit.getSellInformation().getManagementFee());
+                params.put("negotiableSI", apartmentUnit.getSellInformation().isNegotiable());
+                params.put("includingSinkingFundSI", apartmentUnit.getSellInformation().isIncludingSinkingFund());
+                params.put("sinkingFundSI", apartmentUnit.getSellInformation().getSinkingFund());
+
+                qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation  {"
+                        + "paymentStatus:$paymentStatusSI,"
+                        + "deedStatus:$deedStatusSI,"
+                        + "price:$priceSI,"
+                        + "includeManagementFee:$includeManagementFeeSI,"
+                        + "managementFee:$managementFeeSI,"
+                        + "negotiable:$negotiableSI,"
+                        + "includingSinkingFund:$includingSinkingFundSI,"
+                        + "sinkingFund:$sinkingFundSI"
                         + "} )";
             }
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && apartmentUnit.getRentInformation() != null) {
-                qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(:RentInformation  {"
-                        + "paymentStatus:'" + apartmentUnit.getRentInformation().getPaymentStatus() + "',"
-                        + "onlyForeigners:" + apartmentUnit.getRentInformation().isOnlyForeigners() + ","
-                        + "minimumTermMonths:" + apartmentUnit.getRentInformation().getMinimumTermMonths() + ","
-                        + "rentInAdvanceMonth:" + apartmentUnit.getRentInformation().getRentInAdvanceMonth() + ","
-                        + "securityDeposit:" + apartmentUnit.getRentInformation().getSecurityDeposit() + ","
-                        + "rentFee:" + apartmentUnit.getRentInformation().getRentFee() + ","
-                        + "includeManagementFee:" + apartmentUnit.getRentInformation().isIncludeManagementFee() + ","
-                        + "managementFee:" + apartmentUnit.getRentInformation().getManagementFee() + ","
-                        + "negotiable: " + apartmentUnit.getRentInformation().isNegotiable() + ", "
-                        + "includingSinkingFund: " + apartmentUnit.getRentInformation().isIncludingSinkingFund() + ", "
-                        + "sinkingFund:" + apartmentUnit.getRentInformation().getSinkingFund() + " "
+
+                params.put("paymentStatusRI", apartmentUnit.getRentInformation().getPaymentStatus());
+                params.put("onlyForeignersRI", apartmentUnit.getRentInformation().isOnlyForeigners());
+                params.put("minimumTermMonthsRI", apartmentUnit.getRentInformation().getMinimumTermMonths());
+                params.put("rentInAdvanceMonthRI", apartmentUnit.getRentInformation().getRentInAdvanceMonth());
+                params.put("securityDepositRI", apartmentUnit.getRentInformation().getSecurityDeposit());
+                params.put("rentFeeRI", apartmentUnit.getRentInformation().getRentFee());
+                params.put("includeManagementFeeRI", apartmentUnit.getRentInformation().isIncludeManagementFee());
+                params.put("managementFeeRI", apartmentUnit.getRentInformation().getManagementFee());
+                params.put("negotiableRI", apartmentUnit.getRentInformation().isNegotiable());
+                params.put("includingSinkingFundRI", apartmentUnit.getRentInformation().isIncludingSinkingFund());
+                params.put("sinkingFundRI", apartmentUnit.getRentInformation().getSinkingFund());
+
+                qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation  {"
+                        + "paymentStatus:$paymentStatusRI,"
+                        + "onlyForeigners:$onlyForeignersRI,"
+                        + "minimumTermMonths:$minimumTermMonthsRI,"
+                        + "rentInAdvanceMonth:$rentInAdvanceMonthRI,"
+                        + "securityDeposit:$securityDepositRI,"
+                        + "rentFee:$rentFeeRI,"
+                        + "includeManagementFee:$includeManagementFeeRI,"
+                        + "managementFee:$managementFeeRI,"
+                        + "negotiable:$negotiableRI,"
+                        + "includingSinkingFund:$includingSinkingFundRI,"
+                        + "sinkingFund:$sinkingFundRI"
                         + "} )";
             }
 
-            if (!apartmentUnit.getParkings().isEmpty()) {
+            if (apartmentUnit.getParkings() != null && !apartmentUnit.getParkings().isEmpty()) {
                 for (DOApartmentUnitParking apartmentUnitParking : apartmentUnit.getParkings()) {
                     qString += ",(au) -[:" + DAOCommonDataUtil.R_PARKING + "]->(:ApartmentUnitParking  {covered:'" + apartmentUnitParking.getCovered() + "', identification:'" + apartmentUnitParking.getIdentification() + "'} )";
                 }
             }
 
-            if (!apartmentUnit.getDocuments().isEmpty()) {
+            if (apartmentUnit.getDocuments() != null && !apartmentUnit.getDocuments().isEmpty()) {
                 for (DODocument document : apartmentUnit.getDocuments()) {
                     qString += " WITH au MATCH (dc:Document {documentId: '" + document.getDocumentId() + "'}) SET dc.referenceId = '" + document.getReferenceId() + "', dc.remark = '" + document.getRemark() + "', dc.name = '" + document.getName() + "',dc.description = '" + document.getDescription() + "',dc.type = '" + document.getType() + "' ,dc.sortIndex = " + document.getSortIndex() + ", dc.updatedAt = " + currentTime + " CREATE (au)-[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(dc)";
                 }
             }
 
             String layoutQuery = "";
-            if (!apartmentUnit.getUnitLayouts().isEmpty()) {
+            if (apartmentUnit.getUnitLayouts() != null && !apartmentUnit.getUnitLayouts().isEmpty()) {
                 for (DODocument unitLayout : apartmentUnit.getUnitLayouts()) {
                     layoutQuery += " WITH au MATCH (lo:Document {documentId: '" + unitLayout.getDocumentId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_UNIT_LAYOUT + "]->(lo)";
                 }
             }
 
-            if (!apartmentUnit.getAttachedPhotos().isEmpty()) {
+            if (apartmentUnit.getAttachedPhotos() != null && !apartmentUnit.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : apartmentUnit.getAttachedPhotos()) {
                     layoutQuery += " WITH au MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (au)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
                 }
             }
 
-            if (!apartmentUnit.getSellerId().isEmpty()) {
-                layoutQuery += "  WITH au MATCH (s:Seller {sellerId:'" + apartmentUnit.getSellerId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
+            if (apartmentUnit.getSellerId() != null && !apartmentUnit.getSellerId().isEmpty()) {
+                layoutQuery += "  WITH au MATCH (s:Seller {sellerId:$sellerId}) CREATE (au)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
             }
 
-            if (!apartmentUnit.getProjectId().isEmpty()) {
-                layoutQuery += "  WITH au MATCH (pr:ApartmentProject {projectId:'" + apartmentUnit.getProjectId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_PROJECT + "]->(pr)";
+            if (apartmentUnit.getProjectId() != null && !apartmentUnit.getProjectId().isEmpty()) {
+                layoutQuery += "  WITH au MATCH (pr:ApartmentProject {projectId:$projectId}) CREATE (au)-[:" + DAOCommonDataUtil.R_PROJECT + "]->(pr)";
             }
 
             final String queryString = qString + layoutQuery;
-            System.out.println(deleteQString);
+            //System.out.println(deleteQString);
             try (Session session = dbFactory.getSession()) {
 
                 session.executeWrite(tx -> {
-                    tx.run(deleteQString);
+                    tx.run(deleteQString, params);
                     return null;
                 });
 
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(queryString, params);
                     return null;
                 });
 
