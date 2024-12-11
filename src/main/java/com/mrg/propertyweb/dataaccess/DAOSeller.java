@@ -19,7 +19,9 @@ import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -56,14 +58,53 @@ public class DAOSeller implements IDAOSeller {
             String id = UUID.randomUUID().toString();
 
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:Seller {sellerId:'" + id + "', fullName:'" + seller.getFullName() + "', primaryContactNumber:'" + seller.getPrimaryContactNumber() + "', email:'" + seller.getEmail() + "',otherContactNumbers:'" + gson.toJson(seller.getOtherContactNumbers())
-                    + "',whatsAppNumber:'" + seller.getWhatsAppNumber() + "',address:'" + seller.getAddress() + "',city:'" + seller.getCity() + "',country:'" + seller.getCountry() + "',idNumber:'" + seller.getIdNumber() + "',overseasNumber:'" + seller.getOverseasNumber() + "',secondEmail:'" + seller.getSecondEmail() + "',sourceType:'" + seller.getSourceType()
-                    + "', note:'" + seller.getNote() + "', remark:'" + seller.getRemark() + "', status:'" + DataUtil.STATUS_REGISTERED + "', dateOfAdvertisement : " + seller.getDateOfAdvertisement()
-                    + ", directContact : " + seller.isDirectContact() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("sellerId", id);
+            params.put("fullName", seller.getFullName());
+            params.put("primaryContactNumber", seller.getPrimaryContactNumber());
+            params.put("email", seller.getEmail());
+            params.put("otherContactNumbers", gson.toJson(seller.getOtherContactNumbers()));
+            params.put("whatsAppNumber", seller.getWhatsAppNumber());
+            params.put("address", seller.getAddress());
+            params.put("city", seller.getCity());
+            params.put("country", seller.getCountry());
+            params.put("idNumber", seller.getIdNumber());
+            params.put("overseasNumber", seller.getOverseasNumber());
+            params.put("secondEmail", seller.getSecondEmail());
+            params.put("sourceType", seller.getSourceType());
+            params.put("note", seller.getNote());
+            params.put("remark", seller.getRemark());
+            params.put("dateOfAdvertisement", seller.getDateOfAdvertisement());
+            params.put("directContact", seller.isDirectContact());
+            params.put("status", DataUtil.STATUS_REGISTERED);
+            params.put("createdAt", currentTime);
+
+            String queryString = "CREATE (a:Seller {"
+                    + "sellerId:$sellerId,"
+                    + "fullName:$fullName,"
+                    + "primaryContactNumber:$primaryContactNumber,"
+                    + "email:$email,"
+                    + "otherContactNumbers:$otherContactNumbers,"
+                    + "whatsAppNumber:$whatsAppNumber,"
+                    + "address:$address,"
+                    + "city:$city,"
+                    + "country:$country,"
+                    + "idNumber:$idNumber,"
+                    + "overseasNumber:$overseasNumber,"
+                    + "secondEmail:$secondEmail,"
+                    + "sourceType:$sourceType,"
+                    + "note:$note,"
+                    + "remark:$remark,"
+                    + "status:$status,"
+                    + "dateOfAdvertisement:$dateOfAdvertisement,"
+                    + "directContact :$directContact,"
+                    + "createdAt :$createdAt,"
+                    + "updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(queryString, params);
                     return null;
                 });
 
@@ -99,15 +140,49 @@ public class DAOSeller implements IDAOSeller {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Seller {sellerId:'" + seller.getSellerId() + "'}) SET a.fullName = '" + seller.getFullName() + "', a.primaryContactNumber = '" + seller.getPrimaryContactNumber() + "', a.otherContactNumbers = '" + gson.toJson(seller.getOtherContactNumbers())
-                    + "', a.email = '" + seller.getEmail() + "', a.whatsAppNumber = '" + seller.getWhatsAppNumber() + "', a.address = '" + seller.getAddress() + "', a.city = '" + seller.getCity() + "', a.country = '" + seller.getCountry()
-                    + "', a.overseasNumber = '" + seller.getOverseasNumber() + "', a.secondEmail = '" + seller.getSecondEmail() + "', a.sourceType = '" + seller.getSourceType()
-                    + "', a.idNumber = '" + seller.getIdNumber() + "', a.note = '" + seller.getNote() + "', a.remark = '" + seller.getRemark() + "', a.dateOfAdvertisement = " + seller.getDateOfAdvertisement()
-                    + ", a.directContact = " + seller.isDirectContact() + ", a.updatedAt = " + currentTime + " RETURN a";
+            Map<String, Object> params = new HashMap<>();
+            params.put("sellerId", seller.getSellerId());
+            params.put("fullName", seller.getFullName());
+            params.put("primaryContactNumber", seller.getPrimaryContactNumber());
+            params.put("email", seller.getEmail());
+            params.put("otherContactNumbers", gson.toJson(seller.getOtherContactNumbers()));
+            params.put("whatsAppNumber", seller.getWhatsAppNumber());
+            params.put("address", seller.getAddress());
+            params.put("city", seller.getCity());
+            params.put("country", seller.getCountry());
+            params.put("idNumber", seller.getIdNumber());
+            params.put("overseasNumber", seller.getOverseasNumber());
+            params.put("secondEmail", seller.getSecondEmail());
+            params.put("sourceType", seller.getSourceType());
+            params.put("note", seller.getNote());
+            params.put("remark", seller.getRemark());
+            params.put("dateOfAdvertisement", seller.getDateOfAdvertisement());
+            params.put("directContact", seller.isDirectContact());
+            params.put("updatedAt", currentTime);
+
+            String queryString = "MATCH (a:Seller {sellerId:$sellerId}) SET "
+                    + "a.fullName = $fullName,"
+                    + "a.primaryContactNumber = $primaryContactNumber,"
+                    + "a.otherContactNumbers = $otherContactNumbers,"
+                    + "a.email = $email,"
+                    + "a.whatsAppNumber = $whatsAppNumber,"
+                    + "a.address = $address,"
+                    + "a.city = $city,"
+                    + "a.country = $country,"
+                    + "a.overseasNumber = $overseasNumber,"
+                    + "a.secondEmail = $secondEmail,"
+                    + "a.sourceType = $sourceType,"
+                    + "a.idNumber = $idNumber,"
+                    + "a.note = $note,"
+                    + "a.remark = $remark,"
+                    + "a.dateOfAdvertisement = $dateOfAdvertisement,"
+                    + "a.directContact = $directContact,"
+                    + "a.updatedAt = $updatedAt"
+                    + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(queryString, params);
                     return null;
                 });
 
