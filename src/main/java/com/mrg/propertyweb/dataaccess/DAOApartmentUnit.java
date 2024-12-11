@@ -201,19 +201,17 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
-
-            String deleteQString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'})"
+            String deleteQString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'})-[HAS_PROPERTY]-> (pr:Property) "
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_PARKING + "]-(p:ApartmentUnitParking)"
                     + " OPTIONAL MATCH (au) -[r_ul:" + DAOCommonDataUtil.R_UNIT_LAYOUT + "]->(ul:Document)"
                     + " OPTIONAL MATCH (au) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
-                    + " OPTIONAL MATCH (au) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document)"
+                    + " OPTIONAL MATCH (au) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document{predefined:false})"
                     + " OPTIONAL MATCH (au) -[r_p:" + DAOCommonDataUtil.R_PROJECT + "]->(pj:ApartmentProject)"
                     + " OPTIONAL MATCH (au) -[r_s:" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)"
-                    + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation)"
-                    + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
-                    + " WHERE d.predefined = false "
+                    + " OPTIONAL MATCH (pr) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation)"
+                    + " OPTIONAL MATCH (pr) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(ri:RentInformation)"
                     + " DELETE r_ul,r_ap,r_d,r_p,r_s "
-                    + " DETACH DELETE p,r,si";
+                    + " DETACH DELETE p,ri,si";
 
             String qString = "MATCH (au:ApartmentUnit {pid:'" + apartmentUnit.getPid() + "'}),(p:Property {pid:'" + apartmentUnit.getPid() + "'}) "
                     + "SET  au.projectId = '" + apartmentUnit.getProjectId() + "', "
