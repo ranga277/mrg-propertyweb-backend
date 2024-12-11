@@ -19,7 +19,9 @@ import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -55,12 +57,38 @@ public class DAOBuyer implements IDAOBuyer {
             String id = UUID.randomUUID().toString();
 
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:Buyer {buyerId:'" + id + "', fullName:'" + buyer.getFullName() + "', email:'" + buyer.getEmail() + "',mobileNumber:'" + buyer.getMobileNumber()
-                    + "',whatsAppNumber:'" + buyer.getWhatsAppNumber() + "',address:'" + buyer.getAddress() + "',city:'" + buyer.getCity() + "',country:'" + buyer.getCountry() + "',idNumber:'" + buyer.getIdNumber() + "', status:'" + DataUtil.STATUS_REGISTERED + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("buyerId", id);
+            params.put("fullName", buyer.getFullName());
+            params.put("email", buyer.getEmail());
+            params.put("mobileNumber", buyer.getMobileNumber());
+            params.put("whatsAppNumber", buyer.getWhatsAppNumber());
+            params.put("address", buyer.getAddress());
+            params.put("city", buyer.getCity());
+            params.put("country", buyer.getCountry());
+            params.put("idNumber", buyer.getIdNumber());
+            params.put("status", DataUtil.STATUS_REGISTERED);
+            params.put("createdAt", currentTime);
+
+            String queryString = "CREATE (a:Buyer {"
+                    + "buyerId:$buyerId,"
+                    + "fullName: $fullName,"
+                    + "email:$email,"
+                    + "mobileNumber:$mobileNumber,"
+                    + "whatsAppNumber:$whatsAppNumber,"
+                    + "address:$address,"
+                    + "city:$city,"
+                    + "country:$country,"
+                    + "idNumber:$idNumber,"
+                    + "status:$status,"
+                    + "createdAt : $createdAt,"
+                    + "updatedAt : 0"
+                    + "} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(queryString, params);
                     return null;
                 });
 
@@ -95,12 +123,32 @@ public class DAOBuyer implements IDAOBuyer {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Buyer {buyerId:'" + buyer.getBuyerId() + "'}) SET a.fullName = '" + buyer.getFullName() + "', a.mobileNumber = '" + buyer.getMobileNumber() + "', a.address = '" + buyer.getAddress() + "', a.city = '" + buyer.getCity() + "', a.country = '" + buyer.getCountry()
-                    + "', a.email = '" + buyer.getEmail() + "', a.idNumber = '" + buyer.getIdNumber() + "', a.updatedAt = " + currentTime + " RETURN a";
+            Map<String, Object> params = new HashMap<>();
+            params.put("buyerId", buyer.getBuyerId());
+            params.put("fullName", buyer.getFullName());
+            params.put("email", buyer.getEmail());
+            params.put("mobileNumber", buyer.getMobileNumber());
+            params.put("whatsAppNumber", buyer.getWhatsAppNumber());
+            params.put("address", buyer.getAddress());
+            params.put("city", buyer.getCity());
+            params.put("country", buyer.getCountry());
+            params.put("idNumber", buyer.getIdNumber());
+            params.put("updatedAt", currentTime);
+
+            String queryString = "MATCH (a:Buyer {buyerId:$buyerId}) SET "
+                    + "a.fullName = $fullName,"
+                    + "a.mobileNumber = $mobileNumber,"
+                    + "a.address = $address,"
+                    + "a.city = $city,"
+                    + "a.country = $country,"
+                    + "a.email = $email,"
+                    + "a.idNumber = $idNumber,"
+                    + "a.updatedAt = $updatedAt"
+                    + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(queryString, params);
                     return null;
                 });
 
