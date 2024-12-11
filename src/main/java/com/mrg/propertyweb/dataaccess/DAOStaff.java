@@ -19,7 +19,9 @@ import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -57,12 +59,39 @@ public class DAOStaff implements IDAOStaff {
             String id = UUID.randomUUID().toString();
 
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:Staff {staffId:'" + id + "', fullName:'" + staff.getFullName() + "', email:'" + staff.getEmail() + "',mobileNumber:'" + staff.getMobileNumber()
-                    + "',whatsAppNumber:'" + staff.getWhatsAppNumber() + "',address:'" + staff.getAddress() + "',idNumber:'" + staff.getIdNumber() + "',propertyClass:'" + staff.getPropertyClass() + "',transactionType:'" + staff.getTransactionType() + "',type:'" + staff.getType() + "', status:'" + DataUtil.STATUS_REGISTERED + "', createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("staffId", id);
+            params.put("fullName", staff.getFullName());
+            params.put("email", staff.getEmail());
+            params.put("mobileNumber", staff.getMobileNumber());
+            params.put("whatsAppNumber", staff.getWhatsAppNumber());
+            params.put("address", staff.getAddress());
+            params.put("propertyClass", staff.getPropertyClass());
+            params.put("transactionType", staff.getTransactionType());
+            params.put("idNumber", staff.getIdNumber());
+            params.put("type", staff.getType());
+            params.put("status", DataUtil.STATUS_REGISTERED);
+            params.put("createdAt", currentTime);
+
+            String queryString = "CREATE (a:Staff {"
+                    + "staffId:$staffId,"
+                    + "fullName:$fullName,"
+                    + "email:$email,"
+                    + "mobileNumber:$mobileNumber,"
+                    + "whatsAppNumber:$whatsAppNumber,"
+                    + "address:$address,"
+                    + "idNumber:$idNumber,"
+                    + "propertyClass:$propertyClass,"
+                    + "transactionType:$transactionType,"
+                    + "type:$type,"
+                    + "status:$status,"
+                    + "createdAt : $createdAt,"
+                    + "updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(queryString, params);
                     return null;
                 });
 
@@ -108,12 +137,46 @@ public class DAOStaff implements IDAOStaff {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Staff {staffId:'" + staff.getStaffId() + "'}) SET a.fullName = '" + staff.getFullName() + "', a.mobileNumber = '" + staff.getMobileNumber()
-                    + "', a.email = '" + staff.getEmail() + "',a.whatsAppNumber='" + staff.getWhatsAppNumber() + "', a.idNumber = '" + staff.getIdNumber() + "', a.address = '" + staff.getAddress() + "' , a.type = '" + staff.getType() + "', a.propertyClass = '" + staff.getPropertyClass() + "', a.transactionType = '" + staff.getTransactionType() + "', a.updatedAt = " + currentTime + " RETURN a";
+            Map<String, Object> params = new HashMap<>();
+            params.put("staffId", staff.getStaffId());
+            params.put("fullName", staff.getFullName());
+            params.put("email", staff.getEmail());
+            params.put("mobileNumber", staff.getMobileNumber());
+            params.put("whatsAppNumber", staff.getWhatsAppNumber());
+            params.put("address", staff.getAddress());
+            params.put("propertyClass", staff.getPropertyClass());
+            params.put("transactionType", staff.getTransactionType());
+            params.put("idNumber", staff.getIdNumber());
+            params.put("type", staff.getType());
+            params.put("updatedAt", currentTime);
+
+            String queryString = "MATCH (a:Staff {staffId:$staffId}) SET "
+                    + "a.fullName = $fullName,"
+                    + "a.mobileNumber = $mobileNumber,"
+                    + "a.email = $email,"
+                    + "a.whatsAppNumber= $whatsAppNumber,"
+                    + "a.idNumber = $idNumber,"
+                    + "a.address = $address,"
+                    + "a.type = $type,"
+                    + "a.propertyClass = $propertyClass,"
+                    + "a.transactionType = $transactionType,"
+                    + "a.updatedAt = $updatedAt"
+                    + " RETURN a";
 
             try (Session session = dbFactory.getSession()) {
+
+                String deleteQString = "MATCH (s:Staff {staffId:'" + staff.getStaffId() + "'})"
+                        + " OPTIONAL MATCH (s) -[r:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document)"
+                        + " OPTIONAL MATCH (s) -[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]-(l:AllocateArea)"
+                        + " DELETE r DETACH DELETE l";
+
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(deleteQString);
+                    return null;
+                });
+
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
                     return null;
                 });
 
