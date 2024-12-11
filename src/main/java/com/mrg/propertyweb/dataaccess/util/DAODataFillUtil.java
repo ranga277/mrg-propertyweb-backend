@@ -729,7 +729,7 @@ public class DAODataFillUtil {
         apartmentBuyerRequirement.setFurnishing(new ArrayList<>(furnishing));
 
         List<String> occupation = vDataApartmentBuyerRequirement.get("occupation").asList(val -> val.asString());
-        apartmentBuyerRequirement.setCondition(new ArrayList<>(occupation));
+        apartmentBuyerRequirement.setOccupation(new ArrayList<>(occupation));
 
         List<String> views = vDataApartmentBuyerRequirement.get("views").asList(val -> val.asString());
         apartmentBuyerRequirement.setViews(new ArrayList<>(views));
