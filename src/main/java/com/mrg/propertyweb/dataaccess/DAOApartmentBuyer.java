@@ -277,6 +277,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             switch (apartmentBuyerRequirement.getTransactionType()) {
                 case DataUtil.TRANSACTION_TYPE_BUY:
                     rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
                     queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(si:SellInformation) WHERE p.deleted = false";
 
                     if (apartmentBuyerRequirement.isBudgetFilter()) {
@@ -293,6 +294,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     break;
                 case DataUtil.TRANSACTION_TYPE_RENT:
                     rentOrSell.add(DataUtil.TRANSACTION_TYPE_RENT);
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
                     queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ri:RentInformation) WHERE p.deleted = false";
                     if (apartmentBuyerRequirement.isBudgetFilter()) {
 
