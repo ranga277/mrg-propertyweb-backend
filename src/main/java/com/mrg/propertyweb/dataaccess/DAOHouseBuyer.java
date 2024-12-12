@@ -369,10 +369,10 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             }
 
             if (houseBuyerRequirement.getTransactionType().equals(DataUtil.TRANSACTION_TYPE_RENT)) {
-                queryString += "  MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)  ";
+                queryString += "  MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(ri:RentInformation)  ";
             }
 
-            queryString += " WHERE p.deleted = false ";
+            queryString += " WHERE p.deleted = false and  p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
 
             if (houseBuyerRequirement.isSqftAreaFilter()) {
 
@@ -457,10 +457,10 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             }
 
             if (houseBuyerRequirement.getTransactionType().equals(DataUtil.TRANSACTION_TYPE_RENT)) {
-                queryString += " and coalesce(r.rentFee, 0) + coalesce(r.managementFee, 0) <= " + houseBuyerRequirement.getBudgetMax() + " and coalesce(r.rentFee, 0) + coalesce(r.managementFee, 0) >= " + houseBuyerRequirement.getBudgetMin();
+                queryString += " and coalesce(ri.rentFee, 0) + coalesce(ri.managementFee, 0) <= " + houseBuyerRequirement.getBudgetMax() + " and coalesce(ri.rentFee, 0) + coalesce(ri.managementFee, 0) >= " + houseBuyerRequirement.getBudgetMin();
 
                 if (houseBuyerRequirement.isForeignersOnly()) {
-                    queryString += " and r.onlyForeigners = true ";
+                    queryString += " and ri.onlyForeigners = true ";
                 }
             }
 
@@ -498,7 +498,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                         + " WHERE distance <=  " + houseBuyerRequirement.getAcceptableLocations().get(0).getRadius() * 1000 + " ";
             }
 
-            queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + houseBuyerRequirement.getBuyerRequirementId() + "'} ) RETURN h,p,r";
+            queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + houseBuyerRequirement.getBuyerRequirementId() + "'} ) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(osi:SellInformation) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ori:RentInformation) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId})  RETURN h,p,r,s,osi,ori,ra,sa";
             System.out.println(queryString);
 
             try (Session session = dbFactory.getSession()) {
@@ -514,7 +514,31 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                         Value propertyValue = record.get("p");
                         Value houseValue = record.get("h");
                         Value shareData = record.get("r");
-                        list.add(DAODataFillUtil.getHouseShare(houseValue, propertyValue, shareData));
+                        Value rentData = record.get("ori");
+                        Value sellData = record.get("osi");
+                        Value sellerValue = record.get("s");
+                        Value sellAgentValue = record.get("sa");
+                        Value rentAgentValue = record.get("ra");
+                        DOHouseShare houseShare = DAODataFillUtil.getHouseShare(houseValue, propertyValue, shareData);
+                        if (!rentData.isNull()) {
+                            houseShare.setRentInformation(DAODataFillUtil.getRentInformation(rentData));
+                        }
+                        if (!sellData.isNull()) {
+                            houseShare.setSellInformation(DAODataFillUtil.getSellInformation(sellData));
+                        }
+                        if (!sellerValue.isNull()) {
+                            houseShare.setSellerName(sellerValue.get("fullName").asString());
+                        }
+                        if (!sellAgentValue.isNull()) {
+                            houseShare.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            houseShare.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
+                        }
+
+                        if (!rentAgentValue.isNull()) {
+                            houseShare.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            houseShare.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
+                        }
+                        list.add(houseShare);
                     }
                     return list;
                 });

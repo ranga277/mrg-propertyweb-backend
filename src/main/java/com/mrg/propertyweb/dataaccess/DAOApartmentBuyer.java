@@ -342,8 +342,8 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                 case DataUtil.TRANSACTION_TYPE_BUY:
                     rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
                     rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
-                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(si:SellInformation) WHERE p.deleted = false";
 
+                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(si:SellInformation) WHERE p.deleted = false and  p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
                     if (apartmentBuyerRequirement.isBudgetFilter()) {
 
                         if (apartmentBuyerRequirement.getSqftAreaMin() > 0) {
@@ -440,7 +440,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                 }
             }
 
-            queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + apartmentBuyerRequirement.getBuyerRequirementId() + "'} ) RETURN au,p,r";
+            queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + apartmentBuyerRequirement.getBuyerRequirementId() + "'} ) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(osi:SellInformation) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ori:RentInformation) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId})  RETURN au,p,r,ori,osi,s,ra,sa";
             System.out.println(queryString);
 
             try (Session session = dbFactory.getSession()) {
@@ -456,7 +456,34 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                         Value propertyValue = record.get("p");
                         Value apartmentUnitValue = record.get("au");
                         Value shareData = record.get("r");
-                        list.add(DAODataFillUtil.getApartmentUnitShare(apartmentUnitValue, propertyValue, shareData));
+                        Value rentData = record.get("ori");
+                        Value sellData = record.get("osi");
+                        Value apartmentProjectValue = record.get("pr");
+                        Value sellerValue = record.get("s");
+                        Value sellAgentValue = record.get("sa");
+                        Value rentAgentValue = record.get("ra");
+                        DOApartmentUnitShare apartmentUnitShare = DAODataFillUtil.getApartmentUnitShare(apartmentUnitValue, propertyValue, shareData);
+                        if (!rentData.isNull()) {
+                            apartmentUnitShare.setRentInformation(DAODataFillUtil.getRentInformation(rentData));
+                        }
+                        if (!sellData.isNull()) {
+                            apartmentUnitShare.setSellInformation(DAODataFillUtil.getSellInformation(sellData));
+                        }
+                        if (!apartmentProjectValue.isNull()) {
+                            apartmentUnitShare.setProjectName(apartmentProjectValue.get("name").asString());
+                        }
+                        if (!sellerValue.isNull()) {
+                            apartmentUnitShare.setSellerName(sellerValue.get("fullName").asString());
+                        }
+                        if (!sellAgentValue.isNull()) {
+                            apartmentUnitShare.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            apartmentUnitShare.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
+                        }
+                        if (!rentAgentValue.isNull()) {
+                            apartmentUnitShare.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            apartmentUnitShare.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
+                        }
+                        list.add(apartmentUnitShare);
                     }
                     return list;
                 });
