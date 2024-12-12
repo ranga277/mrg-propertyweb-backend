@@ -440,7 +440,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                 }
             }
 
-            queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + apartmentBuyerRequirement.buyerRequirementId + "'} ) RETURN au,p,r";
+            queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + apartmentBuyerRequirement.getBuyerRequirementId() + "'} ) RETURN au,p,r";
             System.out.println(queryString);
 
             try (Session session = dbFactory.getSession()) {

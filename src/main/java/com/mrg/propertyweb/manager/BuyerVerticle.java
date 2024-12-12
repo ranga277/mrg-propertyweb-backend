@@ -200,12 +200,12 @@ public class BuyerVerticle extends AbstractVerticle {
     }
 
     private JsonObject buyerRequirementGet(JsonObject request) throws CustomException {
-        JsonObject buyerRequirement = buyerManager.getBuyerRequirement(request.getString("buyerRequirementId"), request.getString("propertyClass"));
+        JsonObject buyerRequirement = buyerManager.getBuyerRequirement(request.getString("buyerRequirementId"));
         return buyerRequirement;
     }
 
     private JsonObject buyerRequirementDelete(JsonObject request) throws CustomException {
-        buyerManager.deleteBuyerRequirement(request.getString("buyerRequirementId"), request.getString("propertyClass"));
+        buyerManager.deleteBuyerRequirement(request.getString("buyerRequirementId"));
         return new JsonObject();
     }
 

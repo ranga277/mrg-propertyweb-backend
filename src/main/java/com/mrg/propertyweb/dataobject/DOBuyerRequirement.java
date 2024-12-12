@@ -11,7 +11,7 @@ package com.mrg.propertyweb.dataobject;
  */
 public class DOBuyerRequirement {
 
-    public String buyerRequirementId;
+    private String buyerRequirementId;
     private String buyerId;
     private String name;
     private String propertyClass;

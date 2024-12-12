@@ -55,9 +55,9 @@ public class BuyerHandler {
         subRouter.route("/buyer_requirement/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
         subRouter.post("/buyer_requirement/").handler(this::handleCreateBuyerRequirement);
         subRouter.put("/buyer_requirement/").handler(this::handleUpdateBuyerRequirement);
-        subRouter.get("/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementGet);
+        subRouter.get("/buyer_requirement/:buyerRequirementId").handler(this::handleBuyerRequirementGet);
         subRouter.post("/buyer_requirement/list").handler(this::handleBuyerRequirementList);
-        subRouter.delete("/buyer_requirement/:buyerRequirementId/:propertyClass").handler(this::handleBuyerRequirementDelete);
+        subRouter.delete("/buyer_requirement/:buyerRequirementId").handler(this::handleBuyerRequirementDelete);
         subRouter.post("/buyer_requirement/search").handler(this::handleBuyerRequirementMatchList);
         subRouter.post("/buyer_requirement/:buyerRequirementId/search").handler(this::handleBuyerRequirementMatchListById);
         subRouter.put("/buyer_requirement/:buyerRequirementId/share").handler(this::handleBuyerRequirementShare);
@@ -270,11 +270,9 @@ public class BuyerHandler {
 
     private void handleBuyerRequirementGet(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
-        String propertyClass = ctx.request().getParam("propertyClass");
         String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
         JsonObject reqObj = new JsonObject();
         reqObj.put("buyerRequirementId", buyerRequirementId);
-        reqObj.put("propertyClass", propertyClass);
         JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.get", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
@@ -295,11 +293,9 @@ public class BuyerHandler {
         HttpServerResponse response = ctx.response();
         String buyerId = ctx.request().getParam("buyerId");
         String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
-        String propertyClass = ctx.request().getParam("propertyClass");
         JsonObject reqObj = new JsonObject();
         reqObj.put("buyerId", buyerId);
         reqObj.put("buyerRequirementId", buyerRequirementId);
-        reqObj.put("propertyClass", propertyClass);
         JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.delete", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {

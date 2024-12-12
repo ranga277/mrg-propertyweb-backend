@@ -498,7 +498,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                         + " WHERE distance <=  " + houseBuyerRequirement.getAcceptableLocations().get(0).getRadius() * 1000 + " ";
             }
 
-            queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + houseBuyerRequirement.buyerRequirementId + "'} ) RETURN h,p,r";
+            queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + houseBuyerRequirement.getBuyerRequirementId() + "'} ) RETURN h,p,r";
             System.out.println(queryString);
 
             try (Session session = dbFactory.getSession()) {
