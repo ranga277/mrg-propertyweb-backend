@@ -21,7 +21,9 @@ import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -62,84 +64,153 @@ public class DAOHouse implements IDAOHouse {
 
             long currentTime = Instant.now().getEpochSecond();
 
+            Map<String, Object> params = new HashMap<>();
+            params.put("pid", house.getPid());
+            params.put("name", house.getName());
+            params.put("address", house.getAddress());
+            params.put("description", house.getDescription());
+            params.put("localAuthorityArea", house.getLocalAuthorityArea());
+            params.put("houseAreaSqft", house.getHouseAreaSqft());
+            params.put("landAreaPerch", house.getLandAreaPerch());
+            params.put("houseDirection", house.getHouseDirection());
+            params.put("noOfFloors", house.getNoOfFloors());
+            params.put("noOfOtherBathrooms", house.getNoOfOtherBathrooms());
+            params.put("noOfCoveredParkings", house.getNoOfCoveredParkings());
+            params.put("noOfUnCoveredParkings", house.getNoOfUnCoveredParkings());
+            params.put("furniture", house.getFurniture());
+            params.put("inspectionPersonName", house.getInspectionPersonName());
+            params.put("hotWater", house.getHotWater());
+            params.put("electricity", house.getElectricity());
+            params.put("condition", house.getCondition());
+            params.put("accessRoad", house.getAccessRoad());
+            params.put("roadWidth", house.getRoadWidth());
+            params.put("application", house.getApplication());
+            params.put("views", house.getViews());
+            params.put("noOfRooms", noOfRooms);
+            params.put("noOfBathRooms", noOfBathRooms);
+            params.put("indoorFeatures", gson.toJson(house.getIndoorFeatures()));
+            params.put("indoorFeaturesArr", house.getIndoorFeaturesArr());
+            params.put("otherAmenities", gson.toJson(house.getOtherAmenities()));
+            params.put("otherAmenitiesArr", house.getOtherAmenitiesArr());
+            params.put("sportingAndRecreational", gson.toJson(house.getSportingAndRecreational()));
+            params.put("sportingAndRecreationalArr", house.getSportingAndRecreationalArr());
+            params.put("inspectionPersonContact", house.getInspectionPersonContact());
+            params.put("inspectionInstruction", house.getInspectionInstruction());
+            params.put("locationLatitude", house.getLocationLatitude());
+            params.put("locationLongitude", house.getLocationLongitude());
+            params.put("locationCity", house.getLocationCity());
+            params.put("status", DataUtil.STATUS_REGISTERED);
+            params.put("propertyClass", house.getPropertyClass());
+            params.put("sellerId", house.getSellerId());
+            params.put("rentAgentId", house.getRentAgentId());
+            params.put("sellAgentId", house.getSellAgentId());
+            params.put("ownership", house.getOwnership());
+            params.put("owners", house.getOwners());
+            params.put("note", house.getNote());
+            params.put("previewImageUrl", house.getPreviewImageUrl());
+            params.put("managementFee", house.getManagementFee());
+            params.put("rentOrSell", house.getRentOrSell());
+            params.put("exclusive", house.isExclusive());
+            params.put("createdAt", currentTime);
+
             String qString = "CREATE (h:House {"
-                    + "pid:'" + house.getPid() + "', "
-                    + "name:'" + house.getName() + "', "
-                    + "address:'" + house.getAddress() + "', "
-                    + "description:'" + house.getDescription() + "', "
-                    + "localAuthorityArea:'" + house.getLocalAuthorityArea() + "', "
-                    + "houseAreaSqft:" + house.getHouseAreaSqft() + ", "
-                    + "landAreaPerch:" + house.getLandAreaPerch() + ", "
-                    + "houseDirection:'" + house.getHouseDirection() + "', "
-                    + "noOfFloors:" + house.getNoOfFloors() + ", "
-                    + "noOfOtherBathrooms:" + house.getNoOfOtherBathrooms() + ", "
-                    + "noOfCoveredParkings:" + house.getNoOfCoveredParkings() + ", "
-                    + "noOfUnCoveredParkings:" + house.getNoOfUnCoveredParkings() + ", "
-                    + "furniture:'" + house.getFurniture() + "', "
-                    + "inspectionPersonName:'" + house.getInspectionPersonName() + "', "
-                    + "hotWater:'" + house.getHotWater() + "', "
-                    + "electricity:'" + house.getElectricity() + "', "
-                    + "condition:'" + house.getCondition() + "', "
-                    + "accessRoad:'" + house.getAccessRoad() + "', "
-                    + "roadWidth:" + house.getRoadWidth() + ", "
-                    + "application:'" + house.getApplication() + "', "
-                    + "views:" + gson.toJson(house.getViews()) + ", "
-                    + "noOfRooms:" + noOfRooms + ", "
-                    + "noOfBathRooms:" + noOfBathRooms + ", "
-                    + "indoorFeatures:'" + gson.toJson(house.getIndoorFeatures()) + "', "
-                    + "indoorFeaturesArr:" + gson.toJson(house.getIndoorFeaturesArr()) + ", "
-                    + "otherAmenities:'" + gson.toJson(house.getOtherAmenities()) + "', "
-                    + "otherAmenitiesArr:" + gson.toJson(house.getOtherAmenitiesArr()) + ", "
-                    + "sportingAndRecreational:'" + gson.toJson(house.getSportingAndRecreational()) + "', "
-                    + "sportingAndRecreationalArr:" + gson.toJson(house.getSportingAndRecreationalArr()) + ", "
-                    + "inspectionPersonContact:'" + house.getInspectionPersonContact() + "', "
-                    + "inspectionInstruction:'" + house.getInspectionInstruction() + "' "
+                    + "pid:$pid, "
+                    + "name:$name, "
+                    + "address:$address, "
+                    + "description:$description, "
+                    + "localAuthorityArea:$localAuthorityArea, "
+                    + "houseAreaSqft:$houseAreaSqft, "
+                    + "landAreaPerch:$landAreaPerch, "
+                    + "houseDirection:$houseDirection, "
+                    + "noOfFloors:$noOfFloors, "
+                    + "noOfOtherBathrooms:$noOfOtherBathrooms, "
+                    + "noOfCoveredParkings:$noOfCoveredParkings, "
+                    + "noOfUnCoveredParkings:$noOfUnCoveredParkings, "
+                    + "furniture:$furniture, "
+                    + "inspectionPersonName:$inspectionPersonName, "
+                    + "hotWater:$hotWater, "
+                    + "electricity:$electricity, "
+                    + "condition:$condition, "
+                    + "accessRoad:$accessRoad, "
+                    + "roadWidth:$roadWidth, "
+                    + "application:$application, "
+                    + "views:$views, "
+                    + "noOfRooms:$noOfRooms, "
+                    + "noOfBathRooms:$noOfBathRooms, "
+                    + "indoorFeatures:$indoorFeatures, "
+                    + "indoorFeaturesArr:$indoorFeaturesArr, "
+                    + "otherAmenities:$otherAmenities, "
+                    + "otherAmenitiesArr:$otherAmenitiesArr, "
+                    + "sportingAndRecreational:$sportingAndRecreational, "
+                    + "sportingAndRecreationalArr:$sportingAndRecreationalArr, "
+                    + "inspectionPersonContact:$inspectionPersonContact, "
+                    + "inspectionInstruction:$inspectionInstruction"
                     + "})"
                     + " -[:HAS_PROPERTY]->(p:Property  {"
-                    + "pid:'" + house.getPid() + "', "
-                    + "locationLatitude:" + house.getLocationLatitude() + ", "
-                    + "locationLongitude:" + house.getLocationLongitude() + ", "
-                    + "locationCity:'" + house.getLocationCity() + "', "
-                    + "status:'" + DataUtil.STATUS_REGISTERED + "', "
-                    + "propertyClass:'" + house.getPropertyClass() + "',"
-                    + "sellerId:'" + house.getSellerId() + "', "
-                    + "rentAgentId:'" + house.getRentAgentId() + "', "
-                    + "sellAgentId:'" + house.getSellAgentId() + "', "
-                    + "ownership:'" + house.getOwnership() + "', "
-                    + "owners:'" + house.getOwners() + "', "
-                    + "note:'" + house.getNote() + "', "
-                    + "previewImageUrl:'" + house.getPreviewImageUrl() + "', "
-                    + "managementFee:" + house.getManagementFee() + ", "
-                    + "rentOrSell:'" + house.getRentOrSell() + "', "
-                    + "exclusive: " + house.isExclusive() + ", "
-                    + "createdAt:" + currentTime + ", "
+                    + "pid:$pid, "
+                    + "locationLatitude:$locationLatitude, "
+                    + "locationLongitude:$locationLongitude, "
+                    + "locationCity:$locationCity, "
+                    + "status:$status, "
+                    + "propertyClass:$propertyClass, "
+                    + "sellerId:$sellerId, "
+                    + "rentAgentId:$rentAgentId, "
+                    + "sellAgentId:$sellAgentId, "
+                    + "ownership:$ownership, "
+                    + "owners:$owners, "
+                    + "note:$note, "
+                    + "previewImageUrl:$previewImageUrl, "
+                    + "managementFee:$managementFee, "
+                    + "rentOrSell:$rentOrSell, "
+                    + "exclusive:$exclusive, "
+                    + "createdAt:$createdAt, "
                     + "updatedAt:0, "
                     + "deleted:false"
-                    + "} )";
+                    + "})";
 
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getSellInformation() != null) {
+
+                params.put("paymentStatusSI", house.getSellInformation().getPaymentStatus());
+                params.put("deedStatusSI", house.getSellInformation().getDeedStatus());
+                params.put("managementFeeSI", house.getSellInformation().getManagementFee());
+                params.put("includingSinkingFundSI", house.getSellInformation().isIncludingSinkingFund());
+                params.put("sinkingFundSI", house.getSellInformation().getSinkingFund());
+
                 qString += " ,(p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation  {"
-                        + "paymentStatus:'" + house.getSellInformation().getPaymentStatus() + "',"
-                        + "deedStatus:'" + house.getSellInformation().getDeedStatus() + "',"
-                        + "managementFee:" + house.getSellInformation().getManagementFee() + ","
-                        + "includingSinkingFund: " + house.getSellInformation().isIncludingSinkingFund() + ", "
-                        + "sinkingFund:" + house.getSellInformation().getSinkingFund() + ""
+                        + "paymentStatus:$paymentStatusSI, "
+                        + "deedStatus:$deedStatusSI, "
+                        + "managementFee:$managementFeeSI, "
+                        + "includingSinkingFund:$includingSinkingFundSI, "
+                        + "sinkingFund:$sinkingFundSI"
                         + "} )";
             }
 
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getRentInformation() != null) {
+
+                params.put("paymentStatusRI", house.getRentInformation().getPaymentStatus());
+                params.put("onlyForeignersRI", house.getRentInformation().isOnlyForeigners());
+                params.put("minimumTermMonthsRI", house.getRentInformation().getMinimumTermMonths());
+                params.put("rentInAdvanceMonthRI", house.getRentInformation().getRentInAdvanceMonth());
+                params.put("securityDepositRI", house.getRentInformation().getSecurityDeposit());
+                params.put("rentFeeRI", house.getRentInformation().getRentFee());
+                params.put("includeManagementFeeRI", house.getRentInformation().isIncludeManagementFee());
+                params.put("managementFeeRI", house.getRentInformation().getManagementFee());
+                params.put("negotiableRI", house.getRentInformation().isNegotiable());
+                params.put("includingSinkingFundRI", house.getRentInformation().isIncludingSinkingFund());
+                params.put("sinkingFundRI", house.getRentInformation().getSinkingFund());
+
                 qString += " ,(p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation  {"
-                        + "paymentStatus:'" + house.getRentInformation().getPaymentStatus() + "',"
-                        + "onlyForeigners:" + house.getRentInformation().isOnlyForeigners() + ","
-                        + "minimumTermMonths:" + house.getRentInformation().getMinimumTermMonths() + ","
-                        + "rentInAdvanceMonth:" + house.getRentInformation().getRentInAdvanceMonth() + ","
-                        + "securityDeposit:" + house.getRentInformation().getSecurityDeposit() + ","
-                        + "rentFee:" + house.getRentInformation().getRentFee() + ","
-                        + "includeManagementFee:" + house.getRentInformation().isIncludeManagementFee() + ","
-                        + "managementFee:" + house.getRentInformation().getManagementFee() + ","
-                        + "negotiable: " + house.getRentInformation().isNegotiable() + ", "
-                        + "includingSinkingFund: " + house.getRentInformation().isIncludingSinkingFund() + ", "
-                        + "sinkingFund:" + house.getRentInformation().getSinkingFund() + ""
+                        + "paymentStatus:$paymentStatusRI, "
+                        + "onlyForeigners:$onlyForeignersRI, "
+                        + "minimumTermMonths:$minimumTermMonthsRI, "
+                        + "rentInAdvanceMonth:$rentInAdvanceMonthRI, "
+                        + "securityDeposit:$securityDepositRI, "
+                        + "rentFee:$rentFeeRI, "
+                        + "includeManagementFee:$includeManagementFeeRI, "
+                        + "managementFee:$managementFeeRI, "
+                        + "negotiable:$negotiableRI, "
+                        + "includingSinkingFund:$includingSinkingFundRI, "
+                        + "sinkingFund:$sinkingFundRI"
                         + "} )";
             }
 
@@ -183,23 +254,6 @@ public class DAOHouse implements IDAOHouse {
                 }
             }
 
-//            if (!house.getIndoorFeatures().isEmpty()) {
-//                for (DOSelect indoorFeature : house.getIndoorFeatures()) {
-//                    qString += ",(h) -[:" + DAOCommonDataUtil.R_INDOOR_FEATURES + "]->(:Select  {name:'" + indoorFeature.getName() + "', selected:" + indoorFeature.isSelected() + ", checkBoxVisible:" + indoorFeature.isCheckBoxVisible() + "} )";
-//                }
-//            }
-//
-//            if (!house.getOtherAmenities().isEmpty()) {
-//                for (DOSelect otherAmenitie : house.getOtherAmenities()) {
-//                    qString += ",(h) -[:" + DAOCommonDataUtil.R_OTHER_AMENITIES + "]->(:Select  {name:'" + otherAmenitie.getName() + "', selected:" + otherAmenitie.isSelected() + ", checkBoxVisible:" + otherAmenitie.isCheckBoxVisible() + "} )";
-//                }
-//            }
-//
-//            if (!house.getSportingAndRecreational().isEmpty()) {
-//                for (DOSelect sportingAndRecreational : house.getSportingAndRecreational()) {
-//                    qString += ",(h) -[:" + DAOCommonDataUtil.R_SPORTING_AND_RECREATIONAL + "]->(:Select  {name:'" + sportingAndRecreational.getName() + "', selected:" + sportingAndRecreational.isSelected() + ", checkBoxVisible:" + sportingAndRecreational.isCheckBoxVisible() + "} )";
-//                }
-//            }
             if (!house.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : house.getAttachedPhotos()) {
                     qString += " WITH h MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (h)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
@@ -213,7 +267,7 @@ public class DAOHouse implements IDAOHouse {
             final String queryString = qString;
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(queryString, params);
                     return null;
                 });
             }
@@ -242,16 +296,61 @@ public class DAOHouse implements IDAOHouse {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String deleteQString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[HAS_PROPERTY]-> (pr:Property) "
+            Map<String, Object> params = new HashMap<>();
+            params.put("pid", house.getPid());
+            params.put("name", house.getName());
+            params.put("address", house.getAddress());
+            params.put("description", house.getDescription());
+            params.put("localAuthorityArea", house.getLocalAuthorityArea());
+            params.put("furniture", house.getFurniture());
+            params.put("houseAreaSqft", house.getHouseAreaSqft());
+            params.put("landAreaPerch", house.getLandAreaPerch());
+            params.put("houseDirection", house.getHouseDirection());
+            params.put("noOfFloors", house.getNoOfFloors());
+            params.put("noOfOtherBathrooms", house.getNoOfOtherBathrooms());
+            params.put("noOfCoveredParkings", house.getNoOfCoveredParkings());
+            params.put("noOfUnCoveredParkings", house.getNoOfUnCoveredParkings());
+            params.put("hotWater", house.getHotWater());
+            params.put("electricity", house.getElectricity());
+            params.put("condition", house.getCondition());
+            params.put("accessRoad", house.getAccessRoad());
+            params.put("roadWidth", house.getRoadWidth());
+            params.put("application", house.getApplication());
+            params.put("views", house.getViews());
+            params.put("noOfRooms", noOfRooms);
+            params.put("noOfBathRooms", noOfBathRooms);
+            params.put("indoorFeatures", gson.toJson(house.getIndoorFeatures()));
+            params.put("indoorFeaturesArr", house.getIndoorFeaturesArr());
+            params.put("otherAmenities", gson.toJson(house.getOtherAmenities()));
+            params.put("otherAmenitiesArr", house.getOtherAmenitiesArr());
+            params.put("sportingAndRecreational", gson.toJson(house.getSportingAndRecreational()));
+            params.put("sportingAndRecreationalArr", house.getSportingAndRecreationalArr());
+            params.put("inspectionPersonName", house.getInspectionPersonName());
+            params.put("inspectionInstruction", house.getInspectionInstruction());
+            params.put("inspectionPersonContact", house.getInspectionPersonContact());
+            params.put("sellerId", house.getSellerId());
+            params.put("locationLatitude", house.getLocationLatitude());
+            params.put("locationLongitude", house.getLocationLongitude());
+            params.put("locationCity", house.getLocationCity());
+            params.put("rentAgentId", house.getRentAgentId());
+            params.put("sellAgentId", house.getSellAgentId());
+            params.put("ownership", house.getOwnership());
+            params.put("owners", house.getOwners());
+            params.put("note", house.getNote());
+            params.put("propertyClass", house.getPropertyClass());
+            params.put("previewImageUrl", house.getPreviewImageUrl());
+            params.put("managementFee", house.getManagementFee());
+            params.put("rentOrSell", house.getRentOrSell());
+            params.put("exclusive", house.isExclusive());
+            params.put("updatedAt", currentTime);
+
+            String deleteQString = "MATCH (h:House {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_TOWN + "]->(d2:Distance)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(d3:Distance)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(d4:Distance)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(d5:Distance)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(fl:HouseFloor)"
-                    //                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_INDOOR_FEATURES + "]->(if:Select)"
-                    //                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_OTHER_AMENITIES + "]->(oa:Select)"
-                    //                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_SPORTING_AND_RECREATIONAL + "]->(sr:Select)"
                     + " OPTIONAL MATCH (h) -[r_s:" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)"
                     + " OPTIONAL MATCH (h) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
                     + " OPTIONAL MATCH (h) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document{predefined:false})"
@@ -260,77 +359,93 @@ public class DAOHouse implements IDAOHouse {
                     + " DELETE r_ap,r_d,r_s "
                     + " DETACH DELETE  d1,d2,d3,d4,d5,fl,r,si";
 
-            String qString = "MATCH (h:House {pid:'" + house.getPid() + "'}),(p:Property {pid:'" + house.getPid() + "'}) "
-                    + "SET  h.name = '" + house.getName() + "', "
-                    + "h.address = '" + house.getAddress() + "', "
-                    + "h.description = '" + house.getDescription() + "', "
-                    + "h.localAuthorityArea = '" + house.getLocalAuthorityArea() + "', "
-                    + "h.furniture = '" + house.getFurniture() + "', "
-                    + "h.houseAreaSqft = " + house.getHouseAreaSqft() + ", "
-                    + "h.landAreaPerch = " + house.getLandAreaPerch() + ", "
-                    + "h.houseDirection = '" + house.getHouseDirection() + "', "
-                    + "h.noOfFloors = " + house.getNoOfFloors() + ", "
-                    + "h.noOfOtherBathrooms = " + house.getNoOfOtherBathrooms() + ", "
-                    + "h.noOfCoveredParkings = " + house.getNoOfCoveredParkings() + ", "
-                    + "h.noOfUnCoveredParkings = " + house.getNoOfUnCoveredParkings() + ", "
-                    + "h.hotWater = '" + house.getHotWater() + "', "
-                    + "h.electricity = '" + house.getElectricity() + "', "
-                    + "h.condition = '" + house.getCondition() + "', "
-                    + "h.accessRoad = '" + house.getAccessRoad() + "', "
-                    + "h.roadWidth = " + house.getRoadWidth() + ", "
-                    + "h.application = '" + house.getApplication() + "', "
-                    + "h.views = " + gson.toJson(house.getViews()) + ", "
-                    + "h.noOfRooms = " + noOfRooms + ", "
-                    + "h.noOfBathRooms = " + noOfBathRooms + ", "
-                    + "h.indoorFeatures = '" + gson.toJson(house.getIndoorFeatures()) + "', "
-                    + "h.indoorFeaturesArr = " + gson.toJson(house.getIndoorFeaturesArr()) + ", "
-                    + "h.otherAmenities = '" + gson.toJson(house.getOtherAmenities()) + "', "
-                    + "h.otherAmenitiesArr = " + gson.toJson(house.getOtherAmenitiesArr()) + ", "
-                    + "h.sportingAndRecreational = '" + gson.toJson(house.getSportingAndRecreational()) + "', "
-                    + "h.sportingAndRecreationalArr = " + gson.toJson(house.getSportingAndRecreationalArr()) + ", "
-                    + "h.inspectionPersonName = '" + house.getInspectionPersonName() + "', "
-                    + "h.inspectionInstruction = '" + house.getInspectionInstruction() + "', "
-                    + "h.inspectionPersonContact = '" + house.getInspectionPersonContact() + "', "
-                    + "p.sellerId = '" + house.getSellerId() + "', "
-                    + "p.locationLatitude = " + house.getLocationLatitude() + ", "
-                    + "p.locationLongitude = " + house.getLocationLongitude() + ", "
-                    + "p.locationCity = '" + house.getLocationCity() + "', "
-                    + "p.rentAgentId = '" + house.getRentAgentId() + "', "
-                    + "p.sellAgentId = '" + house.getSellAgentId() + "', "
-                    + "p.ownership = '" + house.getOwnership() + "', "
-                    + "p.owners = '" + house.getOwners() + "', "
-                    + "p.note = '" + house.getNote() + "', "
-                    + "p.propertyClass = '" + house.getPropertyClass() + "', "
-                    + "p.previewImageUrl='" + house.getPreviewImageUrl() + "', "
-                    + "p.managementFee = " + house.getManagementFee() + ", "
-                    + "p.rentOrSell = '" + house.getRentOrSell() + "', "
-                    + "p.exclusive = " + house.isExclusive() + ", "
-                    + "p.updatedAt = " + currentTime;
+            String qString = "MATCH (h:House {pid:$pid}), (p:Property {pid:$pid}) "
+                    + "SET h.name = $name, "
+                    + "h.address = $address, "
+                    + "h.description = $description, "
+                    + "h.localAuthorityArea = $localAuthorityArea, "
+                    + "h.furniture = $furniture, "
+                    + "h.houseAreaSqft = $houseAreaSqft, "
+                    + "h.landAreaPerch = $landAreaPerch, "
+                    + "h.houseDirection = $houseDirection, "
+                    + "h.noOfFloors = $noOfFloors, "
+                    + "h.noOfOtherBathrooms = $noOfOtherBathrooms, "
+                    + "h.noOfCoveredParkings = $noOfCoveredParkings, "
+                    + "h.noOfUnCoveredParkings = $noOfUnCoveredParkings, "
+                    + "h.hotWater = $hotWater, "
+                    + "h.electricity = $electricity, "
+                    + "h.condition = $condition, "
+                    + "h.accessRoad = $accessRoad, "
+                    + "h.roadWidth = $roadWidth, "
+                    + "h.application = $application, "
+                    + "h.views = $views, "
+                    + "h.noOfRooms = $noOfRooms, "
+                    + "h.noOfBathRooms = $noOfBathRooms, "
+                    + "h.indoorFeatures = $indoorFeatures, "
+                    + "h.indoorFeaturesArr = $indoorFeaturesArr, "
+                    + "h.otherAmenities = $otherAmenities, "
+                    + "h.otherAmenitiesArr = $otherAmenitiesArr, "
+                    + "h.sportingAndRecreational = $sportingAndRecreational, "
+                    + "h.sportingAndRecreationalArr = $sportingAndRecreationalArr, "
+                    + "h.inspectionPersonName = $inspectionPersonName, "
+                    + "h.inspectionInstruction = $inspectionInstruction, "
+                    + "h.inspectionPersonContact = $inspectionPersonContact, "
+                    + "p.sellerId = $sellerId, "
+                    + "p.locationLatitude = $locationLatitude, "
+                    + "p.locationLongitude = $locationLongitude, "
+                    + "p.locationCity = $locationCity, "
+                    + "p.rentAgentId = $rentAgentId, "
+                    + "p.sellAgentId = $sellAgentId, "
+                    + "p.ownership = $ownership, "
+                    + "p.owners = $owners, "
+                    + "p.note = $note, "
+                    + "p.propertyClass = $propertyClass, "
+                    + "p.previewImageUrl = $previewImageUrl, "
+                    + "p.managementFee = $managementFee, "
+                    + "p.rentOrSell = $rentOrSell, "
+                    + "p.exclusive = $exclusive, "
+                    + "p.updatedAt = $updatedAt";
 
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getSellInformation() != null) {
-                qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(:SellInformation  {"
-                        + "paymentStatus:'" + house.getSellInformation().getPaymentStatus() + "',"
-                        + "deedStatus:'" + house.getSellInformation().getDeedStatus() + "',"
-                        + "managementFee:" + house.getSellInformation().getManagementFee() + ","
-                        + "includingSinkingFund: " + house.getSellInformation().isIncludingSinkingFund() + ", "
-                        + "sinkingFund:" + house.getSellInformation().getSinkingFund() + ""
-                        + "} )";
+                params.put("paymentStatusSI", house.getSellInformation().getPaymentStatus());
+                params.put("deedStatusSI", house.getSellInformation().getDeedStatus());
+                params.put("managementFeeSI", house.getSellInformation().getManagementFee());
+                params.put("includingSinkingFundSI", house.getSellInformation().isIncludingSinkingFund());
+                params.put("sinkingFundSI", house.getSellInformation().getSinkingFund());
+
+                qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(:SellInformation {"
+                        + "paymentStatus:$paymentStatusSI, "
+                        + "deedStatus:$deedStatusSI, "
+                        + "managementFee:$managementFeeSI, "
+                        + "includingSinkingFund:$includingSinkingFundSI, "
+                        + "sinkingFund:$sinkingFundSI"
+                        + "})";
             }
 
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getRentInformation() != null) {
-                qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(:RentInformation  {"
-                        + "paymentStatus:'" + house.getRentInformation().getPaymentStatus() + "',"
-                        + "onlyForeigners:" + house.getRentInformation().isOnlyForeigners() + ","
-                        + "minimumTermMonths:" + house.getRentInformation().getMinimumTermMonths() + ","
-                        + "rentInAdvanceMonth:" + house.getRentInformation().getRentInAdvanceMonth() + ","
-                        + "securityDeposit:" + house.getRentInformation().getSecurityDeposit() + ","
-                        + "rentFee:" + house.getRentInformation().getRentFee() + ","
-                        + "includeManagementFee:" + house.getRentInformation().isIncludeManagementFee() + ","
-                        + "managementFee:" + house.getRentInformation().getManagementFee() + ","
-                        + "negotiable: " + house.getRentInformation().isNegotiable() + ", "
-                        + "includingSinkingFund: " + house.getRentInformation().isIncludingSinkingFund() + ", "
-                        + "sinkingFund:" + house.getRentInformation().getSinkingFund() + ""
-                        + "} )";
+                params.put("paymentStatusRI", house.getRentInformation().getPaymentStatus());
+                params.put("onlyForeignersRI", house.getRentInformation().isOnlyForeigners());
+                params.put("minimumTermMonthsRI", house.getRentInformation().getMinimumTermMonths());
+                params.put("rentInAdvanceMonthRI", house.getRentInformation().getRentInAdvanceMonth());
+                params.put("securityDepositRI", house.getRentInformation().getSecurityDeposit());
+                params.put("rentFeeRI", house.getRentInformation().getRentFee());
+                params.put("includeManagementFeeRI", house.getRentInformation().isIncludeManagementFee());
+                params.put("negotiableRI", house.getRentInformation().isNegotiable());
+                params.put("includingSinkingFundRI", house.getRentInformation().isIncludingSinkingFund());
+                params.put("sinkingFundRI", house.getRentInformation().getSinkingFund());
+
+                qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(:RentInformation {"
+                        + "paymentStatus:$paymentStatusRI, "
+                        + "onlyForeigners:$onlyForeignersRI, "
+                        + "minimumTermMonths:$minimumTermMonthsRI, "
+                        + "rentInAdvanceMonth:$rentInAdvanceMonthRI, "
+                        + "securityDeposit:$securityDepositRI, "
+                        + "rentFee:$rentFeeRI, "
+                        + "includeManagementFee:$includeManagementFeeRI, "
+                        + "negotiable:$negotiableRI, "
+                        + "includingSinkingFund:$includingSinkingFundRI, "
+                        + "sinkingFund:$sinkingFundRI"
+                        + "})";
             }
 
             if (!house.getLandmarks().isEmpty()) {
@@ -365,23 +480,6 @@ public class DAOHouse implements IDAOHouse {
                 }
             }
 
-//            if (!house.getIndoorFeatures().isEmpty()) {
-//                for (DOSelect indoorFeature : house.getIndoorFeatures()) {
-//                    qString += ",(h) -[:" + DAOCommonDataUtil.R_INDOOR_FEATURES + "]->(:Select  {name:'" + indoorFeature.getName() + "', selected:" + indoorFeature.isSelected() + ", checkBoxVisible:" + indoorFeature.isCheckBoxVisible() + "} )";
-//                }
-//            }
-//
-//            if (!house.getOtherAmenities().isEmpty()) {
-//                for (DOSelect otherAmenitie : house.getOtherAmenities()) {
-//                    qString += ",(h) -[:" + DAOCommonDataUtil.R_OTHER_AMENITIES + "]->(:Select  {name:'" + otherAmenitie.getName() + "', selected:" + otherAmenitie.isSelected() + ", checkBoxVisible:" + otherAmenitie.isCheckBoxVisible() + "} )";
-//                }
-//            }
-//
-//            if (!house.getSportingAndRecreational().isEmpty()) {
-//                for (DOSelect sportingAndRecreational : house.getSportingAndRecreational()) {
-//                    qString += ",(h) -[:" + DAOCommonDataUtil.R_SPORTING_AND_RECREATIONAL + "]->(:Select  {name:'" + sportingAndRecreational.getName() + "', selected:" + sportingAndRecreational.isSelected() + ", checkBoxVisible:" + sportingAndRecreational.isCheckBoxVisible() + "} )";
-//                }
-//            }
             if (!house.getDocuments().isEmpty()) {
                 for (DODocument document : house.getDocuments()) {
                     qString += " WITH h MATCH (dc:Document {documentId: '" + document.getDocumentId() + "'}) SET dc.referenceId = '" + document.getReferenceId() + "', dc.remark = '" + document.getRemark() + "', dc.name = '" + document.getName() + "',dc.description = '" + document.getDescription() + "',dc.type = '" + document.getType() + "' ,dc.sortIndex = " + document.getSortIndex() + ", dc.updatedAt = " + currentTime + " CREATE (h)-[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(dc) ";
@@ -403,12 +501,12 @@ public class DAOHouse implements IDAOHouse {
             try (Session session = dbFactory.getSession()) {
 
                 session.executeWrite(tx -> {
-                    tx.run(deleteQString);
+                    tx.run(deleteQString, params);
                     return null;
                 });
 
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(queryString, params);
                     return null;
                 });
 
@@ -512,26 +610,6 @@ public class DAOHouse implements IDAOHouse {
                             house.getFloors().add(DAODataFillUtil.getHouseFloor(vData));
                         }
 
-//                        String facilityQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_INDOOR_FEATURES + "]-(s1:Select) RETURN s1";
-//                        result = (Result) tx.run(facilityQueryString);
-//                        while (result.hasNext()) {
-//                            Value vData = result.next().fields().get(0).value();
-//                            house.getIndoorFeatures().add(DAODataFillUtil.getSelect(vData));
-//                        }
-//
-//                        facilityQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_OTHER_AMENITIES + "]-(s2:Select) RETURN s2";
-//                        result = (Result) tx.run(facilityQueryString);
-//                        while (result.hasNext()) {
-//                            Value vData = result.next().fields().get(0).value();
-//                            house.getOtherAmenities().add(DAODataFillUtil.getSelect(vData));
-//                        }
-//
-//                        facilityQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_SPORTING_AND_RECREATIONAL + "]-(s3:Select) RETURN s3";
-//                        result = (Result) tx.run(facilityQueryString);
-//                        while (result.hasNext()) {
-//                            Value vData = result.next().fields().get(0).value();
-//                            house.getSportingAndRecreational().add(DAODataFillUtil.getSelect(vData));
-//                        }
                         String attachPhotosQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]-(d:Document) RETURN d order by d.sortIndex";
                         result = (Result) tx.run(attachPhotosQueryString);
                         while (result.hasNext()) {
