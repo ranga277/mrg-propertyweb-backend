@@ -122,20 +122,18 @@ public interface IBuyerManager {
      * get Buyer details
      *
      * @param buyerRequirementId
-     * @param type
      * @return buyer requirement details
      * @throws CustomException
      */
-    public JsonObject getBuyerRequirement(String buyerRequirementId, String type) throws CustomException;
+    public JsonObject getBuyerRequirement(String buyerRequirementId) throws CustomException;
 
     /**
      * delete Buyer Requirement
      *
      * @param buyerRequirementId
-     * @param type
      * @throws CustomException
      */
-    public void deleteBuyerRequirement(String buyerRequirementId, String type) throws CustomException;
+    public void deleteBuyerRequirement(String buyerRequirementId) throws CustomException;
 
     /**
      * get Buyer Requirement list

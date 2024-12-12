@@ -642,23 +642,24 @@ public class BuyerManager implements IBuyerManager {
      * get Buyer Requirement details
      *
      * @param buyerRequirementId
-     * @param propertyClass
      * @return buyer details
      * @throws CustomException
      */
     @Override
-    public JsonObject getBuyerRequirement(String buyerRequirementId, String propertyClass) throws CustomException {
-
+    public JsonObject getBuyerRequirement(String buyerRequirementId) throws CustomException {
+        daoBuyer = daoFactory.getBuyerDAO();
         IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
         IDAOHouseBuyer daoHouseBuyer = daoFactory.getHouseBuyerDAO();
         try {
 
             buyerRequirementId = InputValidatorUtil.validateStringProperty("Buyer Requirement Id", buyerRequirementId);
 
-            propertyClass = InputValidatorUtil.validateStringProperty("Property Class", propertyClass).toUpperCase();
-
+            DOBuyerRequirement buyerRequirement = daoBuyer.getBuyerRequirement(buyerRequirementId);
+            if (buyerRequirement == null) {
+                throw new DoesNotExistException("Buyer Requirement Id does not exist. Buyer Requirement Id : " + buyerRequirementId);
+            }
             JsonObject result = new JsonObject();
-            switch (propertyClass) {
+            switch (buyerRequirement.getPropertyClass()) {
                 case DataUtil.PROPERTY_CLASS_APARTMENT: {
                     result = new JsonObject(gson.toJson(daoApartmentBuyer.getBuyerRequirement(buyerRequirementId)));
                     break;
@@ -673,7 +674,7 @@ public class BuyerManager implements IBuyerManager {
                     throw new NotImplementedException();
 //                    break;
                 default:
-                    throw new InvalidInputException("Invalid property class. Property Class : " + propertyClass);
+                    throw new InvalidInputException("Invalid property class. Property Class : " + buyerRequirement.getPropertyClass());
             }
 
             return result;
@@ -691,21 +692,22 @@ public class BuyerManager implements IBuyerManager {
      * delete buyer requirement
      *
      * @param buyerRequirementId
-     * @param propertyClass
      * @throws CustomException
      */
     @Override
-    public void deleteBuyerRequirement(String buyerRequirementId, String propertyClass) throws CustomException {
-
+    public void deleteBuyerRequirement(String buyerRequirementId) throws CustomException {
+        daoBuyer = daoFactory.getBuyerDAO();
         IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
         IDAOHouseBuyer daoHouseBuyer = daoFactory.getHouseBuyerDAO();
         try {
 
             buyerRequirementId = InputValidatorUtil.validateStringProperty("Buyer Requirement Id", buyerRequirementId);
 
-            propertyClass = InputValidatorUtil.validateStringProperty("Property Class", propertyClass).toUpperCase();
-
-            switch (propertyClass) {
+            DOBuyerRequirement buyerRequirement = daoBuyer.getBuyerRequirement(buyerRequirementId);
+            if (buyerRequirement == null) {
+                throw new DoesNotExistException("Buyer Requirement Id does not exist. Buyer Requirement Id : " + buyerRequirementId);
+            }
+            switch (buyerRequirement.getPropertyClass()) {
                 case DataUtil.PROPERTY_CLASS_APARTMENT: {
                     daoApartmentBuyer.deleteBuyerRequirement(buyerRequirementId);
                     break;
@@ -720,7 +722,7 @@ public class BuyerManager implements IBuyerManager {
                     throw new NotImplementedException();
 //                    break;
                 default:
-                    throw new InvalidInputException("Invalid property class. Property Class : " + propertyClass);
+                    throw new InvalidInputException("Invalid property class. Property Class : " + buyerRequirement.getPropertyClass());
             }
 
         } catch (CustomException ex) {
