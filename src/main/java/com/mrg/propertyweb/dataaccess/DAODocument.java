@@ -15,7 +15,9 @@ import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.neo4j.driver.Result;
@@ -48,11 +50,41 @@ public class DAODocument implements IDAODocument {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "CREATE (a:Document {documentId:'" + document.getDocumentId() + "', referenceId:'" + document.getReferenceId() + "', remark:'" + document.getRemark() + "', name:'" + document.getName() + "',description:'" + document.getDescription() + "',type:'" + document.getType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:" + document.isReceived() + ",predefined:" + document.isPredefined() + ",mediaType:'" + document.getMediaType() + "',sortIndex:" + document.getSortIndex() + ", createdAt : " + currentTime + ", updatedAt : 0} ) RETURN a";
+            Map<String, Object> params = new HashMap<>();
+            params.put("documentId", document.getDocumentId());
+            params.put("referenceId", document.getReferenceId());
+            params.put("remark", document.getRemark());
+            params.put("name", document.getName());
+            params.put("description", document.getDescription());
+            params.put("type", document.getType());
+            params.put("status", DataUtil.STATUS_NEW);
+            params.put("accepted", false);
+            params.put("received", document.isReceived());
+            params.put("predefined", document.isPredefined());
+            params.put("mediaType", document.getMediaType());
+            params.put("sortIndex", document.getSortIndex());
+            params.put("createdAt", currentTime);
+            params.put("updatedAt", 0);
+
+            String qString = "CREATE (a:Document {"
+                    + "documentId:$documentId, "
+                    + "referenceId:$referenceId, "
+                    + "remark:$remark, "
+                    + "name:$name, "
+                    + "description:$description, "
+                    + "type:$type, "
+                    + "status:$status, "
+                    + "accepted:$accepted, "
+                    + "received:$received, "
+                    + "predefined:$predefined, "
+                    + "mediaType:$mediaType, "
+                    + "sortIndex:$sortIndex, "
+                    + "createdAt:$createdAt, "
+                    + "updatedAt:$updatedAt} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(qString, params);
                     return null;
                 });
             }
@@ -79,11 +111,30 @@ public class DAODocument implements IDAODocument {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Document {documentId:'" + document.getDocumentId() + "'}) SET a.name = '" + document.getName() + "' , a.description = '" + document.getDescription() + "' , a.remark = '" + document.getRemark() + "' ,a.type = '" + document.getType() + "' ,a.mediaType='" + document.getMediaType() + "',a.referenceId = '" + document.getReferenceId() + "' ,a.sortIndex = " + document.getSortIndex() + " , a.updatedAt = " + currentTime + " RETURN a";
+            Map<String, Object> params = new HashMap<>();
+            params.put("documentId", document.getDocumentId());
+            params.put("referenceId", document.getReferenceId());
+            params.put("remark", document.getRemark());
+            params.put("name", document.getName());
+            params.put("description", document.getDescription());
+            params.put("type", document.getType());
+            params.put("mediaType", document.getMediaType());
+            params.put("sortIndex", document.getSortIndex());
+            params.put("updatedAt", currentTime);
+
+            String qString = "MATCH (a:Document {documentId:$documentId}) SET "
+                    + "a.name = $name, "
+                    + "a.description = $description, "
+                    + "a.remark = $remark, "
+                    + "a.type = $type, "
+                    + "a.mediaType = $mediaType, "
+                    + "a.referenceId = $referenceId, "
+                    + "a.sortIndex = $sortIndex, "
+                    + "a.updatedAt = $updatedAt RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(qString, params);
                     return null;
                 });
             }
@@ -138,11 +189,22 @@ public class DAODocument implements IDAODocument {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Document {documentId:'" + documentId + "'}) SET a.accepted = false, a.remark ='" + remark + "' , a.status = '" + DataUtil.STATUS_REJECTED + "' , a.updatedAt = " + currentTime + " RETURN a";
+            Map<String, Object> params = new HashMap<>();
+            params.put("documentId", documentId);
+            params.put("remark", remark);
+            params.put("status", DataUtil.STATUS_REJECTED);
+            params.put("currentTime", currentTime);
+
+            String queryString = "MATCH (a:Document {documentId: $documentId}) "
+                    + "SET a.accepted = false, "
+                    + "a.remark = $remark, "
+                    + "a.status = $status, "
+                    + "a.updatedAt = $currentTime "
+                    + "RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(queryString, params);
                     return null;
                 });
             }
@@ -439,11 +501,23 @@ public class DAODocument implements IDAODocument {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (a:Document {documentId:'" + documentId + "'}) SET a.received = true , a.mediaType = '" + mediaType + "' , a.remark = '' ,a.status = '" + DataUtil.STATUS_NEW + "' , a.updatedAt = " + currentTime + " RETURN a";
+            Map<String, Object> params = new HashMap<>();
+            params.put("documentId", documentId);
+            params.put("mediaType", mediaType);
+            params.put("status", DataUtil.STATUS_NEW);
+            params.put("currentTime", currentTime);
+
+            String queryString = "MATCH (a:Document {documentId: $documentId}) "
+                    + "SET a.received = true, "
+                    + "a.mediaType = $mediaType, "
+                    + "a.remark = '', "
+                    + "a.status = $status, "
+                    + "a.updatedAt = $currentTime "
+                    + "RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(queryString, params);
                     return null;
                 });
             }
@@ -490,9 +564,9 @@ public class DAODocument implements IDAODocument {
     public void setDocumentStatus(String documentId, String status) throws CustomException {
         try {
             long currentTime = Instant.now().getEpochSecond();
-            String queryString = "MATCH (d:Document {documentId:'"+ documentId +"'}) SET d.status = '"+ status +"', d.updatedAt = " + currentTime + " CREATE (ds:DocumentState{ documentId: '" + documentId +"', currentState: d.status, changedState: '" + status + "', createdAt: "+ currentTime +"}) RETURN d";
+            String queryString = "MATCH (d:Document {documentId:'" + documentId + "'}) SET d.status = '" + status + "', d.updatedAt = " + currentTime + " CREATE (ds:DocumentState{ documentId: '" + documentId + "', currentState: d.status, changedState: '" + status + "', createdAt: " + currentTime + "}) RETURN d";
             System.out.println(queryString);
-            try (Session session = dbFactory.getSession()){
+            try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
                     return null;
@@ -500,11 +574,10 @@ public class DAODocument implements IDAODocument {
             }
         } catch (CustomException ex) {
             throw ex;
-        } catch (Exception ex){
+        } catch (Exception ex) {
             logger.error(ex.getMessage());
             throw new DatabaseException(ex.getMessage());
         }
     }
-
 
 }

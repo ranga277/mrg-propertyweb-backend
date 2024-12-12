@@ -32,6 +32,7 @@ public class PublicApiHandler {
     String mountPoint = "/public";
     final String BUYER_EB_ADDRESS = "mrg.propertyweb.buyer";
     final String PROPERTY_EB_ADDRESS = "mrg.propertyweb.property";
+    final String APARTMENT_PROJECT_EB_ADDRESS = "mrg.propertyweb.apartment_project";
     DeliveryOptions deliveryOptions;
 
     public PublicApiHandler(Vertx vertx, Router router) {
@@ -47,6 +48,7 @@ public class PublicApiHandler {
         subRouter.route(mountPoint + "/*").handler(ctx -> authorize(ctx));
         subRouter.post(mountPoint + "/buyer_requirement/:buyerRequirementId/share/list").handler(this::handleBuyerRequirementShareList);
         subRouter.get(mountPoint + "/properties/:pid").handler(this::handlePropertyGet);
+        subRouter.get(mountPoint + "/apartment_projects/:pid").handler(this::handleGetProject);
     }
 
     public Router getSubRouter() {
@@ -94,6 +96,27 @@ public class PublicApiHandler {
         reqObj.put("pid", pid);
         JsonObject msg = EventBusMessageUtil.buildMessage("property.get", reqObj);
         vertx.eventBus().request(PROPERTY_EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleGetProject(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String pid = ctx.request().getParam("pid");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("pid", pid);
+        JsonObject msg = EventBusMessageUtil.buildMessage("project.get", reqObj);
+        vertx.eventBus().request(APARTMENT_PROJECT_EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
                 if (msgResult.getBoolean("success")) {

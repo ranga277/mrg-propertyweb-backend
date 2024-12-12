@@ -16,7 +16,9 @@ import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -53,7 +55,33 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "CREATE (ct:CommunicationTrail {communicationTrailId:'" + id + "', type:'" + communicationTrail.getType() + "',propertyId :'" + communicationTrail.getPropertyId() + "',ownerId :'" + communicationTrail.getOwnerId() + "',ownerName :'" + communicationTrail.getOwnerName() + "',action :'" + communicationTrail.getAction() + "',comment :'" + communicationTrail.getComment() + "', actionAt : " + communicationTrail.getActionAt() + ", createdAt : " + currentTime + ", updatedAt : 0 , deleted : false } ) WITH ct MATCH (p:Property  {pid:'" + communicationTrail.getPropertyId() + "'} ) CREATE (p) -[:" + DAOCommonDataUtil.R_PROPERTY + "]->(at) ";
+            Map<String, Object> params = new HashMap<>();
+            params.put("communicationTrailId", id);
+            params.put("type", communicationTrail.getType());
+            params.put("propertyId", communicationTrail.getPropertyId());
+            params.put("ownerId", communicationTrail.getOwnerId());
+            params.put("ownerName", communicationTrail.getOwnerName());
+            params.put("action", communicationTrail.getAction());
+            params.put("comment", communicationTrail.getComment());
+            params.put("actionAt", communicationTrail.getActionAt());
+            params.put("createdAt", currentTime);
+            params.put("updatedAt", 0);
+            params.put("deleted", false);
+
+            String queryString = "CREATE (ct:CommunicationTrail {"
+                    + "communicationTrailId:$communicationTrailId, "
+                    + "type:$type, "
+                    + "propertyId:$propertyId, "
+                    + "ownerId:$ownerId, "
+                    + "ownerName:$ownerName, "
+                    + "action:$action, "
+                    + "comment:$comment, "
+                    + "actionAt:$actionAt, "
+                    + "createdAt:$createdAt, "
+                    + "updatedAt:$updatedAt, "
+                    + "deleted:$deleted"
+                    + "}) WITH ct MATCH (p:Property {pid:$propertyId}) "
+                    + "CREATE (p) -[:" + DAOCommonDataUtil.R_PROPERTY + "]->(ct)";
             for (DODocument attachment : communicationTrail.getAttachments()) {
                 queryString += " WITH ct MATCH (at:Document {documentId: '" + attachment.getDocumentId() + "'}) CREATE (ct)-[:" + DAOCommonDataUtil.R_ATTACHMENT + "]->(at)";
             }
@@ -62,7 +90,7 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(qString);
+                    tx.run(qString, params);
                     return null;
                 });
 
@@ -90,11 +118,29 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String queryString = "MATCH (cm:CommunicationTrail {communicationTrailId:'" + communicationTrail.getCommunicationTrailId() + "'}) SET cm.type = '" + communicationTrail.getType() + "',cm.ownerId = '" + communicationTrail.getOwnerId() + "',cm.ownerName = '" + communicationTrail.getOwnerName() + "',cm.action = '" + communicationTrail.getAction() + "',cm.comment = '" + communicationTrail.getComment() + "',cm.actionAt = " + communicationTrail.getActionAt() + ", cm.updatedAt = " + currentTime + " RETURN cm";
+            Map<String, Object> params = new HashMap<>();
+            params.put("communicationTrailId", communicationTrail.getCommunicationTrailId());
+            params.put("type", communicationTrail.getType());
+            params.put("ownerId", communicationTrail.getOwnerId());
+            params.put("ownerName", communicationTrail.getOwnerName());
+            params.put("action", communicationTrail.getAction());
+            params.put("comment", communicationTrail.getComment());
+            params.put("actionAt", communicationTrail.getActionAt());
+            params.put("updatedAt", currentTime);
+
+            String qString = "MATCH (cm:CommunicationTrail {communicationTrailId:$communicationTrailId}) SET "
+                    + "cm.type = $type, "
+                    + "cm.ownerId = $ownerId, "
+                    + "cm.ownerName = $ownerName, "
+                    + "cm.action = $action, "
+                    + "cm.comment = $comment, "
+                    + "cm.actionAt = $actionAt, "
+                    + "cm.updatedAt = $updatedAt "
+                    + "RETURN cm";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(qString, params);
                     return null;
                 });
 
