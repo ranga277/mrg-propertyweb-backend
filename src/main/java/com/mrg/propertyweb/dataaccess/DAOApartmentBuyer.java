@@ -501,7 +501,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
     public ArrayList<DOApartmentUnitShare> buyerRequirementShareList(String buyerRequirementId) throws CustomException {
         try {
 
-            String queryString = "MATCH (br:BuyerRequirement{buyerRequirementId:'" + buyerRequirementId + "'})-[r:R_SHARE]->(p:Property)-[HAS_PROPERTY]-(au:ApartmentUnit) RETURN au,p,r";
+            String queryString = "MATCH (br:BuyerRequirement{buyerRequirementId:'" + buyerRequirementId + "'})-[r:R_SHARE]->(p:Property)-[HAS_PROPERTY]-(au:ApartmentUnit) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(osi:SellInformation) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ori:RentInformation) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) RETURN au,p,r,ori,osi,s,ra,sa";
 
             try (Session session = dbFactory.getSession()) {
 
@@ -514,7 +514,36 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                         Value propertyValue = record.get("p");
                         Value apartmentUnitValue = record.get("au");
                         Value shareData = record.get("r");
-                        list.add(DAODataFillUtil.getApartmentUnitShare(apartmentUnitValue, propertyValue, shareData));
+                        Value rentData = record.get("ori");
+                        Value sellData = record.get("osi");
+                        Value apartmentProjectValue = record.get("pr");
+                        Value sellerValue = record.get("s");
+                        Value sellAgentValue = record.get("sa");
+                        Value rentAgentValue = record.get("ra");
+                        DOApartmentUnitShare apartmentUnitShare = DAODataFillUtil.getApartmentUnitShare(apartmentUnitValue, propertyValue, shareData);
+                        if (!rentData.isNull()) {
+                            apartmentUnitShare.setRentInformation(DAODataFillUtil.getRentInformation(rentData));
+                        }
+                        if (!sellData.isNull()) {
+                            apartmentUnitShare.setSellInformation(DAODataFillUtil.getSellInformation(sellData));
+                        }
+                        if (!apartmentProjectValue.isNull()) {
+                            apartmentUnitShare.setProjectName(apartmentProjectValue.get("name").asString());
+                        }
+                        if (!sellerValue.isNull()) {
+                            apartmentUnitShare.setSellerName(sellerValue.get("fullName").asString());
+                        }
+                        if (!sellAgentValue.isNull()) {
+                            apartmentUnitShare.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            apartmentUnitShare.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
+                        }
+                        if (!rentAgentValue.isNull()) {
+                            apartmentUnitShare.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            apartmentUnitShare.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
+                        }
+                        list.add(apartmentUnitShare);
+
+                        // list.add(DAODataFillUtil.getApartmentUnitShare(apartmentUnitValue, propertyValue, shareData));
                     }
                     return list;
                 });
