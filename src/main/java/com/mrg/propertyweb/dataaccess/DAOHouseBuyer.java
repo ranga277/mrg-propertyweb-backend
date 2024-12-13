@@ -556,7 +556,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
     public ArrayList<DOHouseShare> buyerRequirementShareList(String buyerRequirementId) throws CustomException {
         try {
 
-            String queryString = "MATCH (br:BuyerRequirement{buyerRequirementId:'" + buyerRequirementId + "'})-[r:R_SHARE]->(p:Property)-[HAS_PROPERTY]-(h:House) RETURN h,p,r";
+            String queryString = "MATCH (br:BuyerRequirement{buyerRequirementId:'" + buyerRequirementId + "'})-[r:R_SHARE]->(p:Property)-[HAS_PROPERTY]-(h:House) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(osi:SellInformation) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ori:RentInformation) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) RETURN h,p,r,s,osi,ori,ra,sa";
 
             try (Session session = dbFactory.getSession()) {
 
@@ -569,7 +569,31 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                         Value propertyValue = record.get("p");
                         Value houseValue = record.get("h");
                         Value shareData = record.get("r");
-                        list.add(DAODataFillUtil.getHouseShare(houseValue, propertyValue, shareData));
+                        Value rentData = record.get("ori");
+                        Value sellData = record.get("osi");
+                        Value sellerValue = record.get("s");
+                        Value sellAgentValue = record.get("sa");
+                        Value rentAgentValue = record.get("ra");
+                        DOHouseShare houseShare = DAODataFillUtil.getHouseShare(houseValue, propertyValue, shareData);
+                        if (!rentData.isNull()) {
+                            houseShare.setRentInformation(DAODataFillUtil.getRentInformation(rentData));
+                        }
+                        if (!sellData.isNull()) {
+                            houseShare.setSellInformation(DAODataFillUtil.getSellInformation(sellData));
+                        }
+                        if (!sellerValue.isNull()) {
+                            houseShare.setSellerName(sellerValue.get("fullName").asString());
+                        }
+                        if (!sellAgentValue.isNull()) {
+                            houseShare.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            houseShare.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
+                        }
+
+                        if (!rentAgentValue.isNull()) {
+                            houseShare.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            houseShare.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
+                        }
+                        list.add(houseShare);
                     }
                     return list;
                 });
