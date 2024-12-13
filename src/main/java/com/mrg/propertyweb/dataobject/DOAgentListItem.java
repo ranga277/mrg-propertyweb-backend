@@ -21,6 +21,7 @@ public class DOAgentListItem {
     private String propertyClass;
     private String transactionType;
     private String status;
+    private boolean staff;
     private long createdAt;
     private long updatedAt;
 
@@ -102,6 +103,14 @@ public class DOAgentListItem {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public boolean isStaff() {
+        return staff;
+    }
+
+    public void setStaff(boolean staff) {
+        this.staff = staff;
     }
 
     public long getCreatedAt() {

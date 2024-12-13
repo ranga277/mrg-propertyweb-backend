@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.base;
 
+import com.mrg.propertyweb.dataaccess.IDAOAgent;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataaccess.IDAOStaff;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
@@ -86,6 +87,7 @@ public class StaffManager implements IStaffManager {
     public DOStaff create(DOStaff staff) throws CustomException {
         daoStaff = daoFactory.getStaffDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
+        IDAOAgent daoAgent = daoFactory.getAgentDAO();
         try {
             //dbs.startTrananaction();
             if (staff == null) {
@@ -115,6 +117,9 @@ public class StaffManager implements IStaffManager {
 
             String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", staff.getTransactionType()).toUpperCase();
             staff.setTransactionType(transactionType);
+
+            String type = InputValidatorUtil.validateStringProperty("Type", staff.getType());
+            staff.setType(type);
 
             if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
                 throw new InvalidInputException("Invalid Property Class.");
@@ -148,7 +153,7 @@ public class StaffManager implements IStaffManager {
 
             ArrayList<DODocument> documents = staff.getDocuments();
             if (documents == null || documents.isEmpty()) {
-                throw new InvalidInputException("Invalid input data. document ids are Empty.");
+                //throw new InvalidInputException("Invalid input data. document ids are Empty.");
             } else {
                 for (DODocument document : documents) {
                     String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
@@ -261,7 +266,7 @@ public class StaffManager implements IStaffManager {
 
             ArrayList<DODocument> documents = staff.getDocuments();
             if (documents == null || documents.isEmpty()) {
-                throw new InvalidInputException("Invalid input data. document ids are Empty.");
+               // throw new InvalidInputException("Invalid input data. document ids are Empty.");
             } else {
                 for (DODocument document : documents) {
                     String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
