@@ -49,6 +49,7 @@ public class PublicApiHandler {
         subRouter.post(mountPoint + "/buyer_requirement/:buyerRequirementId/share/list").handler(this::handleBuyerRequirementShareList);
         subRouter.get(mountPoint + "/properties/:pid").handler(this::handlePropertyGet);
         subRouter.get(mountPoint + "/apartment_projects/:pid").handler(this::handleGetProject);
+        subRouter.get(mountPoint + "/buyer_requirement/:buyerRequirementId").handler(this::handleBuyerRequirementGet);
     }
 
     public Router getSubRouter() {
@@ -131,4 +132,24 @@ public class PublicApiHandler {
 
     }
 
+    private void handleBuyerRequirementGet(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("buyerRequirementId", buyerRequirementId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.get", reqObj);
+        vertx.eventBus().request(BUYER_EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
 }

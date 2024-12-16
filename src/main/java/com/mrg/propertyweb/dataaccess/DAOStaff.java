@@ -62,6 +62,7 @@ public class DAOStaff implements IDAOStaff {
 
             Map<String, Object> params = new HashMap<>();
             params.put("staffId", id);
+            params.put("agentId", id);
             params.put("fullName", staff.getFullName());
             params.put("email", staff.getEmail());
             params.put("mobileNumber", staff.getMobileNumber());
@@ -71,23 +72,47 @@ public class DAOStaff implements IDAOStaff {
             params.put("transactionType", staff.getTransactionType());
             params.put("idNumber", staff.getIdNumber());
             params.put("type", staff.getType());
+            params.put("staff", true);
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
 
-            String queryString = "CREATE (a:Staff {"
-                    + "staffId:$staffId,"
-                    + "fullName:$fullName,"
-                    + "email:$email,"
-                    + "mobileNumber:$mobileNumber,"
-                    + "whatsAppNumber:$whatsAppNumber,"
-                    + "address:$address,"
-                    + "idNumber:$idNumber,"
-                    + "propertyClass:$propertyClass,"
-                    + "transactionType:$transactionType,"
-                    + "type:$type,"
-                    + "status:$status,"
-                    + "createdAt : $createdAt,"
-                    + "updatedAt : 0} ) RETURN a";
+            String queryStr = "";
+
+            if (staff.getType().equals(DataUtil.STAFF_TYPE_BDE)) {
+                queryStr = "CREATE (a:Staff:Agent {"
+                        + "staffId:$staffId,"
+                        + "agentId:$agentId,"
+                        + "fullName:$fullName,"
+                        + "email:$email,"
+                        + "mobileNumber:$mobileNumber,"
+                        + "whatsAppNumber:$whatsAppNumber,"
+                        + "address:$address,"
+                        + "idNumber:$idNumber,"
+                        + "propertyClass:$propertyClass,"
+                        + "transactionType:$transactionType,"
+                        + "type:$type,"
+                        + "staff:$staff,"
+                        + "status:$status,"
+                        + "createdAt : $createdAt,"
+                        + "updatedAt : 0} ) RETURN a";
+            } else {
+                queryStr = "CREATE (a:Staff {"
+                        + "staffId:$staffId,"
+                        + "fullName:$fullName,"
+                        + "email:$email,"
+                        + "mobileNumber:$mobileNumber,"
+                        + "whatsAppNumber:$whatsAppNumber,"
+                        + "address:$address,"
+                        + "idNumber:$idNumber,"
+                        + "propertyClass:$propertyClass,"
+                        + "transactionType:$transactionType,"
+                        + "type:$type,"
+                        + "status:$status,"
+                        + "createdAt : $createdAt,"
+                        + "updatedAt : 0} ) RETURN a";
+            }
+
+            String queryString = queryStr;
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {

@@ -94,10 +94,6 @@ public class SellerManager implements ISellerManager {
             String fullName = InputValidatorUtil.validateStringProperty("Full Name", seller.getFullName());
             seller.setFullName(fullName);
 
-            if (fullName.length() > 100) {
-                throw new InvalidInputException("Invalid Full Name. maximum character limit : " + 100);
-            }
-
             String primaryContactNumber = InputValidatorUtil.validateStringProperty("Primary Contact Number", seller.getPrimaryContactNumber());
             seller.setPrimaryContactNumber(primaryContactNumber);
 

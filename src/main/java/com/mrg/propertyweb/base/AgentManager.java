@@ -99,9 +99,6 @@ public class AgentManager implements IAgentManager {
             String fullName = InputValidatorUtil.validateStringProperty("Full Name", agent.getFullName());
             agent.setFullName(fullName);
 
-            if (fullName.length() > 24) {
-                throw new InvalidInputException("Invalid Full Name. maximum character limit : " + 24);
-            }
             String mobileNumber = InputValidatorUtil.validateStringProperty("Mobile Number", agent.getMobileNumber());
             agent.setMobileNumber(mobileNumber);
 
@@ -268,7 +265,7 @@ public class AgentManager implements IAgentManager {
 
             ArrayList<DODocument> documents = agent.getDocuments();
             if (documents == null || documents.isEmpty()) {
-               // throw new InvalidInputException("Invalid input data. document ids are Empty.");
+                // throw new InvalidInputException("Invalid input data. document ids are Empty.");
             } else {
                 for (DODocument document : documents) {
                     String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());

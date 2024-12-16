@@ -500,6 +500,7 @@ public class DAODataFillUtil {
         agent.setPropertyClass(getAsString(vData.get("propertyClass")));
         agent.setTransactionType(getAsString(vData.get("transactionType")));
         agent.setStatus(getAsString(vData.get("status")));
+        agent.setStaff(getAsBoolean(vData.get("staff")));
         agent.setCreatedAt(getAsLong(vData.get("createdAt")));
         agent.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return agent;
@@ -535,6 +536,7 @@ public class DAODataFillUtil {
         agent.setAddress(getAsString(vData.get("address")));
         agent.setIdNumber(getAsString(vData.get("idNumber")));
         agent.setStatus(getAsString(vData.get("status")));
+        agent.setStaff(getAsBoolean(vData.get("staff")));
         agent.setCreatedAt(getAsLong(vData.get("createdAt")));
         agent.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return agent;
@@ -836,15 +838,15 @@ public class DAODataFillUtil {
         houseBuyerRequirement.setForeignersOnly(getAsBoolean(vDataHouseBuyerRequirement.get("foreignersOnly")));
         List<String> electricity = vDataHouseBuyerRequirement.get("electricity").asList(val -> val.asString());
         houseBuyerRequirement.setElectricity(new ArrayList<>(electricity));
-         List<String> condition = vDataHouseBuyerRequirement.get("condition").asList(val -> val.asString());
+        List<String> condition = vDataHouseBuyerRequirement.get("condition").asList(val -> val.asString());
         houseBuyerRequirement.setCondition(new ArrayList<>(condition));
-         List<String> application = vDataHouseBuyerRequirement.get("application").asList(val -> val.asString());
-        houseBuyerRequirement.setApplication(new ArrayList<>(application)); 
+        List<String> application = vDataHouseBuyerRequirement.get("application").asList(val -> val.asString());
+        houseBuyerRequirement.setApplication(new ArrayList<>(application));
         List<String> houseDirection = vDataHouseBuyerRequirement.get("houseDirection").asList(val -> val.asString());
         houseBuyerRequirement.setHouseDirection(new ArrayList<>(houseDirection));
-         List<String> views = vDataHouseBuyerRequirement.get("views").asList(val -> val.asString());
+        List<String> views = vDataHouseBuyerRequirement.get("views").asList(val -> val.asString());
         houseBuyerRequirement.setViews(new ArrayList<>(views));
-         List<String> accessRoad = vDataHouseBuyerRequirement.get("accessRoad").asList(val -> val.asString());
+        List<String> accessRoad = vDataHouseBuyerRequirement.get("accessRoad").asList(val -> val.asString());
         houseBuyerRequirement.setAccessRoad(new ArrayList<>(accessRoad));
         List<String> furnishing = vDataHouseBuyerRequirement.get("furnishing").asList(val -> val.asString());
         houseBuyerRequirement.setFurnishing(new ArrayList<>(furnishing));

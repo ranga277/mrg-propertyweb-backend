@@ -530,8 +530,7 @@ public class DAOBuyer implements IDAOBuyer {
     public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
         try {
 
-            String label = "BuyerRequirement";
-            String queryString = "MATCH (a:" + label + ")  WHERE a.buyerId ='" + buyerId + "' ";
+            String queryString = "MATCH (a:BuyerRequirement) WHERE a.buyerId ='" + buyerId + "' and a.deleted = false ";
 
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
@@ -583,14 +582,15 @@ public class DAOBuyer implements IDAOBuyer {
         try {
 
             String whereClause = "";
-            String label = "BuyerRequirement";
-            String queryString = "MATCH (a:" + label + ") ";
+
+            String queryString = "MATCH (a:BuyerRequirement) WHERE a.buyerId ='" + buyerId + "' and a.deleted = false ";
+
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
 
             if (!whereClause.isEmpty()) {
-                queryString = queryString + " WHERE " + whereClause;
+                queryString = queryString + " and " + whereClause;
             }
 
             queryString = queryString + " RETURN count(a) as count ";
@@ -621,7 +621,7 @@ public class DAOBuyer implements IDAOBuyer {
     @Override
     public DOBuyerRequirement getBuyerRequirement(String buyerRequirementId) throws CustomException {
         try {
-            String queryString = "MATCH (a:BuyerRequirement)  WHERE a.buyerRequirementId ='" + buyerRequirementId + "' RETURN a";
+            String queryString = "MATCH (a:BuyerRequirement)  WHERE a.buyerRequirementId ='" + buyerRequirementId + "' and a.deleted = false RETURN a";
             try (Session session = dbFactory.getSession()) {
 
                 final String sql = queryString;

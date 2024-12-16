@@ -29,6 +29,7 @@ import org.apache.logging.log4j.Logger;
 import org.neo4j.driver.Result;
 import org.neo4j.driver.Session;
 import org.neo4j.driver.Value;
+import org.neo4j.driver.types.Node;
 
 /**
  *
@@ -71,6 +72,7 @@ public class DAOAgent implements IDAOAgent {
             params.put("propertyClass", agent.getPropertyClass());
             params.put("transactionType", agent.getTransactionType());
             params.put("idNumber", agent.getIdNumber());
+            params.put("staff", false);
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
 
@@ -85,6 +87,7 @@ public class DAOAgent implements IDAOAgent {
                     + "propertyClass:$propertyClass,"
                     + "transactionType:$transactionType,"
                     + "status:$status,"
+                    + "staff:$staff,"
                     + "createdAt:$createdAt,"
                     + "updatedAt:0} )";
 
