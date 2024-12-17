@@ -46,7 +46,7 @@ public class SellerManager implements ISellerManager {
         STATE_TRANSITIONS.put(DataUtil.STATUS_REGISTERED, Set.of(DataUtil.STATUS_ACTIVE));
         STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_ACTIVE_SELLER, DataUtil.STATUS_INACTIVE));
         STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE_SELLER, Set.of(DataUtil.STATUS_INACTIVE));
-        STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE, DataUtil.STATUS_BUYER_ENGAGED));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE));
 //      STATE_TRANSITIONS.put(DataUtil.STATUS_COMPLETED, Set.of());
     }
 

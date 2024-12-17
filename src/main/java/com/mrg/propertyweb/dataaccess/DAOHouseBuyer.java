@@ -453,7 +453,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             }
 
             if (houseBuyerRequirement.getTransactionType().equals(DataUtil.TRANSACTION_TYPE_BUY)) {
-                queryString += " and coalesce(s.price, 0) + coalesce(s.managementFee, 0) <= " + houseBuyerRequirement.getBudgetMax() + " and coalesce(s.price, 0) + coalesce(s.managementFee, 0) >= " + houseBuyerRequirement.getBudgetMin();
+                queryString += " and coalesce(si.price, 0) + coalesce(si.managementFee, 0) <= " + houseBuyerRequirement.getBudgetMax() + " and coalesce(si.price, 0) + coalesce(si.managementFee, 0) >= " + houseBuyerRequirement.getBudgetMin();
             }
 
             if (houseBuyerRequirement.getTransactionType().equals(DataUtil.TRANSACTION_TYPE_RENT)) {

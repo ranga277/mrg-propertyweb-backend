@@ -55,9 +55,13 @@ public class DataUtil {
     public final static String USER_ROLE_SUPER_ADMIN = "SUPER_ADMIN";
     public final static String USER_ROLE_ADMIN = "ADMIN";
     public final static String USER_ROLE_STAFF = "STAFF";
-    public final static String USER_ROLE_AGENT = "AGENT";
+    public final static String USER_ROLE_TC = "TC";
     public final static String USER_ROLE_BUYER = "BUYER";
     public final static String USER_ROLE_SELLER = "SELLER";
+    public final static String USER_ROLE_FRANCHISEE = "FRANCHISEE";
+    public final static String USER_ROLE_CEO = "CEO";
+    public final static String USER_ROLE_MANAGER = "MANAGER";
+    public final static String USER_ROLE_DATA_ENTRY = "DATA_ENTRY";
 
     public static String ALLOWED_TYPES_STR = "";
     public static String MEDIA_BASE_PATH = "";

@@ -118,7 +118,7 @@ public class AccountManager implements IAccountManager {
 
             for (int i = 0; i < roles.size(); i++) {
                 String role = roles.get(i).getAsString();
-                if (!role.equals(DataUtil.USER_ROLE_SUPER_ADMIN) && !role.equals(DataUtil.USER_ROLE_ADMIN) && !role.equals(DataUtil.USER_ROLE_AGENT) && !role.equals(DataUtil.USER_ROLE_STAFF) && !role.equals(DataUtil.USER_ROLE_BUYER) && !role.equals(DataUtil.USER_ROLE_SELLER)) {
+                if (!role.equals(DataUtil.USER_ROLE_SUPER_ADMIN) && !role.equals(DataUtil.USER_ROLE_ADMIN) && !role.equals(DataUtil.USER_ROLE_FRANCHISEE) && !role.equals(DataUtil.USER_ROLE_STAFF) && !role.equals(DataUtil.USER_ROLE_BUYER) && !role.equals(DataUtil.USER_ROLE_SELLER)) {
                     throw new InvalidInputException("Invalid role.");
                 }
             }
@@ -177,7 +177,7 @@ public class AccountManager implements IAccountManager {
 
             for (int i = 0; i < roles.size(); i++) {
                 String role = roles.get(i).getAsString();
-                if (!role.equals(DataUtil.USER_ROLE_AGENT) && !role.equals(DataUtil.USER_ROLE_STAFF) && !role.equals(DataUtil.USER_ROLE_BUYER) && !role.equals(DataUtil.USER_ROLE_SELLER)) {
+                if (!role.equals(DataUtil.USER_ROLE_FRANCHISEE) && !role.equals(DataUtil.USER_ROLE_STAFF) && !role.equals(DataUtil.USER_ROLE_BUYER) && !role.equals(DataUtil.USER_ROLE_SELLER)) {
                     throw new InvalidInputException("Invalid role.");
                 }
             }

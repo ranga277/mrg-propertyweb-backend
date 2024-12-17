@@ -55,7 +55,7 @@ public class BuyerManager implements IBuyerManager {
         STATE_TRANSITIONS.put(DataUtil.STATUS_REGISTERED, Set.of(DataUtil.STATUS_ACTIVE));
         STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_BUYER_ENGAGED, DataUtil.STATUS_INACTIVE));
         STATE_TRANSITIONS.put(DataUtil.STATUS_BUYER_ENGAGED, Set.of(DataUtil.STATUS_INACTIVE));
-        STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE, DataUtil.STATUS_BUYER_ENGAGED));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE));
 //      STATE_TRANSITIONS.put(DataUtil.STATUS_COMPLETED, Set.of());
     }
 
