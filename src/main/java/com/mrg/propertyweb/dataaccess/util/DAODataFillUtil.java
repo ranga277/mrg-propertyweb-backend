@@ -122,6 +122,7 @@ public class DAODataFillUtil {
         house.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         house.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         house.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
+        house.setLocationCity(getAsString(vProperty.get("locationCity")));
         house.setSellerId(getAsString(vProperty.get("sellerId")));
         house.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
         house.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
@@ -201,6 +202,7 @@ public class DAODataFillUtil {
         houseShare.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         houseShare.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         houseShare.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
+        houseShare.setLocationCity(getAsString(vProperty.get("locationCity")));
         houseShare.setSellerId(getAsString(vProperty.get("sellerId")));
         houseShare.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
         houseShare.setSellAgentId(getAsString(vProperty.get("sellAgentId")));

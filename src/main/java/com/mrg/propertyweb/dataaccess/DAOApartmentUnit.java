@@ -152,7 +152,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && apartmentUnit.getSellInformation() != null) {
 
                 params.put("paymentStatusSI", apartmentUnit.getSellInformation().getPaymentStatus());
-                params.put("deedStatusSI", apartmentUnit.getSellInformation().getPaymentStatus());
+                params.put("deedStatusSI", apartmentUnit.getSellInformation().getDeedStatus());
                 params.put("priceSI", apartmentUnit.getSellInformation().getPrice());
                 params.put("includeManagementFeeSI", apartmentUnit.getSellInformation().isIncludeManagementFee());
                 params.put("managementFeeSI", apartmentUnit.getSellInformation().getManagementFee());
@@ -358,7 +358,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && apartmentUnit.getSellInformation() != null) {
 
                 params.put("paymentStatusSI", apartmentUnit.getSellInformation().getPaymentStatus());
-                params.put("deedStatusSI", apartmentUnit.getSellInformation().getPaymentStatus());
+                params.put("deedStatusSI", apartmentUnit.getSellInformation().getDeedStatus());
                 params.put("priceSI", apartmentUnit.getSellInformation().getPrice());
                 params.put("includeManagementFeeSI", apartmentUnit.getSellInformation().isIncludeManagementFee());
                 params.put("managementFeeSI", apartmentUnit.getSellInformation().getManagementFee());

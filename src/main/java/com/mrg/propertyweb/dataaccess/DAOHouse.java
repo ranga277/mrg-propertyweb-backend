@@ -172,15 +172,21 @@ public class DAOHouse implements IDAOHouse {
 
                 params.put("paymentStatusSI", house.getSellInformation().getPaymentStatus());
                 params.put("deedStatusSI", house.getSellInformation().getDeedStatus());
+                params.put("priceSI", house.getSellInformation().getPrice());
+                params.put("includeManagementFeeSI", house.getSellInformation().isIncludeManagementFee());
                 params.put("managementFeeSI", house.getSellInformation().getManagementFee());
                 params.put("includingSinkingFundSI", house.getSellInformation().isIncludingSinkingFund());
+                params.put("negotiableSI", house.getSellInformation().isNegotiable());
                 params.put("sinkingFundSI", house.getSellInformation().getSinkingFund());
 
                 qString += " ,(p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation  {"
-                        + "paymentStatus:$paymentStatusSI, "
-                        + "deedStatus:$deedStatusSI, "
-                        + "managementFee:$managementFeeSI, "
-                        + "includingSinkingFund:$includingSinkingFundSI, "
+                        + "paymentStatus:$paymentStatusSI,"
+                        + "deedStatus:$deedStatusSI,"
+                        + "price:$priceSI,"
+                        + "includeManagementFee:$includeManagementFeeSI,"
+                        + "managementFee:$managementFeeSI,"
+                        + "negotiable:$negotiableSI,"
+                        + "includingSinkingFund:$includingSinkingFundSI,"
                         + "sinkingFund:$sinkingFundSI"
                         + "} )";
             }
@@ -409,15 +415,21 @@ public class DAOHouse implements IDAOHouse {
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getSellInformation() != null) {
                 params.put("paymentStatusSI", house.getSellInformation().getPaymentStatus());
                 params.put("deedStatusSI", house.getSellInformation().getDeedStatus());
+                params.put("priceSI", house.getSellInformation().getPrice());
+                params.put("includeManagementFeeSI", house.getSellInformation().isIncludeManagementFee());
                 params.put("managementFeeSI", house.getSellInformation().getManagementFee());
                 params.put("includingSinkingFundSI", house.getSellInformation().isIncludingSinkingFund());
+                params.put("negotiableSI", house.getSellInformation().isNegotiable());
                 params.put("sinkingFundSI", house.getSellInformation().getSinkingFund());
 
                 qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(:SellInformation {"
-                        + "paymentStatus:$paymentStatusSI, "
-                        + "deedStatus:$deedStatusSI, "
-                        + "managementFee:$managementFeeSI, "
-                        + "includingSinkingFund:$includingSinkingFundSI, "
+                        + "paymentStatus:$paymentStatusSI,"
+                        + "deedStatus:$deedStatusSI,"
+                        + "price:$priceSI,"
+                        + "includeManagementFee:$includeManagementFeeSI,"
+                        + "managementFee:$managementFeeSI,"
+                        + "negotiable:$negotiableSI,"
+                        + "includingSinkingFund:$includingSinkingFundSI,"
                         + "sinkingFund:$sinkingFundSI"
                         + "})";
             }
