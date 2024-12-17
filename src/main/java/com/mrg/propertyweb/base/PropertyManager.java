@@ -198,10 +198,10 @@ public class PropertyManager implements IPropertyManager {
             DOCommunicationTrail communicationTrail = new DOCommunicationTrail();
             communicationTrail.setPropertyId(pid);
             communicationTrail.setOwnerId("System");
-            communicationTrail.setType(DataUtil.SYS_PROPERTY);
+            communicationTrail.setType(DataUtil.PROPERTY_STATE);
             communicationTrail.setAction(DataUtil.ACTION_STATE);
-            communicationTrail.setComment(status);
-            communicationTrail.setOwnerName("");
+            communicationTrail.setComment("");
+            communicationTrail.setOwnerName(status);
             communicationTrail.setActionAt(Instant.now().getEpochSecond());
             daoCommunicationTrail.create(communicationTrail);
 
