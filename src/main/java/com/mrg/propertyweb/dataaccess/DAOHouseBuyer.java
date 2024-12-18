@@ -374,11 +374,11 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(si:SellInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
                     if (houseBuyerRequirement.isBudgetFilter()) {
 
-                        if (houseBuyerRequirement.getSqftAreaMin() > 0) {
+                        if (houseBuyerRequirement.getBudgetMin() > 0) {
                             queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) >=" + houseBuyerRequirement.getBudgetMin();
                         }
 
-                        if (houseBuyerRequirement.getSqftAreaMax() > 0) {
+                        if (houseBuyerRequirement.getBudgetMax() > 0) {
                             queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) <=" + houseBuyerRequirement.getBudgetMax();
                         }
                     }
@@ -390,11 +390,11 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ri:RentInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
                     if (houseBuyerRequirement.isBudgetFilter()) {
 
-                        if (houseBuyerRequirement.getSqftAreaMin() > 0) {
+                        if (houseBuyerRequirement.getBudgetMin() > 0) {
                             queryString += " and coalesce(ri.rentFee,0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) >=" + houseBuyerRequirement.getBudgetMin();
                         }
 
-                        if (houseBuyerRequirement.getSqftAreaMax() > 0) {
+                        if (houseBuyerRequirement.getBudgetMax() > 0) {
                             queryString += " and coalesce(ri.rentFee, 0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) <=" + houseBuyerRequirement.getBudgetMax();
                         }
 
@@ -505,6 +505,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
 
             System.out.println("---------------------------------------queryString---------------------------------------------------------------");
             System.out.println(queryString);
+            System.out.println("---------------------------------------end---------------------------------------------------------------");
 
             try (Session session = dbFactory.getSession()) {
 
