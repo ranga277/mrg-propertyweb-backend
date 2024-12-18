@@ -62,11 +62,14 @@ public class ApartmentProjectHandler {
     }
 
     private void extractUserDetails(RoutingContext ctx) {
-        String userId = ctx.user().principal().getString("sub");
-        String roles = ctx.user().principal().getString("aud");
-        ctx.queryParams().add("userId", userId);
-        ctx.queryParams().add("roles", roles);
-        ctx.next();
+        if (ctx.user() != null) {
+            String userId = ctx.user().principal().getString("sub");
+            String roles = ctx.user().principal().getString("aud");
+            ctx.queryParams().add("userId", userId);
+            ctx.queryParams().add("roles", roles);
+        }
+         ctx.next();
+
     }
 
     private boolean roleCheck(String method, JsonArray roles) {
