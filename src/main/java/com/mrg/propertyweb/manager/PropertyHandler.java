@@ -5,12 +5,15 @@
  */
 package com.mrg.propertyweb.manager;
 
+import com.mrg.propertyweb.exceptions.AuthorizationFailedException;
+import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.EventBusMessageUtil;
 import com.mrg.propertyweb.util.JwtTokenUtil;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.DeliveryOptions;
 import io.vertx.core.http.HttpServerResponse;
+import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
@@ -42,28 +45,114 @@ public class PropertyHandler {
         subRouter.route().handler(BodyHandler.create());
 
         subRouter.route(mountPoint + "/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
-        subRouter.post(mountPoint + "/list").handler(this::handlePropertyList);
-        subRouter.post(mountPoint + "/count").handler(this::handlePropertyCount);
-        subRouter.get(mountPoint + "/:pid").handler(this::handlePropertyGet);
-        subRouter.put(mountPoint + "/:pid/set_status").handler(this::handlePropertySetStatus);
-        subRouter.get(mountPoint + "/:pid/get_status").handler(this::handlePropertyGetStatus);
+        subRouter.route(mountPoint + "/*").handler(this::extractUserDetails);
 
-        subRouter.post(mountPoint + "/predefined_document/").handler(this::handleCreatePredefinedDocument);
+        subRouter.post(mountPoint + "/list").handler(ctx -> authorize(ctx, "list")).handler(this::handlePropertyList);
+        subRouter.post(mountPoint + "/count").handler(ctx -> authorize(ctx, "count")).handler(this::handlePropertyCount);
 
-        subRouter.post(mountPoint + "/:pid/promotion/").handler(this::handleCreatePromotion);
-        subRouter.put(mountPoint + "/:pid/promotion/").handler(this::handleUpdatePromotion);
-        subRouter.get(mountPoint + "/:pid/promotion/:promotionId").handler(this::handleGetPromotion);
-        subRouter.delete(mountPoint + "/:pid/promotion/:promotionId").handler(this::handleDeletePromotion);
-        subRouter.post(mountPoint + "/:pid/promotion/list").handler(this::handlePromotiontList);
-        subRouter.post(mountPoint + "/:pid/promotion/count").handler(this::handlePromotiontCount);
+        subRouter.get(mountPoint + "/:pid").handler(ctx -> authorize(ctx, "get")).handler(this::handlePropertyGet);
+        subRouter.put(mountPoint + "/:pid/set_status").handler(ctx -> authorize(ctx, "set_status")).handler(this::handlePropertySetStatus);
+        subRouter.get(mountPoint + "/:pid/get_status").handler(ctx -> authorize(ctx, "get_status")).handler(this::handlePropertyGetStatus);
 
-        subRouter.post(mountPoint + "/get_closest_agent").handler(this::handleGetClosestAgent);
-        subRouter.post(mountPoint + "/:pid/buyer_list").handler(this::handlePropertyBuyerList);
+        subRouter.post(mountPoint + "/predefined_document/").handler(ctx -> authorize(ctx, "predefined_document")).handler(this::handleCreatePredefinedDocument);
+
+        subRouter.post(mountPoint + "/:pid/promotion/").handler(ctx -> authorize(ctx, "promotion_create")).handler(this::handleCreatePromotion);
+        subRouter.put(mountPoint + "/:pid/promotion/").handler(ctx -> authorize(ctx, "promotion_update")).handler(this::handleUpdatePromotion);
+        subRouter.get(mountPoint + "/:pid/promotion/:promotionId").handler(ctx -> authorize(ctx, "promotion_get")).handler(this::handleGetPromotion);
+        subRouter.delete(mountPoint + "/:pid/promotion/:promotionId").handler(ctx -> authorize(ctx, "promotion_delete")).handler(this::handleDeletePromotion);
+        subRouter.post(mountPoint + "/:pid/promotion/list").handler(ctx -> authorize(ctx, "promotion_list")).handler(this::handlePromotiontList);
+        subRouter.post(mountPoint + "/:pid/promotion/count").handler(ctx -> authorize(ctx, "promotion_count")).handler(this::handlePromotiontCount);
+
+        subRouter.post(mountPoint + "/get_closest_agent").handler(ctx -> authorize(ctx, "get_closest_agent")).handler(this::handleGetClosestAgent);
+        subRouter.post(mountPoint + "/:pid/buyer_list").handler(ctx -> authorize(ctx, "buyer_list")).handler(this::handlePropertyBuyerList);
 
     }
 
     public Router getSubRouter() {
         return subRouter;
+    }
+
+    private void extractUserDetails(RoutingContext ctx) {
+        if (ctx.user() != null) {
+            String userId = ctx.user().principal().getString("sub");
+            String roles = ctx.user().principal().getString("aud");
+            logger.debug("userId : " + userId + " | roles : " + roles);
+            ctx.queryParams().add("userId", userId);
+            ctx.queryParams().add("roles", roles);
+        } else {
+            logger.debug("ctx.user() null .........................................");
+        }
+        ctx.next();
+
+    }
+
+    private boolean roleCheck(String method, JsonArray roles) {
+        boolean result = false;
+
+        switch (method) {
+
+            case "list":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "count":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "get":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "set_status":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "get_status":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "predefined_document":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "get_closest_agent":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "buyer_list":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+
+            case "promotion_create":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "promotion_update":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "promotion_get":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "promotion_delete":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "promotion_count":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "promotion_list":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+
+            default:
+                System.out.println("not implemented");
+        }
+        //return result;
+        return true;
+
+    }
+
+    private void authorize(RoutingContext ctx, String method) {
+        String rolesStr = ctx.queryParams().get("roles");
+        JsonArray roles = new JsonArray(rolesStr);
+        boolean authorized = roleCheck(method, roles);
+        if (authorized) {
+            ctx.next();
+        } else {
+            ErrorResponse.errorResponse(ctx, new AuthorizationFailedException("You don't have permission to access this resource."), 403);
+        }
+
     }
 
     private void handlePropertyList(RoutingContext ctx) {

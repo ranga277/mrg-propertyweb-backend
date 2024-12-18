@@ -5,12 +5,15 @@
  */
 package com.mrg.propertyweb.manager;
 
+import com.mrg.propertyweb.exceptions.AuthorizationFailedException;
+import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.EventBusMessageUtil;
 import com.mrg.propertyweb.util.JwtTokenUtil;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.DeliveryOptions;
 import io.vertx.core.http.HttpServerResponse;
+import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
@@ -44,20 +47,84 @@ public class AgentHandler {
         subRouter.route().handler(BodyHandler.create());
 
         subRouter.route(mountPoint + "/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
-        subRouter.post(mountPoint + "/").handler(this::handleCreateAgent);
-        subRouter.put(mountPoint + "/").handler(this::handleUpdateAgent);
-        subRouter.get(mountPoint + "/:agentId").handler(this::handleGetAgent);
-        subRouter.post(mountPoint + "/:agentId/activate").handler(this::handleActivateAgent);
-        subRouter.post(mountPoint + "/:agentId/deactivate").handler(this::handleDeactivateAgent);
-        subRouter.delete(mountPoint + "/:agentId").handler(this::handleDeleteAgent);
-        subRouter.post(mountPoint + "/list").handler(this::handleAgentList);
-        subRouter.post(mountPoint + "/count").handler(this::handleAgentCount);
-        subRouter.put(mountPoint + "/:agentId/set_status").handler(this::handleAgentSetStatus);
-        subRouter.get(mountPoint + "/:agentId/get_status").handler(this::handleAgentGetStatus);
+        subRouter.route(mountPoint + "/*").handler(this::extractUserDetails);
+
+        subRouter.post(mountPoint + "/").handler(ctx -> authorize(ctx, "create")).handler(this::handleCreateAgent);
+        subRouter.put(mountPoint + "/").handler(ctx -> authorize(ctx, "update")).handler(this::handleUpdateAgent);
+        subRouter.get(mountPoint + "/:agentId").handler(ctx -> authorize(ctx, "get")).handler(this::handleGetAgent);
+        //subRouter.post(mountPoint + "/:agentId/activate").handler(ctx -> authorize(ctx, "activate")).handler(this::handleActivateAgent);
+        //subRouter.post(mountPoint + "/:agentId/deactivate").handler(ctx -> authorize(ctx, "deactivate")).handler(this::handleDeactivateAgent);
+        subRouter.delete(mountPoint + "/:agentId").handler(ctx -> authorize(ctx, "delete")).handler(this::handleDeleteAgent);
+        subRouter.post(mountPoint + "/list").handler(ctx -> authorize(ctx, "list")).handler(this::handleAgentList);
+        subRouter.post(mountPoint + "/count").handler(ctx -> authorize(ctx, "count")).handler(this::handleAgentCount);
+        subRouter.put(mountPoint + "/:agentId/set_status").handler(ctx -> authorize(ctx, "set_status")).handler(this::handleAgentSetStatus);
+        subRouter.get(mountPoint + "/:agentId/get_status").handler(ctx -> authorize(ctx, "get_status")).handler(this::handleAgentGetStatus);
     }
 
     public Router getSubRouter() {
         return subRouter;
+    }
+
+    private void extractUserDetails(RoutingContext ctx) {
+        if (ctx.user() != null) {
+            String userId = ctx.user().principal().getString("sub");
+            String roles = ctx.user().principal().getString("aud");
+            logger.debug("userId : " + userId + " | roles : " + roles);
+            ctx.queryParams().add("userId", userId);
+            ctx.queryParams().add("roles", roles);
+        } else {
+            logger.debug("ctx.user() null .........................................");
+        }
+        ctx.next();
+
+    }
+
+    private boolean roleCheck(String method, JsonArray roles) {
+        boolean result = false;
+
+        switch (method) {
+            case "create":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "update":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "get":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "delete":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "count":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "list":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "set_status":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "get_status":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            default:
+                System.out.println("not implemented");
+        }
+        //return result;
+        return true;
+
+    }
+
+    private void authorize(RoutingContext ctx, String method) {
+        String rolesStr = ctx.queryParams().get("roles");
+        JsonArray roles = new JsonArray(rolesStr);
+        boolean authorized = roleCheck(method, roles);
+        if (authorized) {
+            ctx.next();
+        } else {
+            ErrorResponse.errorResponse(ctx, new AuthorizationFailedException("You don't have permission to access this resource."), 403);
+        }
+
     }
 
     private void handleCreateAgent(RoutingContext ctx) {

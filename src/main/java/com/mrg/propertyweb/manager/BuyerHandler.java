@@ -5,12 +5,15 @@
  */
 package com.mrg.propertyweb.manager;
 
+import com.mrg.propertyweb.exceptions.AuthorizationFailedException;
+import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.EventBusMessageUtil;
 import com.mrg.propertyweb.util.JwtTokenUtil;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.DeliveryOptions;
 import io.vertx.core.http.HttpServerResponse;
+import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
@@ -44,30 +47,125 @@ public class BuyerHandler {
         subRouter.route().handler(BodyHandler.create());
 
         subRouter.route("/buyers/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
-        subRouter.post("/buyers/").handler(this::handleCreateBuyer);
-        subRouter.put("/buyers/").handler(this::handleUpdateBuyer);
-        subRouter.get("/buyers/:buyerId").handler(this::handleGetBuyer);
-        subRouter.delete("/buyers/:buyerId").handler(this::handleDeleteBuyer);
-        subRouter.post("/buyers/list").handler(this::handleBuyerList);
-        subRouter.post("/buyers/count").handler(this::handleBuyerCount);
-        subRouter.put("/buyers/:buyerId/set_status").handler(this::handleSetBuyerStatus);
-        subRouter.get("/buyers/:buyerId/get_status").handler(this::handleBuyerGetStatus);
+        subRouter.route("/buyers/*").handler(this::extractUserDetails);
+
+        subRouter.post("/buyers/").handler(ctx -> authorize(ctx, "buyers_create")).handler(this::handleCreateBuyer);
+        subRouter.put("/buyers/").handler(ctx -> authorize(ctx, "buyers_update")).handler(this::handleUpdateBuyer);
+        subRouter.get("/buyers/:buyerId").handler(ctx -> authorize(ctx, "buyers_get")).handler(this::handleGetBuyer);
+        subRouter.delete("/buyers/:buyerId").handler(ctx -> authorize(ctx, "buyers_delete")).handler(this::handleDeleteBuyer);
+        subRouter.post("/buyers/list").handler(ctx -> authorize(ctx, "buyers_list")).handler(this::handleBuyerList);
+        subRouter.post("/buyers/count").handler(ctx -> authorize(ctx, "buyers_count")).handler(this::handleBuyerCount);
+        subRouter.put("/buyers/:buyerId/set_status").handler(ctx -> authorize(ctx, "buyers_set_status")).handler(this::handleSetBuyerStatus);
+        subRouter.get("/buyers/:buyerId/get_status").handler(ctx -> authorize(ctx, "buyers_get_status")).handler(this::handleBuyerGetStatus);
+
         subRouter.route("/buyer_requirement/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
-        subRouter.post("/buyer_requirement/").handler(this::handleCreateBuyerRequirement);
-        subRouter.put("/buyer_requirement/").handler(this::handleUpdateBuyerRequirement);
-        subRouter.get("/buyer_requirement/:buyerRequirementId").handler(this::handleBuyerRequirementGet);
-        subRouter.post("/buyer_requirement/list").handler(this::handleBuyerRequirementList);
-        subRouter.delete("/buyer_requirement/:buyerRequirementId").handler(this::handleBuyerRequirementDelete);
-        subRouter.post("/buyer_requirement/search").handler(this::handleBuyerRequirementMatchList);
-        subRouter.post("/buyer_requirement/:buyerRequirementId/search").handler(this::handleBuyerRequirementMatchListById);
-        subRouter.put("/buyer_requirement/:buyerRequirementId/share").handler(this::handleBuyerRequirementShare);
-        subRouter.put("/buyer_requirement/:buyerRequirementId/share/:pid").handler(this::handleBuyerRequirementShareInterest);
-        subRouter.post("/buyer_requirement/:buyerRequirementId/share/list").handler(this::handleBuyerRequirementShareList);
+        subRouter.route("/buyer_requirement/*").handler(this::extractUserDetails);
+
+        subRouter.post("/buyer_requirement/").handler(ctx -> authorize(ctx, "buyer_requirement_create")).handler(this::handleCreateBuyerRequirement);
+        subRouter.put("/buyer_requirement/").handler(ctx -> authorize(ctx, "buyer_requirement_update")).handler(this::handleUpdateBuyerRequirement);
+        subRouter.get("/buyer_requirement/:buyerRequirementId").handler(ctx -> authorize(ctx, "buyer_requirement_get")).handler(this::handleBuyerRequirementGet);
+        subRouter.post("/buyer_requirement/list").handler(ctx -> authorize(ctx, "buyer_requirement_list")).handler(this::handleBuyerRequirementList);
+        subRouter.delete("/buyer_requirement/:buyerRequirementId").handler(ctx -> authorize(ctx, "buyer_requirement_delete")).handler(this::handleBuyerRequirementDelete);
+        subRouter.post("/buyer_requirement/search").handler(ctx -> authorize(ctx, "buyer_requirement_search")).handler(this::handleBuyerRequirementMatchList);
+        subRouter.post("/buyer_requirement/:buyerRequirementId/search").handler(ctx -> authorize(ctx, "buyer_requirement_search")).handler(this::handleBuyerRequirementMatchListById);
+        subRouter.put("/buyer_requirement/:buyerRequirementId/share").handler(ctx -> authorize(ctx, "buyer_requirement_share")).handler(this::handleBuyerRequirementShare);
+        subRouter.put("/buyer_requirement/:buyerRequirementId/share/:pid").handler(ctx -> authorize(ctx, "buyer_requirement_share_interest")).handler(this::handleBuyerRequirementShareInterest);
+        subRouter.post("/buyer_requirement/:buyerRequirementId/share/list").handler(ctx -> authorize(ctx, "buyer_requirement_share_list")).handler(this::handleBuyerRequirementShareList);
 
     }
 
     public Router getSubRouter() {
         return subRouter;
+    }
+
+    private void extractUserDetails(RoutingContext ctx) {
+        if (ctx.user() != null) {
+            String userId = ctx.user().principal().getString("sub");
+            String roles = ctx.user().principal().getString("aud");
+            logger.debug("userId : " + userId + " | roles : " + roles);
+            ctx.queryParams().add("userId", userId);
+            ctx.queryParams().add("roles", roles);
+        } else {
+            logger.debug("ctx.user() null .........................................");
+        }
+        ctx.next();
+
+    }
+
+    private boolean roleCheck(String method, JsonArray roles) {
+        boolean result = false;
+
+        switch (method) {
+            case "buyers_create":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "buyers_update":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "buyers_get":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "buyers_delete":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "buyers_list":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "buyers_count":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "buyers_set_status":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "buyers_get_status":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "buyer_requirement_create":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "buyer_requirement_update":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "buyer_requirement_get":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "buyer_requirement_list":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "buyer_requirement_delete":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "buyer_requirement_search":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "buyer_requirement_share":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "buyer_requirement_share_interest":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "buyer_requirement_share_list":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+
+            default:
+                System.out.println("not implemented");
+        }
+        //return result;
+        return true;
+
+    }
+
+    private void authorize(RoutingContext ctx, String method) {
+        String rolesStr = ctx.queryParams().get("roles");
+        JsonArray roles = new JsonArray(rolesStr);
+        boolean authorized = roleCheck(method, roles);
+        if (authorized) {
+            ctx.next();
+        } else {
+            ErrorResponse.errorResponse(ctx, new AuthorizationFailedException("You don't have permission to access this resource."), 403);
+        }
+
     }
 
     private void handleCreateBuyer(RoutingContext ctx) {
