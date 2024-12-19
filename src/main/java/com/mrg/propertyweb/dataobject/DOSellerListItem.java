@@ -23,6 +23,7 @@ public class DOSellerListItem {
     private String city;
     private String country;
     private String idNumber;
+    private String idType;
     private String overseasNumber;
     private String secondEmail;
     private String sourceType;
@@ -113,6 +114,14 @@ public class DOSellerListItem {
 
     public void setIdNumber(String idNumber) {
         this.idNumber = idNumber;
+    }
+
+    public String getIdType() {
+        return idType;
+    }
+
+    public void setIdType(String idType) {
+        this.idType = idType;
     }
 
     public String getOverseasNumber() {

@@ -346,11 +346,11 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(si:SellInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
                     if (apartmentBuyerRequirement.isBudgetFilter()) {
 
-                        if (apartmentBuyerRequirement.getSqftAreaMin() > 0) {
+                        if (apartmentBuyerRequirement.getBudgetMin() > 0) {
                             queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) >=" + apartmentBuyerRequirement.getBudgetMin();
                         }
 
-                        if (apartmentBuyerRequirement.getSqftAreaMax() > 0) {
+                        if (apartmentBuyerRequirement.getBudgetMax() > 0) {
                             queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) <=" + apartmentBuyerRequirement.getBudgetMax();
                         }
                     }
@@ -362,11 +362,11 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ri:RentInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
                     if (apartmentBuyerRequirement.isBudgetFilter()) {
 
-                        if (apartmentBuyerRequirement.getSqftAreaMin() > 0) {
+                        if (apartmentBuyerRequirement.getBudgetMin() > 0) {
                             queryString += " and coalesce(ri.rentFee,0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) >=" + apartmentBuyerRequirement.getBudgetMin();
                         }
 
-                        if (apartmentBuyerRequirement.getSqftAreaMax() > 0) {
+                        if (apartmentBuyerRequirement.getBudgetMax() > 0) {
                             queryString += " and coalesce(ri.rentFee, 0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) <=" + apartmentBuyerRequirement.getBudgetMax();
                         }
                     }

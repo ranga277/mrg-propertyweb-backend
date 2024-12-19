@@ -112,7 +112,7 @@ public class SellerManager implements ISellerManager {
             String email = InputValidatorUtil.validateStringProperty("Email", seller.getEmail());
             seller.setEmail(email);
 
-            String address = InputValidatorUtil.validateStringProperty("Address", seller.getAddress());
+            String address = InputValidatorUtil.fillDefaultPropertyValues(seller.getAddress());
             seller.setAddress(address);
 
             String overseasNumber = InputValidatorUtil.fillDefaultPropertyValues(seller.getOverseasNumber());
@@ -123,6 +123,9 @@ public class SellerManager implements ISellerManager {
 
             String idNumber = InputValidatorUtil.fillDefaultPropertyValues(seller.getIdNumber());
             seller.setIdNumber(idNumber);
+
+            String idType = InputValidatorUtil.fillDefaultPropertyValues(seller.getIdType());
+            seller.setIdType(idType);
 
             if (!InputValidatorUtil.isValidEmail(email)) {
                 throw new InvalidInputException("Invalid Email. Email : " + email);
@@ -214,7 +217,7 @@ public class SellerManager implements ISellerManager {
             String email = InputValidatorUtil.validateStringProperty("Email", seller.getEmail());
             seller.setEmail(email);
 
-            String address = InputValidatorUtil.validateStringProperty("Address", seller.getAddress());
+            String address = InputValidatorUtil.fillDefaultPropertyValues(seller.getAddress());
             seller.setAddress(address);
 
             String overseasNumber = InputValidatorUtil.fillDefaultPropertyValues(seller.getOverseasNumber());
@@ -225,6 +228,9 @@ public class SellerManager implements ISellerManager {
 
             String idNumber = InputValidatorUtil.fillDefaultPropertyValues(seller.getIdNumber());
             seller.setIdNumber(idNumber);
+
+            String idType = InputValidatorUtil.fillDefaultPropertyValues(seller.getIdType());
+            seller.setIdType(idType);
 
             if (!sellerResult.getPrimaryContactNumber().equals(primaryContactNumber)) {
                 if (daoSeller.isSellerExistsByMobileNumber(primaryContactNumber)) {

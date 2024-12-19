@@ -5,12 +5,15 @@
  */
 package com.mrg.propertyweb.manager;
 
+import com.mrg.propertyweb.exceptions.AuthorizationFailedException;
+import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.EventBusMessageUtil;
 import com.mrg.propertyweb.util.JwtTokenUtil;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.DeliveryOptions;
 import io.vertx.core.http.HttpServerResponse;
+import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
@@ -44,18 +47,82 @@ public class SellerHandler {
         subRouter.route().handler(BodyHandler.create());
 
         subRouter.route(mountPoint + "/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
-        subRouter.post(mountPoint + "/").handler(this::handleCreateSeller);
-        subRouter.put(mountPoint + "/").handler(this::handleUpdateSeller);
-        subRouter.get(mountPoint + "/:sellerId").handler(this::handleGetSeller);
-        subRouter.delete(mountPoint + "/:sellerId").handler(this::handleDeleteSeller);
-        subRouter.post(mountPoint + "/list").handler(this::handleSellerList);
-        subRouter.post(mountPoint + "/count").handler(this::handleSellerCount);
-        subRouter.put(mountPoint + "/:sellerId/set_status").handler(this::handleSellerSetStatus);
-        subRouter.get(mountPoint + "/:sellerId/get_status").handler(this::handleSellerGetStatus);
+        subRouter.route(mountPoint + "/*").handler(this::extractUserDetails);
+
+        subRouter.post(mountPoint + "/").handler(ctx -> authorize(ctx, "create")).handler(this::handleCreateSeller);
+        subRouter.put(mountPoint + "/").handler(ctx -> authorize(ctx, "update")).handler(this::handleUpdateSeller);
+        subRouter.get(mountPoint + "/:sellerId").handler(ctx -> authorize(ctx, "get")).handler(this::handleGetSeller);
+        subRouter.delete(mountPoint + "/:sellerId").handler(ctx -> authorize(ctx, "delete")).handler(this::handleDeleteSeller);
+        subRouter.post(mountPoint + "/list").handler(ctx -> authorize(ctx, "list")).handler(this::handleSellerList);
+        subRouter.post(mountPoint + "/count").handler(ctx -> authorize(ctx, "count")).handler(this::handleSellerCount);
+        subRouter.put(mountPoint + "/:sellerId/set_status").handler(ctx -> authorize(ctx, "set_status")).handler(this::handleSellerSetStatus);
+        subRouter.get(mountPoint + "/:sellerId/get_status").handler(ctx -> authorize(ctx, "get_status")).handler(ctx -> authorize(ctx, "create")).handler(this::handleSellerGetStatus);
     }
 
     public Router getSubRouter() {
         return subRouter;
+    }
+
+    private void extractUserDetails(RoutingContext ctx) {
+        if (ctx.user() != null) {
+            String userId = ctx.user().principal().getString("sub");
+            String roles = ctx.user().principal().getString("aud");
+            logger.debug("userId : " + userId + " | roles : " + roles);
+            ctx.queryParams().add("userId", userId);
+            ctx.queryParams().add("roles", roles);
+        } else {
+            logger.debug("ctx.user() null .........................................");
+        }
+        ctx.next();
+
+    }
+
+    private boolean roleCheck(String method, JsonArray roles) {
+        boolean result = false;
+
+        switch (method) {
+            case "create":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "update":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "get":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "delete":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "count":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "list":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "set_status":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "get_status":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            default:
+                System.out.println("not implemented");
+        }
+        //return result;
+        return true;
+
+    }
+
+    private void authorize(RoutingContext ctx, String method) {
+        String rolesStr = ctx.queryParams().get("roles");
+        JsonArray roles = new JsonArray(rolesStr);
+        boolean authorized = roleCheck(method, roles);
+        if (authorized) {
+            ctx.next();
+        } else {
+            ErrorResponse.errorResponse(ctx, new AuthorizationFailedException("You don't have permission to access this resource."), 403);
+        }
+
     }
 
     private void handleCreateSeller(RoutingContext ctx) {

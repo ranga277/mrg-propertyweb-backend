@@ -68,6 +68,7 @@ public class DAOBuyer implements IDAOBuyer {
             params.put("city", buyer.getCity());
             params.put("country", buyer.getCountry());
             params.put("idNumber", buyer.getIdNumber());
+            params.put("idType", buyer.getIdType());
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
 
@@ -81,6 +82,7 @@ public class DAOBuyer implements IDAOBuyer {
                     + "city:$city,"
                     + "country:$country,"
                     + "idNumber:$idNumber,"
+                    + "idType:$idType,"
                     + "status:$status,"
                     + "createdAt : $createdAt,"
                     + "updatedAt : 0"
@@ -133,6 +135,7 @@ public class DAOBuyer implements IDAOBuyer {
             params.put("city", buyer.getCity());
             params.put("country", buyer.getCountry());
             params.put("idNumber", buyer.getIdNumber());
+            params.put("idType", buyer.getIdType());
             params.put("updatedAt", currentTime);
 
             String queryString = "MATCH (a:Buyer {buyerId:$buyerId}) SET "
@@ -143,6 +146,7 @@ public class DAOBuyer implements IDAOBuyer {
                     + "a.country = $country,"
                     + "a.email = $email,"
                     + "a.idNumber = $idNumber,"
+                    + "a.idType = $idType,"
                     + "a.updatedAt = $updatedAt"
                     + " RETURN a";
 

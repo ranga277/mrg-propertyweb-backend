@@ -5,12 +5,15 @@
  */
 package com.mrg.propertyweb.manager;
 
+import com.mrg.propertyweb.exceptions.AuthorizationFailedException;
+import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.EventBusMessageUtil;
 import com.mrg.propertyweb.util.JwtTokenUtil;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.DeliveryOptions;
 import io.vertx.core.http.HttpServerResponse;
+import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
@@ -42,26 +45,94 @@ public class AccountHandler {
 
         subRouter = Router.router(vertx);
         subRouter.route().handler(BodyHandler.create());
-        subRouter.post(mountPoint + "/").handler(this::handleCreateAccount);
 
         subRouter.post(mountPoint + "/login").handler(this::initiateLogin);
         subRouter.post(mountPoint + "/refresh_token").handler(this::handleRefreshToken);
 
         subRouter.route(mountPoint + "/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
-        subRouter.put(mountPoint + "/update_roles").handler(this::handleUpdateRolesAccount);
-        subRouter.put(mountPoint + "/change_password").handler(this::handleChangePasswordAccount);
-        subRouter.get(mountPoint + "/:accountId").handler(this::handleGetAccount);
-        subRouter.delete(mountPoint + "/:accountId").handler(this::handleDeleteAccount);
-        subRouter.post(mountPoint + "/:accountId/activate").handler(this::handleActivateAccount);
-        subRouter.post(mountPoint + "/:accountId/deactivate").handler(this::handleDeactivateBuyer);
-        subRouter.post(mountPoint + "/list").handler(this::handleAccountList);
-        subRouter.post(mountPoint + "/count").handler(this::handleAccountCount);
+        subRouter.route(mountPoint + "/*").handler(this::extractUserDetails);
+
+        subRouter.post(mountPoint + "/").handler(this::handleCreateAccount);
+
+        subRouter.put(mountPoint + "/update_roles").handler(ctx -> authorize(ctx, "update_roles")).handler(this::handleUpdateRolesAccount);
+        subRouter.put(mountPoint + "/change_password").handler(ctx -> authorize(ctx, "change_password")).handler(this::handleChangePasswordAccount);
+        subRouter.get(mountPoint + "/:accountId").handler(ctx -> authorize(ctx, "get")).handler(this::handleGetAccount);
+        subRouter.delete(mountPoint + "/:accountId").handler(ctx -> authorize(ctx, "delete")).handler(this::handleDeleteAccount);
+        subRouter.post(mountPoint + "/:accountId/activate").handler(ctx -> authorize(ctx, "activate")).handler(this::handleActivateAccount);
+        subRouter.post(mountPoint + "/:accountId/deactivate").handler(ctx -> authorize(ctx, "deactivate")).handler(this::handleDeactivateBuyer);
+        subRouter.post(mountPoint + "/list").handler(ctx -> authorize(ctx, "list")).handler(this::handleAccountList);
+        subRouter.post(mountPoint + "/count").handler(ctx -> authorize(ctx, "count")).handler(this::handleAccountCount);
         router.route().failureHandler(this::handleFailure);
 
     }
 
     public Router getSubRouter() {
         return subRouter;
+    }
+
+    private void extractUserDetails(RoutingContext ctx) {
+        if (ctx.user() != null) {
+            String userId = ctx.user().principal().getString("sub");
+            String roles = ctx.user().principal().getString("aud");
+            logger.debug("userId : " + userId + " | roles : " + roles);
+            ctx.queryParams().add("userId", userId);
+            ctx.queryParams().add("roles", roles);
+        } else {
+            logger.debug("ctx.user() null .........................................");
+        }
+        ctx.next();
+
+    }
+
+    private boolean roleCheck(String method, JsonArray roles) {
+        boolean result = false;
+
+        switch (method) {
+            case "create":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "update_roles":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "change_password":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "get":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "delete":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "activate":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "deactivate":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "list":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "count":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            default:
+                System.out.println("not implemented");
+        }
+        //return result;
+        return true;
+
+    }
+
+    private void authorize(RoutingContext ctx, String method) {
+        String rolesStr = ctx.queryParams().get("roles");
+        JsonArray roles = new JsonArray(rolesStr);
+        boolean authorized = roleCheck(method, roles);
+        if (authorized) {
+            ctx.next();
+        } else {
+            ErrorResponse.errorResponse(ctx, new AuthorizationFailedException("You don't have permission to access this resource."), 403);
+        }
+
     }
 
     private void handleFailure(RoutingContext ctx) {

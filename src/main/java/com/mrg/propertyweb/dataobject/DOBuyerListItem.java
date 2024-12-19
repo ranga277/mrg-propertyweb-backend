@@ -20,6 +20,7 @@ public class DOBuyerListItem {
     private String city;
     private String country;
     private String idNumber;
+    private String idType;
     private String status;
     private long createdAt;
     private long updatedAt;
@@ -90,6 +91,14 @@ public class DOBuyerListItem {
 
     public String getIdNumber() {
         return idNumber;
+    }
+
+    public String getIdType() {
+        return idType;
+    }
+
+    public void setIdType(String idType) {
+        this.idType = idType;
     }
 
     public void setIdNumber(String idNumber) {

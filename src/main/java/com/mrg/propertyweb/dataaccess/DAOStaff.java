@@ -71,6 +71,7 @@ public class DAOStaff implements IDAOStaff {
             params.put("propertyClass", staff.getPropertyClass());
             params.put("transactionType", staff.getTransactionType());
             params.put("idNumber", staff.getIdNumber());
+            params.put("idType", staff.getIdType());
             params.put("type", staff.getType());
             params.put("staff", true);
             params.put("status", DataUtil.STATUS_REGISTERED);
@@ -88,6 +89,7 @@ public class DAOStaff implements IDAOStaff {
                         + "whatsAppNumber:$whatsAppNumber,"
                         + "address:$address,"
                         + "idNumber:$idNumber,"
+                        + "idType:$idType,"
                         + "propertyClass:$propertyClass,"
                         + "transactionType:$transactionType,"
                         + "type:$type,"
@@ -104,6 +106,7 @@ public class DAOStaff implements IDAOStaff {
                         + "whatsAppNumber:$whatsAppNumber,"
                         + "address:$address,"
                         + "idNumber:$idNumber,"
+                        + "idType:$idType,"
                         + "propertyClass:$propertyClass,"
                         + "transactionType:$transactionType,"
                         + "type:$type,"
@@ -172,6 +175,7 @@ public class DAOStaff implements IDAOStaff {
             params.put("propertyClass", staff.getPropertyClass());
             params.put("transactionType", staff.getTransactionType());
             params.put("idNumber", staff.getIdNumber());
+            params.put("idType", staff.getIdType());
             params.put("type", staff.getType());
             params.put("updatedAt", currentTime);
 
@@ -181,6 +185,7 @@ public class DAOStaff implements IDAOStaff {
                     + "a.email = $email,"
                     + "a.whatsAppNumber= $whatsAppNumber,"
                     + "a.idNumber = $idNumber,"
+                    + "a.idType = $idType,"
                     + "a.address = $address,"
                     + "a.type = $type,"
                     + "a.propertyClass = $propertyClass,"

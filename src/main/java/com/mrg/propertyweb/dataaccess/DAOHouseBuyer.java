@@ -14,6 +14,7 @@ import com.mrg.propertyweb.dataobject.DOHouseShare;
 import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.DatabaseException;
+import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -364,15 +365,48 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             String locationString = "";
             String afterQuery = "";
 
-            if (houseBuyerRequirement.getTransactionType().equals(DataUtil.TRANSACTION_TYPE_BUY)) {
-                queryString += "  MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation)  ";
-            }
+            ArrayList<String> rentOrSell = new ArrayList<>();
+            switch (houseBuyerRequirement.getTransactionType()) {
+                case DataUtil.TRANSACTION_TYPE_BUY:
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
 
-            if (houseBuyerRequirement.getTransactionType().equals(DataUtil.TRANSACTION_TYPE_RENT)) {
-                queryString += "  MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(ri:RentInformation)  ";
-            }
+                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(si:SellInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
+                    if (houseBuyerRequirement.isBudgetFilter()) {
 
-            queryString += " WHERE p.deleted = false and  p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
+                        if (houseBuyerRequirement.getBudgetMin() > 0) {
+                            queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) >=" + houseBuyerRequirement.getBudgetMin();
+                        }
+
+                        if (houseBuyerRequirement.getBudgetMax() > 0) {
+                            queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) <=" + houseBuyerRequirement.getBudgetMax();
+                        }
+                    }
+
+                    break;
+                case DataUtil.TRANSACTION_TYPE_RENT:
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_RENT);
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
+                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ri:RentInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
+                    if (houseBuyerRequirement.isBudgetFilter()) {
+
+                        if (houseBuyerRequirement.getBudgetMin() > 0) {
+                            queryString += " and coalesce(ri.rentFee,0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) >=" + houseBuyerRequirement.getBudgetMin();
+                        }
+
+                        if (houseBuyerRequirement.getBudgetMax() > 0) {
+                            queryString += " and coalesce(ri.rentFee, 0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) <=" + houseBuyerRequirement.getBudgetMax();
+                        }
+
+                        if (houseBuyerRequirement.isForeignersOnly()) {
+                            queryString += " and ri.onlyForeigners = true ";
+                        }
+                    }
+                    break;
+                default:
+                    throw new InvalidInputException("Invalid Transaction Type. Transaction Type : " + houseBuyerRequirement.getTransactionType());
+
+            }
 
             if (houseBuyerRequirement.isSqftAreaFilter()) {
 
@@ -452,37 +486,6 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                 queryString += " and 'Maid Toilet' in h.indoorFeaturesArr ";
             }
 
-            if (houseBuyerRequirement.getTransactionType().equals(DataUtil.TRANSACTION_TYPE_BUY)) {
-                queryString += " and coalesce(si.price, 0) + coalesce(si.managementFee, 0) <= " + houseBuyerRequirement.getBudgetMax() + " and coalesce(si.price, 0) + coalesce(si.managementFee, 0) >= " + houseBuyerRequirement.getBudgetMin();
-            }
-
-            if (houseBuyerRequirement.getTransactionType().equals(DataUtil.TRANSACTION_TYPE_RENT)) {
-                queryString += " and coalesce(ri.rentFee, 0) + coalesce(ri.managementFee, 0) <= " + houseBuyerRequirement.getBudgetMax() + " and coalesce(ri.rentFee, 0) + coalesce(ri.managementFee, 0) >= " + houseBuyerRequirement.getBudgetMin();
-
-                if (houseBuyerRequirement.isForeignersOnly()) {
-                    queryString += " and ri.onlyForeigners = true ";
-                }
-            }
-
-            ArrayList<String> rentOrSell = new ArrayList<>();
-            switch (houseBuyerRequirement.getTransactionType()) {
-                case DataUtil.TRANSACTION_TYPE_BUY:
-                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
-                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
-                    break;
-                case DataUtil.TRANSACTION_TYPE_RENT:
-                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_RENT);
-                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
-                    break;
-                case DataUtil.TRANSACTION_TYPE_BOTH:
-                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
-                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_RENT);
-                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
-                    break;
-                default:
-                    break;
-            }
-
             if (!rentOrSell.isEmpty()) {
                 queryString += " and p.rentOrSell in " + gson.toJson(rentOrSell);
             }
@@ -499,7 +502,10 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             }
 
             queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + houseBuyerRequirement.getBuyerRequirementId() + "'} ) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(osi:SellInformation) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ori:RentInformation) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId})  RETURN h,p,r,s,osi,ori,ra,sa";
+
+            System.out.println("---------------------------------------queryString---------------------------------------------------------------");
             System.out.println(queryString);
+            System.out.println("---------------------------------------end---------------------------------------------------------------");
 
             try (Session session = dbFactory.getSession()) {
 

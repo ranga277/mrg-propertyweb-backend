@@ -47,7 +47,7 @@ public class ApartmentProjectHandler {
         subRouter.route().handler(BodyHandler.create());
 
         subRouter.route(mountPoint + "/*").handler(JWTAuthHandler.create(new JwtTokenUtil().getAuthProvider()));
-        subRouter.route().handler(this::extractUserDetails);
+        subRouter.route(mountPoint + "/*").handler(this::extractUserDetails);
 
         subRouter.post(mountPoint + "/").handler(ctx -> authorize(ctx, "apartment_project_create")).handler(this::handleCreateProject);
         subRouter.put(mountPoint + "/").handler(ctx -> authorize(ctx, "apartment_project_update")).handler(this::handleUpdateProject);
@@ -59,22 +59,26 @@ public class ApartmentProjectHandler {
 
     public Router getSubRouter() {
         return subRouter;
+
     }
 
     private void extractUserDetails(RoutingContext ctx) {
         if (ctx.user() != null) {
             String userId = ctx.user().principal().getString("sub");
             String roles = ctx.user().principal().getString("aud");
+            logger.debug("userId : " + userId + " | roles : " + roles);
             ctx.queryParams().add("userId", userId);
             ctx.queryParams().add("roles", roles);
+        } else {
+            logger.debug("ctx.user() null .........................................");
         }
-         ctx.next();
+        ctx.next();
 
     }
 
     private boolean roleCheck(String method, JsonArray roles) {
         boolean result = false;
-        /*
+
         switch (method) {
             case "apartment_project_create":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
@@ -96,9 +100,9 @@ public class ApartmentProjectHandler {
                 break;
             default:
                 System.out.println("not implemented");
-        }*/
-        result = true;
-        return result;
+        }
+        //return result;
+        return true;
 
     }
 

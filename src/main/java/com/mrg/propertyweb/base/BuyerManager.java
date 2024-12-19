@@ -114,17 +114,20 @@ public class BuyerManager implements IBuyerManager {
             String email = InputValidatorUtil.validateStringProperty("Email", buyer.getEmail());
             buyer.setEmail(email);
 
-            String address = InputValidatorUtil.validateStringProperty("Address", buyer.getAddress());
+            String address = InputValidatorUtil.fillDefaultPropertyValues(buyer.getAddress());
             buyer.setAddress(address);
 
-            String city = InputValidatorUtil.validateStringProperty("City", buyer.getCity());
+            String city = InputValidatorUtil.fillDefaultPropertyValues(buyer.getCity());
             buyer.setCity(city);
 
-            String country = InputValidatorUtil.validateStringProperty("Country", buyer.getCountry());
+            String country = InputValidatorUtil.fillDefaultPropertyValues(buyer.getCountry());
             buyer.setCountry(country);
 
             String idNumber = InputValidatorUtil.fillDefaultPropertyValues(buyer.getIdNumber());
             buyer.setIdNumber(idNumber);
+
+            String idType = InputValidatorUtil.fillDefaultPropertyValues(buyer.getIdType());
+            buyer.setIdType(idType);
 
             if (daoBuyer.isBuyerExistsByMobileNumber(mobileNumber)) {
                 throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
@@ -207,6 +210,15 @@ public class BuyerManager implements IBuyerManager {
             String email = InputValidatorUtil.fillDefaultPropertyValues(buyer.getEmail());
             buyer.setEmail(email);
 
+            String address = InputValidatorUtil.fillDefaultPropertyValues(buyer.getAddress());
+            buyer.setAddress(address);
+
+            String city = InputValidatorUtil.fillDefaultPropertyValues(buyer.getCity());
+            buyer.setCity(city);
+
+            String country = InputValidatorUtil.fillDefaultPropertyValues(buyer.getCountry());
+            buyer.setCountry(country);
+
             if (!buyerResult.getMobileNumber().equals(mobileNumber)) {
                 if (daoBuyer.isBuyerExistsByMobileNumber(mobileNumber)) {
                     throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
@@ -225,6 +237,9 @@ public class BuyerManager implements IBuyerManager {
 
             String idNumber = InputValidatorUtil.fillDefaultPropertyValues(buyer.getIdNumber());
             buyer.setIdNumber(idNumber);
+
+            String idType = InputValidatorUtil.fillDefaultPropertyValues(buyer.getIdType());
+            buyer.setIdType(idType);
 
             ArrayList<DODocument> documents = buyer.getDocuments();
             if (documents == null || documents.isEmpty()) {
