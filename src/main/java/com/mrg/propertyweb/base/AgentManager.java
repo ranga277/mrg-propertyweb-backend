@@ -108,11 +108,14 @@ public class AgentManager implements IAgentManager {
             String email = InputValidatorUtil.validateStringProperty("Email", agent.getEmail());
             agent.setEmail(email);
 
-            String address = InputValidatorUtil.validateStringProperty("Address", agent.getAddress());
+            String address = InputValidatorUtil.fillDefaultPropertyValues(agent.getAddress());
             agent.setAddress(address);
 
             String idNumber = InputValidatorUtil.fillDefaultPropertyValues(agent.getIdNumber());
             agent.setIdNumber(idNumber);
+
+            String idType = InputValidatorUtil.fillDefaultPropertyValues(agent.getIdType());
+            agent.setIdType(idType);
 
             String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", agent.getPropertyClass()).toUpperCase();
             agent.setPropertyClass(propertyClass);
@@ -218,8 +221,14 @@ public class AgentManager implements IAgentManager {
             String email = InputValidatorUtil.fillDefaultPropertyValues(agent.getEmail());
             agent.setEmail(email);
 
+            String address = InputValidatorUtil.fillDefaultPropertyValues(agent.getAddress());
+            agent.setAddress(address);
+
             String idNumber = InputValidatorUtil.fillDefaultPropertyValues(agent.getIdNumber());
             agent.setIdNumber(idNumber);
+
+            String idType = InputValidatorUtil.fillDefaultPropertyValues(agent.getIdType());
+            agent.setIdType(idType);
 
             if (!agentResult.getMobileNumber().equals(mobileNumber)) {
                 if (daoAgent.isExistsByMobileNumber(mobileNumber)) {

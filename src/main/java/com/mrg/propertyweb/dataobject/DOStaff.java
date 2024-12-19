@@ -20,6 +20,7 @@ public class DOStaff {
     private String whatsAppNumber;
     private String address;
     private String idNumber;
+    private String idType;
     private String propertyClass;
     private String transactionType;
     private String type;
@@ -83,6 +84,14 @@ public class DOStaff {
 
     public void setIdNumber(String idNumber) {
         this.idNumber = idNumber;
+    }
+
+    public String getIdType() {
+        return idType;
+    }
+
+    public void setIdType(String idType) {
+        this.idType = idType;
     }
 
     public String getPropertyClass() {

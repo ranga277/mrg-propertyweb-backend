@@ -70,6 +70,7 @@ public class DAOSeller implements IDAOSeller {
             params.put("city", seller.getCity());
             params.put("country", seller.getCountry());
             params.put("idNumber", seller.getIdNumber());
+            params.put("idType", seller.getIdType());
             params.put("overseasNumber", seller.getOverseasNumber());
             params.put("secondEmail", seller.getSecondEmail());
             params.put("sourceType", seller.getSourceType());
@@ -91,6 +92,7 @@ public class DAOSeller implements IDAOSeller {
                     + "city:$city,"
                     + "country:$country,"
                     + "idNumber:$idNumber,"
+                    + "idType:$idType,"
                     + "overseasNumber:$overseasNumber,"
                     + "secondEmail:$secondEmail,"
                     + "sourceType:$sourceType,"
@@ -151,6 +153,7 @@ public class DAOSeller implements IDAOSeller {
             params.put("city", seller.getCity());
             params.put("country", seller.getCountry());
             params.put("idNumber", seller.getIdNumber());
+            params.put("idType", seller.getIdType());
             params.put("overseasNumber", seller.getOverseasNumber());
             params.put("secondEmail", seller.getSecondEmail());
             params.put("sourceType", seller.getSourceType());
@@ -173,6 +176,7 @@ public class DAOSeller implements IDAOSeller {
                     + "a.secondEmail = $secondEmail,"
                     + "a.sourceType = $sourceType,"
                     + "a.idNumber = $idNumber,"
+                    + "a.idType = $idType,"
                     + "a.note = $note,"
                     + "a.remark = $remark,"
                     + "a.dateOfAdvertisement = $dateOfAdvertisement,"

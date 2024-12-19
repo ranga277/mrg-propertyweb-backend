@@ -72,6 +72,7 @@ public class DAOAgent implements IDAOAgent {
             params.put("propertyClass", agent.getPropertyClass());
             params.put("transactionType", agent.getTransactionType());
             params.put("idNumber", agent.getIdNumber());
+            params.put("idType", agent.getIdType());
             params.put("staff", false);
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
@@ -84,6 +85,7 @@ public class DAOAgent implements IDAOAgent {
                     + "whatsAppNumber:$whatsAppNumber,"
                     + "address:$address,"
                     + "idNumber:$idNumber,"
+                    + "idType:$idType,"
                     + "propertyClass:$propertyClass,"
                     + "transactionType:$transactionType,"
                     + "status:$status,"
@@ -148,6 +150,7 @@ public class DAOAgent implements IDAOAgent {
             params.put("propertyClass", agent.getPropertyClass());
             params.put("transactionType", agent.getTransactionType());
             params.put("idNumber", agent.getIdNumber());
+            params.put("idType", agent.getIdType());
             params.put("updatedAt", currentTime);
 
             String deleteQString = "MATCH (a:Agent {agentId:'" + agent.getAgentId() + "'})"
@@ -161,6 +164,7 @@ public class DAOAgent implements IDAOAgent {
                     + "a.email = $email,"
                     + "a.whatsAppNumber= $whatsAppNumber,"
                     + "a.idNumber = $idNumber,"
+                    + "a.idType = $idType,"
                     + "a.address = $address,"
                     + "a.propertyClass = $propertyClass,"
                     + "a.transactionType = $transactionType,"
