@@ -234,6 +234,9 @@ public class FilterUtil {
                 if (temp == null) {
                     continue;
                 }
+                if (temp.isEmpty()) {
+                    continue;
+                }
 
                 grouped = false;
                 if (usedFilters.contains(f)) {
