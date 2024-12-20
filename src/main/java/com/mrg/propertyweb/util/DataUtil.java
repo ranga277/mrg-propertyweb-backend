@@ -85,5 +85,7 @@ public class DataUtil {
     public final static String PROPERTY_STATE = "Property State";
 
     public final static String STAFF_TYPE_BDE = "BDE";
+    public final static String STAFF_TYPE_SUPER_ADMIN = "SUPER_ADMIN";
+    public final static String STAFF_TYPE_ADMIN = "ADMIN";
 
 }
