@@ -15,6 +15,7 @@ import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
+import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
@@ -50,15 +51,15 @@ public interface IPropertyManager {
 
     public DOPredefinedDocument createPredefinedDocument(DOPredefinedDocument predefinedDocument) throws CustomException;
 
-    public DOPromotion createPromotion(String pid, DOPromotion promotion) throws CustomException;
+    public JsonObject createPromotion(String pid, JsonObject promotion) throws CustomException;
 
-    public DOPromotion updatePromotion(String pid, DOPromotion promotion) throws CustomException;
+    public JsonObject updatePromotion(String pid, JsonObject promotion) throws CustomException;
 
-    public DOPromotion getPromotion(String pid, String promotionId) throws CustomException;
+    public JsonObject getPromotion(String pid, String promotionId) throws CustomException;
 
     public void deletePromotion(String pid, String promotionId) throws CustomException;
 
-    public ArrayList<DOPromotion> promotionList(String pid) throws CustomException;
+    public JsonArray promotionList(String pid) throws CustomException;
 
     public DOListCountResult promotionCount(String pid) throws CustomException;
 

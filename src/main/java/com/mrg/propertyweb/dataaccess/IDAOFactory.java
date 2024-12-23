@@ -41,4 +41,5 @@ public interface IDAOFactory {
 
     public IDAOProperty getPropertyDAO();
 
+    public IDAOPromotion getPromotionDAO();
 }

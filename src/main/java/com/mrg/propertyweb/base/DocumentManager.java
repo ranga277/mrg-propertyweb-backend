@@ -480,4 +480,29 @@ public class DocumentManager implements IDocumentManager {
         }
     }
 
+    @Override
+    public void clear(String documentId) throws CustomException {
+        daoDocument = daoFactory.getDocumentDAO();
+        try {
+
+            documentId = InputValidatorUtil.validateStringProperty("Document Id", documentId);
+
+            if (!daoDocument.isExistsById(documentId)) {
+                throw new DoesNotExistException("Document does not exist. Document Id : " + documentId);
+            }
+            DODocument document = daoDocument.get(documentId);
+            if (document.isReceived()) {
+                FileUtil.deleteFile(DataUtil.MEDIA_BASE_PATH + "/" + documentId);
+                daoDocument.clear(documentId);
+            }
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
 }

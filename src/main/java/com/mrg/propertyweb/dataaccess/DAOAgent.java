@@ -29,7 +29,6 @@ import org.apache.logging.log4j.Logger;
 import org.neo4j.driver.Result;
 import org.neo4j.driver.Session;
 import org.neo4j.driver.Value;
-import org.neo4j.driver.types.Node;
 
 /**
  *

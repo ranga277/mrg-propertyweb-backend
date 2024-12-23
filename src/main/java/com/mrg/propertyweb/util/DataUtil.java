@@ -37,6 +37,11 @@ public class DataUtil {
     public final static String STATUS_INACTIVE = "INACTIVE";
     public final static String STATUS_DELETED = "DELETED";
 
+    //Promotion - Planning, In progress, Published
+    public final static String STATUS_PLANNING = "Planning";
+    public final static String STATUS_IN_PROGRESS = "In progress";
+    public final static String STATUS_PUBLISHED = "Published";
+
     public final static String STATUS_ACTIVE_SELLER = "ACTIVE_SELLER";
     public final static String STATUS_BUYER_ENGAGED = "BUYER_ENGAGED";
     public final static String STATUS_RETIRE = "RETIRE";
@@ -87,5 +92,14 @@ public class DataUtil {
     public final static String STAFF_TYPE_BDE = "BDE";
     public final static String STAFF_TYPE_SUPER_ADMIN = "SUPER_ADMIN";
     public final static String STAFF_TYPE_ADMIN = "ADMIN";
+
+    public final static String PROMOTION_PAPER_ADVERTISEMENT = "Paper Advertisement";
+    public final static String PROMOTION_WEBSITE_ADVERTISEMENT = "Website Advertisement";
+    public final static String PROMOTION_SOCIAL_MEDIA = "Social Media";
+    public final static String PROMOTION_ONSITE_SIGN_BOARD = "Onsite-Sign Board";
+    public final static String PROMOTION_ONSITE_BANNER = "Onsite-Banner";
+    public final static String PROMOTION_ONSITE_HOARDING = "Onsite-Hoarding";
+    public final static String PROMOTION_BROCHURE = "Brochure";
+    public final static String PROMOTION_E_FLYER = "E-flyer";
 
 }

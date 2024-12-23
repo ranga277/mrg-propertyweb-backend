@@ -17,7 +17,6 @@ import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
-import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
@@ -165,15 +164,13 @@ public class PropertyVerticle extends AbstractVerticle {
     }
 
     private JsonObject createPromotion(JsonObject request) throws CustomException {
-        DOPromotion promotion = gson.fromJson(request.encode(), DOPromotion.class);
-        DOPromotion result = propertyManager.createPromotion(request.getString("pid"), promotion);
-        return new JsonObject(gson.toJson(result));
+        JsonObject result = propertyManager.createPromotion(request.getString("pid"), request);
+        return result;
     }
 
     private JsonObject updatePromotion(JsonObject request) throws CustomException {
-        DOPromotion promotion = gson.fromJson(request.encode(), DOPromotion.class);
-        DOPromotion result = propertyManager.updatePromotion(request.getString("pid"), promotion);
-        return new JsonObject(gson.toJson(result));
+        JsonObject result = propertyManager.updatePromotion(request.getString("pid"), request);
+        return result;
     }
 
     private JsonObject deletePromotion(JsonObject request) throws CustomException {
@@ -182,19 +179,18 @@ public class PropertyVerticle extends AbstractVerticle {
     }
 
     private JsonObject getPromotion(JsonObject request) throws CustomException {
-        DOPromotion result = propertyManager.getPromotion(request.getString("pid"), request.getString("promotionId"));
-        return new JsonObject(gson.toJson(result));
+        JsonObject result = propertyManager.getPromotion(request.getString("pid"), request.getString("promotionId"));
+        return result;
     }
 
     private JsonObject promotionCount(JsonObject request) throws CustomException {
-
         DOListCountResult result = propertyManager.promotionCount(request.getString("pid"));
         return new JsonObject(gson.toJson(result));
     }
 
     private JsonArray promotionList(JsonObject request) throws CustomException {
-        ArrayList<DOPromotion> result = propertyManager.promotionList(request.getString("pid"));
-        return new JsonArray(gson.toJson(result));
+        JsonArray result = propertyManager.promotionList(request.getString("pid"));
+        return result;
     }
 
     private JsonObject getClosestAgent(JsonObject request) throws CustomException {
