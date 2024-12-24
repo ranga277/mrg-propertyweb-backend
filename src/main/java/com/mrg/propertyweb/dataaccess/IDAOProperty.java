@@ -38,20 +38,6 @@ public interface IDAOProperty {
 
     public ArrayList<DOPredefinedDocument> predefinedDocumentListByClassAndType(String propertyClass, String transactionType) throws CustomException;
 
-    public String createPromotion(String pid, DOPromotion promotion) throws CustomException;
-
-    public void updatePromotion(String pid, DOPromotion promotion) throws CustomException;
-
-    public DOPromotion getPromotion(String pid, String promotionId) throws CustomException;
-
-    public void deletePromotion(String pid, String promotionId) throws CustomException;
-
-    public boolean isExistsByPromotionId(String pid, String promotionId) throws CustomException;
-
-    public ArrayList<DOPromotion> promotionList(String pid) throws CustomException;
-
-    public int promotionCount(String pid) throws CustomException;
-
     public ArrayList<DOActivity> activityList(String pid, String promotionId) throws CustomException;
 
     public String createActivity(String pid, String promotionId, DOActivity activity) throws CustomException;

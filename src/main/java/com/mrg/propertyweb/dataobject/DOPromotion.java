@@ -12,8 +12,7 @@ package com.mrg.propertyweb.dataobject;
 public class DOPromotion {
 
     private String promotionId;
-    private String name;
-    private String description;
+    private String promotionType;
     private String status;
     private long createdAt;
     private long updatedAt;
@@ -26,20 +25,12 @@ public class DOPromotion {
         this.promotionId = promotionId;
     }
 
-    public String getName() {
-        return name;
+    public String getPromotionType() {
+        return promotionType;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
+    public void setPromotionType(String promotionType) {
+        this.promotionType = promotionType;
     }
 
     public String getStatus() {

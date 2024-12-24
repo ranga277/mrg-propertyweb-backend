@@ -1,0 +1,536 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mrg.propertyweb.dataaccess;
+
+import com.google.gson.Gson;
+import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
+import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.dataobject.DODocument;
+import com.mrg.propertyweb.dbmanager.IDbFactory;
+import com.mrg.propertyweb.exceptions.CustomException;
+import com.mrg.propertyweb.exceptions.DatabaseException;
+import com.mrg.propertyweb.util.DataUtil;
+import io.vertx.core.json.JsonArray;
+import io.vertx.core.json.JsonObject;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.neo4j.driver.Result;
+import org.neo4j.driver.Session;
+import org.neo4j.driver.Value;
+
+/**
+ *
+ * @author Suranga
+ */
+public class DAOPromotion implements IDAOPromotion {
+
+    private final Logger logger = LogManager.getLogger(this.getClass().getName());
+    IDbFactory dbFactory;
+    Gson gson = new Gson();
+
+    DAOPromotion(IDbFactory db) {
+        dbFactory = db;
+    }
+
+    @Override
+    public String createPromotion(String pid, JsonObject promotion) throws CustomException {
+        try {
+
+            String id = UUID.randomUUID().toString();
+            long currentTime = Instant.now().getEpochSecond();
+            JsonArray attachments = null;
+            JsonObject finalAdImage = null;
+            String promotionType = promotion.getString("promotionType");
+            String status = promotion.getString("status");
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("pid", pid);
+            params.put("promotionId", id);
+            params.put("promotionType", promotionType);
+            params.put("status", DataUtil.STATUS_PENDING);
+            params.put("createdAt", currentTime);
+
+            String qString = "MATCH (p:Property {"
+                    + "pid:$pid"
+                    + "})"
+                    + " CREATE (p)-[:" + DAOCommonDataUtil.R_PROMOTION + "]->"
+                    + "(pr:Promotion  {"
+                    + "pid:$pid,"
+                    + "promotionId:$promotionId,"
+                    + "promotionType:$promotionType,";
+
+            if (promotion.containsKey("paperName")) {
+                params.put("paperName", promotion.getString("paperName"));
+                qString += "paperName:$paperName,";
+            }
+
+            if (promotion.containsKey("publishDate")) {
+                params.put("publishDate", promotion.getLong("publishDate"));
+                qString += "publishDate:$publishDate,";
+            }
+
+            if (promotion.containsKey("publishTime")) {
+                params.put("publishTime", promotion.getLong("publishTime"));
+                qString += "publishTime:$publishTime,";
+            }
+
+            if (promotion.containsKey("adSize")) {
+                params.put("adSize", promotion.getString("adSize"));
+                qString += "adSize:$adSize,";
+            }
+
+            if (promotion.containsKey("adSize")) {
+                params.put("adSize", promotion.getString("adSize"));
+                qString += "adSize:$adSize,";
+            }
+
+            if (promotion.containsKey("designCost")) {
+                params.put("designCost", promotion.getDouble("designCost"));
+                qString += "designCost:$designCost,";
+            }
+
+            if (promotion.containsKey("publisingCost")) {
+                params.put("publisingCost", promotion.getDouble("publisingCost"));
+                qString += "publisingCost:$publisingCost,";
+            }
+
+            if (promotion.containsKey("adContent")) {
+                JsonObject adContent = promotion.getJsonObject("adContent");
+
+                if (adContent != null) {
+                    if (adContent.containsKey("text")) {
+                        params.put("adContentText", adContent.getString("text"));
+                        qString += "adContentText:$adContentText,";
+                    }
+
+                    if (adContent.containsKey("link")) {
+                        params.put("adContentLink", adContent.getString("link"));
+                        qString += "adContentLink:$adContentLink,";
+                    }
+
+                    if (adContent.containsKey("attachments")) {
+                        attachments = adContent.getJsonArray("attachments");
+                    }
+
+                }
+            }
+
+            if (promotion.containsKey("siteName")) {
+                params.put("siteName", promotion.getString("siteName"));
+                qString += "siteName:$siteName,";
+            }
+
+            if (promotion.containsKey("platformName")) {
+                params.put("platformName", promotion.getString("platformName"));
+                qString += "platformName:$platformName,";
+            }
+
+            if (promotion.containsKey("quantity")) {
+                params.put("quantity", promotion.getInteger("quantity"));
+                qString += "quantity:$quantity,";
+            }
+
+            if (promotion.containsKey("finalAdImage")) {
+                finalAdImage = promotion.getJsonObject("finalAdImage");
+            }
+
+            qString = qString + "status:$status,"
+                    + "createdAt:$createdAt,"
+                    + "updatedAt:0, "
+                    + "deleted:false"
+                    + "})";
+
+            final String queryString = qString;
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+
+                if (attachments != null) {
+                    for (int i = 0; i < attachments.size(); i++) {
+                        JsonObject document = attachments.getJsonObject(i);
+                        String sqlDocument = "MATCH (pr:Promotion {promotionId: '" + id + "'}),(d:Document {documentId: '" + document.getString("documentId") + "'}) CREATE (pr)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
+                        session.executeWrite(tx -> {
+                            tx.run(sqlDocument);
+                            return null;
+                        });
+                    }
+                }
+                if (finalAdImage != null) {
+                    String sqlAdImage = "MATCH (pr:Promotion {promotionId: '" + id + "'}),(d:Document {documentId: '" + finalAdImage.getString("documentId") + "'}) CREATE (pr)-[r:" + DAOCommonDataUtil.R_FINAL_AD_IMAGE + "]->(d)";
+                    session.executeWrite(tx -> {
+                        tx.run(sqlAdImage);
+                        return null;
+                    });
+                }
+            }
+
+            return id;
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void updatePromotion(String pid, JsonObject promotion) throws CustomException {
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+            String promotionId = promotion.getString("promotionId");
+            JsonArray attachments = null;
+            JsonObject finalAdImage = null;
+            Map<String, Object> params = new HashMap<>();
+            params.put("promotionId", promotionId);
+            params.put("status", DataUtil.STATUS_IN_PROGRESS);
+            params.put("updatedAt", currentTime);
+
+            String qString = "MATCH (p:Promotion {promotionId:$promotionId}) SET "
+                    + "p.status = $status,";
+
+            if (promotion.containsKey("paperName")) {
+                params.put("paperName", promotion.getString("paperName"));
+                qString += "paperName = $paperName,";
+            }
+
+            if (promotion.containsKey("publishDate")) {
+                params.put("publishDate", promotion.getLong("publishDate"));
+                qString += "publishDate = $publishDate,";
+            }
+
+            if (promotion.containsKey("publishTime")) {
+                params.put("publishTime", promotion.getLong("publishTime"));
+                qString += "publishTime = $publishTime,";
+            }
+
+            if (promotion.containsKey("adSize")) {
+                params.put("adSize", promotion.getString("adSize"));
+                qString += "adSize = $adSize,";
+            }
+
+            if (promotion.containsKey("adSize")) {
+                params.put("adSize", promotion.getString("adSize"));
+                qString += "adSize = $adSize,";
+            }
+
+            if (promotion.containsKey("designCost")) {
+                params.put("designCost", promotion.getDouble("designCost"));
+                qString += "designCost = $designCost,";
+            }
+
+            if (promotion.containsKey("publisingCost")) {
+                params.put("publisingCost", promotion.getDouble("publisingCost"));
+                qString += "publisingCost = $publisingCost,";
+            }
+
+            if (promotion.containsKey("adContent")) {
+                JsonObject adContent = promotion.getJsonObject("adContent");
+                if (adContent != null) {
+                    if (adContent.containsKey("text")) {
+                        params.put("adContentText", adContent.getString("text"));
+                        qString += "adContentText = $adContentText,";
+                    }
+
+                    if (adContent.containsKey("link")) {
+                        params.put("adContentLink", adContent.getString("link"));
+                        qString += "adContentLink = $adContentLink,";
+                    }
+                    if (adContent.containsKey("attachments")) {
+                        attachments = adContent.getJsonArray("attachments");
+                    }
+                }
+            }
+
+            if (promotion.containsKey("siteName")) {
+                params.put("siteName", promotion.getString("siteName"));
+                qString += "siteName = $siteName,";
+            }
+
+            if (promotion.containsKey("platformName")) {
+                params.put("platformName", promotion.getString("platformName"));
+                qString += "platformName = $platformName,";
+            }
+
+            if (promotion.containsKey("quantity")) {
+                params.put("quantity", promotion.getInteger("quantity"));
+                qString += "quantity = $quantity,";
+            }
+
+            if (promotion.containsKey("finalAdImage")) {
+                finalAdImage = promotion.getJsonObject("finalAdImage");
+            }
+
+            qString += "updatedAt = $updatedAt";
+
+            final String queryString = qString;
+
+            String deleteQString = "MATCH (pr:Promotion {promotionId:'" + promotionId + "'})"
+                    + " OPTIONAL MATCH (pr) -[r:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document)"
+                    + " DELETE r";
+
+            try (Session session = dbFactory.getSession()) {
+
+                session.executeWrite(tx -> {
+                    tx.run(deleteQString);
+                    return null;
+                });
+
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+
+                if (attachments != null) {
+                    for (int i = 0; i < attachments.size(); i++) {
+                        JsonObject document = attachments.getJsonObject(i);
+                        String sqlDocument = "MATCH (pr:Promotion {promotionId: '" + promotionId + "'}),(d:Document {documentId: '" + document.getString("documentId") + "'}) CREATE (pr)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
+                        session.executeWrite(tx -> {
+                            tx.run(sqlDocument);
+                            return null;
+                        });
+                    }
+                }
+
+                if (finalAdImage != null) {
+                    String sqlAdImage = "MATCH (pr:Promotion {promotionId: '" + promotionId + "'}),(d:Document {documentId: '" + finalAdImage.getString("documentId") + "'}) CREATE (pr)-[r:" + DAOCommonDataUtil.R_FINAL_AD_IMAGE + "]->(d)";
+                    session.executeWrite(tx -> {
+                        tx.run(sqlAdImage);
+                        return null;
+                    });
+                }
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public JsonObject getPromotion(String pid, String promotionId) throws CustomException {
+        try {
+            String queryString = "MATCH (p:Promotion) WHERE p.deleted = false and p.pid ='" + pid + "' and  p.promotionId = '" + promotionId + "' RETURN p";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    JsonObject promotion = null;
+
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        promotion = DAODataFillUtil.getPromotion(vData);
+                        break;
+                    }
+
+                    if (promotion != null) {
+                        ArrayList<DODocument> documents = new ArrayList<>();
+                        String queryStringDocument = "MATCH (p:Promotion {promotionId: '" + promotionId + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
+                        Result resultDocument = (Result) tx.run(queryStringDocument);
+                        while (resultDocument.hasNext()) {
+                            Value vDataDocument = resultDocument.next().fields().get(0).value();
+                            documents.add(DAODataFillUtil.getDocument(vDataDocument));
+                        }
+                        if (promotion.containsKey("adContent")) {
+                            JsonObject adContent = promotion.getJsonObject("adContent");
+                            if (adContent != null) {
+                                adContent.put("attachments", new JsonArray(gson.toJson(documents)));
+                            }
+                        }
+
+                        DODocument finalAdImage = null;
+
+                        String queryStringAdImage = "MATCH (p:Promotion {promotionId: '" + promotionId + "'}) -[:" + DAOCommonDataUtil.R_FINAL_AD_IMAGE + "]-(d:Document) RETURN d";
+                        Result resultAdImage = (Result) tx.run(queryStringAdImage);
+                        while (resultAdImage.hasNext()) {
+                            Value vDataAdImage = resultAdImage.next().fields().get(0).value();
+                            finalAdImage = DAODataFillUtil.getDocument(vDataAdImage);
+                            break;
+                        }
+
+                        if (finalAdImage != null) {
+                            promotion.put("finalAdImage", new JsonObject(gson.toJson(finalAdImage)));
+                        }
+                    }
+
+                    return promotion;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void deletePromotion(String pid, String promotionId) throws CustomException {
+        try {
+            String queryString = "MATCH (p:Promotion {promotionId:'" + promotionId + "'}) SET p.deleted = true";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public boolean isExistsByPromotionId(String pid, String promotionId) throws CustomException {
+        try {
+            String queryString = "MATCH (p:Promotion) WHERE p.deleted = false and p.pid ='" + pid + "' and  p.promotionId = '" + promotionId + "' RETURN p.pid";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public JsonArray promotionList(String pid) throws CustomException {
+        try {
+
+            String queryString = "MATCH (p:Promotion) WHERE p.deleted = false and p.pid ='" + pid + "' RETURN p ORDER BY p.pid";
+
+            try (Session session = dbFactory.getSession()) {
+
+                JsonArray list = new JsonArray();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        list.add(DAODataFillUtil.getPromotion(vData));
+                    }
+                    return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public int promotionCount(String pid) throws CustomException {
+        try {
+
+            String queryString = "MATCH (p:Promotion) WHERE p.deleted = false and p.pid ='" + pid + "' RETURN count(p) as count";
+
+            try (Session session = dbFactory.getSession()) {
+
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    int count = 0;
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        count = vData.asInt();
+                        break;
+                    }
+                    return count;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void publishPromotion(String pid, String promotionId) throws CustomException {
+        try {
+            String queryString = "MATCH (p:Promotion {promotionId:'" + promotionId + "'}) SET p.status = '" + DataUtil.STATUS_PUBLISHED + "'";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void republishPromotion(JsonObject promotion) throws CustomException {
+        try {
+            String promotionId = promotion.getString("promotionId");
+            long currentTime = Instant.now().getEpochSecond();
+            Map<String, Object> params = new HashMap<>();
+            params.put("pid", promotion.getString("pid"));
+            params.put("promotionId", promotionId);
+            params.put("republishDate", promotion.getLong("republishDate"));
+            params.put("description", promotion.getString("description"));
+            params.put("publisingCost", promotion.getDouble("publisingCost"));
+            params.put("createdAt", currentTime);
+
+            String queryString = "MATCH (p:Promotion {"
+                    + "promotionId:$promotionId"
+                    + "})"
+                    + " CREATE (p)-[:" + DAOCommonDataUtil.R_REPUBLISH + "]->"
+                    + "(re:RepublishPromotion {"
+                    + "pid:$pid,"
+                    + "promotionId:$promotionId,"
+                    + "republishDate:$republishDate,"
+                    + "description:$description,"
+                    + "publisingCost:$publisingCost,"
+                    + "createdAt:$createdAt"
+                    + "})";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+}

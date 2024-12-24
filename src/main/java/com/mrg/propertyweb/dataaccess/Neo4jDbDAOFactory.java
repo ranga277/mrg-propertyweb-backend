@@ -94,4 +94,9 @@ public class Neo4jDbDAOFactory implements IDAOFactory {
         return new DAOHouseBuyer(dbFactory);
     }
 
+    @Override
+    public IDAOPromotion getPromotionDAO() {
+        return new DAOPromotion(dbFactory);
+    }
+
 }

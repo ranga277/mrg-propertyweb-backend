@@ -45,4 +45,6 @@ public interface IDAODocument {
 
     public void setDocumentStatus(String documentId, String status) throws CustomException;
 
+    public void clear(String documentId) throws CustomException;
+
 }

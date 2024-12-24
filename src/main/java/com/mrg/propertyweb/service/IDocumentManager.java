@@ -115,4 +115,12 @@ public interface IDocumentManager {
      * @throws CustomException
      */
     public void setStatus(String documentId, String status) throws CustomException;
+
+    /**
+     * clear document
+     *
+     * @param documentId
+     * @throws CustomException
+     */
+    public void clear(String documentId) throws CustomException;
 }

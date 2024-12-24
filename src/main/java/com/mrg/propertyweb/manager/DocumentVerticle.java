@@ -102,6 +102,9 @@ public class DocumentVerticle extends AbstractVerticle {
                 case "document.set_status":
                     result = documentSetStatus(req.getJsonObject("data"));
                     break;
+                case "document.clear":
+                    result = documentClear(req.getJsonObject("data"));
+                    break;
                 default:
                     throw new InvalidInputException("Invalid result");
             }
@@ -167,6 +170,11 @@ public class DocumentVerticle extends AbstractVerticle {
 
     private JsonObject documentSetStatus(JsonObject request) throws CustomException {
         documentManager.setStatus(request.getString("documentId"), request.getString("status", ""));
+        return new JsonObject();
+    }
+
+    private JsonObject documentClear(JsonObject request) throws CustomException {
+        documentManager.clear(request.getString("documentId"));
         return new JsonObject();
     }
 

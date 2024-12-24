@@ -580,4 +580,37 @@ public class DAODocument implements IDAODocument {
         }
     }
 
+    @Override
+    public void clear(String documentId) throws CustomException {
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("documentId", documentId);
+            params.put("status", DataUtil.STATUS_NEW);
+            params.put("currentTime", currentTime);
+
+            String queryString = "MATCH (a:Document {documentId: $documentId}) "
+                    + "SET a.accepted = false,"
+                    + "a.received = false,"
+                    + "a.status = $status,"
+                    + "a.updatedAt = $currentTime "
+                    + "RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
 }

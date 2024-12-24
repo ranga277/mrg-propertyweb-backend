@@ -214,10 +214,6 @@ public class AgentManager implements IAgentManager {
             String fullName = InputValidatorUtil.validateStringProperty("Full Name", agent.getFullName());
             agent.setFullName(fullName);
 
-            if (fullName.length() > 24) {
-                throw new InvalidInputException("Invalid Full Name. maximum character limit : " + 24);
-            }
-
             String email = InputValidatorUtil.fillDefaultPropertyValues(agent.getEmail());
             agent.setEmail(email);
 

@@ -65,6 +65,7 @@ public class DocumentHandler {
         subRouter.post(mountPoint + "/count").handler(ctx -> authorize(ctx, "count")).handler(this::handleDocumentCount);
         subRouter.post(mountPoint + "/:documentId/upload").handler(ctx -> authorize(ctx, "upload")).handler(this::handleDocumentUpload);
         subRouter.put(mountPoint + "/:documentId/set_status").handler(ctx -> authorize(ctx, "set_status")).handler(this::handleSetDocumentStatus);
+        subRouter.put(mountPoint + "/:documentId/clear").handler(ctx -> authorize(ctx, "clear")).handler(this::handleDocumentClear);
     }
 
     public Router getSubRouter() {
@@ -117,6 +118,9 @@ public class DocumentHandler {
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
             case "set_status":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "clear":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
 
@@ -473,6 +477,26 @@ public class DocumentHandler {
         JsonObject reqObj = ctx.body().asJsonObject();
         reqObj.put("documentId", documentId);
         JsonObject msg = EventBusMessageUtil.buildMessage("document.set_status", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.setStatusCode(204).end();
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handleDocumentClear(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String documentId = ctx.request().getParam("documentId");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("documentId", documentId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("document.clear", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
