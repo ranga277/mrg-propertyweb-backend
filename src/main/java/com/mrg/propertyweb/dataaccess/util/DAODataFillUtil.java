@@ -41,7 +41,6 @@ import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOSellerListItem;
 import com.mrg.propertyweb.dataobject.DOStaff;
 import com.mrg.propertyweb.dataobject.DOTower;
-import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.util.DataUtil;
 import io.vertx.core.json.JsonObject;
 import java.util.ArrayList;
@@ -331,7 +330,7 @@ public class DAODataFillUtil {
         apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
         apartmentUnit.setNoOfUnitsOnFloor(getAsInt(vApartmentUnit.get("noOfUnitsOnFloor")));
         apartmentUnit.setTowerNoOrName(getAsString(vApartmentUnit.get("towerNoOrName")));
-        apartmentUnit.setFloorNo(getAsInt(vApartmentUnit.get("floorNo")));
+        apartmentUnit.setFloorNo(getAsString(vApartmentUnit.get("floorNo")));
         apartmentUnit.setNoOfRooms(getAsInt(vApartmentUnit.get("noOfRooms")));
         apartmentUnit.setNoOfACs(getAsInt(vApartmentUnit.get("noOfACs")));
         apartmentUnit.setNoOfAttachedBathrooms(getAsInt(vApartmentUnit.get("noOfAttachedBathrooms")));
@@ -378,7 +377,7 @@ public class DAODataFillUtil {
         apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
         apartmentUnit.setNoOfUnitsOnFloor(getAsInt(vApartmentUnit.get("noOfUnitsOnFloor")));
         apartmentUnit.setTowerNoOrName(getAsString(vApartmentUnit.get("towerNoOrName")));
-        apartmentUnit.setFloorNo(getAsInt(vApartmentUnit.get("floorNo")));
+        apartmentUnit.setFloorNo(getAsString(vApartmentUnit.get("floorNo")));
         apartmentUnit.setNoOfRooms(getAsInt(vApartmentUnit.get("noOfRooms")));
         apartmentUnit.setNoOfACs(getAsInt(vApartmentUnit.get("noOfACs")));
         apartmentUnit.setNoOfAttachedBathrooms(getAsInt(vApartmentUnit.get("noOfAttachedBathrooms")));

@@ -18,7 +18,7 @@ public class DOApartmentUnit extends DOProperty {
     private String unitNo;
     private int noOfUnitsOnFloor;
     private String towerNoOrName;
-    private int floorNo;
+    private String floorNo;
     private int noOfRooms;
     private int noOfACs;
     private int noOfAttachedBathrooms;
@@ -79,11 +79,11 @@ public class DOApartmentUnit extends DOProperty {
         this.towerNoOrName = towerNoOrName;
     }
 
-    public int getFloorNo() {
+    public String getFloorNo() {
         return floorNo;
     }
 
-    public void setFloorNo(int floorNo) {
+    public void setFloorNo(String floorNo) {
         this.floorNo = floorNo;
     }
 
