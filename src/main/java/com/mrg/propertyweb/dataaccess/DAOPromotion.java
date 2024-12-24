@@ -87,11 +87,6 @@ public class DAOPromotion implements IDAOPromotion {
                 qString += "adSize:$adSize,";
             }
 
-            if (promotion.containsKey("adSize")) {
-                params.put("adSize", promotion.getString("adSize"));
-                qString += "adSize:$adSize,";
-            }
-
             if (promotion.containsKey("designCost")) {
                 params.put("designCost", promotion.getDouble("designCost"));
                 qString += "designCost:$designCost,";
@@ -201,37 +196,32 @@ public class DAOPromotion implements IDAOPromotion {
 
             if (promotion.containsKey("paperName")) {
                 params.put("paperName", promotion.getString("paperName"));
-                qString += "paperName = $paperName,";
+                qString += "p.paperName = $paperName,";
             }
 
             if (promotion.containsKey("publishDate")) {
                 params.put("publishDate", promotion.getLong("publishDate"));
-                qString += "publishDate = $publishDate,";
+                qString += "p.publishDate = $publishDate,";
             }
 
             if (promotion.containsKey("publishTime")) {
                 params.put("publishTime", promotion.getLong("publishTime"));
-                qString += "publishTime = $publishTime,";
+                qString += "p.publishTime = $publishTime,";
             }
 
             if (promotion.containsKey("adSize")) {
                 params.put("adSize", promotion.getString("adSize"));
-                qString += "adSize = $adSize,";
-            }
-
-            if (promotion.containsKey("adSize")) {
-                params.put("adSize", promotion.getString("adSize"));
-                qString += "adSize = $adSize,";
+                qString += "p.adSize = $adSize,";
             }
 
             if (promotion.containsKey("designCost")) {
                 params.put("designCost", promotion.getDouble("designCost"));
-                qString += "designCost = $designCost,";
+                qString += "p.designCost = $designCost,";
             }
 
             if (promotion.containsKey("publisingCost")) {
                 params.put("publisingCost", promotion.getDouble("publisingCost"));
-                qString += "publisingCost = $publisingCost,";
+                qString += "p.publisingCost = $publisingCost,";
             }
 
             if (promotion.containsKey("adContent")) {
@@ -239,12 +229,12 @@ public class DAOPromotion implements IDAOPromotion {
                 if (adContent != null) {
                     if (adContent.containsKey("text")) {
                         params.put("adContentText", adContent.getString("text"));
-                        qString += "adContentText = $adContentText,";
+                        qString += "p.adContentText = $adContentText,";
                     }
 
                     if (adContent.containsKey("link")) {
                         params.put("adContentLink", adContent.getString("link"));
-                        qString += "adContentLink = $adContentLink,";
+                        qString += "p.adContentLink = $adContentLink,";
                     }
                     if (adContent.containsKey("attachments")) {
                         attachments = adContent.getJsonArray("attachments");
@@ -254,24 +244,24 @@ public class DAOPromotion implements IDAOPromotion {
 
             if (promotion.containsKey("siteName")) {
                 params.put("siteName", promotion.getString("siteName"));
-                qString += "siteName = $siteName,";
+                qString += "p.siteName = $siteName,";
             }
 
             if (promotion.containsKey("platformName")) {
                 params.put("platformName", promotion.getString("platformName"));
-                qString += "platformName = $platformName,";
+                qString += "p.platformName = $platformName,";
             }
 
             if (promotion.containsKey("quantity")) {
                 params.put("quantity", promotion.getInteger("quantity"));
-                qString += "quantity = $quantity,";
+                qString += "p.quantity = $quantity,";
             }
 
             if (promotion.containsKey("finalAdImage")) {
                 finalAdImage = promotion.getJsonObject("finalAdImage");
             }
 
-            qString += "updatedAt = $updatedAt";
+            qString += "p.updatedAt = $updatedAt";
 
             final String queryString = qString;
 

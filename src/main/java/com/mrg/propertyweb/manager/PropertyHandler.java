@@ -63,7 +63,7 @@ public class PropertyHandler {
         subRouter.post(mountPoint + "/:pid/promotion/list").handler(ctx -> authorize(ctx, "promotion_list")).handler(this::handlePromotiontList);
         subRouter.post(mountPoint + "/:pid/promotion/count").handler(ctx -> authorize(ctx, "promotion_count")).handler(this::handlePromotiontCount);
         subRouter.post(mountPoint + "/:pid/promotion/:promotionId/publish").handler(ctx -> authorize(ctx, "promotion_publish")).handler(this::handlePublishAccount);
-        subRouter.post(mountPoint + "/:pid/promotion/:promotionId/publish").handler(ctx -> authorize(ctx, "promotion_republish")).handler(this::handleRepublishAccount);
+        subRouter.post(mountPoint + "/:pid/promotion/:promotionId/republish").handler(ctx -> authorize(ctx, "promotion_republish")).handler(this::handleRepublishAccount);
         subRouter.post(mountPoint + "/get_closest_agent").handler(ctx -> authorize(ctx, "get_closest_agent")).handler(this::handleGetClosestAgent);
         subRouter.post(mountPoint + "/:pid/buyer_list").handler(ctx -> authorize(ctx, "buyer_list")).handler(this::handlePropertyBuyerList);
 
