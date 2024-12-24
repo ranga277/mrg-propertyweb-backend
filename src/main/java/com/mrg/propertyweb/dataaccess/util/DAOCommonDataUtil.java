@@ -37,6 +37,8 @@ public class DAOCommonDataUtil {
     public final static String R_LOCATION = "R_LOCATION";
     public final static String R_PROMOTION = "R_PROMOTION";
     public final static String R_DOCUMENT = "R_DOCUMENT";
+    
+    public final static String R_REPUBLISH = "R_REPUBLISH";
 
     public final static String R_FINAL_AD_IMAGE = "R_FINAL_AD_IMAGE";
 

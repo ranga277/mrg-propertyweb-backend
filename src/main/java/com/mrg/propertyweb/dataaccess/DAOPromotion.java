@@ -473,4 +473,64 @@ public class DAOPromotion implements IDAOPromotion {
             throw new DatabaseException(ex.getMessage());
         }
     }
+
+    @Override
+    public void publishPromotion(String pid, String promotionId) throws CustomException {
+        try {
+            String queryString = "MATCH (p:Promotion {promotionId:'" + promotionId + "'}) SET p.status = '" + DataUtil.STATUS_PUBLISHED + "'";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void republishPromotion(JsonObject promotion) throws CustomException {
+        try {
+            String promotionId = promotion.getString("promotionId");
+            long currentTime = Instant.now().getEpochSecond();
+            Map<String, Object> params = new HashMap<>();
+            params.put("pid", promotion.getString("pid"));
+            params.put("promotionId", promotionId);
+            params.put("republishDate", promotion.getLong("republishDate"));
+            params.put("description", promotion.getString("description"));
+            params.put("publisingCost", promotion.getDouble("publisingCost"));
+            params.put("createdAt", currentTime);
+
+            String queryString = "MATCH (p:Promotion {"
+                    + "promotionId:$promotionId"
+                    + "})"
+                    + " CREATE (p)-[:" + DAOCommonDataUtil.R_REPUBLISH + "]->"
+                    + "(re:RepublishPromotion {"
+                    + "pid:$pid,"
+                    + "promotionId:$promotionId,"
+                    + "republishDate:$republishDate,"
+                    + "description:$description,"
+                    + "publisingCost:$publisingCost,"
+                    + "createdAt:$createdAt"
+                    + "})";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
 }

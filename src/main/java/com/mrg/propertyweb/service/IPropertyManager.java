@@ -5,13 +5,11 @@
  */
 package com.mrg.propertyweb.service;
 
-import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
-import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
@@ -63,15 +61,9 @@ public interface IPropertyManager {
 
     public DOListCountResult promotionCount(String pid) throws CustomException;
 
-    public ArrayList<DOActivity> activityList(String pid, String promotionId) throws CustomException;
+    public void publishPromotion(String pid, String promotionId) throws CustomException;
 
-    public DOActivity createActivity(String pid, String promotionId, DOActivity activity) throws CustomException;
-
-    public DOActivity updateActivity(String pid, String promotionId, DOActivity activity) throws CustomException;
-
-    public DOActivity getActivity(String pid, String promotionId, String activityId) throws CustomException;
-
-    public void deleteActivity(String pid, String promotionId, String activityId) throws CustomException;
+    public void republishPromotion(String pid,JsonObject promotion) throws CustomException;
 
     public DOAgent getClosestLocation(String propertyClass, String transactionType, double longitude, double latitude) throws CustomException;
 

@@ -203,10 +203,6 @@ public class BuyerManager implements IBuyerManager {
             String fullName = InputValidatorUtil.validateStringProperty("Full Name", buyer.getFullName());
             buyer.setFullName(fullName);
 
-            if (fullName.length() > 24) {
-                throw new InvalidInputException("Invalid Full Name. maximum character limit : " + 24);
-            }
-
             String email = InputValidatorUtil.fillDefaultPropertyValues(buyer.getEmail());
             buyer.setEmail(email);
 

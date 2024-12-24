@@ -28,6 +28,9 @@ public interface IDAOPromotion {
     public JsonArray promotionList(String pid) throws CustomException;
 
     public int promotionCount(String pid) throws CustomException;
-    
-  
+
+    public void publishPromotion(String pid, String promotionId) throws CustomException;
+
+    public void republishPromotion(JsonObject promotion) throws CustomException;
+
 }

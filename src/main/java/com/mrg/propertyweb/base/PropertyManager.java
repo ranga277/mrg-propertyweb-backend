@@ -21,7 +21,6 @@ import com.mrg.propertyweb.dataobject.DOListCountResult;
 import java.util.ArrayList;
 import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
-import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
@@ -390,6 +389,11 @@ public class PropertyManager implements IPropertyManager {
                 throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
             }
 
+            JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
+            if (currentPromotion.getString("status").equals(DataUtil.STATUS_PUBLISHED)) {
+                throw new InvalidInputException("Action not allowed in current status.");
+            }
+
             String promotionType = promotion.getString("promotionType");
             promotionType = InputValidatorUtil.validateStringProperty("Promotion Type", promotionType);
 
@@ -580,31 +584,6 @@ public class PropertyManager implements IPropertyManager {
         }
     }
 
-    @Override
-    public ArrayList<DOActivity> activityList(String pid, String promotionId) throws CustomException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public DOActivity createActivity(String pid, String promotionId, DOActivity activity) throws CustomException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public DOActivity updateActivity(String pid, String promotionId, DOActivity activity) throws CustomException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public DOActivity getActivity(String pid, String promotionId, String activityId) throws CustomException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public void deleteActivity(String pid, String promotionId, String activityId) throws CustomException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
     /**
      * get Closest location details
      *
@@ -704,6 +683,73 @@ public class PropertyManager implements IPropertyManager {
 
             return result;
 
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void publishPromotion(String pid, String promotionId) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
+        try {
+
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotionId);
+
+            if (!daoPromotion.isExistsByPromotionId(pid, promotionId)) {
+                throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
+            }
+
+            JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
+            if (!currentPromotion.getString("status").equals(DataUtil.STATUS_IN_PROGRESS)) {
+                throw new InvalidInputException("Action not allowed in current status.");
+            }
+
+            daoPromotion.publishPromotion(pid, promotionId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void republishPromotion(String pid, JsonObject promotion) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
+        try {
+
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            String promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotion.getString("promotionId"));
+
+            if (!daoPromotion.isExistsByPromotionId(pid, promotionId)) {
+                throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
+            }
+
+            JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
+            if (!currentPromotion.getString("status").equals(DataUtil.STATUS_PUBLISHED)) {
+                throw new InvalidInputException("Action not allowed in current status.");
+            }
+
+            daoPromotion.republishPromotion(promotion);
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
             throw ex;

@@ -61,14 +61,9 @@ public class LandManager implements ILandManager {
 
             String propertyClass = DataUtil.PROPERTY_CLASS_LAND;
             land.setPropertyClass(propertyClass);
-              
 
             String description = InputValidatorUtil.fillDefaultPropertyValues(land.getDescription());
             land.setDescription(description);
-
-            if (description.length() > 500) {
-                throw new InvalidInputException("Invalid Description. maximum character limit : " + 500);
-            }
 
             String location = InputValidatorUtil.fillDefaultPropertyValues(land.getLocation());
             land.setLocation(location);
@@ -114,10 +109,6 @@ public class LandManager implements ILandManager {
 
             String description = InputValidatorUtil.fillDefaultPropertyValues(land.getDescription());
             land.setDescription(description);
-
-            if (description.length() > 500) {
-                throw new InvalidInputException("Invalid Description. maximum character limit : " + 500);
-            }
 
             String location = InputValidatorUtil.fillDefaultPropertyValues(land.getLocation());
             land.setLocation(location);

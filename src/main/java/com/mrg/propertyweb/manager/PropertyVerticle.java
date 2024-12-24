@@ -111,6 +111,12 @@ public class PropertyVerticle extends AbstractVerticle {
                 case "property.promotion_list":
                     result = promotionList(req.getJsonObject("data"));
                     break;
+                case "property.publish":
+                    result = publishPromotion(req.getJsonObject("data"));
+                    break;
+                case "property.republish":
+                    result = republishPromotion(req.getJsonObject("data"));
+                    break;
                 case "property.get_closest_agent":
                     result = getClosestAgent(req.getJsonObject("data"));
                     break;
@@ -191,6 +197,16 @@ public class PropertyVerticle extends AbstractVerticle {
     private JsonArray promotionList(JsonObject request) throws CustomException {
         JsonArray result = propertyManager.promotionList(request.getString("pid"));
         return result;
+    }
+
+    private JsonObject publishPromotion(JsonObject request) throws CustomException {
+        propertyManager.publishPromotion(request.getString("pid"), request.getString("promotionId"));
+        return new JsonObject();
+    }
+
+    private JsonObject republishPromotion(JsonObject request) throws CustomException {
+        propertyManager.republishPromotion(request.getString("pid"), request);
+        return new JsonObject();
     }
 
     private JsonObject getClosestAgent(JsonObject request) throws CustomException {
