@@ -116,12 +116,13 @@ public class AccountManager implements IAccountManager {
                 throw new InvalidInputException("Invalid role.");
             }
 
+            /*
             for (int i = 0; i < roles.size(); i++) {
                 String role = roles.get(i).getAsString();
                 if (!role.equals(DataUtil.USER_ROLE_SUPER_ADMIN) && !role.equals(DataUtil.USER_ROLE_ADMIN) && !role.equals(DataUtil.USER_ROLE_FRANCHISEE) && !role.equals(DataUtil.USER_ROLE_STAFF) && !role.equals(DataUtil.USER_ROLE_BUYER) && !role.equals(DataUtil.USER_ROLE_SELLER)) {
                     throw new InvalidInputException("Invalid role.");
                 }
-            }
+            }*/
             account.setRoles(roles);
 
             if (daoAccount.isAccountExistsByUsername(username)) {
@@ -174,13 +175,13 @@ public class AccountManager implements IAccountManager {
             if (roles == null || roles.size() == 0) {
                 throw new InvalidInputException("Invalid role.");
             }
-
+            /*
             for (int i = 0; i < roles.size(); i++) {
                 String role = roles.get(i).getAsString();
                 if (!role.equals(DataUtil.USER_ROLE_FRANCHISEE) && !role.equals(DataUtil.USER_ROLE_STAFF) && !role.equals(DataUtil.USER_ROLE_BUYER) && !role.equals(DataUtil.USER_ROLE_SELLER)) {
                     throw new InvalidInputException("Invalid role.");
                 }
-            }
+            }*/
             account.setRoles(roles);
 
             daoAccount.updateRoles(account);
