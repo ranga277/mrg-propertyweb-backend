@@ -221,7 +221,7 @@ public class DAOHouse implements IDAOHouse {
             }
 
             if (!house.getSellerId().isEmpty()) {
-                qString += "  WITH p MATCH (s:Seller {sellerId:'" + house.getSellerId() + "'}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
+                qString += "  WITH p,h MATCH (s:Seller {sellerId:'" + house.getSellerId() + "'}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
             }
 
             if (!predefinedDocuments.isEmpty()) {
@@ -461,7 +461,7 @@ public class DAOHouse implements IDAOHouse {
             }
 
             if (!house.getSellerId().isEmpty()) {
-                qString += "  WITH p MATCH (s:Seller {sellerId:'" + house.getSellerId() + "'}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
+                qString += "  WITH p,h MATCH (s:Seller {sellerId:'" + house.getSellerId() + "'}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
             }
 
             if (!house.getLandmarks().isEmpty()) {
