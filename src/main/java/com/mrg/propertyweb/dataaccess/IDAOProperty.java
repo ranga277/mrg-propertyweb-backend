@@ -9,7 +9,6 @@ import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
-import com.mrg.propertyweb.dataobject.DOPromotion;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOProperty;
@@ -28,9 +27,9 @@ public interface IDAOProperty {
 
     public void setPropertyStatus(String pid, String status) throws CustomException;
 
-    public ArrayList<DOProperty> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+    public ArrayList<DOProperty> list(String userId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
-    public int count(List<DOPropertyFilter> filterData) throws CustomException;
+    public int count(String userId, List<DOPropertyFilter> filterData) throws CustomException;
 
     public String createPredefinedDocument(DOPredefinedDocument predefinedDocument) throws CustomException;
 

@@ -16,6 +16,7 @@ import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
+import com.mrg.propertyweb.filters.FilterOperator;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
@@ -131,6 +132,7 @@ public class DAOProperty implements IDAOProperty {
     /**
      * Property list
      *
+     * @param userId
      * @param skip
      * @param limit
      * @param filterData
@@ -140,7 +142,7 @@ public class DAOProperty implements IDAOProperty {
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOProperty> list(int skip, int limit, List<DOPropertyFilter> filterData,
+    public ArrayList<DOProperty> list(String userId, int skip, int limit, List<DOPropertyFilter> filterData,
             ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         try {
@@ -150,6 +152,14 @@ public class DAOProperty implements IDAOProperty {
 
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
+                for (DOPropertyFilter f : filterData) {
+                    if (f.getOperator() == FilterOperator.CUSTOM && f.getValue() != null) {
+                        if (f.getProperty() != null && f.getProperty().equals("own") && (boolean) f.getValue()) {
+                            queryString = queryString + " AND (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') ";
+                            break;
+                        }
+                    }
+                }
                 whereClause = FilterUtil.generateWhereClause("p", (ArrayList<DOPropertyFilter>) filterData);
             }
             if (!whereClause.isEmpty()) {
@@ -196,12 +206,13 @@ public class DAOProperty implements IDAOProperty {
     /**
      * Property count
      *
+     * @param userId
      * @param filterData
      * @return Property count
      * @throws CustomException
      */
     @Override
-    public int count(List<DOPropertyFilter> filterData) throws CustomException {
+    public int count(String userId, List<DOPropertyFilter> filterData) throws CustomException {
 
         try {
 
@@ -209,6 +220,16 @@ public class DAOProperty implements IDAOProperty {
             String label = "Property ";
             String queryString = "MATCH (p:" + label + ") WHERE p.deleted = false ";
             if (filterData != null && !filterData.isEmpty()) {
+
+                for (DOPropertyFilter f : filterData) {
+                    if (f.getOperator() == FilterOperator.CUSTOM && f.getValue() != null) {
+                        if (f.getProperty() != null && f.getProperty().equals("own") && (boolean) f.getValue()) {
+                            queryString = queryString + " AND (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') ";
+                            break;
+                        }
+                    }
+                }
+
                 whereClause = FilterUtil.generateWhereClause("p", (ArrayList<DOPropertyFilter>) filterData);
             }
 

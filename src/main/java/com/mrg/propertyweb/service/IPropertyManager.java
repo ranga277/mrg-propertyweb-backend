@@ -27,6 +27,7 @@ public interface IPropertyManager {
     /**
      * get property list
      *
+     * @param userId
      * @param skip
      * @param limit
      * @param filterData
@@ -35,17 +36,18 @@ public interface IPropertyManager {
      * @return property list
      * @throws CustomException
      */
-    public ArrayList<DOProperty> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+    public ArrayList<DOProperty> list(String userId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     /**
      *
      * get apartment count
      *
+     * @param userId
      * @param filterData
      * @return property count
      * @throws CustomException
      */
-    public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
+    public DOListCountResult count(String userId, List<DOPropertyFilter> filterData) throws CustomException;
 
     public DOPredefinedDocument createPredefinedDocument(DOPredefinedDocument predefinedDocument) throws CustomException;
 
@@ -63,7 +65,7 @@ public interface IPropertyManager {
 
     public void publishPromotion(String pid, String promotionId) throws CustomException;
 
-    public void republishPromotion(String pid,JsonObject promotion) throws CustomException;
+    public void republishPromotion(String pid, JsonObject promotion) throws CustomException;
 
     public DOAgent getClosestLocation(String propertyClass, String transactionType, double longitude, double latitude) throws CustomException;
 
