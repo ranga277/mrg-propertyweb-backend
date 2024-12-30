@@ -148,7 +148,7 @@ public class DAOProperty implements IDAOProperty {
         try {
 
             String label = "Property ";
-            String queryString = "MATCH (p:" + label + ") WHERE p.deleted = false ";
+            String queryString = "MATCH (p:" + label + ") OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WHERE p.deleted = false ";
 
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
@@ -165,7 +165,7 @@ public class DAOProperty implements IDAOProperty {
             if (!whereClause.isEmpty()) {
                 queryString = queryString + " AND " + whereClause;
             }
-            queryString = queryString + " RETURN p ";
+            queryString = queryString + " RETURN p,s ";
 
             if (orderFields != null && !orderFields.isEmpty()) {
                 String orderStr = String.join(",p.", orderFields);
@@ -188,8 +188,16 @@ public class DAOProperty implements IDAOProperty {
                 return session.executeRead(tx -> {
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
-                        Value vData = result.next().fields().get(0).value();
-                        list.add(DAODataFillUtil.getProperty(vData));
+                        org.neo4j.driver.Record record = result.next();
+                        Value propertyValue = record.get("p");
+                        Value sellerValue = record.get("s");
+                        DOProperty property = DAODataFillUtil.getProperty(propertyValue);
+
+                        if (!sellerValue.isNull()) {
+                            property.setSellerName(sellerValue.get("fullName").asString());
+                        }
+
+                        list.add(property);
                     }
                     return list;
                 });
