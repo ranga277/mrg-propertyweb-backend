@@ -137,13 +137,13 @@ public class PropertyVerticle extends AbstractVerticle {
 
     private JsonObject propertyCount(JsonObject request) throws CustomException {
         DOCountRequest countRequest = gson.fromJson(request.encode(), DOCountRequest.class);
-        DOListCountResult result = propertyManager.count(countRequest.getFilterData());
+        DOListCountResult result = propertyManager.count(request.getString("userId"), countRequest.getFilterData());
         return new JsonObject(gson.toJson(result));
     }
 
     private JsonArray propertyList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
-        ArrayList<DOProperty> result = propertyManager.list(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
+        ArrayList<DOProperty> result = propertyManager.list(request.getString("userId"), listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
     }
 

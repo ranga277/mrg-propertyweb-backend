@@ -163,7 +163,11 @@ public class PropertyHandler {
 
     private void handlePropertyList(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
+
+        String userId = ctx.queryParams().get("userId");
         JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("userId", userId);
+
         JsonObject msg = EventBusMessageUtil.buildMessage("property.list", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
@@ -182,7 +186,9 @@ public class PropertyHandler {
 
     private void handlePropertyCount(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
+        String userId = ctx.queryParams().get("userId");
         JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("userId", userId);
         JsonObject msg = EventBusMessageUtil.buildMessage("property.count", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
@@ -371,9 +377,11 @@ public class PropertyHandler {
 
     private void handlePromotiontList(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
+        String userId = ctx.queryParams().get("userId");
         JsonObject reqObj = ctx.body().asJsonObject();
         String pid = ctx.request().getParam("pid");
         reqObj.put("pid", pid);
+        reqObj.put("userId", userId);
         JsonObject msg = EventBusMessageUtil.buildMessage("property.promotion_list", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
@@ -392,9 +400,11 @@ public class PropertyHandler {
 
     private void handlePromotiontCount(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
+        String userId = ctx.queryParams().get("userId");
         JsonObject reqObj = ctx.body().asJsonObject();
         String pid = ctx.request().getParam("pid");
         reqObj.put("pid", pid);
+        reqObj.put("userId", userId);
         JsonObject msg = EventBusMessageUtil.buildMessage("property.promotion_count", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {

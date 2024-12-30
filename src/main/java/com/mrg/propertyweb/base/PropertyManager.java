@@ -104,7 +104,7 @@ public class PropertyManager implements IPropertyManager {
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOProperty> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+    public ArrayList<DOProperty> list(String userId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         daoProperty = daoFactory.getPropertyDAO();
         try {
@@ -116,7 +116,7 @@ public class PropertyManager implements IPropertyManager {
                 limit = 20;
             }
 
-            return daoProperty.list(skip, limit, filterData, orderFields, isDescending);
+            return daoProperty.list(userId, skip, limit, filterData, orderFields, isDescending);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -136,13 +136,13 @@ public class PropertyManager implements IPropertyManager {
      * @throws CustomException
      */
     @Override
-    public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException {
+    public DOListCountResult count(String userId, List<DOPropertyFilter> filterData) throws CustomException {
 
         daoProperty = daoFactory.getPropertyDAO();
         DOListCountResult countResult = new DOListCountResult();
         try {
 
-            countResult.setCount(daoProperty.count(filterData));
+            countResult.setCount(daoProperty.count(userId, filterData));
 
             return countResult;
 
