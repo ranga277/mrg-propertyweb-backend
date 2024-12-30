@@ -148,7 +148,7 @@ public class DAOProperty implements IDAOProperty {
         try {
 
             String label = "Property ";
-            String queryString = "MATCH (p:" + label + ") OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WHERE p.deleted = false ";
+            String queryString = "MATCH (p:" + label + ") MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WHERE p.deleted = false ";
 
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
@@ -180,6 +180,10 @@ public class DAOProperty implements IDAOProperty {
                 }
             }
             queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
+
+            System.out.println("---------------------------------------queryString---------------------------------------------------------------");
+            System.out.println(queryString);
+            System.out.println("---------------------------------------end---------------------------------------------------------------");
 
             try (Session session = dbFactory.getSession()) {
 
