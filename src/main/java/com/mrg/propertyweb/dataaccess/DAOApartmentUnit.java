@@ -218,22 +218,22 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             String layoutQuery = "";
             if (apartmentUnit.getUnitLayouts() != null && !apartmentUnit.getUnitLayouts().isEmpty()) {
                 for (DODocument unitLayout : apartmentUnit.getUnitLayouts()) {
-                    layoutQuery += " WITH au MATCH (lo:Document {documentId: '" + unitLayout.getDocumentId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_UNIT_LAYOUT + "]->(lo)";
+                    layoutQuery += " WITH au,p MATCH (lo:Document {documentId: '" + unitLayout.getDocumentId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_UNIT_LAYOUT + "]->(lo)";
                 }
             }
 
             if (apartmentUnit.getAttachedPhotos() != null && !apartmentUnit.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : apartmentUnit.getAttachedPhotos()) {
-                    layoutQuery += " WITH au MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (au)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
+                    layoutQuery += " WITH au,p MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (au)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
                 }
             }
 
             if (apartmentUnit.getSellerId() != null && !apartmentUnit.getSellerId().isEmpty()) {
-                layoutQuery += "  WITH p MATCH (s:Seller {sellerId:$sellerId}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
+                layoutQuery += "  WITH au,p MATCH (s:Seller {sellerId:$sellerId}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
             }
 
             if (apartmentUnit.getProjectId() != null && !apartmentUnit.getProjectId().isEmpty()) {
-                layoutQuery += "  WITH au MATCH (pr:ApartmentProject {projectId:$projectId}) CREATE (au)-[:" + DAOCommonDataUtil.R_PROJECT + "]->(pr)";
+                layoutQuery += "  WITH au,p MATCH (pr:ApartmentProject {projectId:$projectId}) CREATE (au)-[:" + DAOCommonDataUtil.R_PROJECT + "]->(pr)";
             }
 
             final String queryString = qString + layoutQuery;
@@ -415,29 +415,29 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
 
             if (apartmentUnit.getDocuments() != null && !apartmentUnit.getDocuments().isEmpty()) {
                 for (DODocument document : apartmentUnit.getDocuments()) {
-                    qString += " WITH au MATCH (dc:Document {documentId: '" + document.getDocumentId() + "'}) SET dc.referenceId = '" + document.getReferenceId() + "', dc.remark = '" + document.getRemark() + "', dc.name = '" + document.getName() + "',dc.description = '" + document.getDescription() + "',dc.type = '" + document.getType() + "' ,dc.sortIndex = " + document.getSortIndex() + ", dc.updatedAt = " + currentTime + " CREATE (au)-[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(dc)";
+                    qString += " WITH au,p MATCH (dc:Document {documentId: '" + document.getDocumentId() + "'}) SET dc.referenceId = '" + document.getReferenceId() + "', dc.remark = '" + document.getRemark() + "', dc.name = '" + document.getName() + "',dc.description = '" + document.getDescription() + "',dc.type = '" + document.getType() + "' ,dc.sortIndex = " + document.getSortIndex() + ", dc.updatedAt = " + currentTime + " CREATE (au)-[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(dc)";
                 }
             }
 
             String layoutQuery = "";
             if (apartmentUnit.getUnitLayouts() != null && !apartmentUnit.getUnitLayouts().isEmpty()) {
                 for (DODocument unitLayout : apartmentUnit.getUnitLayouts()) {
-                    layoutQuery += " WITH au MATCH (lo:Document {documentId: '" + unitLayout.getDocumentId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_UNIT_LAYOUT + "]->(lo)";
+                    layoutQuery += " WITH au,p MATCH (lo:Document {documentId: '" + unitLayout.getDocumentId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_UNIT_LAYOUT + "]->(lo)";
                 }
             }
 
             if (apartmentUnit.getAttachedPhotos() != null && !apartmentUnit.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : apartmentUnit.getAttachedPhotos()) {
-                    layoutQuery += " WITH au MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (au)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
+                    layoutQuery += " WITH au,p MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (au)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
                 }
             }
 
             if (apartmentUnit.getSellerId() != null && !apartmentUnit.getSellerId().isEmpty()) {
-                layoutQuery += "  WITH p MATCH (s:Seller {sellerId:$sellerId}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
+                layoutQuery += "  WITH au,p MATCH (s:Seller {sellerId:$sellerId}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
             }
 
             if (apartmentUnit.getProjectId() != null && !apartmentUnit.getProjectId().isEmpty()) {
-                layoutQuery += "  WITH au MATCH (pr:ApartmentProject {projectId:$projectId}) CREATE (au)-[:" + DAOCommonDataUtil.R_PROJECT + "]->(pr)";
+                layoutQuery += "  WITH au,p MATCH (pr:ApartmentProject {projectId:$projectId}) CREATE (au)-[:" + DAOCommonDataUtil.R_PROJECT + "]->(pr)";
             }
 
             final String queryString = qString + layoutQuery;
