@@ -207,7 +207,9 @@ public class SellerHandler {
 
     private void handleSellerList(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
+        String userId = ctx.queryParams().get("userId");
         JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("userId", userId);
         JsonObject msg = EventBusMessageUtil.buildMessage("seller.list", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
@@ -226,7 +228,9 @@ public class SellerHandler {
 
     private void handleSellerCount(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
+        String userId = ctx.queryParams().get("userId");
         JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("userId", userId);
         JsonObject msg = EventBusMessageUtil.buildMessage("seller.count", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {

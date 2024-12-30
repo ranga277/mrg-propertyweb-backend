@@ -58,6 +58,7 @@ public interface ISellerManager {
     /**
      * get seller list
      *
+     * @param userId
      * @param skip
      * @param limit
      * @param filterData
@@ -66,17 +67,18 @@ public interface ISellerManager {
      * @return seller list
      * @throws CustomException
      */
-    public ArrayList<DOSellerListItem> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+    public ArrayList<DOSellerListItem> list(String userId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     /**
      *
      * get seller count
      *
+     * @param userId
      * @param filterData
      * @return seller count
      * @throws CustomException
      */
-    public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
+    public DOListCountResult count(String userId, List<DOPropertyFilter> filterData) throws CustomException;
 
     /**
      * Seller set status

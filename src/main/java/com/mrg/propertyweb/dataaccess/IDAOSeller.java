@@ -32,9 +32,9 @@ public interface IDAOSeller {
 
     public boolean isSellerExistsByMobileNumber(String mobileNumber) throws CustomException;
 
-    public ArrayList<DOSellerListItem> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+    public ArrayList<DOSellerListItem> list(String userId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
-    public int count(List<DOPropertyFilter> filterData) throws CustomException;
+    public int count(String userId, List<DOPropertyFilter> filterData) throws CustomException;
 
     public void setStatus(String sellerId, String status) throws CustomException;
 
