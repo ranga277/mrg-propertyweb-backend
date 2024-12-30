@@ -47,6 +47,9 @@ public class FilterUtil {
                         pClause = null;
                     }
                     break;
+                case CUSTOM:
+                    pClause = null;
+                    break;
             }
             return pClause;
 

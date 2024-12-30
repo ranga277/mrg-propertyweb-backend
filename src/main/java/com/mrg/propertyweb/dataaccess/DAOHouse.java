@@ -220,6 +220,10 @@ public class DAOHouse implements IDAOHouse {
                         + "} )";
             }
 
+            if (!house.getSellerId().isEmpty()) {
+                qString += "  WITH p MATCH (s:Seller {sellerId:'" + house.getSellerId() + "'}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
+            }
+
             if (!predefinedDocuments.isEmpty()) {
                 for (int i = 0; i < predefinedDocuments.size(); i++) {
                     DOPredefinedDocument predefinedDocument = predefinedDocuments.get(i);
@@ -264,10 +268,6 @@ public class DAOHouse implements IDAOHouse {
                 for (DODocument attachedPhoto : house.getAttachedPhotos()) {
                     qString += " WITH h MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (h)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
                 }
-            }
-
-            if (!house.getSellerId().isEmpty()) {
-                qString += "  WITH h MATCH (s:Seller {sellerId:'" + house.getSellerId() + "'}) CREATE (h)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
             }
 
             final String queryString = qString;
@@ -357,7 +357,7 @@ public class DAOHouse implements IDAOHouse {
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(d4:Distance)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(d5:Distance)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(fl:HouseFloor)"
-                    + " OPTIONAL MATCH (h) -[r_s:" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)"
+                    + " OPTIONAL MATCH (p) -[r_s:" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)"
                     + " OPTIONAL MATCH (h) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
                     + " OPTIONAL MATCH (h) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document{predefined:false})"
                     + " OPTIONAL MATCH (pr) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation)"
@@ -505,7 +505,7 @@ public class DAOHouse implements IDAOHouse {
             }
 
             if (!house.getSellerId().isEmpty()) {
-                qString += "  WITH h MATCH (s:Seller {sellerId:'" + house.getSellerId() + "'}) CREATE (h)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
+                qString += "  WITH p MATCH (s:Seller {sellerId:'" + house.getSellerId() + "'}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
             }
 
             final String queryString = qString;
@@ -542,7 +542,7 @@ public class DAOHouse implements IDAOHouse {
     @Override
     public DOHouse get(String pid) throws CustomException {
         try {
-            String queryString = "MATCH (h:House )-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)  OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH h,p,s,sa,ra WHERE h.pid = '" + pid + "' RETURN h,p,s,sa,ra ";
+            String queryString = "MATCH (h:House )-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)  OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH h,p,s,sa,ra WHERE h.pid = '" + pid + "' RETURN h,p,s,sa,ra ";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
@@ -736,7 +736,7 @@ public class DAOHouse implements IDAOHouse {
         try {
 
             String label = "House";
-            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH h,p,s,sa,ra,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName WHERE p.deleted = false ";
+            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH h,p,s,sa,ra,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName WHERE p.deleted = false ";
 
             String[] values = {"h", "p", "s", "sa", "ra"};
             String[] optional = {"sellerName", "rentAgentName", "sellAgentName"};
@@ -818,7 +818,7 @@ public class DAOHouse implements IDAOHouse {
 
             String whereClause = "";
             String label = "House";
-            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (h)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,s,s.fullName as sellerName WHERE p.deleted = false ";
+            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,s,s.fullName as sellerName WHERE p.deleted = false ";
 
             String[] values = {"h", "p", "s"};
             String[] optional = {"sellerName"};

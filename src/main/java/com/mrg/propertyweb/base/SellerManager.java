@@ -44,8 +44,7 @@ public class SellerManager implements ISellerManager {
 
     static {
         STATE_TRANSITIONS.put(DataUtil.STATUS_REGISTERED, Set.of(DataUtil.STATUS_ACTIVE));
-        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_ACTIVE_SELLER, DataUtil.STATUS_INACTIVE));
-        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE_SELLER, Set.of(DataUtil.STATUS_INACTIVE));
+        STATE_TRANSITIONS.put(DataUtil.STATUS_ACTIVE, Set.of(DataUtil.STATUS_INACTIVE));
         STATE_TRANSITIONS.put(DataUtil.STATUS_INACTIVE, Set.of(DataUtil.STATUS_ACTIVE));
 //      STATE_TRANSITIONS.put(DataUtil.STATUS_COMPLETED, Set.of());
     }
@@ -57,7 +56,6 @@ public class SellerManager implements ISellerManager {
         statusNames.put(DataUtil.STATUS_REGISTERED, "Registered");
         statusNames.put(DataUtil.STATUS_ACTIVE, "Active");
         statusNames.put(DataUtil.STATUS_INACTIVE, "Inactive");
-        statusNames.put(DataUtil.STATUS_ACTIVE_SELLER, "Active Seller");
         STATUS_NAMES = Collections.unmodifiableMap(statusNames);
     }
 
