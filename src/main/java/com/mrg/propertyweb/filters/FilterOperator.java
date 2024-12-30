@@ -12,5 +12,6 @@ public enum FilterOperator {
     STRING_EQUAL,
     STRING_NOT_EQUAL,
     LESS_THAN,
-    GREATER_THAN
+    GREATER_THAN,
+    CUSTOM
 }

@@ -41,8 +41,9 @@ public class DataUtil {
     public final static String STATUS_PLANNING = "Planning";
     public final static String STATUS_IN_PROGRESS = "In progress";
     public final static String STATUS_PUBLISHED = "Published";
+    public final static String STATUS_REPUBLISHED = "Reublished";
 
-    public final static String STATUS_ACTIVE_SELLER = "ACTIVE_SELLER";
+    //public final static String STATUS_ACTIVE_SELLER = "ACTIVE_SELLER";
     public final static String STATUS_BUYER_ENGAGED = "BUYER_ENGAGED";
     public final static String STATUS_RETIRE = "RETIRE";
     public final static String STATUS_REMOVE_FROM_SERVICE = "REMOVE_FROM_SERVICE";
@@ -88,6 +89,7 @@ public class DataUtil {
 
     public final static String ACTION_STATE = "State";
     public final static String PROPERTY_STATE = "Property State";
+    public final static String PROMOTION = "Promotion";
 
     public final static String STAFF_TYPE_BDE = "BDE";
     public final static String STAFF_TYPE_SUPER_ADMIN = "SUPER_ADMIN";

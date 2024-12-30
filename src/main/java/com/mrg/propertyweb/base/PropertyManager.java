@@ -8,6 +8,7 @@ package com.mrg.propertyweb.base;
 import com.google.gson.Gson;
 import com.mrg.propertyweb.dataaccess.IDAOApartmentUnit;
 import com.mrg.propertyweb.dataaccess.IDAOCommunicationTrail;
+import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.*;
 import org.apache.logging.log4j.LogManager;
@@ -297,6 +298,7 @@ public class PropertyManager implements IPropertyManager {
     public JsonObject createPromotion(String pid, JsonObject promotion) throws CustomException {
         daoProperty = daoFactory.getPropertyDAO();
         IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
+        IDAODocument daoDocument = daoFactory.getDocumentDAO();
         try {
             if (promotion == null) {
                 throw new InvalidInputException("Invalid input data");
@@ -312,39 +314,166 @@ public class PropertyManager implements IPropertyManager {
 
             switch (promotionType) {
                 case DataUtil.PROMOTION_PAPER_ADVERTISEMENT: {
-
+                    if (!promotion.containsKey("paperName")) {
+                        throw new DoesNotExistException("paperName does not exist.");
+                    }
+                    if (!promotion.containsKey("publishDate")) {
+                        throw new DoesNotExistException("publishDate does not exist.");
+                    }
+                    if (!promotion.containsKey("adSize")) {
+                        throw new DoesNotExistException("adSize does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
                 break;
                 case DataUtil.PROMOTION_WEBSITE_ADVERTISEMENT: {
-
+                    if (!promotion.containsKey("siteName")) {
+                        throw new DoesNotExistException("siteName does not exist.");
+                    }
+                    if (!promotion.containsKey("publishDate")) {
+                        throw new DoesNotExistException("publishDate does not exist.");
+                    }
+                    if (!promotion.containsKey("adSize")) {
+                        throw new DoesNotExistException("adSize does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
                 break;
                 case DataUtil.PROMOTION_SOCIAL_MEDIA: {
+                    if (!promotion.containsKey("platformName")) {
+                        throw new DoesNotExistException("platformName does not exist.");
+                    }
+                    if (!promotion.containsKey("publishDate")) {
+                        throw new DoesNotExistException("publishDate does not exist.");
+                    }
+                    if (!promotion.containsKey("adSize")) {
+                        throw new DoesNotExistException("adSize does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
                 break;
                 case DataUtil.PROMOTION_ONSITE_SIGN_BOARD: {
+                    if (!promotion.containsKey("adSize")) {
+                        throw new DoesNotExistException("adSize does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
                 break;
 
                 case DataUtil.PROMOTION_ONSITE_BANNER: {
+                    if (!promotion.containsKey("adSize")) {
+                        throw new DoesNotExistException("adSize does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
                 break;
 
                 case DataUtil.PROMOTION_ONSITE_HOARDING: {
+
+                    if (!promotion.containsKey("adSize")) {
+                        throw new DoesNotExistException("adSize does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
                 break;
 
                 case DataUtil.PROMOTION_BROCHURE: {
+                    if (!promotion.containsKey("adSize")) {
+                        throw new DoesNotExistException("adSize does not exist.");
+                    }
+                    if (!promotion.containsKey("quantity")) {
+                        throw new DoesNotExistException("quantity does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
                 break;
                 case DataUtil.PROMOTION_E_FLYER: {
+                    if (!promotion.containsKey("publishDate")) {
+                        throw new DoesNotExistException("publishDate does not exist.");
+                    }
+                    if (!promotion.containsKey("publishTime")) {
+                        throw new DoesNotExistException("publishTime does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
                 break;
                 default:
                     throw new InvalidInputException("Invalid Promotion Type. Promotion Type : " + promotionType);
             }
 
+            if (promotion.containsKey("adContent")) {
+                JsonObject adContent = promotion.getJsonObject("adContent");
+                if (adContent != null) {
+                    if (adContent.containsKey("attachments")) {
+                        JsonArray attachments = adContent.getJsonArray("attachments");
+                        if (attachments != null) {
+                            for (int i = 0; i < attachments.size(); i++) {
+                                JsonObject document = attachments.getJsonObject(i);
+                                String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getString("documentId"));
+                                if (!daoDocument.isExistsById(documentId)) {
+                                    throw new DoesNotExistException("Document Id does not exist in attachments. Document Id : " + documentId);
+                                }
+                            }
+                        }
+                    }
+
+                }
+            }
+
+            if (promotion.containsKey("finalAdImage")) {
+                JsonObject finalAdImage = promotion.getJsonObject("finalAdImage");
+                if (finalAdImage != null) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", finalAdImage.getString("documentId"));
+                    if (!daoDocument.isExistsById(documentId)) {
+                        throw new DoesNotExistException("Document Id does not exist in finalAdImage. Document Id : " + documentId);
+                    }
+
+                }
+            }
+
             String promotionId = daoPromotion.createPromotion(pid, promotion);
+
+            addToCommunicationTrailByPromotion(pid, "Promotion Initiated", DataUtil.STATUS_PLANNING);
 
             return daoPromotion.getPromotion(pid, promotionId);
 
@@ -370,6 +499,7 @@ public class PropertyManager implements IPropertyManager {
 
         daoProperty = daoFactory.getPropertyDAO();
         IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
+        IDAODocument daoDocument = daoFactory.getDocumentDAO();
         try {
 
             if (promotion == null) {
@@ -399,36 +529,160 @@ public class PropertyManager implements IPropertyManager {
 
             switch (promotionType) {
                 case DataUtil.PROMOTION_PAPER_ADVERTISEMENT: {
-
+                    if (!promotion.containsKey("paperName")) {
+                        throw new DoesNotExistException("paperName does not exist.");
+                    }
+                    if (!promotion.containsKey("publishDate")) {
+                        throw new DoesNotExistException("publishDate does not exist.");
+                    }
+                    if (!promotion.containsKey("adSize")) {
+                        throw new DoesNotExistException("adSize does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
                 break;
                 case DataUtil.PROMOTION_WEBSITE_ADVERTISEMENT: {
-
+                    if (!promotion.containsKey("siteName")) {
+                        throw new DoesNotExistException("siteName does not exist.");
+                    }
+                    if (!promotion.containsKey("publishDate")) {
+                        throw new DoesNotExistException("publishDate does not exist.");
+                    }
+                    if (!promotion.containsKey("adSize")) {
+                        throw new DoesNotExistException("adSize does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
                 break;
                 case DataUtil.PROMOTION_SOCIAL_MEDIA: {
+                    if (!promotion.containsKey("platformName")) {
+                        throw new DoesNotExistException("platformName does not exist.");
+                    }
+                    if (!promotion.containsKey("publishDate")) {
+                        throw new DoesNotExistException("publishDate does not exist.");
+                    }
+                    if (!promotion.containsKey("adSize")) {
+                        throw new DoesNotExistException("adSize does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
                 break;
                 case DataUtil.PROMOTION_ONSITE_SIGN_BOARD: {
+                    if (!promotion.containsKey("adSize")) {
+                        throw new DoesNotExistException("adSize does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
                 break;
 
                 case DataUtil.PROMOTION_ONSITE_BANNER: {
+                    if (!promotion.containsKey("adSize")) {
+                        throw new DoesNotExistException("adSize does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
                 break;
 
                 case DataUtil.PROMOTION_ONSITE_HOARDING: {
+
+                    if (!promotion.containsKey("adSize")) {
+                        throw new DoesNotExistException("adSize does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
                 break;
 
                 case DataUtil.PROMOTION_BROCHURE: {
+                    if (!promotion.containsKey("adSize")) {
+                        throw new DoesNotExistException("adSize does not exist.");
+                    }
+                    if (!promotion.containsKey("quantity")) {
+                        throw new DoesNotExistException("quantity does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
                 break;
                 case DataUtil.PROMOTION_E_FLYER: {
+                    if (!promotion.containsKey("publishDate")) {
+                        throw new DoesNotExistException("publishDate does not exist.");
+                    }
+                    if (!promotion.containsKey("publishTime")) {
+                        throw new DoesNotExistException("publishTime does not exist.");
+                    }
+                    if (!promotion.containsKey("designCost")) {
+                        throw new DoesNotExistException("designCost does not exist.");
+                    }
+                    if (!promotion.containsKey("publisingCost")) {
+                        throw new DoesNotExistException("publisingCost does not exist.");
+                    }
                 }
-                break;
                 default:
                     throw new InvalidInputException("Invalid Promotion Type. Promotion Type : " + promotionType);
+            }
+
+            if (promotion.containsKey("adContent")) {
+                JsonObject adContent = promotion.getJsonObject("adContent");
+                if (adContent != null) {
+                    if (adContent.containsKey("attachments")) {
+                        JsonArray attachments = adContent.getJsonArray("attachments");
+                        if (attachments != null) {
+                            for (int i = 0; i < attachments.size(); i++) {
+                                JsonObject document = attachments.getJsonObject(i);
+                                String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getString("documentId"));
+                                if (!daoDocument.isExistsById(documentId)) {
+                                    throw new DoesNotExistException("Document Id does not exist in attachments. Document Id : " + documentId);
+                                }
+                            }
+                        }
+                    }
+
+                }
+            }
+
+            if (promotion.containsKey("finalAdImage")) {
+                JsonObject finalAdImage = promotion.getJsonObject("finalAdImage");
+                if (finalAdImage != null) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", finalAdImage.getString("documentId"));
+                    if (!daoDocument.isExistsById(documentId)) {
+                        throw new DoesNotExistException("Document Id does not exist in finalAdImage. Document Id : " + documentId);
+                    }
+
+                }
             }
 
             daoPromotion.updatePromotion(pid, promotion);
@@ -717,6 +971,8 @@ public class PropertyManager implements IPropertyManager {
 
             daoPromotion.publishPromotion(pid, promotionId);
 
+            addToCommunicationTrailByPromotion(pid, "Advertiesment published", DataUtil.STATUS_PUBLISHED);
+
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
             throw ex;
@@ -730,6 +986,7 @@ public class PropertyManager implements IPropertyManager {
     public void republishPromotion(String pid, JsonObject promotion) throws CustomException {
         daoProperty = daoFactory.getPropertyDAO();
         IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
+
         try {
 
             pid = InputValidatorUtil.validateStringProperty("Pid", pid);
@@ -750,6 +1007,9 @@ public class PropertyManager implements IPropertyManager {
             }
 
             daoPromotion.republishPromotion(promotion);
+
+            addToCommunicationTrailByPromotion(pid, "Advertiesment republished", DataUtil.STATUS_REPUBLISHED);
+
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
             throw ex;
@@ -757,6 +1017,19 @@ public class PropertyManager implements IPropertyManager {
             logger.error(ex.getMessage());
             throw new UnknownException(ex.getMessage());
         }
+    }
+
+    private void addToCommunicationTrailByPromotion(String pid, String comment, String ownerName) throws CustomException {
+        IDAOCommunicationTrail daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
+        DOCommunicationTrail communicationTrail = new DOCommunicationTrail();
+        communicationTrail.setPropertyId(pid);
+        communicationTrail.setOwnerId("System");
+        communicationTrail.setType(DataUtil.PROMOTION);
+        communicationTrail.setAction(DataUtil.ACTION_STATE);
+        communicationTrail.setComment(comment);
+        communicationTrail.setOwnerName(ownerName);
+        communicationTrail.setActionAt(Instant.now().getEpochSecond());
+        daoCommunicationTrail.create(communicationTrail);
     }
 
 }
