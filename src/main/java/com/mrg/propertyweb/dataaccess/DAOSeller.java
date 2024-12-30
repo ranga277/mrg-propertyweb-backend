@@ -15,6 +15,7 @@ import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOSellerListItem;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
+import com.mrg.propertyweb.filters.FilterOperator;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
@@ -434,6 +435,7 @@ public class DAOSeller implements IDAOSeller {
     /**
      * Seller list
      *
+     * @param userId
      * @param skip
      * @param limit
      * @param filterData
@@ -443,21 +445,41 @@ public class DAOSeller implements IDAOSeller {
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOSellerListItem> list(int skip, int limit, List<DOPropertyFilter> filterData,
+    public ArrayList<DOSellerListItem> list(String userId, int skip, int limit, List<DOPropertyFilter> filterData,
             ArrayList<String> orderFields, boolean isDescending) throws CustomException {
-
+        boolean own = false;
         try {
 
             String label = "Seller";
             String queryString = "MATCH (a:" + label + ") ";
-
             String whereClause = "";
+
             if (filterData != null && !filterData.isEmpty()) {
+
+                for (DOPropertyFilter f : filterData) {
+                    if (f.getOperator() == FilterOperator.CUSTOM && f.getValue() != null) {
+                        if (f.getProperty() != null && f.getProperty().equals("own") && (boolean) f.getValue()) {
+                            own = true;
+                            break;
+                        }
+                    }
+                }
+
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
+
             }
-            if (!whereClause.isEmpty()) {
-                queryString = queryString + " WHERE " + whereClause;
+            if (own) {
+                if (!whereClause.isEmpty()) {
+                    queryString = "MATCH (a:Seller)-[R_SELLER]-(p:Property) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') AND " + whereClause;
+                } else {
+                    queryString = "MATCH (a:Seller)-[R_SELLER]-(p:Property) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') ";
+                }
+            } else {
+                if (!whereClause.isEmpty()) {
+                    queryString = queryString + " WHERE " + whereClause;
+                }
             }
+
             queryString = queryString + " RETURN a ";
 
             if (orderFields != null && !orderFields.isEmpty()) {
@@ -478,12 +500,16 @@ public class DAOSeller implements IDAOSeller {
 
                 ArrayList<DOSellerListItem> list = new ArrayList<>();
                 final String sql = queryString;
+                final boolean isOwn = own;
                 return session.executeRead(tx -> {
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
                         DOSellerListItem sellerListItem = DAODataFillUtil.getSellerListItem(vData);
                         String queryString2 = "MATCH (p:Property {sellerId: '" + sellerListItem.getSellerId() + "'}) RETURN count(p) as count";
+                        if (isOwn) {
+                            queryString2 = "MATCH (p:Property {sellerId: '" + sellerListItem.getSellerId() + "'}) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') RETURN count(p) as count";
+                        }
                         Result result2 = (Result) tx.run(queryString2);
                         while (result2.hasNext()) {
                             Value vData2 = result2.next().fields().get(0).value();
@@ -507,24 +533,43 @@ public class DAOSeller implements IDAOSeller {
     /**
      * Seller count
      *
+     * @param userId
      * @param filterData
      * @return Seller count
      * @throws CustomException
      */
     @Override
-    public int count(List<DOPropertyFilter> filterData) throws CustomException {
+    public int count(String userId, List<DOPropertyFilter> filterData) throws CustomException {
 
         try {
 
             String whereClause = "";
             String label = "Seller";
             String queryString = "MATCH (a:" + label + ") ";
+            boolean own = false;
             if (filterData != null && !filterData.isEmpty()) {
+
+                for (DOPropertyFilter f : filterData) {
+                    if (f.getOperator() == FilterOperator.CUSTOM && f.getValue() != null) {
+                        if (f.getProperty() != null && f.getProperty().equals("own") && (boolean) f.getValue()) {
+                            own = true;
+                            break;
+                        }
+                    }
+                }
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
 
-            if (!whereClause.isEmpty()) {
-                queryString = queryString + " WHERE " + whereClause;
+            if (own) {
+                if (!whereClause.isEmpty()) {
+                    queryString = "MATCH (a:Seller)-[R_SELLER]-(p:Property) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') AND " + whereClause;
+                } else {
+                    queryString = "MATCH (a:Seller)-[R_SELLER]-(p:Property) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') ";
+                }
+            } else {
+                if (!whereClause.isEmpty()) {
+                    queryString = queryString + " WHERE " + whereClause;
+                }
             }
 
             queryString = queryString + " RETURN count(a) as count ";

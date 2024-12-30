@@ -142,8 +142,10 @@ public class AgentManager implements IAgentManager {
                 throw new AlreadyExistException("Email already exist. Email : " + email);
             }
 
-            if (daoAgent.isExistsByIdNumber(idNumber)) {
-                throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
+            if (!idNumber.isEmpty()) {
+                if (daoAgent.isExistsByIdNumber(idNumber)) {
+                    throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
+                }
             }
 
             ArrayList<DOLocation> allocateAreas = agent.getAllocateAreas();
@@ -242,7 +244,7 @@ public class AgentManager implements IAgentManager {
                 }
             }
 
-            if (!agentResult.getIdNumber().equals(idNumber)) {
+            if (!idNumber.isEmpty() && !agentResult.getIdNumber().equals(idNumber)) {
                 if (daoAgent.isExistsByIdNumber(idNumber)) {
                     throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
                 }

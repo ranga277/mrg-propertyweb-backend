@@ -460,6 +460,10 @@ public class DAOHouse implements IDAOHouse {
                         + "})";
             }
 
+            if (!house.getSellerId().isEmpty()) {
+                qString += "  WITH p MATCH (s:Seller {sellerId:'" + house.getSellerId() + "'}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
+            }
+
             if (!house.getLandmarks().isEmpty()) {
                 for (DODistance distance : house.getLandmarks()) {
                     qString += ",(h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
@@ -502,10 +506,6 @@ public class DAOHouse implements IDAOHouse {
                 for (DODocument attachedPhoto : house.getAttachedPhotos()) {
                     qString += " WITH h MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (h)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
                 }
-            }
-
-            if (!house.getSellerId().isEmpty()) {
-                qString += "  WITH p MATCH (s:Seller {sellerId:'" + house.getSellerId() + "'}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
             }
 
             final String queryString = qString;
