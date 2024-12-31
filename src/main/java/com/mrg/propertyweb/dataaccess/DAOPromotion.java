@@ -41,7 +41,7 @@ public class DAOPromotion implements IDAOPromotion {
     }
 
     @Override
-    public String createPromotion(String pid, JsonObject promotion) throws CustomException {
+    public String createPromotion(String pid, JsonObject promotion, String status) throws CustomException {
         try {
 
             String id = UUID.randomUUID().toString();
@@ -49,13 +49,13 @@ public class DAOPromotion implements IDAOPromotion {
             JsonArray attachments = null;
             JsonObject finalAdImage = null;
             String promotionType = promotion.getString("promotionType");
-            String status = promotion.getString("status");
+            //String status = promotion.getString("status");
 
             Map<String, Object> params = new HashMap<>();
             params.put("pid", pid);
             params.put("promotionId", id);
             params.put("promotionType", promotionType);
-            params.put("status", DataUtil.STATUS_PENDING);
+            params.put("status", status);
             params.put("createdAt", currentTime);
 
             String qString = "MATCH (p:Property {"
@@ -266,8 +266,9 @@ public class DAOPromotion implements IDAOPromotion {
             final String queryString = qString;
 
             String deleteQString = "MATCH (pr:Promotion {promotionId:'" + promotionId + "'})"
-                    + " OPTIONAL MATCH (pr) -[r:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document)"
-                    + " DELETE r";
+                    + " OPTIONAL MATCH (pr) -[r_a:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document)"
+                    + " OPTIONAL MATCH (pr) -[r_f:" + DAOCommonDataUtil.R_FINAL_AD_IMAGE + "]-(d:Document)"
+                    + " DELETE r_a,r_f";
 
             try (Session session = dbFactory.getSession()) {
 
