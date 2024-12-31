@@ -153,7 +153,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                     document.setDocumentId(documentId);
 
                     if (!daoDocument.isExistsById(documentId)) {
-                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                        throw new DoesNotExistException("Document Id does not exist in layouts. Document Id : " + documentId);
                     }
                 }
             }
@@ -166,7 +166,11 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                     document.setDocumentId(documentId);
 
                     DODocument documentExists = daoDocument.get(documentId);
-                    if (documentExists != null && document.getSortIndex() == 0) {
+                    if (documentExists == null) {
+                        throw new DoesNotExistException("Document Id does not exist in attachedPhotos. Document Id : " + documentId);
+                    }
+
+                    if (document.getSortIndex() == 0) {
                         previewImageUrl = "/media?thumb=true&mediaId=" + documentId;
                     }
 
@@ -300,7 +304,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                     document.setDocumentId(documentId);
 
                     if (!daoDocument.isExistsById(documentId)) {
-                        throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                        throw new DoesNotExistException("Document Id does not exist in layouts. Document Id : " + documentId);
                     }
                 }
             }
@@ -313,7 +317,11 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                     document.setDocumentId(documentId);
 
                     DODocument documentExists = daoDocument.get(documentId);
-                    if (documentExists != null && document.getSortIndex() == 0) {
+
+                    if (documentExists == null) {
+                        throw new DoesNotExistException("Document Id does not exist in attachedPhotos. Document Id : " + documentId);
+                    }
+                    if (document.getSortIndex() == 0) {
                         previewImageUrl = "/media?thumb=true&mediaId=" + documentId;
                     }
                 }
