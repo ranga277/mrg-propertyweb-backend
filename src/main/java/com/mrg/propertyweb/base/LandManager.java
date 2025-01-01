@@ -66,7 +66,7 @@ public class LandManager implements ILandManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String propertyClass = DataUtil.PROPERTY_CLASS_HOUSE;
+            String propertyClass = DataUtil.PROPERTY_CLASS_LAND;
             land.setPropertyClass(propertyClass);
 
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", land.getRentOrSell()).toUpperCase();

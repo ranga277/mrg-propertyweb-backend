@@ -1,0 +1,541 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mrg.propertyweb.dataaccess;
+
+import com.google.gson.Gson;
+import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
+import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.exceptions.CustomException;
+import com.mrg.propertyweb.dataobject.DOLandBuyerRequirement;
+import com.mrg.propertyweb.dataobject.DOLandShare;
+import com.mrg.propertyweb.dataobject.DOLocation;
+import com.mrg.propertyweb.dbmanager.IDbFactory;
+import com.mrg.propertyweb.exceptions.DatabaseException;
+import com.mrg.propertyweb.exceptions.InvalidInputException;
+import com.mrg.propertyweb.util.DataUtil;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.neo4j.driver.Result;
+import org.neo4j.driver.Session;
+import org.neo4j.driver.Value;
+
+/**
+ *
+ * @author Suranga
+ */
+public class DAOLandBuyer implements IDAOLandBuyer {
+
+    private final Logger logger = LogManager.getLogger(this.getClass().getName());
+    IDbFactory dbFactory;
+    Gson gson;
+
+    DAOLandBuyer(IDbFactory db) {
+        dbFactory = db;
+        gson = new Gson();
+    }
+
+    @Override
+    public String createBuyerRequirement(DOLandBuyerRequirement buyerRequirement) throws CustomException {
+        try {
+
+            String id = UUID.randomUUID().toString();
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("buyerRequirementId", id);
+            params.put("buyerId", buyerRequirement.getBuyerId());
+            params.put("name", buyerRequirement.getName());
+            params.put("propertyClass", buyerRequirement.getPropertyClass());
+            params.put("transactionType", buyerRequirement.getTransactionType());
+            params.put("createdAt", currentTime);
+            params.put("updatedAt", 0);
+            params.put("deleted", false);
+
+            params.put("landAreaPerchFilter", buyerRequirement.isLandAreaPerchFilter());
+            params.put("landAreaPerchMin", buyerRequirement.getLandAreaPerchMin());
+            params.put("landAreaPerchMax", buyerRequirement.getLandAreaPerchMax());
+            params.put("budgetFilter", buyerRequirement.isBudgetFilter());
+            params.put("budgetMin", buyerRequirement.getBudgetMin());
+            params.put("budgetMax", buyerRequirement.getBudgetMax());
+            params.put("approvedSurveyPlan", buyerRequirement.isApprovedSurveyPlan());
+            params.put("landShapes", buyerRequirement.getLandShapes());
+            params.put("floodRisk", buyerRequirement.isFloodRisk());
+            params.put("application", buyerRequirement.getApplication());
+            params.put("neighbourhood", buyerRequirement.getNeighbourhood());
+            params.put("direction", buyerRequirement.getDirection());
+            params.put("noiseAndPopulation", buyerRequirement.getNoiseAndPopulation());
+            params.put("level", buyerRequirement.getLevel());
+            params.put("views", buyerRequirement.getViews());
+            params.put("accessRoad", buyerRequirement.getAccessRoad());
+            params.put("utilitiesAndInfrastructure", buyerRequirement.getUtilitiesAndInfrastructure());
+            params.put("boundaries", buyerRequirement.getBoundaries());
+            params.put("soilCondition", buyerRequirement.getSoilCondition());
+
+            String qString = "CREATE (br:BuyerRequirement {"
+                    + "buyerRequirementId:$buyerRequirementId,"
+                    + "buyerId:$buyerId,"
+                    + "name:$name,"
+                    + "propertyClass:$propertyClass,"
+                    + "transactionType:$transactionType,"
+                    + "createdAt:$createdAt,"
+                    + "updatedAt:$updatedAt,"
+                    + "deleted:$deleted"
+                    + "})"
+                    + " -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->"
+                    + "(abr:LandBuyerRequirement {"
+                    + "landAreaPerchFilter:$landAreaPerchFilter,"
+                    + "landAreaPerchMin:$landAreaPerchMin,"
+                    + "landAreaPerchMax:$landAreaPerchMax,"
+                    + "budgetFilter:$budgetFilter,"
+                    + "budgetMin:$budgetMin,"
+                    + "budgetMax:$budgetMax,"
+                    + "approvedSurveyPlan:$approvedSurveyPlan,"
+                    + "landShapes:$landShapes,"
+                    + "floodRisk:$floodRisk,"
+                    + "application:$application,"
+                    + "neighbourhood:$neighbourhood,"
+                    + "direction:$direction,"
+                    + "noiseAndPopulation:$noiseAndPopulation,"
+                    + "level:$level,"
+                    + "views:$views,"
+                    + "accessRoad:$accessRoad,"
+                    + "utilitiesAndInfrastructure:$utilitiesAndInfrastructure,"
+                    + "boundaries:$boundaries,"
+                    + "soilCondition:$soilCondition"
+                    + "})";
+
+            if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
+                for (DOLocation location : buyerRequirement.getAcceptableLocations()) {
+                    qString += ",(br) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   {latitude:" + location.getLatitude() + ", longitude:" + location.getLongitude() + ", radius:" + location.getRadius() + ",cities:" + gson.toJson(location.getCities()) + "} )";
+                }
+            }
+
+            final String queryString = qString;
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+            }
+
+            return id;
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void updateBuyerRequirement(DOLandBuyerRequirement buyerRequirement) throws CustomException {
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            String deleteQString = "MATCH (br:BuyerRequirement {buyerRequirementId:'" + buyerRequirement.getBuyerRequirementId() + "'})"
+                    + " OPTIONAL MATCH (br) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]-(abr:LandBuyerRequirement)"
+                    + " OPTIONAL MATCH (br) -[:" + DAOCommonDataUtil.R_LOCATION + "]-(l:Location)"
+                    + " DETACH DELETE abr,l";
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("buyerRequirementId", buyerRequirement.getBuyerRequirementId());
+            params.put("name", buyerRequirement.getName());
+            params.put("transactionType", buyerRequirement.getTransactionType());
+            params.put("updatedAt", currentTime);
+            params.put("landAreaPerchFilter", buyerRequirement.isLandAreaPerchFilter());
+            params.put("landAreaPerchMin", buyerRequirement.getLandAreaPerchMin());
+            params.put("landAreaPerchMax", buyerRequirement.getLandAreaPerchMax());
+            params.put("budgetFilter", buyerRequirement.isBudgetFilter());
+            params.put("budgetMin", buyerRequirement.getBudgetMin());
+            params.put("budgetMax", buyerRequirement.getBudgetMax());
+            params.put("approvedSurveyPlan", buyerRequirement.isApprovedSurveyPlan());
+            params.put("landShapes", buyerRequirement.getLandShapes());
+            params.put("floodRisk", buyerRequirement.isFloodRisk());
+            params.put("application", buyerRequirement.getApplication());
+            params.put("neighbourhood", buyerRequirement.getNeighbourhood());
+            params.put("direction", buyerRequirement.getDirection());
+            params.put("noiseAndPopulation", buyerRequirement.getNoiseAndPopulation());
+            params.put("level", buyerRequirement.getLevel());
+            params.put("views", buyerRequirement.getViews());
+            params.put("accessRoad", buyerRequirement.getAccessRoad());
+            params.put("utilitiesAndInfrastructure", buyerRequirement.getUtilitiesAndInfrastructure());
+            params.put("boundaries", buyerRequirement.getBoundaries());
+            params.put("soilCondition", buyerRequirement.getSoilCondition());
+
+            String qString = "MATCH (br:BuyerRequirement {"
+                    + "buyerRequirementId:$buyerRequirementId}) "
+                    + "SET  br.name = $name,"
+                    + "br.transactionType = $transactionType,"
+                    + "br.updatedAt = $updatedAt";
+
+            qString += " CREATE (br) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->(:LandBuyerRequirement  {"
+                    + "landAreaPerchFilter:$landAreaPerchFilter,"
+                    + "landAreaPerchMin:$landAreaPerchMin,"
+                    + "landAreaPerchMax:$landAreaPerchMax,"
+                    + "budgetFilter:$budgetFilter,"
+                    + "budgetMin:$budgetMin,"
+                    + "budgetMax:$budgetMax,"
+                    + "foreignersOnly:$foreignersOnly,"
+                    + "electricity:$electricity,"
+                    + "condition:$condition,"
+                    + "application:$application,"
+                    + "landDirection:$landDirection,"
+                    + "views:$views,"
+                    + "accessRoad:$accessRoad,"
+                    + "utilitiesAndInfrastructure:$utilitiesAndInfrastructure,"
+                    + "boundaries:$boundaries,"
+                    + "soilCondition:$soilCondition"
+                    + "})";
+
+            if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
+                for (DOLocation location : buyerRequirement.getAcceptableLocations()) {
+                    qString += ",(br) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   {latitude:" + location.getLatitude() + ", longitude:" + location.getLongitude() + ", radius:" + location.getRadius() + ",cities:" + gson.toJson(location.getCities()) + "} )";
+                }
+            }
+
+            final String queryString = qString;
+            System.out.println(deleteQString);
+            try (Session session = dbFactory.getSession()) {
+
+                session.executeWrite(tx -> {
+                    tx.run(deleteQString);
+                    return null;
+                });
+
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOLandBuyerRequirement getBuyerRequirement(String buyerRequirementId) throws CustomException {
+        try {
+            String queryString = "MATCH (br:BuyerRequirement) WHERE br.buyerRequirementId = '" + buyerRequirementId + "' RETURN br";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    DOLandBuyerRequirement landBuyerRequirement = null;
+                    Value vDataBuyerRequirement = null;
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        vDataBuyerRequirement = result.next().fields().get(0).value();
+                        break;
+                    }
+                    if (vDataBuyerRequirement != null) {
+
+                        String landBuyerRequirementQueryString = "MATCH (br:BuyerRequirement {buyerRequirementId: '" + buyerRequirementId + "'}) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]-(lbr:LandBuyerRequirement) RETURN lbr";
+                        result = (Result) tx.run(landBuyerRequirementQueryString);
+                        while (result.hasNext()) {
+                            Value vDataLandBuyerRequirement = result.next().fields().get(0).value();
+                            landBuyerRequirement = DAODataFillUtil.getLandBuyerRequirement(vDataBuyerRequirement, vDataLandBuyerRequirement);
+                            break;
+                        }
+
+                        if (landBuyerRequirement != null) {
+                            String locationQueryString = "MATCH (br:BuyerRequirement {buyerRequirementId: '" + buyerRequirementId + "'}) -[:" + DAOCommonDataUtil.R_LOCATION + "]-(l:Location) RETURN l";
+                            result = (Result) tx.run(locationQueryString);
+                            while (result.hasNext()) {
+                                Value vData = result.next().fields().get(0).value();
+                                landBuyerRequirement.getAcceptableLocations().add(DAODataFillUtil.getLocation(vData));
+                            }
+                        }
+                    }
+
+                    return landBuyerRequirement;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void deleteBuyerRequirement(String buyerRequirementId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:BuyerRequirement {buyerRequirementId:'" + buyerRequirementId + "'}) SET a.deleted = true RETURN a";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+
+    }
+
+    @Override
+    public boolean isExistsByBuyerRequirementId(String buyerRequirementId) throws CustomException {
+        try {
+            String queryString = "MATCH (a:BuyerRequirement) WHERE a.deleted = false and  a.buyerRequirementId = '" + buyerRequirementId + "' RETURN a";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOLandShare> buyerRequirementMatchList(DOLandBuyerRequirement landBuyerRequirement) throws CustomException {
+        try {
+
+            String queryString = "  MATCH (l:Land)-[HAS_PROPERTY]-> (p:Property) ";
+            String locationString = "";
+            String afterQuery = "";
+
+            ArrayList<String> rentOrSell = new ArrayList<>();
+            switch (landBuyerRequirement.getTransactionType()) {
+                case DataUtil.TRANSACTION_TYPE_BUY:
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
+
+                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(si:SellInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
+                    if (landBuyerRequirement.isBudgetFilter()) {
+
+                        if (landBuyerRequirement.getBudgetMin() > 0) {
+                            queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) >=" + landBuyerRequirement.getBudgetMin();
+                        }
+
+                        if (landBuyerRequirement.getBudgetMax() > 0) {
+                            queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) <=" + landBuyerRequirement.getBudgetMax();
+                        }
+                    }
+
+                    break;
+                case DataUtil.TRANSACTION_TYPE_RENT:
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_RENT);
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
+                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ri:RentInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
+                    if (landBuyerRequirement.isBudgetFilter()) {
+
+                        if (landBuyerRequirement.getBudgetMin() > 0) {
+                            queryString += " and coalesce(ri.rentFee,0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) >=" + landBuyerRequirement.getBudgetMin();
+                        }
+
+                        if (landBuyerRequirement.getBudgetMax() > 0) {
+                            queryString += " and coalesce(ri.rentFee, 0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) <=" + landBuyerRequirement.getBudgetMax();
+                        }
+                    }
+                    break;
+                default:
+                    throw new InvalidInputException("Invalid Transaction Type. Transaction Type : " + landBuyerRequirement.getTransactionType());
+
+            }
+
+            if (landBuyerRequirement.isLandAreaPerchFilter()) {
+
+                if (landBuyerRequirement.getLandAreaPerchMin() > 0) {
+                    queryString += " and l.landAreaPerch >=" + landBuyerRequirement.getLandAreaPerchMin();
+                }
+
+                if (landBuyerRequirement.getLandAreaPerchMax() > 0) {
+                    queryString += " and l.landAreaPerch <=" + landBuyerRequirement.getLandAreaPerchMax();
+                }
+            }
+
+            if (!landBuyerRequirement.getLandShapes().isEmpty()) {
+                queryString += " and l.landShape in " + gson.toJson(landBuyerRequirement.getLandShapes());
+            }
+
+            if (!landBuyerRequirement.getApplication().isEmpty()) {
+                queryString += " and l.application in " + gson.toJson(landBuyerRequirement.getApplication());
+            }
+            if (!landBuyerRequirement.getNeighbourhood().isEmpty()) {
+                queryString += " and l.neighbourhood in " + gson.toJson(landBuyerRequirement.getNeighbourhood());
+            }
+            if (!landBuyerRequirement.getDirection().isEmpty()) {
+                queryString += " and l.direction in " + gson.toJson(landBuyerRequirement.getDirection());
+            }
+            if (!landBuyerRequirement.getNoiseAndPopulation().isEmpty()) {
+                queryString += " and l.noiseAndPopulation in " + gson.toJson(landBuyerRequirement.getNoiseAndPopulation());
+            }
+            if (!landBuyerRequirement.getLevel().isEmpty()) {
+                queryString += " and l.level in " + gson.toJson(landBuyerRequirement.getLevel());
+            }
+            if (!landBuyerRequirement.getViews().isEmpty()) {
+                queryString += "and any(view in " + gson.toJson(landBuyerRequirement.getViews()) + " where view in l.views) ";
+            }
+
+            if (!landBuyerRequirement.getAccessRoad().isEmpty()) {
+                queryString += " and l.accessRoad in " + gson.toJson(landBuyerRequirement.getAccessRoad());
+            }
+
+            if (!landBuyerRequirement.getUtilitiesAndInfrastructure().isEmpty()) {
+                queryString += " and l.utilitiesAndInfrastructure in " + gson.toJson(landBuyerRequirement.getUtilitiesAndInfrastructure());
+            }
+
+            if (!landBuyerRequirement.getBoundaries().isEmpty()) {
+                queryString += " and l.boundaries in " + gson.toJson(landBuyerRequirement.getBoundaries());
+            }
+
+            if (!landBuyerRequirement.getSoilCondition().isEmpty()) {
+                queryString += " and l.soilCondition in " + gson.toJson(landBuyerRequirement.getSoilCondition());
+            }
+
+            if (!rentOrSell.isEmpty()) {
+                queryString += " and p.rentOrSell in " + gson.toJson(rentOrSell);
+            }
+
+            if (!landBuyerRequirement.getAcceptableLocations().isEmpty()) {
+                for (DOLocation acceptableLocation : landBuyerRequirement.getAcceptableLocations()) {
+                    locationString += " , point({latitude: " + acceptableLocation.getLatitude() + ", longitude: " + acceptableLocation.getLongitude() + "})";
+                }
+                locationString = locationString.replaceFirst(",", " WITH [") + "] AS centers ";
+
+                afterQuery = " UNWIND centers AS center "
+                        + " WITH l,p, center, point.distance(point({latitude: p.locationLatitude, longitude: p.locationLongitude}), center) AS distance "
+                        + " WHERE distance <=  " + landBuyerRequirement.getAcceptableLocations().get(0).getRadius() * 1000 + " ";
+            }
+
+            queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + landBuyerRequirement.getBuyerRequirementId() + "'} ) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(osi:SellInformation) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ori:RentInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId})  RETURN DISTINCT l,p,r,s,osi,ori,ra,sa";
+
+            System.out.println("---------------------------------------queryString---------------------------------------------------------------");
+            System.out.println(queryString);
+            System.out.println("---------------------------------------end---------------------------------------------------------------");
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<DOLandShare> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        org.neo4j.driver.Record record = result.next();
+                        // Extract property and land unit nodes
+                        Value propertyValue = record.get("p");
+                        Value landValue = record.get("l");
+                        Value shareData = record.get("r");
+                        Value rentData = record.get("ori");
+                        Value sellData = record.get("osi");
+                        Value sellerValue = record.get("s");
+                        Value sellAgentValue = record.get("sa");
+                        Value rentAgentValue = record.get("ra");
+                        DOLandShare landShare = DAODataFillUtil.getLandShare(landValue, propertyValue, shareData);
+                        if (!rentData.isNull()) {
+                            landShare.setRentInformation(DAODataFillUtil.getRentInformation(rentData));
+                        }
+                        if (!sellData.isNull()) {
+                            landShare.setSellInformation(DAODataFillUtil.getSellInformation(sellData));
+                        }
+                        if (!sellerValue.isNull()) {
+                            landShare.setSellerName(sellerValue.get("fullName").asString());
+                        }
+                        if (!sellAgentValue.isNull()) {
+                            landShare.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            landShare.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
+                        }
+
+                        if (!rentAgentValue.isNull()) {
+                            landShare.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            landShare.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
+                        }
+                        list.add(landShare);
+                    }
+                    return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOLandShare> buyerRequirementShareList(String buyerRequirementId) throws CustomException {
+        try {
+
+            String queryString = "MATCH (br:BuyerRequirement{buyerRequirementId:'" + buyerRequirementId + "'})-[r:R_SHARE]->(p:Property)-[HAS_PROPERTY]-(l:Land) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(osi:SellInformation) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ori:RentInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) RETURN l,p,r,s,osi,ori,ra,sa";
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<DOLandShare> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        org.neo4j.driver.Record record = result.next();
+                        Value propertyValue = record.get("p");
+                        Value landValue = record.get("l");
+                        Value shareData = record.get("r");
+                        Value rentData = record.get("ori");
+                        Value sellData = record.get("osi");
+                        Value sellerValue = record.get("s");
+                        Value sellAgentValue = record.get("sa");
+                        Value rentAgentValue = record.get("ra");
+                        DOLandShare landShare = DAODataFillUtil.getLandShare(landValue, propertyValue, shareData);
+                        if (!rentData.isNull()) {
+                            landShare.setRentInformation(DAODataFillUtil.getRentInformation(rentData));
+                        }
+                        if (!sellData.isNull()) {
+                            landShare.setSellInformation(DAODataFillUtil.getSellInformation(sellData));
+                        }
+                        if (!sellerValue.isNull()) {
+                            landShare.setSellerName(sellerValue.get("fullName").asString());
+                        }
+                        if (!sellAgentValue.isNull()) {
+                            landShare.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            landShare.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
+                        }
+
+                        if (!rentAgentValue.isNull()) {
+                            landShare.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            landShare.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
+                        }
+                        list.add(landShare);
+                    }
+                    return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+}

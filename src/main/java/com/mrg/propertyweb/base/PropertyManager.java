@@ -16,6 +16,7 @@ import org.apache.logging.log4j.Logger;
 import com.mrg.propertyweb.dataaccess.Neo4jDbDAOFactory;
 import com.mrg.propertyweb.dataaccess.IDAOFactory;
 import com.mrg.propertyweb.dataaccess.IDAOHouse;
+import com.mrg.propertyweb.dataaccess.IDAOLand;
 import com.mrg.propertyweb.dataaccess.IDAOPromotion;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
@@ -1093,7 +1094,7 @@ public class PropertyManager implements IPropertyManager {
         daoProperty = daoFactory.getPropertyDAO();
         IDAOApartmentUnit daoApartment = daoFactory.getApartmentUnitDAO();
         IDAOHouse daoHouse = daoFactory.getHouseDAO();
-
+        IDAOLand daoLand = daoFactory.getLandDAO();
         try {
 
             pid = InputValidatorUtil.validateStringProperty("Pid", pid);
@@ -1114,8 +1115,8 @@ public class PropertyManager implements IPropertyManager {
                     result = new JsonObject(gson.toJson(daoHouse.get(pid)));
                     break;
                 case DataUtil.PROPERTY_CLASS_LAND:
-                    throw new NotImplementedException();
-//                    break;
+                    result = new JsonObject(gson.toJson(daoLand.get(pid)));
+                    break;
                 case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
                     throw new NotImplementedException();
 //                    break;
