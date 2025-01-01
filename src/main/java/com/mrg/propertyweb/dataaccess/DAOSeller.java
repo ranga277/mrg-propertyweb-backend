@@ -480,7 +480,7 @@ public class DAOSeller implements IDAOSeller {
                 }
             }
 
-            queryString = queryString + " RETURN a ";
+            queryString = queryString + " RETURN DISTINCT a ";
 
             if (orderFields != null && !orderFields.isEmpty()) {
                 String orderStr = String.join(",a.", orderFields);
@@ -576,7 +576,7 @@ public class DAOSeller implements IDAOSeller {
                 }
             }
 
-            queryString = queryString + " RETURN count(a) as count ";
+            queryString = queryString + " RETURN count(DISTINCT a) as count ";
 
             System.out.println("---------------------------------------Seller count query String---------------------------------------------------------------");
             System.out.println(queryString);
