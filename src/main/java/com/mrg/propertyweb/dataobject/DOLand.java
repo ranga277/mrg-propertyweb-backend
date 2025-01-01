@@ -42,7 +42,6 @@ public class DOLand extends DOProperty {
     private String comment;
     private ArrayList<DOSelect> utilitiesAndInfrastructure = new ArrayList<>();
     private ArrayList<DODocument> attachedPhotos = new ArrayList<>();
-    private ArrayList<DODocument> documents = new ArrayList<>();
     private String inspectionPersonName;
     private String inspectionPersonContact;
     private String inspectionInstruction;
@@ -278,15 +277,6 @@ public class DOLand extends DOProperty {
     public void setAttachedPhotos(ArrayList<DODocument> attachedPhotos) {
         this.attachedPhotos = attachedPhotos;
     }
-
-    public ArrayList<DODocument> getDocuments() {
-        return documents;
-    }
-
-    public void setDocuments(ArrayList<DODocument> documents) {
-        this.documents = documents;
-    }
-
     public String getInspectionPersonName() {
         return inspectionPersonName;
     }

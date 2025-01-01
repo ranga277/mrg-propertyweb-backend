@@ -89,11 +89,6 @@ public class DAOLand implements IDAOLand {
             params.put("inspectionPersonName", land.getInspectionPersonName());
             params.put("inspectionPersonContact", land.getInspectionPersonContact());
             params.put("inspectionInstruction", land.getInspectionInstruction());
-            params.put("accessRoad", land.getAccessRoad());
-            params.put("roadWidth", land.getRoadWidth());
-            params.put("application", land.getApplication());
-            params.put("inspectionPersonContact", land.getInspectionPersonContact());
-            params.put("inspectionInstruction", land.getInspectionInstruction());
             params.put("locationLatitude", land.getLocationLatitude());
             params.put("locationLongitude", land.getLocationLongitude());
             params.put("locationCity", land.getLocationCity());
@@ -111,7 +106,7 @@ public class DAOLand implements IDAOLand {
             params.put("exclusive", land.isExclusive());
             params.put("createdAt", currentTime);
 
-            String qString = "CREATE (h:Land {"
+            String qString = "CREATE (l:Land {"
                     + "pid:$pid, "
                     + "name:$name, "
                     + "address:$address, "
@@ -123,24 +118,20 @@ public class DAOLand implements IDAOLand {
                     + "direction:$direction, "
                     + "landShape:$landShape, "
                     + "soilCondition:$soilCondition, "
-                    + "noOfUnCoveredParkings:$noOfUnCoveredParkings, "
-                    + "furniture:$furniture, "
-                    + "inspectionPersonName:$inspectionPersonName, "
-                    + "hotWater:$hotWater, "
-                    + "electricity:$electricity, "
-                    + "condition:$condition, "
                     + "accessRoad:$accessRoad, "
                     + "roadWidth:$roadWidth, "
                     + "application:$application, "
+                    + "mainRoadFacing:$mainRoadFacing, "
+                    + "neighbourhood:$neighbourhood, "
+                    + "noiseAndPopulation:$noiseAndPopulation, "
+                    + "level:$level, "
+                    + "levelDifference:$levelDifference, "
+                    + "floodRisk:$floodRisk, "
                     + "views:$views, "
-                    + "noOfRooms:$noOfRooms, "
-                    + "noOfBathRooms:$noOfBathRooms, "
-                    + "indoorFeatures:$indoorFeatures, "
-                    + "indoorFeaturesArr:$indoorFeaturesArr, "
-                    + "otherAmenities:$otherAmenities, "
-                    + "otherAmenitiesArr:$otherAmenitiesArr, "
-                    + "sportingAndRecreational:$sportingAndRecreational, "
-                    + "sportingAndRecreationalArr:$sportingAndRecreationalArr, "
+                    + "boundaries:$boundaries, "
+                    + "comment:$comment, "
+                    + "utilitiesAndInfrastructure:$utilitiesAndInfrastructure, "
+                    + "inspectionPersonName:$inspectionPersonName, "
                     + "inspectionPersonContact:$inspectionPersonContact, "
                     + "inspectionInstruction:$inspectionInstruction"
                     + "})"
@@ -219,46 +210,46 @@ public class DAOLand implements IDAOLand {
             }
 
             if (!land.getSellerId().isEmpty()) {
-                qString += "  WITH p,h MATCH (s:Seller {sellerId:'" + land.getSellerId() + "'}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
+                qString += "  WITH p,l MATCH (s:Seller {sellerId:'" + land.getSellerId() + "'}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
             }
 
             if (!predefinedDocuments.isEmpty()) {
                 for (int i = 0; i < predefinedDocuments.size(); i++) {
                     DOPredefinedDocument predefinedDocument = predefinedDocuments.get(i);
                     String preferedId = UUID.randomUUID().toString();
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" + land.getPid() + "', remark:'', name:'" + predefinedDocument.getDocumentName() + "',description:'" + predefinedDocument.getDocumentDescription() + "',type:'" + predefinedDocument.getPropertyClass() + "_" + predefinedDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,predefined:true,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
+                    qString += ",(l) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" + land.getPid() + "', remark:'', name:'" + predefinedDocument.getDocumentName() + "',description:'" + predefinedDocument.getDocumentDescription() + "',type:'" + predefinedDocument.getPropertyClass() + "_" + predefinedDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,predefined:true,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
                 }
             }
 
             if (!land.getLandmarks().isEmpty()) {
                 for (DODistance distance : land.getLandmarks()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                    qString += ",(l) -[:" + DAOCommonDataUtil.R_LANDMARK + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
                 }
             }
             if (!land.getTowns().isEmpty()) {
                 for (DODistance distance : land.getTowns()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_TOWN + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                    qString += ",(l) -[:" + DAOCommonDataUtil.R_TOWN + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
                 }
             }
             if (!land.getBusStops().isEmpty()) {
                 for (DODistance distance : land.getBusStops()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                    qString += ",(l) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
                 }
             }
             if (!land.getRailwayStations().isEmpty()) {
                 for (DODistance distance : land.getRailwayStations()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                    qString += ",(l) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
                 }
             }
             if (!land.getMetroStations().isEmpty()) {
                 for (DODistance distance : land.getMetroStations()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                    qString += ",(l) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
                 }
             }
 
             if (!land.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : land.getAttachedPhotos()) {
-                    qString += " WITH h MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (h)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
+                    qString += " WITH l MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (l)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
                 }
             }
 
@@ -326,9 +317,6 @@ public class DAOLand implements IDAOLand {
             params.put("inspectionPersonName", land.getInspectionPersonName());
             params.put("inspectionPersonContact", land.getInspectionPersonContact());
             params.put("inspectionInstruction", land.getInspectionInstruction());
-
-            params.put("accessRoad", land.getAccessRoad());
-            params.put("roadWidth", land.getRoadWidth());
             params.put("application", land.getApplication());
 
             params.put("sellerId", land.getSellerId());
@@ -347,52 +335,47 @@ public class DAOLand implements IDAOLand {
             params.put("exclusive", land.isExclusive());
             params.put("updatedAt", currentTime);
 
-            String deleteQString = "MATCH (h:Land {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
-                    + "OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
-                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_TOWN + "]->(d2:Distance)"
-                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(d3:Distance)"
-                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(d4:Distance)"
-                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(d5:Distance)"
-                    + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(fl:LandFloor)"
+            String deleteQString = "MATCH (l:Land {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
+                    + "OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
+                    + " OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_TOWN + "]->(d2:Distance)"
+                    + " OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(d3:Distance)"
+                    + " OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(d4:Distance)"
+                    + " OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(d5:Distance)"
                     + " OPTIONAL MATCH (pr) -[r_s:" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)"
-                    + " OPTIONAL MATCH (h) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
-                    + " OPTIONAL MATCH (h) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document{predefined:false})"
+                    + " OPTIONAL MATCH (l) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
+                    + " OPTIONAL MATCH (l) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document{predefined:false})"
                     + " OPTIONAL MATCH (pr) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation)"
                     + " OPTIONAL MATCH (pr) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
                     + " DELETE r_ap,r_d,r_s "
-                    + " DETACH DELETE  d1,d2,d3,d4,d5,fl,r,si";
+                    + " DETACH DELETE  d1,d2,d3,d4,d5,r,si";
 
-            String qString = "MATCH (h:Land {pid:$pid}), (p:Property {pid:$pid}) "
-                    + "SET h.name = $name, "
-                    + "h.address = $address, "
-                    + "h.description = $description, "
-                    + "h.localAuthorityArea = $localAuthorityArea, "
-                    + "h.furniture = $furniture, "
-                    + "h.landAreaSqft = $landAreaSqft, "
-                    + "h.landAreaPerch = $landAreaPerch, "
-                    + "h.landDirection = $landDirection, "
-                    + "h.noOfFloors = $noOfFloors, "
-                    + "h.noOfOtherBathrooms = $noOfOtherBathrooms, "
-                    + "h.noOfCoveredParkings = $noOfCoveredParkings, "
-                    + "h.noOfUnCoveredParkings = $noOfUnCoveredParkings, "
-                    + "h.hotWater = $hotWater, "
-                    + "h.electricity = $electricity, "
-                    + "h.condition = $condition, "
-                    + "h.accessRoad = $accessRoad, "
-                    + "h.roadWidth = $roadWidth, "
-                    + "h.application = $application, "
-                    + "h.views = $views, "
-                    + "h.noOfRooms = $noOfRooms, "
-                    + "h.noOfBathRooms = $noOfBathRooms, "
-                    + "h.indoorFeatures = $indoorFeatures, "
-                    + "h.indoorFeaturesArr = $indoorFeaturesArr, "
-                    + "h.otherAmenities = $otherAmenities, "
-                    + "h.otherAmenitiesArr = $otherAmenitiesArr, "
-                    + "h.sportingAndRecreational = $sportingAndRecreational, "
-                    + "h.sportingAndRecreationalArr = $sportingAndRecreationalArr, "
-                    + "h.inspectionPersonName = $inspectionPersonName, "
-                    + "h.inspectionInstruction = $inspectionInstruction, "
-                    + "h.inspectionPersonContact = $inspectionPersonContact, "
+            String qString = "MATCH (l:Land {pid:$pid}), (p:Property {pid:$pid}) "
+                    + "SET l.name = $name, "
+                    + "l.address = $address, "
+                    + "l.description = $description, "
+                    + "l.localAuthorityArea = $localAuthorityArea, "
+                    + "l.approvedSurveyPlan = $approvedSurveyPlan, "
+                    + "l.approvedDate = $approvedDate, "
+                    + "l.landAreaPerch = $landAreaPerch, "
+                    + "l.direction = $direction, "
+                    + "l.landShape = $landShape, "
+                    + "l.soilCondition = $soilCondition, "
+                    + "l.accessRoad = $accessRoad, "
+                    + "l.roadWidth = $roadWidth, "
+                    + "l.application = $application, "
+                    + "l.mainRoadFacing = $mainRoadFacing, "
+                    + "l.neighbourhood = $neighbourhood, "
+                    + "l.noiseAndPopulation = $noiseAndPopulation, "
+                    + "l.level = $level, "
+                    + "l.levelDifference = $levelDifference, "
+                    + "l.floodRisk = $floodRisk, "
+                    + "l.views = $views, "
+                    + "l.boundaries = $boundaries, "
+                    + "l.comment = $comment, "
+                    + "l.utilitiesAndInfrastructure = $utilitiesAndInfrastructure, "
+                    + "l.inspectionPersonName = $inspectionPersonName, "
+                    + "l.inspectionPersonContact = $inspectionPersonContact, "
+                    + "l.inspectionInstruction = $inspectionInstruction, "
                     + "p.sellerId = $sellerId, "
                     + "p.locationLatitude = $locationLatitude, "
                     + "p.locationLongitude = $locationLongitude, "
@@ -458,44 +441,44 @@ public class DAOLand implements IDAOLand {
             }
 
             if (!land.getSellerId().isEmpty()) {
-                qString += "  WITH p,h MATCH (s:Seller {sellerId:'" + land.getSellerId() + "'}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
+                qString += "  WITH p,l MATCH (s:Seller {sellerId:'" + land.getSellerId() + "'}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
             }
 
             if (!land.getLandmarks().isEmpty()) {
                 for (DODistance distance : land.getLandmarks()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                    qString += ",(l) -[:" + DAOCommonDataUtil.R_LANDMARK + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
                 }
             }
             if (!land.getTowns().isEmpty()) {
                 for (DODistance distance : land.getTowns()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_TOWN + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                    qString += ",(l) -[:" + DAOCommonDataUtil.R_TOWN + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
                 }
             }
             if (!land.getBusStops().isEmpty()) {
                 for (DODistance distance : land.getBusStops()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                    qString += ",(l) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
                 }
             }
             if (!land.getRailwayStations().isEmpty()) {
                 for (DODistance distance : land.getRailwayStations()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                    qString += ",(l) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
                 }
             }
             if (!land.getMetroStations().isEmpty()) {
                 for (DODistance distance : land.getMetroStations()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
+                    qString += ",(l) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
                 }
             }
 
             if (!land.getDocuments().isEmpty()) {
                 for (DODocument document : land.getDocuments()) {
-                    qString += " WITH h MATCH (dc:Document {documentId: '" + document.getDocumentId() + "'}) SET dc.referenceId = '" + document.getReferenceId() + "', dc.remark = '" + document.getRemark() + "', dc.name = '" + document.getName() + "',dc.description = '" + document.getDescription() + "',dc.type = '" + document.getType() + "' ,dc.sortIndex = " + document.getSortIndex() + ", dc.updatedAt = " + currentTime + " CREATE (h)-[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(dc) ";
+                    qString += " WITH l MATCH (dc:Document {documentId: '" + document.getDocumentId() + "'}) SET dc.referenceId = '" + document.getReferenceId() + "', dc.remark = '" + document.getRemark() + "', dc.name = '" + document.getName() + "',dc.description = '" + document.getDescription() + "',dc.type = '" + document.getType() + "' ,dc.sortIndex = " + document.getSortIndex() + ", dc.updatedAt = " + currentTime + " CREATE (l)-[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(dc) ";
                 }
             }
 
             if (!land.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : land.getAttachedPhotos()) {
-                    qString += " WITH h MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (h)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
+                    qString += " WITH l MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (l)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
                 }
             }
 
@@ -533,7 +516,7 @@ public class DAOLand implements IDAOLand {
     @Override
     public DOLand get(String pid) throws CustomException {
         try {
-            String queryString = "MATCH (h:Land )-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)  OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH h,p,s,sa,ra WHERE h.pid = '" + pid + "' RETURN h,p,s,sa,ra ";
+            String queryString = "MATCH (l:Land )-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)  OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH l,p,s,sa,ra WHERE l.pid = '" + pid + "' RETURN l,p,s,sa,ra ";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
@@ -543,7 +526,7 @@ public class DAOLand implements IDAOLand {
                         Record record = result.next();
 
                         Value propertyValue = record.get("p");
-                        Value landValue = record.get("h");
+                        Value landValue = record.get("l");
                         Value sellerValue = record.get("s");
                         Value sellAgentValue = record.get("sa");
                         Value rentAgentValue = record.get("ra");
@@ -564,7 +547,7 @@ public class DAOLand implements IDAOLand {
 //                        break;
                     }
                     if (land != null) {
-                        String landmarkQueryString = "MATCH (h:Land {pid: '" + land.getPid() + "'}) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d:Distance) RETURN d";
+                        String landmarkQueryString = "MATCH (l:Land {pid: '" + land.getPid() + "'}) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d:Distance) RETURN d";
                         result = (Result) tx.run(landmarkQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
@@ -599,14 +582,14 @@ public class DAOLand implements IDAOLand {
                             land.getMetroStations().add(DAODataFillUtil.getDistance(vData));
                         }
 
-                        String documentQueryString = "MATCH (h:Land {pid:'" + land.getPid() + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
+                        String documentQueryString = "MATCH (l:Land {pid:'" + land.getPid() + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
                         result = (Result) tx.run(documentQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             land.getDocuments().add(DAODataFillUtil.getDocument(vData));
                         }
 
-                        String attachPhotosQueryString = "MATCH (h:Land {pid:'" + land.getPid() + "'}) -[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]-(d:Document) RETURN d order by d.sortIndex";
+                        String attachPhotosQueryString = "MATCH (l:Land {pid:'" + land.getPid() + "'}) -[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]-(d:Document) RETURN d order by d.sortIndex";
                         result = (Result) tx.run(attachPhotosQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
@@ -720,9 +703,9 @@ public class DAOLand implements IDAOLand {
         try {
 
             String label = "Land";
-            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH h,p,s,sa,ra,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName WHERE p.deleted = false ";
+            String queryString = "MATCH (l:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH l,p,s,sa,ra,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName WHERE p.deleted = false ";
 
-            String[] values = {"h", "p", "s", "sa", "ra"};
+            String[] values = {"l", "p", "s", "sa", "ra"};
             String[] optional = {"sellerName", "rentAgentName", "sellAgentName"};
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
@@ -731,14 +714,14 @@ public class DAOLand implements IDAOLand {
             if (!whereClause.isEmpty()) {
                 queryString = queryString + " AND " + whereClause;
             }
-            queryString = queryString + " RETURN h,p,s,sa,ra ";
+            queryString = queryString + " RETURN l,p,s,sa,ra ";
 
             String odrStr = "";
             if (orderFields != null && !orderFields.isEmpty()) {
                 odrStr += FilterUtil.generateOrderClause(orderFields, values, optional);
                 odrStr = " ORDER BY " + odrStr;
             } else {
-                queryString = queryString + "ORDER BY h.pid";
+                queryString = queryString + "ORDER BY l.pid";
                 if (isDescending) {
                     queryString += " DESC";
                 }
@@ -757,7 +740,7 @@ public class DAOLand implements IDAOLand {
                         Record record = result.next();
 
                         Value propertyValue = record.get("p");
-                        Value landValue = record.get("h");
+                        Value landValue = record.get("l");
                         Value sellerValue = record.get("s");
                         Value sellAgentValue = record.get("sa");
                         Value rentAgentValue = record.get("ra");
@@ -802,9 +785,9 @@ public class DAOLand implements IDAOLand {
 
             String whereClause = "";
             String label = "Land";
-            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,s,s.fullName as sellerName WHERE p.deleted = false ";
+            String queryString = "MATCH (l:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH l,p,s,s.fullName as sellerName WHERE p.deleted = false ";
 
-            String[] values = {"h", "p", "s"};
+            String[] values = {"l", "p", "s"};
             String[] optional = {"sellerName"};
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
@@ -814,7 +797,7 @@ public class DAOLand implements IDAOLand {
                 queryString = queryString + " AND " + whereClause;
             }
 
-            queryString = queryString + " RETURN count(h) as count ";
+            queryString = queryString + " RETURN count(l) as count ";
 
             try (Session session = dbFactory.getSession()) {
 

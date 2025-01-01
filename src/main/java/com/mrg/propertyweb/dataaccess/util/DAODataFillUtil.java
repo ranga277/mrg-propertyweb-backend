@@ -291,14 +291,71 @@ public class DAODataFillUtil {
         return houseFloor;
     }
 
-    public static DOLand getLand(Value vData, Value vProperty) {
+    public static DOLand getLand(Value vLand, Value vProperty) {
         DOLand land = new DOLand();
-        land.setPid(getAsString(vData.get("pid")));
-        land.setPropertyClass(getAsString(vData.get("propertyClass")));
-        land.setDescription(getAsString(vData.get("description")));
-        land.setStatus(getAsString(vData.get("status")));
-        land.setCreatedAt(getAsLong(vData.get("createdAt")));
-        land.setUpdatedAt(getAsLong(vData.get("updatedAt")));
+        land.setPid(getAsString(vProperty.get("pid")));
+        land.setPropertyClass(getAsString(vProperty.get("propertyClass")));
+        land.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
+        land.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
+        land.setLocationCity(getAsString(vProperty.get("locationCity")));
+        land.setSellerId(getAsString(vProperty.get("sellerId")));
+        land.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
+        land.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
+        land.setOwnership(getAsString(vProperty.get("ownership")));
+        land.setOwners(getAsString(vProperty.get("owners")));
+        land.setNote(getAsString(vProperty.get("note")));
+        land.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
+        land.setManagementFee(getAsInt(vProperty.get("managementFee")));
+        land.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
+        land.setExclusive(getAsBoolean(vProperty.get("exclusive")));
+        land.setStatus(getAsString(vProperty.get("status")));
+        land.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
+
+        land.setName(getAsString(vLand.get("name")));
+        land.setAddress(getAsString(vLand.get("address")));
+        land.setDescription(getAsString(vLand.get("description")));
+        land.setLocalAuthorityArea(getAsString(vLand.get("localAuthorityArea")));
+        land.setApprovedSurveyPlan(getAsBoolean(vLand.get("approvedSurveyPlan")));
+        land.setApprovedDate(getAsLong(vLand.get("approvedDate")));
+        land.setLandAreaPerch(getAsDouble(vLand.get("landAreaPerch")));
+        land.setDirection(getAsString(vLand.get("direction")));
+        land.setLandShape(getAsString(vLand.get("landShape")));
+        land.setSoilCondition(getAsString(vLand.get("soilCondition")));
+        land.setAccessRoad(getAsString(vLand.get("accessRoad")));
+        land.setRoadWidth(getAsDouble(vLand.get("roadWidth")));
+        land.setApplication(getAsString(vLand.get("application")));
+        land.setMainRoadFacing(getAsBoolean(vLand.get("mainRoadFacing")));
+        land.setNeighbourhood(getAsString(vLand.get("neighbourhood")));
+        land.setNoiseAndPopulation(getAsString(vLand.get("noiseAndPopulation")));
+        land.setLevel(getAsString(vLand.get("level")));
+        land.setLevelDifference(getAsInt(vLand.get("levelDifference")));
+        
+        land.setFloodRisk(getAsBoolean(vLand.get("floodRisk")));
+        List<String> views = getAsListString(vLand.get("views"));
+        land.setViews(new ArrayList<>(views));
+       
+
+        String boundariesJson = getAsString(vLand.get("boundaries"));
+        List<DOSelect> boundaries = (boundariesJson != null && !boundariesJson.isEmpty())
+                ? gson.fromJson(boundariesJson, new TypeToken<ArrayList<DOSelect>>() {
+                }.getType())
+                : new ArrayList<>();
+        land.setBoundaries(new ArrayList<>(boundaries));
+        land.setComment(getAsString(vLand.get("comment")));
+
+        String utilitiesAndInfrastructureJson = getAsString(vLand.get("utilitiesAndInfrastructure"));
+        List<DOSelect> utilitiesAndInfrastructure = (utilitiesAndInfrastructureJson != null && !utilitiesAndInfrastructureJson.isEmpty())
+                ? gson.fromJson(utilitiesAndInfrastructureJson, new TypeToken<ArrayList<DOSelect>>() {
+                }.getType())
+                : new ArrayList<>();
+        land.setUtilitiesAndInfrastructure(new ArrayList<>(utilitiesAndInfrastructure));
+
+ 
+        land.setInspectionPersonName(getAsString(vLand.get("inspectionPersonName")));
+        land.setInspectionPersonContact(getAsString(vLand.get("inspectionPersonContact")));
+        land.setInspectionInstruction(getAsString(vLand.get("inspectionInstruction")));
+
         return land;
     }
 
