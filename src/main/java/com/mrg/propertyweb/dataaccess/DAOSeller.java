@@ -496,6 +496,10 @@ public class DAOSeller implements IDAOSeller {
             }
             queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
 
+            System.out.println("---------------------------------------Seller list query String---------------------------------------------------------------");
+            System.out.println(queryString);
+            System.out.println("---------------------------------------end---------------------------------------------------------------");
+
             try (Session session = dbFactory.getSession()) {
 
                 ArrayList<DOSellerListItem> list = new ArrayList<>();
@@ -573,6 +577,10 @@ public class DAOSeller implements IDAOSeller {
             }
 
             queryString = queryString + " RETURN count(a) as count ";
+
+            System.out.println("---------------------------------------Seller count query String---------------------------------------------------------------");
+            System.out.println(queryString);
+            System.out.println("---------------------------------------end---------------------------------------------------------------");
 
             try (Session session = dbFactory.getSession()) {
 

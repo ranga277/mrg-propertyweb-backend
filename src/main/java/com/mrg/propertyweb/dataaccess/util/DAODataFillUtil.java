@@ -291,14 +291,12 @@ public class DAODataFillUtil {
         return houseFloor;
     }
 
-    public static DOLand getLand(Value vData) {
+    public static DOLand getLand(Value vData, Value vProperty) {
         DOLand land = new DOLand();
         land.setPid(getAsString(vData.get("pid")));
         land.setPropertyClass(getAsString(vData.get("propertyClass")));
         land.setDescription(getAsString(vData.get("description")));
-        land.setLocation(getAsString(vData.get("location")));
         land.setStatus(getAsString(vData.get("status")));
-        land.setSize(getAsInt(vData.get("size")));
         land.setCreatedAt(getAsLong(vData.get("createdAt")));
         land.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return land;
