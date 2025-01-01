@@ -312,70 +312,145 @@ public class PropertyManager implements IPropertyManager {
             String promotionType = promotion.getString("promotionType");
             promotionType = InputValidatorUtil.validateStringProperty("Promotion Type", promotionType);
 
+            boolean inprogress = false;
+
             switch (promotionType) {
                 case DataUtil.PROMOTION_PAPER_ADVERTISEMENT: {
                     if (!promotion.containsKey("paperName")) {
                         throw new DoesNotExistException("paperName does not exist.");
+                    } else {
+                        if (promotion.getString("paperName") != null && !promotion.getString("paperName").isEmpty()) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("publishDate")) {
                         throw new DoesNotExistException("publishDate does not exist.");
+                    } else {
+                        if (promotion.getLong("publishDate") != null && promotion.getLong("publishDate") > 0) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("adSize")) {
                         throw new DoesNotExistException("adSize does not exist.");
+
+                    } else {
+                        if (promotion.getString("adSize") != null && !promotion.getString("adSize").isEmpty()) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("designCost")) {
                         throw new DoesNotExistException("designCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("designCost") != null && promotion.getDouble("designCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("publisingCost")) {
                         throw new DoesNotExistException("publisingCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("publisingCost") != null && promotion.getDouble("publisingCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                 }
                 break;
                 case DataUtil.PROMOTION_WEBSITE_ADVERTISEMENT: {
                     if (!promotion.containsKey("siteName")) {
                         throw new DoesNotExistException("siteName does not exist.");
+                    } else {
+                        if (promotion.getString("siteName") != null && !promotion.getString("siteName").isEmpty()) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("publishDate")) {
                         throw new DoesNotExistException("publishDate does not exist.");
+                    } else {
+                        if (promotion.getLong("publishDate") != null && promotion.getLong("publishDate") > 0) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("adSize")) {
                         throw new DoesNotExistException("adSize does not exist.");
+                    } else {
+                        if (promotion.getString("adSize") != null && !promotion.getString("adSize").isEmpty()) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("designCost")) {
                         throw new DoesNotExistException("designCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("designCost") != null && promotion.getDouble("designCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("publisingCost")) {
                         throw new DoesNotExistException("publisingCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("publisingCost") != null && promotion.getDouble("publisingCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                 }
                 break;
                 case DataUtil.PROMOTION_SOCIAL_MEDIA: {
                     if (!promotion.containsKey("platformName")) {
                         throw new DoesNotExistException("platformName does not exist.");
+                    } else {
+                        if (promotion.getString("platformName") != null && !promotion.getString("platformName").isEmpty()) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("publishDate")) {
                         throw new DoesNotExistException("publishDate does not exist.");
+                    } else {
+                        if (promotion.getLong("publishDate") != null && promotion.getLong("publishDate") > 0) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("adSize")) {
                         throw new DoesNotExistException("adSize does not exist.");
+                    } else {
+                        if (promotion.getString("adSize") != null && !promotion.getString("adSize").isEmpty()) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("designCost")) {
                         throw new DoesNotExistException("designCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("designCost") != null && promotion.getDouble("designCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("publisingCost")) {
                         throw new DoesNotExistException("publisingCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("publisingCost") != null && promotion.getDouble("publisingCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                 }
                 break;
                 case DataUtil.PROMOTION_ONSITE_SIGN_BOARD: {
                     if (!promotion.containsKey("adSize")) {
                         throw new DoesNotExistException("adSize does not exist.");
+                    } else {
+                        if (promotion.getString("adSize") != null && !promotion.getString("adSize").isEmpty()) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("designCost")) {
                         throw new DoesNotExistException("designCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("designCost") != null && promotion.getDouble("designCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("publisingCost")) {
                         throw new DoesNotExistException("publisingCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("publisingCost") != null && promotion.getDouble("publisingCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                 }
                 break;
@@ -383,12 +458,24 @@ public class PropertyManager implements IPropertyManager {
                 case DataUtil.PROMOTION_ONSITE_BANNER: {
                     if (!promotion.containsKey("adSize")) {
                         throw new DoesNotExistException("adSize does not exist.");
+                    } else {
+                        if (promotion.getString("adSize") != null && !promotion.getString("adSize").isEmpty()) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("designCost")) {
                         throw new DoesNotExistException("designCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("designCost") != null && promotion.getDouble("designCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("publisingCost")) {
                         throw new DoesNotExistException("publisingCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("publisingCost") != null && promotion.getDouble("publisingCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                 }
                 break;
@@ -397,12 +484,24 @@ public class PropertyManager implements IPropertyManager {
 
                     if (!promotion.containsKey("adSize")) {
                         throw new DoesNotExistException("adSize does not exist.");
+                    } else {
+                        if (promotion.getString("adSize") != null && !promotion.getString("adSize").isEmpty()) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("designCost")) {
                         throw new DoesNotExistException("designCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("designCost") != null && promotion.getDouble("designCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("publisingCost")) {
                         throw new DoesNotExistException("publisingCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("publisingCost") != null && promotion.getDouble("publisingCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                 }
                 break;
@@ -410,30 +509,63 @@ public class PropertyManager implements IPropertyManager {
                 case DataUtil.PROMOTION_BROCHURE: {
                     if (!promotion.containsKey("adSize")) {
                         throw new DoesNotExistException("adSize does not exist.");
+                    } else {
+                        if (promotion.getString("adSize") != null && !promotion.getString("adSize").isEmpty()) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("quantity")) {
                         throw new DoesNotExistException("quantity does not exist.");
+                    } else {
+                        if (promotion.getInteger("quantity") != null && promotion.getInteger("quantity") > 0) {
+                            inprogress = true;
+                        }
                     }
+
                     if (!promotion.containsKey("designCost")) {
                         throw new DoesNotExistException("designCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("designCost") != null && promotion.getDouble("designCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("publisingCost")) {
                         throw new DoesNotExistException("publisingCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("publisingCost") != null && promotion.getDouble("publisingCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                 }
                 break;
                 case DataUtil.PROMOTION_E_FLYER: {
                     if (!promotion.containsKey("publishDate")) {
                         throw new DoesNotExistException("publishDate does not exist.");
+                    } else {
+                        if (promotion.getLong("publishDate") != null && promotion.getLong("publishDate") > 0) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("publishTime")) {
                         throw new DoesNotExistException("publishTime does not exist.");
+                    } else {
+                        if (promotion.getLong("publishTime") != null && promotion.getLong("publishTime") > 0) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("designCost")) {
                         throw new DoesNotExistException("designCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("designCost") != null && promotion.getDouble("designCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                     if (!promotion.containsKey("publisingCost")) {
                         throw new DoesNotExistException("publisingCost does not exist.");
+                    } else {
+                        if (promotion.getDouble("publisingCost") != null && promotion.getDouble("publisingCost") > 0) {
+                            inprogress = true;
+                        }
                     }
                 }
                 break;
@@ -452,6 +584,8 @@ public class PropertyManager implements IPropertyManager {
                                 String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getString("documentId"));
                                 if (!daoDocument.isExistsById(documentId)) {
                                     throw new DoesNotExistException("Document Id does not exist in attachments. Document Id : " + documentId);
+                                } else {
+                                    inprogress = true;
                                 }
                             }
                         }
@@ -459,21 +593,34 @@ public class PropertyManager implements IPropertyManager {
 
                 }
             }
-
+            boolean finalAdImageAdded = false;
             if (promotion.containsKey("finalAdImage")) {
                 JsonObject finalAdImage = promotion.getJsonObject("finalAdImage");
                 if (finalAdImage != null) {
                     String documentId = InputValidatorUtil.validateStringProperty("Document Id", finalAdImage.getString("documentId"));
                     if (!daoDocument.isExistsById(documentId)) {
                         throw new DoesNotExistException("Document Id does not exist in finalAdImage. Document Id : " + documentId);
+                    } else {
+                        finalAdImageAdded = true;
+                        inprogress = true;
                     }
 
                 }
             }
+            String status = DataUtil.STATUS_PLANNING;
+            if (inprogress) {
+                status = DataUtil.STATUS_IN_PROGRESS;
+            }
 
-            String promotionId = daoPromotion.createPromotion(pid, promotion);
+            String promotionId = daoPromotion.createPromotion(pid, promotion, status);
 
             addToCommunicationTrailByPromotion(pid, "Promotion Initiated", DataUtil.STATUS_PLANNING);
+            if (inprogress) {
+                addToCommunicationTrailByPromotion(pid, "Ad details updated", DataUtil.STATUS_IN_PROGRESS);
+            }
+            if (finalAdImageAdded) {
+                addToCommunicationTrailByPromotion(pid, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS);
+            }
 
             return daoPromotion.getPromotion(pid, promotionId);
 
@@ -522,6 +669,15 @@ public class PropertyManager implements IPropertyManager {
             JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
             if (currentPromotion.getString("status").equals(DataUtil.STATUS_PUBLISHED)) {
                 throw new InvalidInputException("Action not allowed in current status.");
+            }
+
+            String currentFinalAdImageDocumentId = null;
+
+            if (currentPromotion.containsKey("finalAdImage")) {
+                JsonObject currentFinalAdImage = currentPromotion.getJsonObject("finalAdImage");
+                if (currentFinalAdImage != null) {
+                    currentFinalAdImageDocumentId = currentFinalAdImage.getString("documentId");
+                }
             }
 
             String promotionType = promotion.getString("promotionType");
@@ -674,19 +830,51 @@ public class PropertyManager implements IPropertyManager {
                 }
             }
 
+            int finalAdImageIndex = 0; // 1 - Final Advertiesment image upload , 2 - Final Advertiesment image reupload
             if (promotion.containsKey("finalAdImage")) {
                 JsonObject finalAdImage = promotion.getJsonObject("finalAdImage");
                 if (finalAdImage != null) {
                     String documentId = InputValidatorUtil.validateStringProperty("Document Id", finalAdImage.getString("documentId"));
                     if (!daoDocument.isExistsById(documentId)) {
                         throw new DoesNotExistException("Document Id does not exist in finalAdImage. Document Id : " + documentId);
+                    } else {
+                        if (currentFinalAdImageDocumentId != null) {
+                            if (!documentId.equals(currentFinalAdImageDocumentId)) {
+                                finalAdImageIndex = 2;
+                            } else {
+                                finalAdImageIndex = 4;
+                            }
+                        } else {
+                            finalAdImageIndex = 1;
+                        }
+
                     }
 
                 }
             }
+            if (finalAdImageIndex == 0 && currentFinalAdImageDocumentId != null) {
+                finalAdImageIndex = 3;
+            }
 
             daoPromotion.updatePromotion(pid, promotion);
 
+            addToCommunicationTrailByPromotion(pid, "Ad details updated", DataUtil.STATUS_IN_PROGRESS);
+
+            switch (finalAdImageIndex) {
+                case 1:
+                    addToCommunicationTrailByPromotion(pid, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS);
+                    break;
+                case 2:
+                    addToCommunicationTrailByPromotion(pid, "Final Advertiesment image reupload", DataUtil.STATUS_IN_PROGRESS);
+                    break;
+                case 3:
+                    addToCommunicationTrailByPromotion(pid, "Final Advertiesment image delete", DataUtil.STATUS_IN_PROGRESS);
+                    break;
+                case 4:
+                    break;
+                default:
+                    break;
+            }
             return daoPromotion.getPromotion(pid, promotionId);
 
         } catch (CustomException ex) {
