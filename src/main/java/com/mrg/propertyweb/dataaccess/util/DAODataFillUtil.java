@@ -68,9 +68,7 @@ public class DAODataFillUtil {
     }
 
     private static Long getAsLong(Value value) {
-
         return value.isNull() ? 0 : value.asLong();
-
     }
 
     private static Boolean getAsBoolean(Value value) {
@@ -85,6 +83,21 @@ public class DAODataFillUtil {
 
     public static List<String> getAsListString(Value value) {
         return value.isNull() ? new ArrayList<>() : value.asList(val -> val.asString());
+    }
+
+    private static ArrayList<String> getAsArrayList(Value value) {
+        if (value.isNull()) {
+            return null;
+        }
+        List<String> list = value.asList(val -> val.asString());
+        return new ArrayList<>(list);
+    }
+
+    private static com.google.gson.JsonObject getAsJsonObject(Value value) {
+        if (value.isNull()) {
+            return null;
+        }
+        return gson.fromJson(value.asString(), com.google.gson.JsonObject.class);
     }
 
     public static DOAccount getAccount(Value vData) {
@@ -498,7 +511,7 @@ public class DAODataFillUtil {
         DOSeller seller = new DOSeller();
         seller.setSellerId(getAsString(vData.get("sellerId")));
         seller.setFullName(getAsString(vData.get("fullName")));
-        seller.setEmail(getAsString(vData.get("email")));
+        seller.setEmails(getAsArrayList(vData.get("emails")));
         seller.setPrimaryContactNumber(getAsString(vData.get("primaryContactNumber")));
         String otherContactNumbersString = getAsString(vData.get("otherContactNumbers"));
         JsonArray contactNumbers = gson.fromJson(otherContactNumbersString, JsonArray.class);
@@ -509,8 +522,7 @@ public class DAODataFillUtil {
         seller.setCountry(getAsString(vData.get("country")));
         seller.setIdNumber(getAsString(vData.get("idNumber")));
         seller.setIdType(getAsString(vData.get("idType")));
-        seller.setOverseasNumber(getAsString(vData.get("overseasNumber")));
-        seller.setSecondEmail(getAsString(vData.get("secondEmail")));
+        seller.setOverseasNumber(getAsJsonObject(vData.get("overseasNumber")));
         seller.setSourceType(getAsString(vData.get("sourceType")));
         seller.setDateOfAdvertisement(getAsLong(vData.get("dateOfAdvertisement")));
         seller.setDirectContact(getAsBoolean(vData.get("directContact")));
@@ -526,7 +538,7 @@ public class DAODataFillUtil {
         DOSellerListItem seller = new DOSellerListItem();
         seller.setSellerId(getAsString(vData.get("sellerId")));
         seller.setFullName(getAsString(vData.get("fullName")));
-        seller.setEmail(getAsString(vData.get("email")));
+        seller.setEmails(getAsArrayList(vData.get("emails")));
         seller.setPrimaryContactNumber(getAsString(vData.get("primaryContactNumber")));
         String otherContactNumbersString = getAsString(vData.get("otherContactNumbers"));
         JsonArray contactNumbers = gson.fromJson(otherContactNumbersString, JsonArray.class);
@@ -537,8 +549,7 @@ public class DAODataFillUtil {
         seller.setCountry(getAsString(vData.get("country")));
         seller.setIdNumber(getAsString(vData.get("idNumber")));
         seller.setIdType(getAsString(vData.get("idType")));
-        seller.setOverseasNumber(getAsString(vData.get("overseasNumber")));
-        seller.setSecondEmail(getAsString(vData.get("secondEmail")));
+        seller.setOverseasNumber(getAsJsonObject(vData.get("overseasNumber")));
         seller.setSourceType(getAsString(vData.get("sourceType")));
         seller.setDateOfAdvertisement(getAsLong(vData.get("dateOfAdvertisement")));
         seller.setDirectContact(getAsBoolean(vData.get("directContact")));

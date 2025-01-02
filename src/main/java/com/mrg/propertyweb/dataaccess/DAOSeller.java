@@ -64,7 +64,7 @@ public class DAOSeller implements IDAOSeller {
             params.put("sellerId", id);
             params.put("fullName", seller.getFullName());
             params.put("primaryContactNumber", seller.getPrimaryContactNumber());
-            params.put("email", seller.getEmail());
+            params.put("emails", seller.getEmails());
             params.put("otherContactNumbers", gson.toJson(seller.getOtherContactNumbers()));
             params.put("whatsAppNumber", seller.getWhatsAppNumber());
             params.put("address", seller.getAddress());
@@ -72,8 +72,7 @@ public class DAOSeller implements IDAOSeller {
             params.put("country", seller.getCountry());
             params.put("idNumber", seller.getIdNumber());
             params.put("idType", seller.getIdType());
-            params.put("overseasNumber", seller.getOverseasNumber());
-            params.put("secondEmail", seller.getSecondEmail());
+            params.put("overseasNumber", gson.toJson(seller.getOverseasNumber()));
             params.put("sourceType", seller.getSourceType());
             params.put("note", seller.getNote());
             params.put("remark", seller.getRemark());
@@ -86,7 +85,7 @@ public class DAOSeller implements IDAOSeller {
                     + "sellerId:$sellerId,"
                     + "fullName:$fullName,"
                     + "primaryContactNumber:$primaryContactNumber,"
-                    + "email:$email,"
+                    + "emails:$emails,"
                     + "otherContactNumbers:$otherContactNumbers,"
                     + "whatsAppNumber:$whatsAppNumber,"
                     + "address:$address,"
@@ -95,7 +94,6 @@ public class DAOSeller implements IDAOSeller {
                     + "idNumber:$idNumber,"
                     + "idType:$idType,"
                     + "overseasNumber:$overseasNumber,"
-                    + "secondEmail:$secondEmail,"
                     + "sourceType:$sourceType,"
                     + "note:$note,"
                     + "remark:$remark,"
@@ -147,7 +145,7 @@ public class DAOSeller implements IDAOSeller {
             params.put("sellerId", seller.getSellerId());
             params.put("fullName", seller.getFullName());
             params.put("primaryContactNumber", seller.getPrimaryContactNumber());
-            params.put("email", seller.getEmail());
+            params.put("emails", seller.getEmails());
             params.put("otherContactNumbers", gson.toJson(seller.getOtherContactNumbers()));
             params.put("whatsAppNumber", seller.getWhatsAppNumber());
             params.put("address", seller.getAddress());
@@ -155,8 +153,7 @@ public class DAOSeller implements IDAOSeller {
             params.put("country", seller.getCountry());
             params.put("idNumber", seller.getIdNumber());
             params.put("idType", seller.getIdType());
-            params.put("overseasNumber", seller.getOverseasNumber());
-            params.put("secondEmail", seller.getSecondEmail());
+            params.put("overseasNumber", gson.toJson(seller.getOverseasNumber()));
             params.put("sourceType", seller.getSourceType());
             params.put("note", seller.getNote());
             params.put("remark", seller.getRemark());
@@ -168,13 +165,12 @@ public class DAOSeller implements IDAOSeller {
                     + "a.fullName = $fullName,"
                     + "a.primaryContactNumber = $primaryContactNumber,"
                     + "a.otherContactNumbers = $otherContactNumbers,"
-                    + "a.email = $email,"
+                    + "a.emails = $emails,"
                     + "a.whatsAppNumber = $whatsAppNumber,"
                     + "a.address = $address,"
                     + "a.city = $city,"
                     + "a.country = $country,"
                     + "a.overseasNumber = $overseasNumber,"
-                    + "a.secondEmail = $secondEmail,"
                     + "a.sourceType = $sourceType,"
                     + "a.idNumber = $idNumber,"
                     + "a.idType = $idType,"
