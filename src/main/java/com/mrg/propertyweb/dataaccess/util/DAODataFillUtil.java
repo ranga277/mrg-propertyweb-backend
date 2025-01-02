@@ -510,7 +510,11 @@ public class DAODataFillUtil {
     public static DOSeller getSeller(Value vData) {
         DOSeller seller = new DOSeller();
         seller.setSellerId(getAsString(vData.get("sellerId")));
+        seller.setType(getAsString(vData.get("type")));
+        seller.setSalutation(getAsString(vData.get("salutation")));
+        seller.setAuthorizedPerson(getAsString(vData.get("authorizedPerson")));
         seller.setFullName(getAsString(vData.get("fullName")));
+        seller.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
         seller.setEmails(getAsArrayList(vData.get("emails")));
         seller.setPrimaryContactNumber(getAsString(vData.get("primaryContactNumber")));
         String otherContactNumbersString = getAsString(vData.get("otherContactNumbers"));
@@ -520,6 +524,7 @@ public class DAODataFillUtil {
         seller.setAddress(getAsString(vData.get("address")));
         seller.setCity(getAsString(vData.get("city")));
         seller.setCountry(getAsString(vData.get("country")));
+        seller.setIsIdNumberAvailable(getAsBoolean(vData.get("isIdNumberAvailable")));
         seller.setIdNumber(getAsString(vData.get("idNumber")));
         seller.setIdType(getAsString(vData.get("idType")));
         seller.setOverseasNumber(getAsJsonObject(vData.get("overseasNumber")));
@@ -537,7 +542,11 @@ public class DAODataFillUtil {
     public static DOSellerListItem getSellerListItem(Value vData) {
         DOSellerListItem seller = new DOSellerListItem();
         seller.setSellerId(getAsString(vData.get("sellerId")));
+        seller.setType(getAsString(vData.get("type")));
+        seller.setSalutation(getAsString(vData.get("salutation")));
+        seller.setAuthorizedPerson(getAsString(vData.get("authorizedPerson")));
         seller.setFullName(getAsString(vData.get("fullName")));
+        seller.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
         seller.setEmails(getAsArrayList(vData.get("emails")));
         seller.setPrimaryContactNumber(getAsString(vData.get("primaryContactNumber")));
         String otherContactNumbersString = getAsString(vData.get("otherContactNumbers"));
@@ -547,6 +556,7 @@ public class DAODataFillUtil {
         seller.setAddress(getAsString(vData.get("address")));
         seller.setCity(getAsString(vData.get("city")));
         seller.setCountry(getAsString(vData.get("country")));
+        seller.setIsIdNumberAvailable(getAsBoolean(vData.get("isIdNumberAvailable")));
         seller.setIdNumber(getAsString(vData.get("idNumber")));
         seller.setIdType(getAsString(vData.get("idType")));
         seller.setOverseasNumber(getAsJsonObject(vData.get("overseasNumber")));
