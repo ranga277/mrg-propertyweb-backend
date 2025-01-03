@@ -5,6 +5,8 @@
  */
 package com.mrg.propertyweb.dataobject;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author Suranga
@@ -14,6 +16,7 @@ public class DOAgentListItem {
     private String agentId;
     private String fullName;
     private String email;
+    private ArrayList<String> categories = new ArrayList<>();
     private String mobileNumber;
     private String whatsAppNumber;
     private String address;
@@ -48,6 +51,14 @@ public class DOAgentListItem {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public ArrayList<String> getCategories() {
+        return categories;
+    }
+
+    public void setCategories(ArrayList<String> categories) {
+        this.categories = categories;
     }
 
     public String getMobileNumber() {

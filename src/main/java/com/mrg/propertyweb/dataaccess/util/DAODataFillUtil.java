@@ -587,6 +587,7 @@ public class DAODataFillUtil {
         agent.setIdNumber(getAsString(vData.get("idNumber")));
         agent.setIdType(getAsString(vData.get("idType")));
         agent.setPropertyClass(getAsString(vData.get("propertyClass")));
+        agent.setCategories(getAsArrayList(vData.get("categories")));
         agent.setTransactionType(getAsString(vData.get("transactionType")));
         agent.setStatus(getAsString(vData.get("status")));
         agent.setStaff(getAsBoolean(vData.get("staff")));
@@ -607,6 +608,7 @@ public class DAODataFillUtil {
         staff.setIdType(getAsString(vData.get("idType")));
         staff.setType(getAsString(vData.get("type")));
         staff.setPropertyClass(getAsString(vData.get("propertyClass")));
+        staff.setCategories(getAsArrayList(vData.get("categories")));
         staff.setTransactionType(getAsString(vData.get("transactionType")));
         staff.setStatus(getAsString(vData.get("status")));
         staff.setCreatedAt(getAsLong(vData.get("createdAt")));
@@ -622,6 +624,7 @@ public class DAODataFillUtil {
         agent.setMobileNumber(getAsString(vData.get("mobileNumber")));
         agent.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
         agent.setPropertyClass(getAsString(vData.get("propertyClass")));
+        agent.setCategories(getAsArrayList(vData.get("categories")));
         agent.setTransactionType(getAsString(vData.get("transactionType")));
         agent.setAddress(getAsString(vData.get("address")));
         agent.setIdNumber(getAsString(vData.get("idNumber")));

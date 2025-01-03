@@ -96,6 +96,12 @@ public class AgentManager implements IAgentManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
+            ArrayList<String> categories = agent.getCategories();
+
+            if (categories == null || categories.isEmpty()) {
+                throw new InvalidInputException("Invalid input data. categories are Empty.");
+            }
+
             String fullName = InputValidatorUtil.validateStringProperty("Full Name", agent.getFullName());
             agent.setFullName(fullName);
 
@@ -208,6 +214,12 @@ public class AgentManager implements IAgentManager {
 
             if (agentResult == null) {
                 throw new DoesNotExistException("Agent does not exist. Agent Id : " + agentId);
+            }
+
+            ArrayList<String> categories = agent.getCategories();
+
+            if (categories == null || categories.isEmpty()) {
+                throw new InvalidInputException("Invalid input data. categories are Empty.");
             }
 
             String mobileNumber = InputValidatorUtil.fillDefaultPropertyValues(agent.getMobileNumber());

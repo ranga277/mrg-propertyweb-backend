@@ -69,6 +69,7 @@ public class DAOAgent implements IDAOAgent {
             params.put("whatsAppNumber", agent.getWhatsAppNumber());
             params.put("address", agent.getAddress());
             params.put("propertyClass", agent.getPropertyClass());
+            params.put("categories", agent.getCategories());
             params.put("transactionType", agent.getTransactionType());
             params.put("idNumber", agent.getIdNumber());
             params.put("idType", agent.getIdType());
@@ -86,6 +87,7 @@ public class DAOAgent implements IDAOAgent {
                     + "idNumber:$idNumber,"
                     + "idType:$idType,"
                     + "propertyClass:$propertyClass,"
+                    + "categories:$categories,"
                     + "transactionType:$transactionType,"
                     + "status:$status,"
                     + "staff:$staff,"
@@ -147,6 +149,7 @@ public class DAOAgent implements IDAOAgent {
             params.put("whatsAppNumber", agent.getWhatsAppNumber());
             params.put("address", agent.getAddress());
             params.put("propertyClass", agent.getPropertyClass());
+            params.put("categories", agent.getCategories());
             params.put("transactionType", agent.getTransactionType());
             params.put("idNumber", agent.getIdNumber());
             params.put("idType", agent.getIdType());
@@ -166,6 +169,7 @@ public class DAOAgent implements IDAOAgent {
                     + "a.idType = $idType,"
                     + "a.address = $address,"
                     + "a.propertyClass = $propertyClass,"
+                    + "a.categories = $categories,"
                     + "a.transactionType = $transactionType,"
                     + "a.updatedAt = $updatedAt"
                     + " RETURN a";
