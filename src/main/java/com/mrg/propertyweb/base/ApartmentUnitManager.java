@@ -72,6 +72,9 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             String propertyClass = DataUtil.PROPERTY_CLASS_APARTMENT;
             apartmentUnit.setPropertyClass(propertyClass);
 
+            String category = InputValidatorUtil.validateStringProperty("Category", apartmentUnit.getCategory());
+            apartmentUnit.setCategory(category);
+
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", apartmentUnit.getRentOrSell()).toUpperCase();
             apartmentUnit.setRentOrSell(rentOrSell);
 

@@ -71,6 +71,9 @@ public class HouseManager implements IHouseManager {
             String propertyClass = DataUtil.PROPERTY_CLASS_HOUSE;
             house.setPropertyClass(propertyClass);
 
+            String category = InputValidatorUtil.validateStringProperty("Category", house.getCategory());
+            house.setCategory(category);
+
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", house.getRentOrSell()).toUpperCase();
             house.setRentOrSell(rentOrSell);
 

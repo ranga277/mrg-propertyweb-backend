@@ -26,6 +26,7 @@ public class DOProperty {
     private String owners;
     private String note;
     private String propertyClass;
+    private String category;
     private String previewImageUrl;
     private double locationLatitude;
     private double locationLongitude;
@@ -142,6 +143,14 @@ public class DOProperty {
 
     public void setPropertyClass(String propertyClass) {
         this.propertyClass = propertyClass;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
     }
 
     public String getPreviewImageUrl() {

@@ -69,6 +69,9 @@ public class LandManager implements ILandManager {
             String propertyClass = DataUtil.PROPERTY_CLASS_LAND;
             land.setPropertyClass(propertyClass);
 
+            String category = InputValidatorUtil.validateStringProperty("Category", land.getCategory());
+            land.setCategory(category);
+
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", land.getRentOrSell()).toUpperCase();
             land.setRentOrSell(rentOrSell);
 
@@ -162,7 +165,6 @@ public class LandManager implements ILandManager {
 //                }
 //            }
 //            land.setSportingAndRecreationalArr(sportingAndRecreationalArr);
-
             String previewImageUrl = "";
             ArrayList<DODocument> attachedPhotos = land.getAttachedPhotos();
             if (attachedPhotos != null && !attachedPhotos.isEmpty()) {
@@ -324,7 +326,6 @@ public class LandManager implements ILandManager {
 //                }
 //            }
 //            land.setSportingAndRecreationalArr(sportingAndRecreationalArr);
-
             String previewImageUrl = "";
             ArrayList<DODocument> attachedPhotos = land.getAttachedPhotos();
             if (attachedPhotos != null && !attachedPhotos.isEmpty()) {

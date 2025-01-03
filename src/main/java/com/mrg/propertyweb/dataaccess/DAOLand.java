@@ -94,6 +94,7 @@ public class DAOLand implements IDAOLand {
             params.put("locationCity", land.getLocationCity());
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("propertyClass", land.getPropertyClass());
+            params.put("category", land.getCategory());
             params.put("sellerId", land.getSellerId());
             params.put("rentAgentId", land.getRentAgentId());
             params.put("sellAgentId", land.getSellAgentId());
@@ -142,6 +143,7 @@ public class DAOLand implements IDAOLand {
                     + "locationCity:$locationCity, "
                     + "status:$status, "
                     + "propertyClass:$propertyClass, "
+                    + "category:$category, "
                     + "sellerId:$sellerId, "
                     + "rentAgentId:$rentAgentId, "
                     + "sellAgentId:$sellAgentId, "
@@ -329,6 +331,7 @@ public class DAOLand implements IDAOLand {
             params.put("owners", land.getOwners());
             params.put("note", land.getNote());
             params.put("propertyClass", land.getPropertyClass());
+            params.put("category", land.getCategory());
             params.put("previewImageUrl", land.getPreviewImageUrl());
             params.put("managementFee", land.getManagementFee());
             params.put("rentOrSell", land.getRentOrSell());
@@ -386,6 +389,7 @@ public class DAOLand implements IDAOLand {
                     + "p.owners = $owners, "
                     + "p.note = $note, "
                     + "p.propertyClass = $propertyClass, "
+                    + "p.category = $category,"
                     + "p.previewImageUrl = $previewImageUrl, "
                     + "p.managementFee = $managementFee, "
                     + "p.rentOrSell = $rentOrSell, "
