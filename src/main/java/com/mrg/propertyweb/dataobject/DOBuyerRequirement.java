@@ -5,6 +5,8 @@
  */
 package com.mrg.propertyweb.dataobject;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author Suranga
@@ -15,6 +17,7 @@ public class DOBuyerRequirement {
     private String buyerId;
     private String name;
     private String propertyClass;
+    private ArrayList<String> categories = new ArrayList<>();
     private String transactionType;
     private long createdAt;
     private long updatedAt;
@@ -49,6 +52,14 @@ public class DOBuyerRequirement {
 
     public void setPropertyClass(String propertyClass) {
         this.propertyClass = propertyClass;
+    }
+
+    public ArrayList<String> getCategories() {
+        return categories;
+    }
+
+    public void setCategories(ArrayList<String> categories) {
+        this.categories = categories;
     }
 
     public String getTransactionType() {

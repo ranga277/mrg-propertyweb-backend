@@ -788,6 +788,7 @@ public class DAODataFillUtil {
         buyerRequirement.setBuyerId(getAsString(vData.get("buyerId")));
         buyerRequirement.setName(getAsString(vData.get("name")));
         buyerRequirement.setPropertyClass(getAsString(vData.get("propertyClass")));
+        buyerRequirement.setCategories(getAsArrayList(vData.get("categories")));
         buyerRequirement.setTransactionType(getAsString(vData.get("transactionType")));
         buyerRequirement.setCreatedAt(getAsLong(vData.get("createdAt")));
         buyerRequirement.setUpdatedAt(getAsLong(vData.get("updatedAt")));
@@ -800,6 +801,7 @@ public class DAODataFillUtil {
         apartmentBuyerRequirement.setBuyerId(getAsString(vDataBuyerRequirement.get("buyerId")));
         apartmentBuyerRequirement.setName(getAsString(vDataBuyerRequirement.get("name")));
         apartmentBuyerRequirement.setPropertyClass(getAsString(vDataBuyerRequirement.get("propertyClass")));
+        apartmentBuyerRequirement.setCategories(getAsArrayList(vDataBuyerRequirement.get("categories")));
         apartmentBuyerRequirement.setTransactionType(getAsString(vDataBuyerRequirement.get("transactionType")));
         apartmentBuyerRequirement.setCreatedAt(getAsLong(vDataBuyerRequirement.get("createdAt")));
         apartmentBuyerRequirement.setUpdatedAt(getAsLong(vDataBuyerRequirement.get("updatedAt")));
@@ -1001,6 +1003,7 @@ public class DAODataFillUtil {
         houseBuyerRequirement.setBuyerId(getAsString(vDataBuyerRequirement.get("buyerId")));
         houseBuyerRequirement.setName(getAsString(vDataBuyerRequirement.get("name")));
         houseBuyerRequirement.setPropertyClass(getAsString(vDataBuyerRequirement.get("propertyClass")));
+        houseBuyerRequirement.setCategories(getAsArrayList(vDataBuyerRequirement.get("categories")));
         houseBuyerRequirement.setTransactionType(getAsString(vDataBuyerRequirement.get("transactionType")));
         houseBuyerRequirement.setCreatedAt(getAsLong(vDataBuyerRequirement.get("createdAt")));
         houseBuyerRequirement.setUpdatedAt(getAsLong(vDataBuyerRequirement.get("updatedAt")));
@@ -1123,6 +1126,7 @@ public class DAODataFillUtil {
         landBuyerRequirement.setBuyerId(getAsString(vDataBuyerRequirement.get("buyerId")));
         landBuyerRequirement.setName(getAsString(vDataBuyerRequirement.get("name")));
         landBuyerRequirement.setPropertyClass(getAsString(vDataBuyerRequirement.get("propertyClass")));
+        landBuyerRequirement.setCategories(getAsArrayList(vDataBuyerRequirement.get("categories")));
         landBuyerRequirement.setTransactionType(getAsString(vDataBuyerRequirement.get("transactionType")));
         landBuyerRequirement.setCreatedAt(getAsLong(vDataBuyerRequirement.get("createdAt")));
         landBuyerRequirement.setUpdatedAt(getAsLong(vDataBuyerRequirement.get("updatedAt")));
