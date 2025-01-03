@@ -55,6 +55,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             params.put("buyerId", buyerRequirement.getBuyerId());
             params.put("name", buyerRequirement.getName());
             params.put("propertyClass", buyerRequirement.getPropertyClass());
+            params.put("categories", buyerRequirement.getCategories());
             params.put("transactionType", buyerRequirement.getTransactionType());
             params.put("createdAt", currentTime);
             params.put("updatedAt", 0);
@@ -95,6 +96,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     + "buyerId:$buyerId,"
                     + "name:$name,"
                     + "propertyClass:$propertyClass,"
+                    + "categories:$categories,"
                     + "transactionType:$transactionType,"
                     + "createdAt:$createdAt,"
                     + "updatedAt:$updatedAt,"
@@ -169,6 +171,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     + " DETACH DELETE abr,l";
 
             Map<String, Object> params = new HashMap<>();
+            params.put("categories", buyerRequirement.getCategories());
             params.put("buyerRequirementId", buyerRequirement.getBuyerRequirementId());
             params.put("name", buyerRequirement.getName());
             params.put("transactionType", buyerRequirement.getTransactionType());
@@ -206,6 +209,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             String qString = "MATCH (br:BuyerRequirement {"
                     + "buyerRequirementId:$buyerRequirementId}) "
                     + "SET  br.name = $name,"
+                    + "br.categories = $categories,"
                     + "br.transactionType = $transactionType,"
                     + "br.updatedAt = $updatedAt";
 
@@ -488,6 +492,10 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
 
             if (!rentOrSell.isEmpty()) {
                 queryString += " and p.rentOrSell in " + gson.toJson(rentOrSell);
+            }
+
+            if (!houseBuyerRequirement.getCategories().isEmpty()) {
+                queryString += " and p.category in " + gson.toJson(houseBuyerRequirement.getCategories());
             }
 
             if (!houseBuyerRequirement.getAcceptableLocations().isEmpty()) {

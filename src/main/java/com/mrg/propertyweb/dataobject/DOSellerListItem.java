@@ -6,6 +6,8 @@
 package com.mrg.propertyweb.dataobject;
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import java.util.ArrayList;
 
 /**
  *
@@ -14,22 +16,26 @@ import com.google.gson.JsonArray;
 public class DOSellerListItem {
 
     private String sellerId;
+    private String type;
+    private String salutation;
     private String fullName;
-    private String email;
+    private String authorizedPerson;
     private String primaryContactNumber;
-    private JsonArray otherContactNumbers;
+    private boolean sameAsMobile;
     private String whatsAppNumber;
+    private JsonArray otherContactNumbers;
+    private ArrayList<String> emails = new ArrayList<>();
     private String address;
-    private String city;
-    private String country;
-    private String idNumber;
-    private String idType;
-    private String overseasNumber;
-    private String secondEmail;
     private String sourceType;
     private long dateOfAdvertisement;
+    private JsonObject overseasNumber;
     private boolean directContact;
     private String note;
+    private String city;
+    private String country;
+    private boolean isIdNumberAvailable;
+    private String idNumber;
+    private String idType;
     private String remark;
     private String status;
     private long createdAt;
@@ -44,6 +50,22 @@ public class DOSellerListItem {
         this.sellerId = sellerId;
     }
 
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getSalutation() {
+        return salutation;
+    }
+
+    public void setSalutation(String salutation) {
+        this.salutation = salutation;
+    }
+
     public String getFullName() {
         return fullName;
     }
@@ -52,12 +74,12 @@ public class DOSellerListItem {
         this.fullName = fullName;
     }
 
-    public String getEmail() {
-        return email;
+    public String getAuthorizedPerson() {
+        return authorizedPerson;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setAuthorizedPerson(String authorizedPerson) {
+        this.authorizedPerson = authorizedPerson;
     }
 
     public String getPrimaryContactNumber() {
@@ -68,12 +90,12 @@ public class DOSellerListItem {
         this.primaryContactNumber = primaryContactNumber;
     }
 
-    public JsonArray getOtherContactNumbers() {
-        return otherContactNumbers;
+    public boolean isSameAsMobile() {
+        return sameAsMobile;
     }
 
-    public void setOtherContactNumbers(JsonArray otherContactNumbers) {
-        this.otherContactNumbers = otherContactNumbers;
+    public void setSameAsMobile(boolean sameAsMobile) {
+        this.sameAsMobile = sameAsMobile;
     }
 
     public String getWhatsAppNumber() {
@@ -84,60 +106,28 @@ public class DOSellerListItem {
         this.whatsAppNumber = whatsAppNumber;
     }
 
+    public JsonArray getOtherContactNumbers() {
+        return otherContactNumbers;
+    }
+
+    public void setOtherContactNumbers(JsonArray otherContactNumbers) {
+        this.otherContactNumbers = otherContactNumbers;
+    }
+
+    public ArrayList<String> getEmails() {
+        return emails;
+    }
+
+    public void setEmails(ArrayList<String> emails) {
+        this.emails = emails;
+    }
+
     public String getAddress() {
         return address;
     }
 
     public void setAddress(String address) {
         this.address = address;
-    }
-
-    public String getCity() {
-        return city;
-    }
-
-    public void setCity(String city) {
-        this.city = city;
-    }
-
-    public String getCountry() {
-        return country;
-    }
-
-    public void setCountry(String country) {
-        this.country = country;
-    }
-
-    public String getIdNumber() {
-        return idNumber;
-    }
-
-    public void setIdNumber(String idNumber) {
-        this.idNumber = idNumber;
-    }
-
-    public String getIdType() {
-        return idType;
-    }
-
-    public void setIdType(String idType) {
-        this.idType = idType;
-    }
-
-    public String getOverseasNumber() {
-        return overseasNumber;
-    }
-
-    public void setOverseasNumber(String overseasNumber) {
-        this.overseasNumber = overseasNumber;
-    }
-
-    public String getSecondEmail() {
-        return secondEmail;
-    }
-
-    public void setSecondEmail(String secondEmail) {
-        this.secondEmail = secondEmail;
     }
 
     public String getSourceType() {
@@ -156,6 +146,14 @@ public class DOSellerListItem {
         this.dateOfAdvertisement = dateOfAdvertisement;
     }
 
+    public JsonObject getOverseasNumber() {
+        return overseasNumber;
+    }
+
+    public void setOverseasNumber(JsonObject overseasNumber) {
+        this.overseasNumber = overseasNumber;
+    }
+
     public boolean isDirectContact() {
         return directContact;
     }
@@ -170,6 +168,46 @@ public class DOSellerListItem {
 
     public void setNote(String note) {
         this.note = note;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
+
+    public boolean isIsIdNumberAvailable() {
+        return isIdNumberAvailable;
+    }
+
+    public void setIsIdNumberAvailable(boolean isIdNumberAvailable) {
+        this.isIdNumberAvailable = isIdNumberAvailable;
+    }
+
+    public String getIdNumber() {
+        return idNumber;
+    }
+
+    public void setIdNumber(String idNumber) {
+        this.idNumber = idNumber;
+    }
+
+    public String getIdType() {
+        return idType;
+    }
+
+    public void setIdType(String idType) {
+        this.idType = idType;
     }
 
     public String getRemark() {
@@ -188,14 +226,6 @@ public class DOSellerListItem {
         this.status = status;
     }
 
-    public int getNoOfProperties() {
-        return noOfProperties;
-    }
-
-    public void setNoOfProperties(int noOfProperties) {
-        this.noOfProperties = noOfProperties;
-    }
-
     public long getCreatedAt() {
         return createdAt;
     }
@@ -210,6 +240,14 @@ public class DOSellerListItem {
 
     public void setUpdatedAt(long updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public int getNoOfProperties() {
+        return noOfProperties;
+    }
+
+    public void setNoOfProperties(int noOfProperties) {
+        this.noOfProperties = noOfProperties;
     }
 
 }

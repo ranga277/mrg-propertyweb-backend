@@ -62,21 +62,25 @@ public class DAOSeller implements IDAOSeller {
 
             Map<String, Object> params = new HashMap<>();
             params.put("sellerId", id);
+            params.put("type", seller.getType());
+            params.put("salutation", seller.getSalutation());
+            params.put("authorizedPerson", seller.getAuthorizedPerson());
             params.put("fullName", seller.getFullName());
             params.put("primaryContactNumber", seller.getPrimaryContactNumber());
-            params.put("email", seller.getEmail());
-            params.put("otherContactNumbers", gson.toJson(seller.getOtherContactNumbers()));
+            params.put("sameAsMobile", seller.isSameAsMobile());
             params.put("whatsAppNumber", seller.getWhatsAppNumber());
+            params.put("otherContactNumbers", gson.toJson(seller.getOtherContactNumbers()));
+            params.put("emails", seller.getEmails());
             params.put("address", seller.getAddress());
             params.put("city", seller.getCity());
             params.put("country", seller.getCountry());
             params.put("idNumber", seller.getIdNumber());
             params.put("idType", seller.getIdType());
-            params.put("overseasNumber", seller.getOverseasNumber());
-            params.put("secondEmail", seller.getSecondEmail());
+            params.put("overseasNumber", gson.toJson(seller.getOverseasNumber()));
             params.put("sourceType", seller.getSourceType());
             params.put("note", seller.getNote());
             params.put("remark", seller.getRemark());
+            params.put("isIdNumberAvailable", seller.isIsIdNumberAvailable());
             params.put("dateOfAdvertisement", seller.getDateOfAdvertisement());
             params.put("directContact", seller.isDirectContact());
             params.put("status", DataUtil.STATUS_REGISTERED);
@@ -84,9 +88,13 @@ public class DAOSeller implements IDAOSeller {
 
             String queryString = "CREATE (a:Seller {"
                     + "sellerId:$sellerId,"
+                    + "type:$type,"
+                    + "salutation:$salutation,"
+                    + "authorizedPerson:$authorizedPerson,"
                     + "fullName:$fullName,"
                     + "primaryContactNumber:$primaryContactNumber,"
-                    + "email:$email,"
+                    + "sameAsMobile:$sameAsMobile,"
+                    + "emails:$emails,"
                     + "otherContactNumbers:$otherContactNumbers,"
                     + "whatsAppNumber:$whatsAppNumber,"
                     + "address:$address,"
@@ -95,10 +103,10 @@ public class DAOSeller implements IDAOSeller {
                     + "idNumber:$idNumber,"
                     + "idType:$idType,"
                     + "overseasNumber:$overseasNumber,"
-                    + "secondEmail:$secondEmail,"
                     + "sourceType:$sourceType,"
                     + "note:$note,"
                     + "remark:$remark,"
+                    + "isIdNumberAvailable:$isIdNumberAvailable,"
                     + "status:$status,"
                     + "dateOfAdvertisement:$dateOfAdvertisement,"
                     + "directContact :$directContact,"
@@ -145,41 +153,49 @@ public class DAOSeller implements IDAOSeller {
 
             Map<String, Object> params = new HashMap<>();
             params.put("sellerId", seller.getSellerId());
+            params.put("type", seller.getType());
+            params.put("salutation", seller.getSalutation());
+            params.put("authorizedPerson", seller.getAuthorizedPerson());
             params.put("fullName", seller.getFullName());
             params.put("primaryContactNumber", seller.getPrimaryContactNumber());
-            params.put("email", seller.getEmail());
-            params.put("otherContactNumbers", gson.toJson(seller.getOtherContactNumbers()));
+            params.put("sameAsMobile", seller.isSameAsMobile());
             params.put("whatsAppNumber", seller.getWhatsAppNumber());
+            params.put("otherContactNumbers", gson.toJson(seller.getOtherContactNumbers()));
+            params.put("emails", seller.getEmails());
             params.put("address", seller.getAddress());
             params.put("city", seller.getCity());
             params.put("country", seller.getCountry());
             params.put("idNumber", seller.getIdNumber());
             params.put("idType", seller.getIdType());
-            params.put("overseasNumber", seller.getOverseasNumber());
-            params.put("secondEmail", seller.getSecondEmail());
+            params.put("overseasNumber", gson.toJson(seller.getOverseasNumber()));
             params.put("sourceType", seller.getSourceType());
             params.put("note", seller.getNote());
             params.put("remark", seller.getRemark());
+            params.put("isIdNumberAvailable", seller.isIsIdNumberAvailable());
             params.put("dateOfAdvertisement", seller.getDateOfAdvertisement());
             params.put("directContact", seller.isDirectContact());
             params.put("updatedAt", currentTime);
 
             String queryString = "MATCH (a:Seller {sellerId:$sellerId}) SET "
+                    + "a.type = $type,"
+                    + "a.salutation = $salutation,"
+                    + "a.authorizedPerson = $authorizedPerson,"
                     + "a.fullName = $fullName,"
                     + "a.primaryContactNumber = $primaryContactNumber,"
                     + "a.otherContactNumbers = $otherContactNumbers,"
-                    + "a.email = $email,"
+                    + "a.sameAsMobile = $sameAsMobile,"
+                    + "a.emails = $emails,"
                     + "a.whatsAppNumber = $whatsAppNumber,"
                     + "a.address = $address,"
                     + "a.city = $city,"
                     + "a.country = $country,"
                     + "a.overseasNumber = $overseasNumber,"
-                    + "a.secondEmail = $secondEmail,"
                     + "a.sourceType = $sourceType,"
                     + "a.idNumber = $idNumber,"
                     + "a.idType = $idType,"
                     + "a.note = $note,"
                     + "a.remark = $remark,"
+                    + "a.isIdNumberAvailable = $isIdNumberAvailable,"
                     + "a.dateOfAdvertisement = $dateOfAdvertisement,"
                     + "a.directContact = $directContact,"
                     + "a.updatedAt = $updatedAt"
@@ -480,7 +496,7 @@ public class DAOSeller implements IDAOSeller {
                 }
             }
 
-            queryString = queryString + " RETURN a ";
+            queryString = queryString + " RETURN DISTINCT a ";
 
             if (orderFields != null && !orderFields.isEmpty()) {
                 String orderStr = String.join(",a.", orderFields);
@@ -495,6 +511,10 @@ public class DAOSeller implements IDAOSeller {
                 }
             }
             queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
+
+            System.out.println("---------------------------------------Seller list query String---------------------------------------------------------------");
+            System.out.println(queryString);
+            System.out.println("---------------------------------------end---------------------------------------------------------------");
 
             try (Session session = dbFactory.getSession()) {
 
@@ -572,7 +592,11 @@ public class DAOSeller implements IDAOSeller {
                 }
             }
 
-            queryString = queryString + " RETURN count(a) as count ";
+            queryString = queryString + " RETURN count(DISTINCT a) as count ";
+
+            System.out.println("---------------------------------------Seller count query String---------------------------------------------------------------");
+            System.out.println(queryString);
+            System.out.println("---------------------------------------end---------------------------------------------------------------");
 
             try (Session session = dbFactory.getSession()) {
 

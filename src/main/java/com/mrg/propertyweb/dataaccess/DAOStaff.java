@@ -69,6 +69,7 @@ public class DAOStaff implements IDAOStaff {
             params.put("whatsAppNumber", staff.getWhatsAppNumber());
             params.put("address", staff.getAddress());
             params.put("propertyClass", staff.getPropertyClass());
+            params.put("categories", staff.getCategories());
             params.put("transactionType", staff.getTransactionType());
             params.put("idNumber", staff.getIdNumber());
             params.put("idType", staff.getIdType());
@@ -91,6 +92,7 @@ public class DAOStaff implements IDAOStaff {
                         + "idNumber:$idNumber,"
                         + "idType:$idType,"
                         + "propertyClass:$propertyClass,"
+                        + "categories:$categories,"
                         + "transactionType:$transactionType,"
                         + "type:$type,"
                         + "staff:$staff,"
@@ -108,6 +110,7 @@ public class DAOStaff implements IDAOStaff {
                         + "idNumber:$idNumber,"
                         + "idType:$idType,"
                         + "propertyClass:$propertyClass,"
+                        + "categories:$categories,"
                         + "transactionType:$transactionType,"
                         + "type:$type,"
                         + "status:$status,"
@@ -173,6 +176,7 @@ public class DAOStaff implements IDAOStaff {
             params.put("whatsAppNumber", staff.getWhatsAppNumber());
             params.put("address", staff.getAddress());
             params.put("propertyClass", staff.getPropertyClass());
+            params.put("categories", staff.getCategories());
             params.put("transactionType", staff.getTransactionType());
             params.put("idNumber", staff.getIdNumber());
             params.put("idType", staff.getIdType());
@@ -189,6 +193,7 @@ public class DAOStaff implements IDAOStaff {
                     + "a.address = $address,"
                     + "a.type = $type,"
                     + "a.propertyClass = $propertyClass,"
+                    + "a.categories = $categories,"
                     + "a.transactionType = $transactionType,"
                     + "a.updatedAt = $updatedAt"
                     + " RETURN a";

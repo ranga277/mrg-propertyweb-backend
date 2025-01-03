@@ -93,7 +93,11 @@ public class StaffManager implements IStaffManager {
             if (staff == null) {
                 throw new InvalidInputException("Invalid input data");
             }
+            ArrayList<String> categories = staff.getCategories();
 
+            if (categories == null || categories.isEmpty()) {
+                throw new InvalidInputException("Invalid input data. categories are Empty.");
+            }
             String fullName = InputValidatorUtil.validateStringProperty("Full Name", staff.getFullName());
             staff.setFullName(fullName);
 
@@ -209,7 +213,12 @@ public class StaffManager implements IStaffManager {
             if (staffResult == null) {
                 throw new DoesNotExistException("Staff does not exist. Staff Id : " + staffId);
             }
+            ArrayList<String> categories = staff.getCategories();
 
+            if (categories == null || categories.isEmpty()) {
+                throw new InvalidInputException("Invalid input data. categories are Empty.");
+            }
+            
             String mobileNumber = InputValidatorUtil.fillDefaultPropertyValues(staff.getMobileNumber());
             staff.setMobileNumber(mobileNumber);
 

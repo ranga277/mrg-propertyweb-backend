@@ -54,6 +54,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             params.put("buyerId", buyerRequirement.getBuyerId());
             params.put("name", buyerRequirement.getName());
             params.put("propertyClass", buyerRequirement.getPropertyClass());
+            params.put("categories", buyerRequirement.getCategories());
             params.put("transactionType", buyerRequirement.getTransactionType());
             params.put("preferedProjectId", buyerRequirement.getPreferedProjectId());
             params.put("lookForOther", buyerRequirement.isLookForOther());
@@ -86,6 +87,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + "buyerId:$buyerId,"
                     + "name:$name,"
                     + "propertyClass:$propertyClass,"
+                    + "categories:$categories,"
                     + "transactionType:$transactionType,"
                     + "createdAt:$createdAt,"
                     + "updatedAt:0,"
@@ -152,6 +154,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             params.put("buyerId", buyerRequirement.getBuyerId());
             params.put("name", buyerRequirement.getName());
             params.put("propertyClass", buyerRequirement.getPropertyClass());
+            params.put("categories", buyerRequirement.getCategories());
             params.put("transactionType", buyerRequirement.getTransactionType());
             params.put("preferedProjectId", buyerRequirement.getPreferedProjectId());
             params.put("lookForOther", buyerRequirement.isLookForOther());
@@ -185,6 +188,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             String qString = "MATCH (br:BuyerRequirement {"
                     + "buyerRequirementId:$buyerRequirementId}) "
                     + "SET  br.name = $name,"
+                    + "br.categories = $categories,"
                     + "br.transactionType = $transactionType,"
                     + "br.updatedAt = $updatedAt";
 
@@ -425,7 +429,11 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             if (!rentOrSell.isEmpty()) {
                 queryString += " and p.rentOrSell in " + gson.toJson(rentOrSell);
             }
-
+            
+            if (!apartmentBuyerRequirement.getCategories().isEmpty()) {
+                queryString += " and p.category in " + gson.toJson(apartmentBuyerRequirement.getCategories());
+            }
+            
             if (apartmentBuyerRequirement.getPreferedProjectId() != null && !apartmentBuyerRequirement.getPreferedProjectId().isEmpty() && !apartmentBuyerRequirement.isLookForOther()) {
                 queryString += " and au.projectId = '" + apartmentBuyerRequirement.getPreferedProjectId() + "' ";
             } else {

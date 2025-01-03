@@ -22,6 +22,7 @@ public class DOStaff {
     private String idNumber;
     private String idType;
     private String propertyClass;
+    private ArrayList<String> categories = new ArrayList<>();
     private String transactionType;
     private String type;
     ArrayList<DOLocation> allocateAreas = new ArrayList<>();
@@ -100,6 +101,14 @@ public class DOStaff {
 
     public void setPropertyClass(String propertyClass) {
         this.propertyClass = propertyClass;
+    }
+
+    public ArrayList<String> getCategories() {
+        return categories;
+    }
+
+    public void setCategories(ArrayList<String> categories) {
+        this.categories = categories;
     }
 
     public String getTransactionType() {
