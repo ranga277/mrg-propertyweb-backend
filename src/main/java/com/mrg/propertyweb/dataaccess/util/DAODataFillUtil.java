@@ -706,13 +706,11 @@ public class DAODataFillUtil {
         project.setStatus(getAsString(vData.get("status")));
         project.setCreatedAt(getAsLong(vData.get("createdAt")));
         project.setUpdatedAt(getAsLong(vData.get("updatedAt")));
-
         project.setContractor(getAsString(vData.get("contractor")));
-
         project.setAdditionalNotes(getAsString(vData.get("additionalNotes")));
         project.setGarbageCollection(getAsString(vData.get("garbageCollection")));
         project.setPetFriendly(getAsString(vData.get("petFriendly")));
-
+        project.setDeedStatus(getAsString(vData.get("deedStatus")));
         project.setStandByGenerator(getAsString(vData.get("standByGenerator")));
         project.setWaterSump(getAsBoolean(vData.get("waterSump")));
         project.setPressurePump(getAsBoolean(vData.get("pressurePump")));

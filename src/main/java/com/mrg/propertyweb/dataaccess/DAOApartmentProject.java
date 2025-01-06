@@ -67,6 +67,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                     + "',contractor:'" + project.getContractor()
                     + "',additionalNotes:'" + project.getAdditionalNotes()
                     + "',garbageCollection:'" + project.getGarbageCollection()
+                    + "',deedStatus:'" + project.getDeedStatus()
                     + "',petFriendly:'" + project.getPetFriendly()
                     + "',standByGenerator:'" + project.getStandByGenerator()
                     + "',locationLatitude:" + project.getLocationLatitude()
@@ -125,11 +126,6 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                     qString += ",(ap) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
                 }
             }
-            if (!project.getDeeds().isEmpty()) {
-                for (DOSelect select : project.getDeeds()) {
-                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_DEED + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
-                }
-            }
 
             final String queryString = qString;
             System.out.println(queryString);
@@ -171,8 +167,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                     + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_PARKING + "]->(s1:Select)"
                     + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_COMMON_FACILITIE + "]->(s2:Select)"
                     + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]->(s3:Select)"
-                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_DEED + "]->(s4:Select)"
-                    + " DETACH DELETE d1,d2,d3,d4,d5,t,s1,s2,s3,s4";
+                    + " DETACH DELETE d1,d2,d3,d4,d5,t,s1,s2,s3";
 
             String qString = "MATCH (ap:ApartmentProject {projectId:'" + project.getProjectId() + "'}) SET ap.name = '" + project.getName()
                     + "', ap.company = '" + project.getCompany()
@@ -181,6 +176,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                     + "', ap.additionalNotes = '" + project.getAdditionalNotes()
                     + "', ap.garbageCollection = '" + project.getGarbageCollection()
                     + "', ap.petFriendly = '" + project.getPetFriendly()
+                    + "', ap.deedStatus = '" + project.getDeedStatus()
                     + "', ap.standByGenerator = '" + project.getStandByGenerator()
                     + "',ap.locationLatitude = " + project.getLocationLatitude()
                     + ",ap.locationLongitude = " + project.getLocationLongitude()
@@ -235,11 +231,6 @@ public class DAOApartmentProject implements IDAOApartmentProject {
             if (!project.getAdditionalFeatures().isEmpty()) {
                 for (DOSelect select : project.getAdditionalFeatures()) {
                     qs += ",(ap) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
-                }
-            }
-            if (!project.getDeeds().isEmpty()) {
-                for (DOSelect select : project.getDeeds()) {
-                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_DEED + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
                 }
             }
 
@@ -362,13 +353,6 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             project.getAdditionalFeatures().add(DAODataFillUtil.getSelect(vData));
-                        }
-
-                        String deedsQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_DEED + "]-(s:Select) RETURN s";
-                        result = (Result) tx.run(deedsQueryString);
-                        while (result.hasNext()) {
-                            Value vData = result.next().fields().get(0).value();
-                            project.getDeeds().add(DAODataFillUtil.getSelect(vData));
                         }
 
                     }
