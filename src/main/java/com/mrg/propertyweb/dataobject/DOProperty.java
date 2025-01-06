@@ -27,6 +27,9 @@ public class DOProperty {
     private String note;
     private String propertyClass;
     private ArrayList<String> categories = new ArrayList<>();
+    private String gnDivision;
+    private String province;
+    private String district;
     private String previewImageUrl;
     private double locationLatitude;
     private double locationLongitude;
@@ -81,6 +84,14 @@ public class DOProperty {
         this.rentAgentName = rentAgentName;
     }
 
+    public String getRentAgetMobile() {
+        return rentAgetMobile;
+    }
+
+    public void setRentAgetMobile(String rentAgetMobile) {
+        this.rentAgetMobile = rentAgetMobile;
+    }
+
     public String getSellAgentId() {
         return sellAgentId;
     }
@@ -95,14 +106,6 @@ public class DOProperty {
 
     public void setSellAgentName(String sellAgentName) {
         this.sellAgentName = sellAgentName;
-    }
-
-    public String getRentAgetMobile() {
-        return rentAgetMobile;
-    }
-
-    public void setRentAgetMobile(String rentAgetMobile) {
-        this.rentAgetMobile = rentAgetMobile;
     }
 
     public String getSellAgentMobile() {
@@ -153,6 +156,30 @@ public class DOProperty {
         this.categories = categories;
     }
 
+    public String getGnDivision() {
+        return gnDivision;
+    }
+
+    public void setGnDivision(String gnDivision) {
+        this.gnDivision = gnDivision;
+    }
+
+    public String getProvince() {
+        return province;
+    }
+
+    public void setProvince(String province) {
+        this.province = province;
+    }
+
+    public String getDistrict() {
+        return district;
+    }
+
+    public void setDistrict(String district) {
+        this.district = district;
+    }
+
     public String getPreviewImageUrl() {
         return previewImageUrl;
     }
@@ -193,20 +220,20 @@ public class DOProperty {
         this.managementFee = managementFee;
     }
 
-    public String getRentOrSell() {
-        return rentOrSell;
-    }
-
-    public void setRentOrSell(String rentOrSell) {
-        this.rentOrSell = rentOrSell;
-    }
-
     public boolean isExclusive() {
         return exclusive;
     }
 
     public void setExclusive(boolean exclusive) {
         this.exclusive = exclusive;
+    }
+
+    public String getRentOrSell() {
+        return rentOrSell;
+    }
+
+    public void setRentOrSell(String rentOrSell) {
+        this.rentOrSell = rentOrSell;
     }
 
     public DORentInformation getRentInformation() {

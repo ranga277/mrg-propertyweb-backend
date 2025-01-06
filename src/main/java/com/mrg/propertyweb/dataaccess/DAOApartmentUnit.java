@@ -89,6 +89,9 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("locationLatitude", apartmentUnit.getLocationLatitude());
             params.put("locationLongitude", apartmentUnit.getLocationLongitude());
             params.put("locationCity", apartmentUnit.getLocationCity());
+            params.put("gnDivision", apartmentUnit.getGnDivision());
+            params.put("province", apartmentUnit.getProvince());
+            params.put("district", apartmentUnit.getDistrict());
             params.put("propertyClass", apartmentUnit.getPropertyClass());
             params.put("categories", apartmentUnit.getCategories());
             params.put("sellerId", apartmentUnit.getSellerId());
@@ -133,6 +136,9 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "locationLatitude:$locationLatitude,"
                     + "locationLongitude:$locationLongitude,"
                     + "locationCity:$locationCity,"
+                    + "province:$province,"
+                    + "district:$district,"
+                    + "gnDivision:$gnDivision,"
                     + "status:$status,"
                     + "propertyClass:$propertyClass,"
                     + "categories:$categories,"
@@ -294,6 +300,9 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("locationLatitude", apartmentUnit.getLocationLatitude());
             params.put("locationLongitude", apartmentUnit.getLocationLongitude());
             params.put("locationCity", apartmentUnit.getLocationCity());
+            params.put("gnDivision", apartmentUnit.getGnDivision());
+            params.put("province", apartmentUnit.getProvince());
+            params.put("district", apartmentUnit.getDistrict());
             params.put("propertyClass", apartmentUnit.getPropertyClass());
             params.put("categories", apartmentUnit.getCategories());
             params.put("sellerId", apartmentUnit.getSellerId());
@@ -346,6 +355,9 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.locationLatitude = $locationLatitude,"
                     + "p.locationLongitude = $locationLongitude,"
                     + "p.locationCity = $locationCity,"
+                    + "p.province = $province,"
+                    + "p.district = $district,"
+                    + "p.gnDivision = $gnDivision,"
                     + "p.rentAgentId = $rentAgentId,"
                     + "p.sellAgentId = $sellAgentId,"
                     + "p.ownership = $ownership,"

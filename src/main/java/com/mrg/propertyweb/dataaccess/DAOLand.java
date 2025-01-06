@@ -92,6 +92,9 @@ public class DAOLand implements IDAOLand {
             params.put("locationLatitude", land.getLocationLatitude());
             params.put("locationLongitude", land.getLocationLongitude());
             params.put("locationCity", land.getLocationCity());
+            params.put("gnDivision", land.getGnDivision());
+            params.put("province", land.getProvince());
+            params.put("district", land.getDistrict());
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("propertyClass", land.getPropertyClass());
             params.put("categories", land.getCategories());
@@ -141,6 +144,9 @@ public class DAOLand implements IDAOLand {
                     + "locationLatitude:$locationLatitude, "
                     + "locationLongitude:$locationLongitude, "
                     + "locationCity:$locationCity, "
+                    + "province:$province,"
+                    + "district:$district,"
+                    + "gnDivision:$gnDivision,"
                     + "status:$status, "
                     + "propertyClass:$propertyClass, "
                     + "categories:$categories, "
@@ -325,6 +331,9 @@ public class DAOLand implements IDAOLand {
             params.put("locationLatitude", land.getLocationLatitude());
             params.put("locationLongitude", land.getLocationLongitude());
             params.put("locationCity", land.getLocationCity());
+            params.put("gnDivision", land.getGnDivision());
+            params.put("province", land.getProvince());
+            params.put("district", land.getDistrict());
             params.put("rentAgentId", land.getRentAgentId());
             params.put("sellAgentId", land.getSellAgentId());
             params.put("ownership", land.getOwnership());
@@ -383,6 +392,9 @@ public class DAOLand implements IDAOLand {
                     + "p.locationLatitude = $locationLatitude, "
                     + "p.locationLongitude = $locationLongitude, "
                     + "p.locationCity = $locationCity, "
+                    + "p.province = $province,"
+                    + "p.district = $district,"
+                    + "p.gnDivision = $gnDivision,"
                     + "p.rentAgentId = $rentAgentId, "
                     + "p.sellAgentId = $sellAgentId, "
                     + "p.ownership = $ownership, "

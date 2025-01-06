@@ -140,6 +140,9 @@ public class DAODataFillUtil {
         house.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         house.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         house.setLocationCity(getAsString(vProperty.get("locationCity")));
+        house.setGnDivision(getAsString(vProperty.get("gnDivision")));
+        house.setProvince(getAsString(vProperty.get("province")));
+        house.setDistrict(getAsString(vProperty.get("district")));
         house.setSellerId(getAsString(vProperty.get("sellerId")));
         house.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
         house.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
@@ -221,6 +224,9 @@ public class DAODataFillUtil {
         houseShare.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         houseShare.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         houseShare.setLocationCity(getAsString(vProperty.get("locationCity")));
+        houseShare.setGnDivision(getAsString(vProperty.get("gnDivision")));
+        houseShare.setProvince(getAsString(vProperty.get("province")));
+        houseShare.setDistrict(getAsString(vProperty.get("district")));
         houseShare.setSellerId(getAsString(vProperty.get("sellerId")));
         houseShare.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
         houseShare.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
@@ -316,6 +322,9 @@ public class DAODataFillUtil {
         land.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         land.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         land.setLocationCity(getAsString(vProperty.get("locationCity")));
+        land.setGnDivision(getAsString(vProperty.get("gnDivision")));
+        land.setProvince(getAsString(vProperty.get("province")));
+        land.setDistrict(getAsString(vProperty.get("district")));
         land.setSellerId(getAsString(vProperty.get("sellerId")));
         land.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
         land.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
@@ -384,6 +393,9 @@ public class DAODataFillUtil {
         apartmentUnit.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         apartmentUnit.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         apartmentUnit.setLocationCity(getAsString(vProperty.get("locationCity")));
+        apartmentUnit.setGnDivision(getAsString(vProperty.get("gnDivision")));
+        apartmentUnit.setProvince(getAsString(vProperty.get("province")));
+        apartmentUnit.setDistrict(getAsString(vProperty.get("district")));
         apartmentUnit.setSellerId(getAsString(vProperty.get("sellerId")));
         apartmentUnit.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
         apartmentUnit.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
@@ -863,6 +875,9 @@ public class DAODataFillUtil {
         property.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
         property.setLocationLongitude(getAsDouble(vData.get("locationLongitude")));
         property.setLocationCity(getAsString(vData.get("locationCity")));
+        property.setGnDivision(getAsString(vData.get("gnDivision")));
+        property.setProvince(getAsString(vData.get("province")));
+        property.setDistrict(getAsString(vData.get("district")));
         property.setSellerId(getAsString(vData.get("sellerId")));
         property.setRentAgentId(getAsString(vData.get("rentAgentId")));
         property.setSellAgentId(getAsString(vData.get("sellAgentId")));
@@ -1057,6 +1072,9 @@ public class DAODataFillUtil {
         land.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         land.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         land.setLocationCity(getAsString(vProperty.get("locationCity")));
+        land.setGnDivision(getAsString(vProperty.get("gnDivision")));
+        land.setProvince(getAsString(vProperty.get("province")));
+        land.setDistrict(getAsString(vProperty.get("district")));
         land.setSellerId(getAsString(vProperty.get("sellerId")));
         land.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
         land.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
