@@ -30,6 +30,7 @@ public class DOProperty {
     private String gnDivision;
     private String province;
     private String district;
+    private boolean isLocationCanShare;
     private String previewImageUrl;
     private double locationLatitude;
     private double locationLongitude;
@@ -178,6 +179,14 @@ public class DOProperty {
 
     public void setDistrict(String district) {
         this.district = district;
+    }
+
+    public boolean isIsLocationCanShare() {
+        return isLocationCanShare;
+    }
+
+    public void setIsLocationCanShare(boolean isLocationCanShare) {
+        this.isLocationCanShare = isLocationCanShare;
     }
 
     public String getPreviewImageUrl() {

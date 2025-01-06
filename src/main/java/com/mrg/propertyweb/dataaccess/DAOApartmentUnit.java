@@ -104,6 +104,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("managementFee", apartmentUnit.getManagementFee());
             params.put("rentOrSell", apartmentUnit.getRentOrSell());
             params.put("exclusive", apartmentUnit.isExclusive());
+            params.put("isLocationCanShare", apartmentUnit.isIsLocationCanShare());
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
 
@@ -153,6 +154,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "rentOrSell:$rentOrSell,"
                     + "createdAt:$createdAt,"
                     + "exclusive: $exclusive,"
+                    + "isLocationCanShare: $isLocationCanShare,"
                     + "updatedAt:0,"
                     + "deleted:false"
                     + "} )";
@@ -315,6 +317,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("managementFee", apartmentUnit.getManagementFee());
             params.put("rentOrSell", apartmentUnit.getRentOrSell());
             params.put("exclusive", apartmentUnit.isExclusive());
+            params.put("isLocationCanShare", apartmentUnit.isIsLocationCanShare());
             params.put("updatedAt", currentTime);
 
             String deleteQString = "MATCH (au:ApartmentUnit {pid:$pid})-[HAS_PROPERTY]-> (pr:Property) "
@@ -369,6 +372,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.managementFee = $managementFee,"
                     + "p.rentOrSell = $rentOrSell,"
                     + "p.exclusive = $exclusive, "
+                    + "p.isLocationCanShare = $isLocationCanShare, "
                     + "p.updatedAt = $updatedAt";
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && apartmentUnit.getSellInformation() != null) {

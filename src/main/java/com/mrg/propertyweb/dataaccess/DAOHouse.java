@@ -115,6 +115,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("managementFee", house.getManagementFee());
             params.put("rentOrSell", house.getRentOrSell());
             params.put("exclusive", house.isExclusive());
+            params.put("isLocationCanShare", house.isIsLocationCanShare());
             params.put("createdAt", currentTime);
 
             String qString = "CREATE (h:House {"
@@ -171,6 +172,7 @@ public class DAOHouse implements IDAOHouse {
                     + "managementFee:$managementFee, "
                     + "rentOrSell:$rentOrSell, "
                     + "exclusive:$exclusive, "
+                    + "isLocationCanShare: $isLocationCanShare,"
                     + "createdAt:$createdAt, "
                     + "updatedAt:0, "
                     + "deleted:false"
@@ -360,6 +362,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("managementFee", house.getManagementFee());
             params.put("rentOrSell", house.getRentOrSell());
             params.put("exclusive", house.isExclusive());
+            params.put("isLocationCanShare", house.isIsLocationCanShare());
             params.put("updatedAt", currentTime);
 
             String deleteQString = "MATCH (h:House {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
@@ -426,6 +429,7 @@ public class DAOHouse implements IDAOHouse {
                     + "p.managementFee = $managementFee, "
                     + "p.rentOrSell = $rentOrSell, "
                     + "p.exclusive = $exclusive, "
+                    + "p.isLocationCanShare = $isLocationCanShare, "
                     + "p.updatedAt = $updatedAt";
 
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getSellInformation() != null) {

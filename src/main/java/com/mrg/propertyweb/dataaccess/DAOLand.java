@@ -108,6 +108,7 @@ public class DAOLand implements IDAOLand {
             params.put("managementFee", land.getManagementFee());
             params.put("rentOrSell", land.getRentOrSell());
             params.put("exclusive", land.isExclusive());
+            params.put("isLocationCanShare", land.isIsLocationCanShare());
             params.put("createdAt", currentTime);
 
             String qString = "CREATE (l:Land {"
@@ -160,6 +161,7 @@ public class DAOLand implements IDAOLand {
                     + "managementFee:$managementFee, "
                     + "rentOrSell:$rentOrSell, "
                     + "exclusive:$exclusive, "
+                    + "isLocationCanShare: $isLocationCanShare,"
                     + "createdAt:$createdAt, "
                     + "updatedAt:0, "
                     + "deleted:false"
@@ -345,6 +347,7 @@ public class DAOLand implements IDAOLand {
             params.put("managementFee", land.getManagementFee());
             params.put("rentOrSell", land.getRentOrSell());
             params.put("exclusive", land.isExclusive());
+            params.put("isLocationCanShare", land.isIsLocationCanShare());
             params.put("updatedAt", currentTime);
 
             String deleteQString = "MATCH (l:Land {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
@@ -406,6 +409,7 @@ public class DAOLand implements IDAOLand {
                     + "p.managementFee = $managementFee, "
                     + "p.rentOrSell = $rentOrSell, "
                     + "p.exclusive = $exclusive, "
+                    + "p.isLocationCanShare = $isLocationCanShare, "
                     + "p.updatedAt = $updatedAt";
 
             if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && land.getSellInformation() != null) {
