@@ -99,7 +99,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("locationLatitude", house.getLocationLatitude());
             params.put("locationLongitude", house.getLocationLongitude());
             params.put("locationCity", house.getLocationCity());
-            params.put("gnDivision", house.getGnDivision());
+            params.put("dsDivision", house.getDsDivision());
             params.put("province", house.getProvince());
             params.put("district", house.getDistrict());
             params.put("status", DataUtil.STATUS_REGISTERED);
@@ -158,7 +158,7 @@ public class DAOHouse implements IDAOHouse {
                     + "locationCity:$locationCity, "
                     + "province:$province,"
                     + "district:$district,"
-                    + "gnDivision:$gnDivision,"
+                    + "dsDivision:$dsDivision,"
                     + "status:$status, "
                     + "propertyClass:$propertyClass, "
                     + "categories:$categories, "
@@ -348,7 +348,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("locationLatitude", house.getLocationLatitude());
             params.put("locationLongitude", house.getLocationLongitude());
             params.put("locationCity", house.getLocationCity());
-            params.put("gnDivision", house.getGnDivision());
+            params.put("dsDivision", house.getDsDivision());
             params.put("province", house.getProvince());
             params.put("district", house.getDistrict());
             params.put("rentAgentId", house.getRentAgentId());
@@ -417,7 +417,7 @@ public class DAOHouse implements IDAOHouse {
                     + "p.locationCity = $locationCity, "
                     + "p.province = $province,"
                     + "p.district = $district,"
-                    + "p.gnDivision = $gnDivision,"
+                    + "p.dsDivision = $dsDivision,"
                     + "p.rentAgentId = $rentAgentId, "
                     + "p.sellAgentId = $sellAgentId, "
                     + "p.ownership = $ownership, "

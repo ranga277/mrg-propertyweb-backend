@@ -92,7 +92,7 @@ public class DAOLand implements IDAOLand {
             params.put("locationLatitude", land.getLocationLatitude());
             params.put("locationLongitude", land.getLocationLongitude());
             params.put("locationCity", land.getLocationCity());
-            params.put("gnDivision", land.getGnDivision());
+            params.put("dsDivision", land.getDsDivision());
             params.put("province", land.getProvince());
             params.put("district", land.getDistrict());
             params.put("status", DataUtil.STATUS_REGISTERED);
@@ -147,7 +147,7 @@ public class DAOLand implements IDAOLand {
                     + "locationCity:$locationCity, "
                     + "province:$province,"
                     + "district:$district,"
-                    + "gnDivision:$gnDivision,"
+                    + "dsDivision:$dsDivision,"
                     + "status:$status, "
                     + "propertyClass:$propertyClass, "
                     + "categories:$categories, "
@@ -333,7 +333,7 @@ public class DAOLand implements IDAOLand {
             params.put("locationLatitude", land.getLocationLatitude());
             params.put("locationLongitude", land.getLocationLongitude());
             params.put("locationCity", land.getLocationCity());
-            params.put("gnDivision", land.getGnDivision());
+            params.put("dsDivision", land.getDsDivision());
             params.put("province", land.getProvince());
             params.put("district", land.getDistrict());
             params.put("rentAgentId", land.getRentAgentId());
@@ -397,7 +397,7 @@ public class DAOLand implements IDAOLand {
                     + "p.locationCity = $locationCity, "
                     + "p.province = $province,"
                     + "p.district = $district,"
-                    + "p.gnDivision = $gnDivision,"
+                    + "p.dsDivision = $dsDivision,"
                     + "p.rentAgentId = $rentAgentId, "
                     + "p.sellAgentId = $sellAgentId, "
                     + "p.ownership = $ownership, "

@@ -89,7 +89,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("locationLatitude", apartmentUnit.getLocationLatitude());
             params.put("locationLongitude", apartmentUnit.getLocationLongitude());
             params.put("locationCity", apartmentUnit.getLocationCity());
-            params.put("gnDivision", apartmentUnit.getGnDivision());
+            params.put("dsDivision", apartmentUnit.getDsDivision());
             params.put("province", apartmentUnit.getProvince());
             params.put("district", apartmentUnit.getDistrict());
             params.put("propertyClass", apartmentUnit.getPropertyClass());
@@ -139,7 +139,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "locationCity:$locationCity,"
                     + "province:$province,"
                     + "district:$district,"
-                    + "gnDivision:$gnDivision,"
+                    + "dsDivision:$dsDivision,"
                     + "status:$status,"
                     + "propertyClass:$propertyClass,"
                     + "categories:$categories,"
@@ -302,7 +302,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("locationLatitude", apartmentUnit.getLocationLatitude());
             params.put("locationLongitude", apartmentUnit.getLocationLongitude());
             params.put("locationCity", apartmentUnit.getLocationCity());
-            params.put("gnDivision", apartmentUnit.getGnDivision());
+            params.put("dsDivision", apartmentUnit.getDsDivision());
             params.put("province", apartmentUnit.getProvince());
             params.put("district", apartmentUnit.getDistrict());
             params.put("propertyClass", apartmentUnit.getPropertyClass());
@@ -360,7 +360,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.locationCity = $locationCity,"
                     + "p.province = $province,"
                     + "p.district = $district,"
-                    + "p.gnDivision = $gnDivision,"
+                    + "p.dsDivision = $dsDivision,"
                     + "p.rentAgentId = $rentAgentId,"
                     + "p.sellAgentId = $sellAgentId,"
                     + "p.ownership = $ownership,"

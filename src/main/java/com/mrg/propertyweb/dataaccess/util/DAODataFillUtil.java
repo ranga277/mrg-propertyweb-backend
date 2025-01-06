@@ -140,7 +140,7 @@ public class DAODataFillUtil {
         house.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         house.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         house.setLocationCity(getAsString(vProperty.get("locationCity")));
-        house.setGnDivision(getAsString(vProperty.get("gnDivision")));
+        house.setDsDivision(getAsString(vProperty.get("dsDivision")));
         house.setProvince(getAsString(vProperty.get("province")));
         house.setDistrict(getAsString(vProperty.get("district")));
         house.setSellerId(getAsString(vProperty.get("sellerId")));
@@ -225,7 +225,7 @@ public class DAODataFillUtil {
         houseShare.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         houseShare.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         houseShare.setLocationCity(getAsString(vProperty.get("locationCity")));
-        houseShare.setGnDivision(getAsString(vProperty.get("gnDivision")));
+        houseShare.setDsDivision(getAsString(vProperty.get("dsDivision")));
         houseShare.setProvince(getAsString(vProperty.get("province")));
         houseShare.setDistrict(getAsString(vProperty.get("district")));
         houseShare.setSellerId(getAsString(vProperty.get("sellerId")));
@@ -324,7 +324,7 @@ public class DAODataFillUtil {
         land.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         land.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         land.setLocationCity(getAsString(vProperty.get("locationCity")));
-        land.setGnDivision(getAsString(vProperty.get("gnDivision")));
+        land.setDsDivision(getAsString(vProperty.get("dsDivision")));
         land.setProvince(getAsString(vProperty.get("province")));
         land.setDistrict(getAsString(vProperty.get("district")));
         land.setSellerId(getAsString(vProperty.get("sellerId")));
@@ -396,7 +396,7 @@ public class DAODataFillUtil {
         apartmentUnit.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         apartmentUnit.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         apartmentUnit.setLocationCity(getAsString(vProperty.get("locationCity")));
-        apartmentUnit.setGnDivision(getAsString(vProperty.get("gnDivision")));
+        apartmentUnit.setDsDivision(getAsString(vProperty.get("dsDivision")));
         apartmentUnit.setProvince(getAsString(vProperty.get("province")));
         apartmentUnit.setDistrict(getAsString(vProperty.get("district")));
         apartmentUnit.setSellerId(getAsString(vProperty.get("sellerId")));
@@ -878,7 +878,7 @@ public class DAODataFillUtil {
         property.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         property.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         property.setLocationCity(getAsString(vProperty.get("locationCity")));
-        property.setGnDivision(getAsString(vProperty.get("gnDivision")));
+        property.setDsDivision(getAsString(vProperty.get("dsDivision")));
         property.setProvince(getAsString(vProperty.get("province")));
         property.setDistrict(getAsString(vProperty.get("district")));
         property.setSellerId(getAsString(vProperty.get("sellerId")));
@@ -1076,7 +1076,7 @@ public class DAODataFillUtil {
         land.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         land.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         land.setLocationCity(getAsString(vProperty.get("locationCity")));
-        land.setGnDivision(getAsString(vProperty.get("gnDivision")));
+        land.setDsDivision(getAsString(vProperty.get("dsDivision")));
         land.setProvince(getAsString(vProperty.get("province")));
         land.setDistrict(getAsString(vProperty.get("district")));
         land.setSellerId(getAsString(vProperty.get("sellerId")));

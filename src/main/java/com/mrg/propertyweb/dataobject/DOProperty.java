@@ -27,7 +27,7 @@ public class DOProperty {
     private String note;
     private String propertyClass;
     private ArrayList<String> categories = new ArrayList<>();
-    private String gnDivision;
+    private String dsDivision;
     private String province;
     private String district;
     private boolean isLocationCanShare;
@@ -157,12 +157,12 @@ public class DOProperty {
         this.categories = categories;
     }
 
-    public String getGnDivision() {
-        return gnDivision;
+    public String getDsDivision() {
+        return dsDivision;
     }
 
-    public void setGnDivision(String gnDivision) {
-        this.gnDivision = gnDivision;
+    public void setDsDivision(String dsDivision) {
+        this.dsDivision = dsDivision;
     }
 
     public String getProvince() {
