@@ -136,7 +136,7 @@ public class DAODataFillUtil {
         DOHouse house = new DOHouse();
         house.setPid(getAsString(vProperty.get("pid")));
         house.setPropertyClass(getAsString(vProperty.get("propertyClass")));
-        house.setCategory(getAsString(vProperty.get("category")));
+        house.setCategories(getAsArrayList(vProperty.get("categories")));
         house.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         house.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         house.setLocationCity(getAsString(vProperty.get("locationCity")));
@@ -217,7 +217,7 @@ public class DAODataFillUtil {
         DOHouseShare houseShare = new DOHouseShare();
         houseShare.setPid(getAsString(vProperty.get("pid")));
         houseShare.setPropertyClass(getAsString(vProperty.get("propertyClass")));
-        houseShare.setCategory(getAsString(vProperty.get("category")));
+        houseShare.setCategories(getAsArrayList(vProperty.get("categories")));
         houseShare.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         houseShare.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         houseShare.setLocationCity(getAsString(vProperty.get("locationCity")));
@@ -312,7 +312,7 @@ public class DAODataFillUtil {
         DOLand land = new DOLand();
         land.setPid(getAsString(vProperty.get("pid")));
         land.setPropertyClass(getAsString(vProperty.get("propertyClass")));
-        land.setCategory(getAsString(vProperty.get("category")));
+        land.setCategories(getAsArrayList(vProperty.get("categories")));
         land.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         land.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         land.setLocationCity(getAsString(vProperty.get("locationCity")));
@@ -380,7 +380,7 @@ public class DAODataFillUtil {
 
         apartmentUnit.setPid(getAsString(vProperty.get("pid")));
         apartmentUnit.setPropertyClass(getAsString(vProperty.get("propertyClass")));
-        apartmentUnit.setCategory(getAsString(vProperty.get("category")));
+        apartmentUnit.setCategories(getAsArrayList(vProperty.get("categories")));
         apartmentUnit.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         apartmentUnit.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         apartmentUnit.setLocationCity(getAsString(vProperty.get("locationCity")));
@@ -428,7 +428,7 @@ public class DAODataFillUtil {
 
         apartmentUnit.setPid(getAsString(vProperty.get("pid")));
         apartmentUnit.setPropertyClass(getAsString(vProperty.get("propertyClass")));
-        apartmentUnit.setCategory(getAsString(vProperty.get("category")));
+        apartmentUnit.setCategories(getAsArrayList(vProperty.get("categories")));
         apartmentUnit.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         apartmentUnit.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         apartmentUnit.setLocationCity(getAsString(vProperty.get("locationCity")));
@@ -859,7 +859,7 @@ public class DAODataFillUtil {
         DOProperty property = new DOProperty();
         property.setPid(getAsString(vData.get("pid")));
         property.setPropertyClass(getAsString(vData.get("propertyClass")));
-        property.setCategory(getAsString(vData.get("category")));
+        property.setCategories(getAsArrayList(vData.get("categories")));
         property.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
         property.setLocationLongitude(getAsDouble(vData.get("locationLongitude")));
         property.setLocationCity(getAsString(vData.get("locationCity")));
@@ -1053,7 +1053,7 @@ public class DAODataFillUtil {
         DOLandShare land = new DOLandShare();
         land.setPid(getAsString(vProperty.get("pid")));
         land.setPropertyClass(getAsString(vProperty.get("propertyClass")));
-        land.setCategory(getAsString(vProperty.get("category")));
+        land.setCategories(getAsArrayList(vProperty.get("categories")));
         land.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
         land.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
         land.setLocationCity(getAsString(vProperty.get("locationCity")));

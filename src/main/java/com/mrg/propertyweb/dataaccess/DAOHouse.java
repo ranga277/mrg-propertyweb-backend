@@ -101,7 +101,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("locationCity", house.getLocationCity());
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("propertyClass", house.getPropertyClass());
-            params.put("category", house.getCategory());
+            params.put("categories", house.getCategories());
             params.put("sellerId", house.getSellerId());
             params.put("rentAgentId", house.getRentAgentId());
             params.put("sellAgentId", house.getSellAgentId());
@@ -154,7 +154,7 @@ public class DAOHouse implements IDAOHouse {
                     + "locationCity:$locationCity, "
                     + "status:$status, "
                     + "propertyClass:$propertyClass, "
-                    + "category:$category, "
+                    + "categories:$categories, "
                     + "sellerId:$sellerId, "
                     + "rentAgentId:$rentAgentId, "
                     + "sellAgentId:$sellAgentId, "
@@ -346,7 +346,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("owners", house.getOwners());
             params.put("note", house.getNote());
             params.put("propertyClass", house.getPropertyClass());
-            params.put("category", house.getCategory());
+            params.put("categories", house.getCategories());
             params.put("previewImageUrl", house.getPreviewImageUrl());
             params.put("managementFee", house.getManagementFee());
             params.put("rentOrSell", house.getRentOrSell());
@@ -409,7 +409,7 @@ public class DAOHouse implements IDAOHouse {
                     + "p.owners = $owners, "
                     + "p.note = $note, "
                     + "p.propertyClass = $propertyClass, "
-                    + "p.category = $category,"
+                    + "p.categories = $categories,"
                     + "p.previewImageUrl = $previewImageUrl, "
                     + "p.managementFee = $managementFee, "
                     + "p.rentOrSell = $rentOrSell, "

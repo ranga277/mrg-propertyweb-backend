@@ -90,7 +90,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("locationLongitude", apartmentUnit.getLocationLongitude());
             params.put("locationCity", apartmentUnit.getLocationCity());
             params.put("propertyClass", apartmentUnit.getPropertyClass());
-            params.put("category", apartmentUnit.getCategory());
+            params.put("categories", apartmentUnit.getCategories());
             params.put("sellerId", apartmentUnit.getSellerId());
             params.put("rentAgentId", apartmentUnit.getRentAgentId());
             params.put("sellAgentId", apartmentUnit.getSellAgentId());
@@ -135,7 +135,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "locationCity:$locationCity,"
                     + "status:$status,"
                     + "propertyClass:$propertyClass,"
-                    + "category:$category,"
+                    + "categories:$categories,"
                     + "sellerId:$sellerId,"
                     + "rentAgentId:$rentAgentId,"
                     + "sellAgentId:$sellAgentId,"
@@ -295,7 +295,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("locationLongitude", apartmentUnit.getLocationLongitude());
             params.put("locationCity", apartmentUnit.getLocationCity());
             params.put("propertyClass", apartmentUnit.getPropertyClass());
-            params.put("category", apartmentUnit.getCategory());
+            params.put("categories", apartmentUnit.getCategories());
             params.put("sellerId", apartmentUnit.getSellerId());
             params.put("rentAgentId", apartmentUnit.getRentAgentId());
             params.put("sellAgentId", apartmentUnit.getSellAgentId());
@@ -352,7 +352,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.owners = $owners,"
                     + "p.note = $note,"
                     + "p.propertyClass = $propertyClass,"
-                    + "p.category = $category,"
+                    + "p.categories = $categories,"
                     + "p.previewImageUrl = $previewImageUrl,"
                     + "p.managementFee = $managementFee,"
                     + "p.rentOrSell = $rentOrSell,"

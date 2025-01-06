@@ -26,7 +26,7 @@ public class DOProperty {
     private String owners;
     private String note;
     private String propertyClass;
-    private String category;
+    private ArrayList<String> categories = new ArrayList<>();
     private String previewImageUrl;
     private double locationLatitude;
     private double locationLongitude;
@@ -145,12 +145,12 @@ public class DOProperty {
         this.propertyClass = propertyClass;
     }
 
-    public String getCategory() {
-        return category;
+    public ArrayList<String> getCategories() {
+        return categories;
     }
 
-    public void setCategory(String category) {
-        this.category = category;
+    public void setCategories(ArrayList<String> categories) {
+        this.categories = categories;
     }
 
     public String getPreviewImageUrl() {
