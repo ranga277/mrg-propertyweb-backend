@@ -26,7 +26,11 @@ public class DOProperty {
     private String owners;
     private String note;
     private String propertyClass;
-    private String category;
+    private ArrayList<String> categories = new ArrayList<>();
+    private String dsDivision;
+    private String province;
+    private String district;
+    private boolean isLocationCanShare;
     private String previewImageUrl;
     private double locationLatitude;
     private double locationLongitude;
@@ -81,6 +85,14 @@ public class DOProperty {
         this.rentAgentName = rentAgentName;
     }
 
+    public String getRentAgetMobile() {
+        return rentAgetMobile;
+    }
+
+    public void setRentAgetMobile(String rentAgetMobile) {
+        this.rentAgetMobile = rentAgetMobile;
+    }
+
     public String getSellAgentId() {
         return sellAgentId;
     }
@@ -95,14 +107,6 @@ public class DOProperty {
 
     public void setSellAgentName(String sellAgentName) {
         this.sellAgentName = sellAgentName;
-    }
-
-    public String getRentAgetMobile() {
-        return rentAgetMobile;
-    }
-
-    public void setRentAgetMobile(String rentAgetMobile) {
-        this.rentAgetMobile = rentAgetMobile;
     }
 
     public String getSellAgentMobile() {
@@ -145,12 +149,44 @@ public class DOProperty {
         this.propertyClass = propertyClass;
     }
 
-    public String getCategory() {
-        return category;
+    public ArrayList<String> getCategories() {
+        return categories;
     }
 
-    public void setCategory(String category) {
-        this.category = category;
+    public void setCategories(ArrayList<String> categories) {
+        this.categories = categories;
+    }
+
+    public String getDsDivision() {
+        return dsDivision;
+    }
+
+    public void setDsDivision(String dsDivision) {
+        this.dsDivision = dsDivision;
+    }
+
+    public String getProvince() {
+        return province;
+    }
+
+    public void setProvince(String province) {
+        this.province = province;
+    }
+
+    public String getDistrict() {
+        return district;
+    }
+
+    public void setDistrict(String district) {
+        this.district = district;
+    }
+
+    public boolean isIsLocationCanShare() {
+        return isLocationCanShare;
+    }
+
+    public void setIsLocationCanShare(boolean isLocationCanShare) {
+        this.isLocationCanShare = isLocationCanShare;
     }
 
     public String getPreviewImageUrl() {
@@ -193,20 +229,20 @@ public class DOProperty {
         this.managementFee = managementFee;
     }
 
-    public String getRentOrSell() {
-        return rentOrSell;
-    }
-
-    public void setRentOrSell(String rentOrSell) {
-        this.rentOrSell = rentOrSell;
-    }
-
     public boolean isExclusive() {
         return exclusive;
     }
 
     public void setExclusive(boolean exclusive) {
         this.exclusive = exclusive;
+    }
+
+    public String getRentOrSell() {
+        return rentOrSell;
+    }
+
+    public void setRentOrSell(String rentOrSell) {
+        this.rentOrSell = rentOrSell;
     }
 
     public DORentInformation getRentInformation() {

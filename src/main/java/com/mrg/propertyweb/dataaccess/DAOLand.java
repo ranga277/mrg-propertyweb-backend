@@ -92,9 +92,12 @@ public class DAOLand implements IDAOLand {
             params.put("locationLatitude", land.getLocationLatitude());
             params.put("locationLongitude", land.getLocationLongitude());
             params.put("locationCity", land.getLocationCity());
+            params.put("dsDivision", land.getDsDivision());
+            params.put("province", land.getProvince());
+            params.put("district", land.getDistrict());
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("propertyClass", land.getPropertyClass());
-            params.put("category", land.getCategory());
+            params.put("categories", land.getCategories());
             params.put("sellerId", land.getSellerId());
             params.put("rentAgentId", land.getRentAgentId());
             params.put("sellAgentId", land.getSellAgentId());
@@ -105,6 +108,7 @@ public class DAOLand implements IDAOLand {
             params.put("managementFee", land.getManagementFee());
             params.put("rentOrSell", land.getRentOrSell());
             params.put("exclusive", land.isExclusive());
+            params.put("isLocationCanShare", land.isIsLocationCanShare());
             params.put("createdAt", currentTime);
 
             String qString = "CREATE (l:Land {"
@@ -141,9 +145,12 @@ public class DAOLand implements IDAOLand {
                     + "locationLatitude:$locationLatitude, "
                     + "locationLongitude:$locationLongitude, "
                     + "locationCity:$locationCity, "
+                    + "province:$province,"
+                    + "district:$district,"
+                    + "dsDivision:$dsDivision,"
                     + "status:$status, "
                     + "propertyClass:$propertyClass, "
-                    + "category:$category, "
+                    + "categories:$categories, "
                     + "sellerId:$sellerId, "
                     + "rentAgentId:$rentAgentId, "
                     + "sellAgentId:$sellAgentId, "
@@ -154,6 +161,7 @@ public class DAOLand implements IDAOLand {
                     + "managementFee:$managementFee, "
                     + "rentOrSell:$rentOrSell, "
                     + "exclusive:$exclusive, "
+                    + "isLocationCanShare: $isLocationCanShare,"
                     + "createdAt:$createdAt, "
                     + "updatedAt:0, "
                     + "deleted:false"
@@ -325,17 +333,21 @@ public class DAOLand implements IDAOLand {
             params.put("locationLatitude", land.getLocationLatitude());
             params.put("locationLongitude", land.getLocationLongitude());
             params.put("locationCity", land.getLocationCity());
+            params.put("dsDivision", land.getDsDivision());
+            params.put("province", land.getProvince());
+            params.put("district", land.getDistrict());
             params.put("rentAgentId", land.getRentAgentId());
             params.put("sellAgentId", land.getSellAgentId());
             params.put("ownership", land.getOwnership());
             params.put("owners", land.getOwners());
             params.put("note", land.getNote());
             params.put("propertyClass", land.getPropertyClass());
-            params.put("category", land.getCategory());
+            params.put("categories", land.getCategories());
             params.put("previewImageUrl", land.getPreviewImageUrl());
             params.put("managementFee", land.getManagementFee());
             params.put("rentOrSell", land.getRentOrSell());
             params.put("exclusive", land.isExclusive());
+            params.put("isLocationCanShare", land.isIsLocationCanShare());
             params.put("updatedAt", currentTime);
 
             String deleteQString = "MATCH (l:Land {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
@@ -383,17 +395,21 @@ public class DAOLand implements IDAOLand {
                     + "p.locationLatitude = $locationLatitude, "
                     + "p.locationLongitude = $locationLongitude, "
                     + "p.locationCity = $locationCity, "
+                    + "p.province = $province,"
+                    + "p.district = $district,"
+                    + "p.dsDivision = $dsDivision,"
                     + "p.rentAgentId = $rentAgentId, "
                     + "p.sellAgentId = $sellAgentId, "
                     + "p.ownership = $ownership, "
                     + "p.owners = $owners, "
                     + "p.note = $note, "
                     + "p.propertyClass = $propertyClass, "
-                    + "p.category = $category,"
+                    + "p.categories = $categories,"
                     + "p.previewImageUrl = $previewImageUrl, "
                     + "p.managementFee = $managementFee, "
                     + "p.rentOrSell = $rentOrSell, "
                     + "p.exclusive = $exclusive, "
+                    + "p.isLocationCanShare = $isLocationCanShare, "
                     + "p.updatedAt = $updatedAt";
 
             if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && land.getSellInformation() != null) {

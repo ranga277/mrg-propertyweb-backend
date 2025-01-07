@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.base;
 
+import com.google.gson.JsonArray;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.*;
 import org.apache.logging.log4j.LogManager;
@@ -20,7 +21,6 @@ import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
-import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dataobject.DOStatus;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.util.DataUtil;
@@ -111,8 +111,13 @@ public class AgentManager implements IAgentManager {
             String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", agent.getWhatsAppNumber());
             agent.setWhatsAppNumber(whatsAppNumber);
 
-            String email = InputValidatorUtil.validateStringProperty("Email", agent.getEmail());
-            agent.setEmail(email);
+            if (agent.getEmails() != null && !agent.getEmails().isEmpty()) {
+                for (String email : agent.getEmails()) {
+                    if (!InputValidatorUtil.isValidEmail(email)) {
+                        throw new InvalidInputException("Invalid Email. Email : " + email);
+                    }
+                }
+            }
 
             String address = InputValidatorUtil.fillDefaultPropertyValues(agent.getAddress());
             agent.setAddress(address);
@@ -140,24 +145,10 @@ public class AgentManager implements IAgentManager {
                 throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
             }
 
-            if (!InputValidatorUtil.isValidEmail(email)) {
-                throw new InvalidInputException("Invalid Email. Email : " + email);
-            }
-
-            if (daoAgent.isExistsByEmail(email)) {
-                throw new AlreadyExistException("Email already exist. Email : " + email);
-            }
-
             if (!idNumber.isEmpty()) {
                 if (daoAgent.isExistsByIdNumber(idNumber)) {
                     throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
                 }
-            }
-
-            ArrayList<DOLocation> allocateAreas = agent.getAllocateAreas();
-
-            if (allocateAreas == null || allocateAreas.isEmpty()) {
-                throw new InvalidInputException("Invalid input data. Allocated Areas are Empty.");
             }
 
             ArrayList<DODocument> documents = agent.getDocuments();
@@ -228,8 +219,19 @@ public class AgentManager implements IAgentManager {
             String fullName = InputValidatorUtil.validateStringProperty("Full Name", agent.getFullName());
             agent.setFullName(fullName);
 
-            String email = InputValidatorUtil.fillDefaultPropertyValues(agent.getEmail());
-            agent.setEmail(email);
+            if (agent.getEmails() != null && !agent.getEmails().isEmpty()) {
+                for (String email : agent.getEmails()) {
+                    if (!InputValidatorUtil.isValidEmail(email)) {
+                        throw new InvalidInputException("Invalid Email. Email : " + email);
+                    }
+                }
+            }
+
+            JsonArray contactNumbers = agent.getOtherContactNumbers();
+            if (contactNumbers == null) {
+                contactNumbers = new JsonArray();
+                agent.setOtherContactNumbers(contactNumbers);
+            }
 
             String address = InputValidatorUtil.fillDefaultPropertyValues(agent.getAddress());
             agent.setAddress(address);
@@ -243,16 +245,6 @@ public class AgentManager implements IAgentManager {
             if (!agentResult.getMobileNumber().equals(mobileNumber)) {
                 if (daoAgent.isExistsByMobileNumber(mobileNumber)) {
                     throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
-                }
-            }
-
-            if (!agentResult.getEmail().equals(email)) {
-                if (!InputValidatorUtil.isValidEmail(email)) {
-                    throw new InvalidInputException("Invalid Email. Email : " + email);
-                }
-
-                if (daoAgent.isExistsByEmail(email)) {
-                    throw new AlreadyExistException("Email already exist. Email : " + email);
                 }
             }
 
@@ -274,12 +266,6 @@ public class AgentManager implements IAgentManager {
 
             if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
                 throw new InvalidInputException("Invalid Transaction Type.");
-            }
-
-            ArrayList<DOLocation> allocateAreas = agent.getAllocateAreas();
-
-            if (allocateAreas == null || allocateAreas.isEmpty()) {
-                throw new InvalidInputException("Invalid input data. Allocated Areas are Empty.");
             }
 
             ArrayList<DODocument> documents = agent.getDocuments();

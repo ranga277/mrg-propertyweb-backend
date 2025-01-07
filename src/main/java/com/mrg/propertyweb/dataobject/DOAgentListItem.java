@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataobject;
 
+import com.google.gson.JsonArray;
 import java.util.ArrayList;
 
 /**
@@ -14,14 +15,20 @@ import java.util.ArrayList;
 public class DOAgentListItem {
 
     private String agentId;
+    private String salutation;
     private String fullName;
-    private String email;
-    private ArrayList<String> categories = new ArrayList<>();
     private String mobileNumber;
+    private boolean sameAsMobile;
     private String whatsAppNumber;
+    private JsonArray otherContactNumbers;
+    private ArrayList<String> emails = new ArrayList<>();
     private String address;
     private String idNumber;
     private String idType;
+    private double priceRangeMin;
+    private double priceRangeMax;
+    private boolean wholeCountry;
+    private ArrayList<String> categories = new ArrayList<>();
     private String propertyClass;
     private String transactionType;
     private String status;
@@ -37,28 +44,20 @@ public class DOAgentListItem {
         this.agentId = agentId;
     }
 
+    public String getSalutation() {
+        return salutation;
+    }
+
+    public void setSalutation(String salutation) {
+        this.salutation = salutation;
+    }
+
     public String getFullName() {
         return fullName;
     }
 
     public void setFullName(String fullName) {
         this.fullName = fullName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public ArrayList<String> getCategories() {
-        return categories;
-    }
-
-    public void setCategories(ArrayList<String> categories) {
-        this.categories = categories;
     }
 
     public String getMobileNumber() {
@@ -69,12 +68,36 @@ public class DOAgentListItem {
         this.mobileNumber = mobileNumber;
     }
 
+    public boolean isSameAsMobile() {
+        return sameAsMobile;
+    }
+
+    public void setSameAsMobile(boolean sameAsMobile) {
+        this.sameAsMobile = sameAsMobile;
+    }
+
     public String getWhatsAppNumber() {
         return whatsAppNumber;
     }
 
     public void setWhatsAppNumber(String whatsAppNumber) {
         this.whatsAppNumber = whatsAppNumber;
+    }
+
+    public JsonArray getOtherContactNumbers() {
+        return otherContactNumbers;
+    }
+
+    public void setOtherContactNumbers(JsonArray otherContactNumbers) {
+        this.otherContactNumbers = otherContactNumbers;
+    }
+
+    public ArrayList<String> getEmails() {
+        return emails;
+    }
+
+    public void setEmails(ArrayList<String> emails) {
+        this.emails = emails;
     }
 
     public String getAddress() {
@@ -99,6 +122,38 @@ public class DOAgentListItem {
 
     public void setIdType(String idType) {
         this.idType = idType;
+    }
+
+    public double getPriceRangeMin() {
+        return priceRangeMin;
+    }
+
+    public void setPriceRangeMin(double priceRangeMin) {
+        this.priceRangeMin = priceRangeMin;
+    }
+
+    public double getPriceRangeMax() {
+        return priceRangeMax;
+    }
+
+    public void setPriceRangeMax(double priceRangeMax) {
+        this.priceRangeMax = priceRangeMax;
+    }
+
+    public boolean isWholeCountry() {
+        return wholeCountry;
+    }
+
+    public void setWholeCountry(boolean wholeCountry) {
+        this.wholeCountry = wholeCountry;
+    }
+
+    public ArrayList<String> getCategories() {
+        return categories;
+    }
+
+    public void setCategories(ArrayList<String> categories) {
+        this.categories = categories;
     }
 
     public String getPropertyClass() {

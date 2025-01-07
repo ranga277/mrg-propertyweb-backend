@@ -69,9 +69,8 @@ public class LandManager implements ILandManager {
             String propertyClass = DataUtil.PROPERTY_CLASS_LAND;
             land.setPropertyClass(propertyClass);
 
-            String category = InputValidatorUtil.validateStringProperty("Category", land.getCategory());
-            land.setCategory(category);
-
+            //String category = InputValidatorUtil.validateStringProperty("Category", land.getCategory());
+            //land.setCategory(category);
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", land.getRentOrSell()).toUpperCase();
             land.setRentOrSell(rentOrSell);
 

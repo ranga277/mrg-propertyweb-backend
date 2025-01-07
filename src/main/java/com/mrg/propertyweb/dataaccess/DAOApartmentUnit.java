@@ -89,8 +89,11 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("locationLatitude", apartmentUnit.getLocationLatitude());
             params.put("locationLongitude", apartmentUnit.getLocationLongitude());
             params.put("locationCity", apartmentUnit.getLocationCity());
+            params.put("dsDivision", apartmentUnit.getDsDivision());
+            params.put("province", apartmentUnit.getProvince());
+            params.put("district", apartmentUnit.getDistrict());
             params.put("propertyClass", apartmentUnit.getPropertyClass());
-            params.put("category", apartmentUnit.getCategory());
+            params.put("categories", apartmentUnit.getCategories());
             params.put("sellerId", apartmentUnit.getSellerId());
             params.put("rentAgentId", apartmentUnit.getRentAgentId());
             params.put("sellAgentId", apartmentUnit.getSellAgentId());
@@ -101,6 +104,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("managementFee", apartmentUnit.getManagementFee());
             params.put("rentOrSell", apartmentUnit.getRentOrSell());
             params.put("exclusive", apartmentUnit.isExclusive());
+            params.put("isLocationCanShare", apartmentUnit.isIsLocationCanShare());
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
 
@@ -133,9 +137,12 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "locationLatitude:$locationLatitude,"
                     + "locationLongitude:$locationLongitude,"
                     + "locationCity:$locationCity,"
+                    + "province:$province,"
+                    + "district:$district,"
+                    + "dsDivision:$dsDivision,"
                     + "status:$status,"
                     + "propertyClass:$propertyClass,"
-                    + "category:$category,"
+                    + "categories:$categories,"
                     + "sellerId:$sellerId,"
                     + "rentAgentId:$rentAgentId,"
                     + "sellAgentId:$sellAgentId,"
@@ -147,6 +154,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "rentOrSell:$rentOrSell,"
                     + "createdAt:$createdAt,"
                     + "exclusive: $exclusive,"
+                    + "isLocationCanShare: $isLocationCanShare,"
                     + "updatedAt:0,"
                     + "deleted:false"
                     + "} )";
@@ -294,8 +302,11 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("locationLatitude", apartmentUnit.getLocationLatitude());
             params.put("locationLongitude", apartmentUnit.getLocationLongitude());
             params.put("locationCity", apartmentUnit.getLocationCity());
+            params.put("dsDivision", apartmentUnit.getDsDivision());
+            params.put("province", apartmentUnit.getProvince());
+            params.put("district", apartmentUnit.getDistrict());
             params.put("propertyClass", apartmentUnit.getPropertyClass());
-            params.put("category", apartmentUnit.getCategory());
+            params.put("categories", apartmentUnit.getCategories());
             params.put("sellerId", apartmentUnit.getSellerId());
             params.put("rentAgentId", apartmentUnit.getRentAgentId());
             params.put("sellAgentId", apartmentUnit.getSellAgentId());
@@ -306,6 +317,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("managementFee", apartmentUnit.getManagementFee());
             params.put("rentOrSell", apartmentUnit.getRentOrSell());
             params.put("exclusive", apartmentUnit.isExclusive());
+            params.put("isLocationCanShare", apartmentUnit.isIsLocationCanShare());
             params.put("updatedAt", currentTime);
 
             String deleteQString = "MATCH (au:ApartmentUnit {pid:$pid})-[HAS_PROPERTY]-> (pr:Property) "
@@ -346,17 +358,21 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.locationLatitude = $locationLatitude,"
                     + "p.locationLongitude = $locationLongitude,"
                     + "p.locationCity = $locationCity,"
+                    + "p.province = $province,"
+                    + "p.district = $district,"
+                    + "p.dsDivision = $dsDivision,"
                     + "p.rentAgentId = $rentAgentId,"
                     + "p.sellAgentId = $sellAgentId,"
                     + "p.ownership = $ownership,"
                     + "p.owners = $owners,"
                     + "p.note = $note,"
                     + "p.propertyClass = $propertyClass,"
-                    + "p.category = $category,"
+                    + "p.categories = $categories,"
                     + "p.previewImageUrl = $previewImageUrl,"
                     + "p.managementFee = $managementFee,"
                     + "p.rentOrSell = $rentOrSell,"
                     + "p.exclusive = $exclusive, "
+                    + "p.isLocationCanShare = $isLocationCanShare, "
                     + "p.updatedAt = $updatedAt";
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && apartmentUnit.getSellInformation() != null) {
