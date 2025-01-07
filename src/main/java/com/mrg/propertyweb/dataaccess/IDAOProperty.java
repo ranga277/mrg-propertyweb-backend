@@ -49,7 +49,7 @@ public interface IDAOProperty {
 
     public boolean isExistsByActivityId(String pid, String promotionId, String activityId) throws CustomException;
 
-    public DOAgent getClosestAgent(String propertyClass, String transactionType, double longitude, double latitude) throws CustomException;
+    public DOAgent getClosestAgent(String propertyClass, String transactionType, String province, String district, String dsDivision, double price) throws CustomException;
 
     public void setStatus(String pid, String status) throws CustomException;
 

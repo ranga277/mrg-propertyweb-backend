@@ -17,6 +17,7 @@ import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
+import com.mrg.propertyweb.util.JsonUtil;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -57,6 +58,7 @@ public class DAOAgent implements IDAOAgent {
         try {
 
             String id = UUID.randomUUID().toString();
+            String allocateAreasSearchStr = JsonUtil.getAllocateAreasSearch(agent.getAllocateAreas().toString());
 
             long currentTime = Instant.now().getEpochSecond();
 
@@ -79,6 +81,7 @@ public class DAOAgent implements IDAOAgent {
             params.put("priceRangeMax", agent.getPriceRangeMax());
             params.put("wholeCountry", agent.isWholeCountry());
             params.put("allocateAreas", gson.toJson(agent.getAllocateAreas()));
+            params.put("allocateAreasSearch", allocateAreasSearchStr);
             params.put("staff", false);
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
@@ -102,6 +105,7 @@ public class DAOAgent implements IDAOAgent {
                     + "priceRangeMin:$priceRangeMin,"
                     + "priceRangeMax:$priceRangeMax,"
                     + "allocateAreas:$allocateAreas,"
+                    + "allocateAreasSearch:$allocateAreasSearch,"
                     + "staff:$staff,"
                     + "createdAt:$createdAt,"
                     + "updatedAt:0} )";
@@ -151,6 +155,7 @@ public class DAOAgent implements IDAOAgent {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
+            String allocateAreasSearchStr = JsonUtil.getAllocateAreasSearch(agent.getAllocateAreas().toString());
 
             Map<String, Object> params = new HashMap<>();
             params.put("agentId", agent.getAgentId());
@@ -171,6 +176,7 @@ public class DAOAgent implements IDAOAgent {
             params.put("priceRangeMax", agent.getPriceRangeMax());
             params.put("wholeCountry", agent.isWholeCountry());
             params.put("allocateAreas", gson.toJson(agent.getAllocateAreas()));
+            params.put("allocateAreasSearch", allocateAreasSearchStr);
             params.put("updatedAt", currentTime);
 
             String deleteQString = "MATCH (a:Agent {agentId:'" + agent.getAgentId() + "'})"
@@ -195,6 +201,7 @@ public class DAOAgent implements IDAOAgent {
                     + "a.priceRangeMax = $priceRangeMax,"
                     + "a.wholeCountry = $wholeCountry,"
                     + "a.allocateAreas = $allocateAreas,"
+                    + "a.allocateAreasSearch = $allocateAreasSearch,"
                     + "a.updatedAt = $updatedAt"
                     + " RETURN a";
 

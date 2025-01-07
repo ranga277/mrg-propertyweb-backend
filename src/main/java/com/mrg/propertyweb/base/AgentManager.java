@@ -24,6 +24,7 @@ import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOStatus;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.util.DataUtil;
+import com.mrg.propertyweb.util.JsonUtil;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -149,6 +150,11 @@ public class AgentManager implements IAgentManager {
                 if (daoAgent.isExistsByIdNumber(idNumber)) {
                     throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
                 }
+            }
+
+            JsonArray allocateAreas = agent.getAllocateAreas();
+            if (allocateAreas == null) {
+                allocateAreas = new JsonArray();
             }
 
             ArrayList<DODocument> documents = agent.getDocuments();
@@ -281,6 +287,14 @@ public class AgentManager implements IAgentManager {
                     }
                 }
             }
+
+            JsonArray allocateAreas = agent.getAllocateAreas();
+            if (allocateAreas == null) {
+                allocateAreas = new JsonArray();
+            }
+
+           
+
             daoAgent.update(agent);
             DOAgent agentData = daoAgent.get(agentId);
 
