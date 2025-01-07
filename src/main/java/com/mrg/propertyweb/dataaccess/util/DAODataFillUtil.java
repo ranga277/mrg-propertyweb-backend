@@ -100,14 +100,23 @@ public class DAODataFillUtil {
         return gson.fromJson(value.asString(), com.google.gson.JsonObject.class);
     }
 
+    private static com.google.gson.JsonArray getAsJsonArray(Value value) {
+
+        if (value.isNull()) {
+            return null;
+        }
+        return gson.fromJson(value.asString(), com.google.gson.JsonArray.class);
+    }
+
     public static DOAccount getAccount(Value vData) {
         DOAccount account = new DOAccount();
         account.setId(getAsString(vData.get("accountId")));
         account.setType(getAsString(vData.get("type")));
         account.setUsername(getAsString(vData.get("username")));
-        String rolesString = getAsString(vData.get("roles"));
-        JsonArray roles = gson.fromJson(rolesString, JsonArray.class);
-        account.setRoles(roles);
+        //String rolesString = getAsString(vData.get("roles"));
+        //JsonArray roles = gson.fromJson(rolesString, JsonArray.class);
+        //account.setRoles(roles);
+        account.setRoles(getAsJsonArray(vData.get("roles")));
         account.setStatus(getAsString(vData.get("status")));
         account.setCreatedAt(getAsLong(vData.get("createdAt")));
         return account;
@@ -571,9 +580,7 @@ public class DAODataFillUtil {
         seller.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
         seller.setEmails(getAsArrayList(vData.get("emails")));
         seller.setPrimaryContactNumber(getAsString(vData.get("primaryContactNumber")));
-        String otherContactNumbersString = getAsString(vData.get("otherContactNumbers"));
-        JsonArray contactNumbers = gson.fromJson(otherContactNumbersString, JsonArray.class);
-        seller.setOtherContactNumbers(contactNumbers);
+        seller.setOtherContactNumbers(getAsJsonArray(vData.get("otherContactNumbers")));
         seller.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
         seller.setAddress(getAsString(vData.get("address")));
         seller.setCity(getAsString(vData.get("city")));
@@ -596,13 +603,46 @@ public class DAODataFillUtil {
     public static DOAgent getAgent(Value vData) {
         DOAgent agent = new DOAgent();
         agent.setAgentId(getAsString(vData.get("agentId")));
+        agent.setSalutation(getAsString(vData.get("salutation")));
         agent.setFullName(getAsString(vData.get("fullName")));
-        agent.setEmail(getAsString(vData.get("email")));
         agent.setMobileNumber(getAsString(vData.get("mobileNumber")));
+        agent.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
         agent.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
+        agent.setOtherContactNumbers(getAsJsonArray(vData.get("otherContactNumbers")));
+        agent.setEmails(getAsArrayList(vData.get("emails")));
         agent.setAddress(getAsString(vData.get("address")));
-        agent.setIdNumber(getAsString(vData.get("idNumber")));
+        agent.setWholeCountry(getAsBoolean(vData.get("wholeCountry")));
         agent.setIdType(getAsString(vData.get("idType")));
+        agent.setPriceRangeMin(getAsDouble(vData.get("priceRangeMin")));
+        agent.setPriceRangeMax(getAsDouble(vData.get("priceRangeMax")));
+        agent.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
+        agent.setPropertyClass(getAsString(vData.get("propertyClass")));
+        agent.setCategories(getAsArrayList(vData.get("categories")));
+        agent.setTransactionType(getAsString(vData.get("transactionType")));
+        agent.setStatus(getAsString(vData.get("status")));
+        agent.setStaff(getAsBoolean(vData.get("staff")));
+        agent.setCreatedAt(getAsLong(vData.get("createdAt")));
+        agent.setUpdatedAt(getAsLong(vData.get("updatedAt")));
+        agent.setAllocateAreas(getAsJsonArray(vData.get("allocateAreas")));
+        return agent;
+    }
+
+    public static DOAgentListItem getAgentListItem(Value vData) {
+        DOAgentListItem agent = new DOAgentListItem();
+        agent.setAgentId(getAsString(vData.get("agentId")));
+        agent.setSalutation(getAsString(vData.get("salutation")));
+        agent.setFullName(getAsString(vData.get("fullName")));
+        agent.setMobileNumber(getAsString(vData.get("mobileNumber")));
+        agent.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
+        agent.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
+        agent.setOtherContactNumbers(getAsJsonArray(vData.get("otherContactNumbers")));
+        agent.setEmails(getAsArrayList(vData.get("emails")));
+        agent.setAddress(getAsString(vData.get("address")));
+        agent.setWholeCountry(getAsBoolean(vData.get("wholeCountry")));
+        agent.setIdType(getAsString(vData.get("idType")));
+        agent.setPriceRangeMin(getAsDouble(vData.get("priceRangeMin")));
+        agent.setPriceRangeMax(getAsDouble(vData.get("priceRangeMax")));
+        agent.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
         agent.setPropertyClass(getAsString(vData.get("propertyClass")));
         agent.setCategories(getAsArrayList(vData.get("categories")));
         agent.setTransactionType(getAsString(vData.get("transactionType")));
@@ -631,26 +671,6 @@ public class DAODataFillUtil {
         staff.setCreatedAt(getAsLong(vData.get("createdAt")));
         staff.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return staff;
-    }
-
-    public static DOAgentListItem getAgentListItem(Value vData) {
-        DOAgentListItem agent = new DOAgentListItem();
-        agent.setAgentId(getAsString(vData.get("agentId")));
-        agent.setFullName(getAsString(vData.get("fullName")));
-        agent.setEmail(getAsString(vData.get("email")));
-        agent.setMobileNumber(getAsString(vData.get("mobileNumber")));
-        agent.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
-        agent.setPropertyClass(getAsString(vData.get("propertyClass")));
-        agent.setCategories(getAsArrayList(vData.get("categories")));
-        agent.setTransactionType(getAsString(vData.get("transactionType")));
-        agent.setAddress(getAsString(vData.get("address")));
-        agent.setIdNumber(getAsString(vData.get("idNumber")));
-        agent.setIdType(getAsString(vData.get("idType")));
-        agent.setStatus(getAsString(vData.get("status")));
-        agent.setStaff(getAsBoolean(vData.get("staff")));
-        agent.setCreatedAt(getAsLong(vData.get("createdAt")));
-        agent.setUpdatedAt(getAsLong(vData.get("updatedAt")));
-        return agent;
     }
 
     public static DOAllocateArea getAllocateArea(Value vData) {

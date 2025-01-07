@@ -14,7 +14,6 @@ import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DODocument;
-import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
@@ -63,26 +62,36 @@ public class DAOAgent implements IDAOAgent {
 
             Map<String, Object> params = new HashMap<>();
             params.put("agentId", id);
+            params.put("salutation", agent.getSalutation());
             params.put("fullName", agent.getFullName());
-            params.put("email", agent.getEmail());
+            params.put("emails", agent.getEmails());
             params.put("mobileNumber", agent.getMobileNumber());
+            params.put("sameAsMobile", agent.isSameAsMobile());
             params.put("whatsAppNumber", agent.getWhatsAppNumber());
+            params.put("otherContactNumbers", gson.toJson(agent.getOtherContactNumbers()));
             params.put("address", agent.getAddress());
             params.put("propertyClass", agent.getPropertyClass());
             params.put("categories", agent.getCategories());
             params.put("transactionType", agent.getTransactionType());
             params.put("idNumber", agent.getIdNumber());
             params.put("idType", agent.getIdType());
+            params.put("priceRangeMin", agent.getPriceRangeMin());
+            params.put("priceRangeMax", agent.getPriceRangeMax());
+            params.put("wholeCountry", agent.isWholeCountry());
+            params.put("allocateAreas", gson.toJson(agent.getAllocateAreas()));
             params.put("staff", false);
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
 
             String queryString = "CREATE (a:Agent {"
                     + "agentId:$agentId,"
+                    + "salutation:$salutation,"
                     + "fullName:$fullName,"
-                    + "email:$email,"
+                    + "emails:$emails,"
                     + "mobileNumber:$mobileNumber,"
+                    + "sameAsMobile:$sameAsMobile,"
                     + "whatsAppNumber:$whatsAppNumber,"
+                    + "otherContactNumbers:$otherContactNumbers,"
                     + "address:$address,"
                     + "idNumber:$idNumber,"
                     + "idType:$idType,"
@@ -90,6 +99,9 @@ public class DAOAgent implements IDAOAgent {
                     + "categories:$categories,"
                     + "transactionType:$transactionType,"
                     + "status:$status,"
+                    + "priceRangeMin:$priceRangeMin,"
+                    + "priceRangeMax:$priceRangeMax,"
+                    + "allocateAreas:$allocateAreas,"
                     + "staff:$staff,"
                     + "createdAt:$createdAt,"
                     + "updatedAt:0} )";
@@ -100,16 +112,15 @@ public class DAOAgent implements IDAOAgent {
                     return null;
                 });
 
-                for (DOLocation allocateArea : agent.getAllocateAreas()) {
-                    String allocateAreaId = UUID.randomUUID().toString();
-                    String sqlAllocateArea = "MATCH (a:Agent {agentId: '" + id + "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
-                            + ", radius:" + allocateArea.getRadius() + ",cities:" + gson.toJson(allocateArea.getCities()) + "} )";
-                    session.executeWrite(tx -> {
-                        tx.run(sqlAllocateArea);
-                        return null;
-                    });
-                }
-
+//                for (DOLocation allocateArea : agent.getAllocateAreas()) {
+//                    String allocateAreaId = UUID.randomUUID().toString();
+//                    String sqlAllocateArea = "MATCH (a:Agent {agentId: '" + id + "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
+//                            + ", radius:" + allocateArea.getRadius() + ",cities:" + gson.toJson(allocateArea.getCities()) + "} )";
+//                    session.executeWrite(tx -> {
+//                        tx.run(sqlAllocateArea);
+//                        return null;
+//                    });
+//                }
                 for (DODocument document : agent.getDocuments()) {
                     String sqlDocument = "MATCH (a:Agent {agentId: '" + id + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
                     session.executeWrite(tx -> {
@@ -143,34 +154,47 @@ public class DAOAgent implements IDAOAgent {
 
             Map<String, Object> params = new HashMap<>();
             params.put("agentId", agent.getAgentId());
+            params.put("salutation", agent.getSalutation());
             params.put("fullName", agent.getFullName());
-            params.put("email", agent.getEmail());
+            params.put("emails", agent.getEmails());
             params.put("mobileNumber", agent.getMobileNumber());
+            params.put("sameAsMobile", agent.isSameAsMobile());
             params.put("whatsAppNumber", agent.getWhatsAppNumber());
+            params.put("otherContactNumbers", gson.toJson(agent.getOtherContactNumbers()));
             params.put("address", agent.getAddress());
             params.put("propertyClass", agent.getPropertyClass());
             params.put("categories", agent.getCategories());
             params.put("transactionType", agent.getTransactionType());
             params.put("idNumber", agent.getIdNumber());
             params.put("idType", agent.getIdType());
+            params.put("priceRangeMin", agent.getPriceRangeMin());
+            params.put("priceRangeMax", agent.getPriceRangeMax());
+            params.put("wholeCountry", agent.isWholeCountry());
+            params.put("allocateAreas", gson.toJson(agent.getAllocateAreas()));
             params.put("updatedAt", currentTime);
 
             String deleteQString = "MATCH (a:Agent {agentId:'" + agent.getAgentId() + "'})"
                     + " OPTIONAL MATCH (a) -[r:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document)"
-                    + " OPTIONAL MATCH (a) -[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]-(l:AllocateArea)"
-                    + " DELETE r DETACH DELETE l";
+                    + " DELETE r";
 
             String queryString = "MATCH (a:Agent {agentId:$agentId}) SET "
+                    + "a.salutation = $salutation,"
                     + "a.fullName = $fullName,"
                     + "a.mobileNumber = $mobileNumber,"
-                    + "a.email = $email,"
+                    + "a.emails = $emails,"
                     + "a.whatsAppNumber= $whatsAppNumber,"
+                    + "a.sameAsMobile= $sameAsMobile,"
+                    + "a.otherContactNumbers= $otherContactNumbers,"
                     + "a.idNumber = $idNumber,"
                     + "a.idType = $idType,"
                     + "a.address = $address,"
                     + "a.propertyClass = $propertyClass,"
                     + "a.categories = $categories,"
                     + "a.transactionType = $transactionType,"
+                    + "a.priceRangeMin = $priceRangeMin,"
+                    + "a.priceRangeMax = $priceRangeMax,"
+                    + "a.wholeCountry = $wholeCountry,"
+                    + "a.allocateAreas = $allocateAreas,"
                     + "a.updatedAt = $updatedAt"
                     + " RETURN a";
 
@@ -186,16 +210,15 @@ public class DAOAgent implements IDAOAgent {
                     return null;
                 });
 
-                for (DOLocation allocateArea : agent.getAllocateAreas()) {
-                    String allocateAreaId = UUID.randomUUID().toString();
-                    String sqlAllocateArea = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
-                            + ", radius:" + allocateArea.getRadius() + ",cities:" + gson.toJson(allocateArea.getCities()) + "} )";
-                    session.executeWrite(tx -> {
-                        tx.run(sqlAllocateArea);
-                        return null;
-                    });
-                }
-
+//                for (DOLocation allocateArea : agent.getAllocateAreas()) {
+//                    String allocateAreaId = UUID.randomUUID().toString();
+//                    String sqlAllocateArea = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
+//                            + ", radius:" + allocateArea.getRadius() + ",cities:" + gson.toJson(allocateArea.getCities()) + "} )";
+//                    session.executeWrite(tx -> {
+//                        tx.run(sqlAllocateArea);
+//                        return null;
+//                    });
+//                }
                 for (DODocument document : agent.getDocuments()) {
                     String sqlDocument = "MATCH (a:Agent {agentId: '" + agent.getAgentId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
                     session.executeWrite(tx -> {
@@ -235,12 +258,12 @@ public class DAOAgent implements IDAOAgent {
                         break;
                     }
                     if (agent != null) {
-                        String queryString2 = "MATCH (a:Agent {agentId: '" + agentId + "'}) -[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]-(z:AllocateArea) RETURN z";
-                        Result result2 = (Result) tx.run(queryString2);
-                        while (result2.hasNext()) {
-                            Value vData2 = result2.next().fields().get(0).value();
-                            agent.getAllocateAreas().add(DAODataFillUtil.getLocation(vData2));
-                        }
+//                        String queryString2 = "MATCH (a:Agent {agentId: '" + agentId + "'}) -[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]-(z:AllocateArea) RETURN z";
+//                        Result result2 = (Result) tx.run(queryString2);
+//                        while (result2.hasNext()) {
+//                            Value vData2 = result2.next().fields().get(0).value();
+//                            agent.getAllocateAreas().add(DAODataFillUtil.getLocation(vData2));
+//                        }
 
                         String queryString3 = "MATCH (a:Agent {agentId: '" + agentId + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
                         Result result3 = (Result) tx.run(queryString3);

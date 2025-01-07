@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataobject;
 
+import com.google.gson.JsonArray;
 import java.util.ArrayList;
 
 /**
@@ -13,8 +14,16 @@ import java.util.ArrayList;
  */
 public class DOAgent extends DOAgentListItem {
 
-    ArrayList<DOLocation> allocateAreas = new ArrayList<>();
+    JsonArray allocateAreas;
     ArrayList<DODocument> documents = new ArrayList<>();
+
+    public JsonArray getAllocateAreas() {
+        return allocateAreas;
+    }
+
+    public void setAllocateAreas(JsonArray allocateAreas) {
+        this.allocateAreas = allocateAreas;
+    }
 
     public ArrayList<DODocument> getDocuments() {
         return documents;
@@ -22,14 +31,6 @@ public class DOAgent extends DOAgentListItem {
 
     public void setDocuments(ArrayList<DODocument> documents) {
         this.documents = documents;
-    }
-
-    public ArrayList<DOLocation> getAllocateAreas() {
-        return allocateAreas;
-    }
-
-    public void setAllocateAreas(ArrayList<DOLocation> allocateAreas) {
-        this.allocateAreas = allocateAreas;
     }
 
 }
