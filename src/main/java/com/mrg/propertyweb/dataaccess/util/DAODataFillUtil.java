@@ -613,6 +613,7 @@ public class DAODataFillUtil {
         agent.setAddress(getAsString(vData.get("address")));
         agent.setWholeCountry(getAsBoolean(vData.get("wholeCountry")));
         agent.setIdType(getAsString(vData.get("idType")));
+        agent.setIdNumber(getAsString(vData.get("idNumber")));
         agent.setPriceRangeMin(getAsDouble(vData.get("priceRangeMin")));
         agent.setPriceRangeMax(getAsDouble(vData.get("priceRangeMax")));
         agent.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
@@ -640,6 +641,7 @@ public class DAODataFillUtil {
         agent.setAddress(getAsString(vData.get("address")));
         agent.setWholeCountry(getAsBoolean(vData.get("wholeCountry")));
         agent.setIdType(getAsString(vData.get("idType")));
+        agent.setIdNumber(getAsString(vData.get("idNumber")));
         agent.setPriceRangeMin(getAsDouble(vData.get("priceRangeMin")));
         agent.setPriceRangeMax(getAsDouble(vData.get("priceRangeMax")));
         agent.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
