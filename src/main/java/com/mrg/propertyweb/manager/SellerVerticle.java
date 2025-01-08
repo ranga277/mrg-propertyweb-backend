@@ -112,7 +112,7 @@ public class SellerVerticle extends AbstractVerticle {
 
     private JsonObject sellerCreate(JsonObject request) throws CustomException {
         DOSeller seller = gson.fromJson(request.encode(), DOSeller.class);
-        DOSeller result = sellerManager.create(seller);
+        DOSeller result = sellerManager.create(request.getString("userId"), seller);
         return new JsonObject(gson.toJson(result));
     }
 

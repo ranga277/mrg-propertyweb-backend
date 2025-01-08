@@ -81,7 +81,7 @@ public class SellerManager implements ISellerManager {
      * @throws CustomException
      */
     @Override
-    public DOSeller create(DOSeller seller) throws CustomException {
+    public DOSeller create(String userId, DOSeller seller) throws CustomException {
         daoSeller = daoFactory.getSellerDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
         try {
@@ -157,7 +157,7 @@ public class SellerManager implements ISellerManager {
                 }
             }
 
-            String sellerId = daoSeller.create(seller);
+            String sellerId = daoSeller.create(userId, seller);
 
             DOSeller sellerData = daoSeller.get(sellerId);
 
