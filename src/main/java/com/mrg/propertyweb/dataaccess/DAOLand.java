@@ -551,16 +551,20 @@ public class DAOLand implements IDAOLand {
                         Value sellAgentValue = record.get("sa");
                         Value rentAgentValue = record.get("ra");
                         land = DAODataFillUtil.getLand(landValue, propertyValue);
+
                         if (!sellerValue.isNull()) {
                             land.setSellerName(sellerValue.get("fullName").asString());
+                            land.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
                         if (!sellAgentValue.isNull()) {
                             land.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            land.setSellAgentSalutation(sellAgentValue.get("salutation").asString());
                             land.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
                         }
 
                         if (!rentAgentValue.isNull()) {
                             land.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            land.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
                             land.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
                         }
 
@@ -767,14 +771,17 @@ public class DAOLand implements IDAOLand {
                         land = DAODataFillUtil.getLand(landValue, propertyValue);
                         if (!sellerValue.isNull()) {
                             land.setSellerName(sellerValue.get("fullName").asString());
+                            land.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
                         if (!sellAgentValue.isNull()) {
                             land.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            land.setSellAgentSalutation(sellAgentValue.get("salutation").asString());
                             land.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
                         }
 
                         if (!rentAgentValue.isNull()) {
                             land.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            land.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
                             land.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
                         }
                         list.add(land);

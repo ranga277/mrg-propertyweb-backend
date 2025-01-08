@@ -510,20 +510,23 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         Value sellAgentValue = record.get("sa");
                         Value rentAgentValue = record.get("ra");
                         apartmentUnit = DAODataFillUtil.getApartmentUnit(apartmentUnitValue, propertyValue);
+
                         if (!apartmentProjectValue.isNull()) {
                             apartmentUnit.setProjectName(apartmentProjectValue.get("name").asString());
                         }
                         if (!sellerValue.isNull()) {
                             apartmentUnit.setSellerName(sellerValue.get("fullName").asString());
+                            apartmentUnit.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
-
                         if (!sellAgentValue.isNull()) {
                             apartmentUnit.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            apartmentUnit.setSellAgentSalutation(sellAgentValue.get("salutation").asString());
                             apartmentUnit.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
                         }
 
                         if (!rentAgentValue.isNull()) {
                             apartmentUnit.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            apartmentUnit.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
                             apartmentUnit.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
                         }
                         break;
@@ -714,15 +717,17 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         }
                         if (!sellerValue.isNull()) {
                             apartmentUnit.setSellerName(sellerValue.get("fullName").asString());
+                            apartmentUnit.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
-
                         if (!sellAgentValue.isNull()) {
                             apartmentUnit.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            apartmentUnit.setSellAgentSalutation(sellAgentValue.get("salutation").asString());
                             apartmentUnit.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
                         }
 
                         if (!rentAgentValue.isNull()) {
                             apartmentUnit.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            apartmentUnit.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
                             apartmentUnit.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
                         }
                         list.add(apartmentUnit);

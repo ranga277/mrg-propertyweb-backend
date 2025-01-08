@@ -540,18 +540,23 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                         if (!sellData.isNull()) {
                             houseShare.setSellInformation(DAODataFillUtil.getSellInformation(sellData));
                         }
+
                         if (!sellerValue.isNull()) {
                             houseShare.setSellerName(sellerValue.get("fullName").asString());
+                            houseShare.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
                         if (!sellAgentValue.isNull()) {
                             houseShare.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            houseShare.setSellAgentSalutation(sellAgentValue.get("salutation").asString());
                             houseShare.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
                         }
 
                         if (!rentAgentValue.isNull()) {
                             houseShare.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            houseShare.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
                             houseShare.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
                         }
+
                         list.add(houseShare);
                     }
                     return list;
@@ -597,14 +602,17 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                         }
                         if (!sellerValue.isNull()) {
                             houseShare.setSellerName(sellerValue.get("fullName").asString());
+                            houseShare.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
                         if (!sellAgentValue.isNull()) {
                             houseShare.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            houseShare.setSellAgentSalutation(sellAgentValue.get("salutation").asString());
                             houseShare.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
                         }
 
                         if (!rentAgentValue.isNull()) {
                             houseShare.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            houseShare.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
                             houseShare.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
                         }
                         list.add(houseShare);

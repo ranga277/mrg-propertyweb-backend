@@ -482,17 +482,23 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                         if (!apartmentProjectValue.isNull()) {
                             apartmentUnitShare.setProjectName(apartmentProjectValue.get("name").asString());
                         }
+
                         if (!sellerValue.isNull()) {
                             apartmentUnitShare.setSellerName(sellerValue.get("fullName").asString());
+                            apartmentUnitShare.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
                         if (!sellAgentValue.isNull()) {
                             apartmentUnitShare.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            apartmentUnitShare.setSellAgentSalutation(sellAgentValue.get("salutation").asString());
                             apartmentUnitShare.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
                         }
+
                         if (!rentAgentValue.isNull()) {
                             apartmentUnitShare.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            apartmentUnitShare.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
                             apartmentUnitShare.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
                         }
+
                         list.add(apartmentUnitShare);
                     }
                     return list;
@@ -542,13 +548,17 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                         }
                         if (!sellerValue.isNull()) {
                             apartmentUnitShare.setSellerName(sellerValue.get("fullName").asString());
+                            apartmentUnitShare.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
                         if (!sellAgentValue.isNull()) {
                             apartmentUnitShare.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            apartmentUnitShare.setSellAgentSalutation(sellAgentValue.get("salutation").asString());
                             apartmentUnitShare.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
                         }
+
                         if (!rentAgentValue.isNull()) {
                             apartmentUnitShare.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            apartmentUnitShare.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
                             apartmentUnitShare.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
                         }
                         list.add(apartmentUnitShare);

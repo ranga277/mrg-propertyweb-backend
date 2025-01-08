@@ -199,6 +199,7 @@ public class DAOProperty implements IDAOProperty {
 
                         if (!sellerValue.isNull()) {
                             property.setSellerName(sellerValue.get("fullName").asString());
+                            property.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
 
                         list.add(property);

@@ -579,18 +579,21 @@ public class DAOHouse implements IDAOHouse {
                         house = DAODataFillUtil.getHouse(houseValue, propertyValue);
                         if (!sellerValue.isNull()) {
                             house.setSellerName(sellerValue.get("fullName").asString());
+                            house.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
                         if (!sellAgentValue.isNull()) {
                             house.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            house.setSellAgentSalutation(sellAgentValue.get("salutation").asString());
                             house.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
                         }
 
                         if (!rentAgentValue.isNull()) {
                             house.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            house.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
                             house.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
                         }
 
-//                        break;
+                        break;
                     }
                     if (house != null) {
                         String landmarkQueryString = "MATCH (h:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d:Distance) RETURN d";
@@ -800,14 +803,17 @@ public class DAOHouse implements IDAOHouse {
                         house = DAODataFillUtil.getHouse(houseValue, propertyValue);
                         if (!sellerValue.isNull()) {
                             house.setSellerName(sellerValue.get("fullName").asString());
+                            house.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
                         if (!sellAgentValue.isNull()) {
                             house.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            house.setSellAgentSalutation(sellAgentValue.get("salutation").asString());
                             house.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
                         }
 
                         if (!rentAgentValue.isNull()) {
                             house.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            house.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
                             house.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
                         }
                         list.add(house);

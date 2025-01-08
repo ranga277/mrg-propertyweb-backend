@@ -466,14 +466,17 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                         }
                         if (!sellerValue.isNull()) {
                             landShare.setSellerName(sellerValue.get("fullName").asString());
+                            landShare.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
                         if (!sellAgentValue.isNull()) {
                             landShare.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            landShare.setSellAgentSalutation(sellAgentValue.get("salutation").asString());
                             landShare.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
                         }
 
                         if (!rentAgentValue.isNull()) {
                             landShare.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            landShare.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
                             landShare.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
                         }
                         list.add(landShare);
@@ -521,14 +524,17 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                         }
                         if (!sellerValue.isNull()) {
                             landShare.setSellerName(sellerValue.get("fullName").asString());
+                            landShare.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
                         if (!sellAgentValue.isNull()) {
                             landShare.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            landShare.setSellAgentSalutation(sellAgentValue.get("salutation").asString());
                             landShare.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
                         }
 
                         if (!rentAgentValue.isNull()) {
                             landShare.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            landShare.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
                             landShare.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
                         }
                         list.add(landShare);
