@@ -105,9 +105,8 @@ public class SellerManager implements ISellerManager {
                 contactNumbers = new JsonArray();
             }
 
-            String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", seller.getWhatsAppNumber());
-            seller.setWhatsAppNumber(whatsAppNumber);
-
+            //String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", seller.getWhatsAppNumber());
+            //seller.setWhatsAppNumber(whatsAppNumber);
             if (seller.getEmails() != null && !seller.getEmails().isEmpty()) {
                 for (String email : seller.getEmails()) {
                     if (!InputValidatorUtil.isValidEmail(email)) {
@@ -211,9 +210,8 @@ public class SellerManager implements ISellerManager {
             String primaryContactNumber = InputValidatorUtil.validateStringProperty("Primary Contact Number", seller.getPrimaryContactNumber());
             seller.setPrimaryContactNumber(primaryContactNumber);
 
-            String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", seller.getWhatsAppNumber());
-            seller.setWhatsAppNumber(whatsAppNumber);
-
+            //String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", seller.getWhatsAppNumber());
+            //seller.setWhatsAppNumber(whatsAppNumber);
             if (seller.getEmails() != null && !seller.getEmails().isEmpty()) {
                 for (String email : seller.getEmails()) {
                     if (!InputValidatorUtil.isValidEmail(email)) {

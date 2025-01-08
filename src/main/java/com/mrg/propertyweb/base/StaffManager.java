@@ -6,7 +6,6 @@
 package com.mrg.propertyweb.base;
 
 import com.google.gson.JsonArray;
-import com.mrg.propertyweb.dataaccess.IDAOAgent;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataaccess.IDAOStaff;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
@@ -21,7 +20,6 @@ import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.service.IStaffManager;
 import com.mrg.propertyweb.dataobject.DOStaff;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
-import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dataobject.DOStatus;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.util.DataUtil;
@@ -88,7 +86,6 @@ public class StaffManager implements IStaffManager {
     public DOStaff create(DOStaff staff) throws CustomException {
         daoStaff = daoFactory.getStaffDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
-        IDAOAgent daoAgent = daoFactory.getAgentDAO();
         try {
             //dbs.startTrananaction();
             if (staff == null) {
@@ -105,9 +102,8 @@ public class StaffManager implements IStaffManager {
             String mobileNumber = InputValidatorUtil.validateStringProperty("Mobile Number", staff.getMobileNumber());
             staff.setMobileNumber(mobileNumber);
 
-            String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", staff.getWhatsAppNumber());
-            staff.setWhatsAppNumber(whatsAppNumber);
-
+            //String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", staff.getWhatsAppNumber());
+            //staff.setWhatsAppNumber(whatsAppNumber);
             if (staff.getEmails() != null && !staff.getEmails().isEmpty()) {
                 for (String email : staff.getEmails()) {
                     if (!InputValidatorUtil.isValidEmail(email)) {
@@ -116,12 +112,10 @@ public class StaffManager implements IStaffManager {
                 }
             }
 
-            String address = InputValidatorUtil.validateStringProperty("Address", staff.getAddress());
-            staff.setAddress(address);
-
-            String idNumber = InputValidatorUtil.validateStringProperty("Id Number", staff.getIdNumber());
-            staff.setIdNumber(idNumber);
-
+            //String address = InputValidatorUtil.validateStringProperty("Address", staff.getAddress());
+            //staff.setAddress(address);
+            //String idNumber = InputValidatorUtil.validateStringProperty("Id Number", staff.getIdNumber());
+            //staff.setIdNumber(idNumber);
             String idType = InputValidatorUtil.fillDefaultPropertyValues(staff.getIdType());
             staff.setIdType(idType);
 
@@ -146,10 +140,9 @@ public class StaffManager implements IStaffManager {
                 throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
             }
 
-            if (daoStaff.isExistsByIdNumber(idNumber)) {
-                throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
-            }
-
+            // if (daoStaff.isExistsByIdNumber(idNumber)) {
+            //     throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
+            // }
             if (staff.getAllocateAreas() == null) {
                 staff.setAllocateAreas(new JsonArray());
             }
@@ -229,8 +222,8 @@ public class StaffManager implements IStaffManager {
                 }
             }
 
-            String idNumber = InputValidatorUtil.validateStringProperty("Id Number", staff.getIdNumber());
-            staff.setIdNumber(idNumber);
+            //String idNumber = InputValidatorUtil.validateStringProperty("Id Number", staff.getIdNumber());
+            //staff.setIdNumber(idNumber);
 
             String idType = InputValidatorUtil.fillDefaultPropertyValues(staff.getIdType());
             staff.setIdType(idType);
@@ -258,11 +251,11 @@ public class StaffManager implements IStaffManager {
                 }
             }
 
-            if (!staffResult.getIdNumber().equals(idNumber)) {
-                if (daoStaff.isExistsByIdNumber(idNumber)) {
-                    throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
-                }
-            }
+//            if (!staffResult.getIdNumber().equals(idNumber)) {
+//                if (daoStaff.isExistsByIdNumber(idNumber)) {
+//                    throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
+//                }
+//            }
             if (staff.getAllocateAreas() == null) {
                 staff.setAllocateAreas(new JsonArray());
             }

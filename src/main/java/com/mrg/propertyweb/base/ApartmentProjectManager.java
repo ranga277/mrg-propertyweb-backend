@@ -61,9 +61,8 @@ public class ApartmentProjectManager implements IApartmentProjectManager {
             String name = InputValidatorUtil.validateStringProperty("Name", project.getName());
             project.setName(name);
 
-            String company = InputValidatorUtil.validateStringProperty("Company", project.getCompany());
-            project.setCompany(company);
-
+            //String company = InputValidatorUtil.validateStringProperty("Company", project.getCompany());
+            //project.setCompany(company);
             String additionalNotes = InputValidatorUtil.fillDefaultPropertyValues(project.getAdditionalNotes());
             project.setAdditionalNotes(additionalNotes);
 
@@ -109,9 +108,8 @@ public class ApartmentProjectManager implements IApartmentProjectManager {
             String name = InputValidatorUtil.validateStringProperty("Name", project.getName());
             project.setName(name);
 
-            String company = InputValidatorUtil.validateStringProperty("Company", project.getCompany());
-            project.setCompany(company);
-
+            //String company = InputValidatorUtil.validateStringProperty("Company", project.getCompany());
+            // project.setCompany(company);
             String additionalNotes = InputValidatorUtil.fillDefaultPropertyValues(project.getAdditionalNotes());
             project.setAdditionalNotes(additionalNotes);
 
