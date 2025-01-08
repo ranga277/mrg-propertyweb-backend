@@ -718,6 +718,9 @@ public class DAODataFillUtil {
         project.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
         project.setLocationLongitude(getAsDouble(vData.get("locationLongitude")));
         project.setLocationCity(getAsString(vData.get("locationCity")));
+        project.setDsDivision(getAsString(vData.get("dsDivision")));
+        project.setProvince(getAsString(vData.get("province")));
+        project.setDistrict(getAsString(vData.get("district")));
         project.setStatus(getAsString(vData.get("status")));
         project.setCreatedAt(getAsLong(vData.get("createdAt")));
         project.setUpdatedAt(getAsLong(vData.get("updatedAt")));
@@ -734,6 +737,9 @@ public class DAODataFillUtil {
         project.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
         project.setLocationLongitude(getAsDouble(vData.get("locationLongitude")));
         project.setLocationCity(getAsString(vData.get("locationCity")));
+        project.setDsDivision(getAsString(vData.get("dsDivision")));
+        project.setProvince(getAsString(vData.get("province")));
+        project.setDistrict(getAsString(vData.get("district")));
         project.setStatus(getAsString(vData.get("status")));
         project.setCreatedAt(getAsLong(vData.get("createdAt")));
         project.setUpdatedAt(getAsLong(vData.get("updatedAt")));
@@ -759,6 +765,9 @@ public class DAODataFillUtil {
         project.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
         project.setLocationLongitude(getAsDouble(vData.get("locationLongitude")));
         project.setLocationCity(getAsString(vData.get("locationCity")));
+        project.setDsDivision(getAsString(vData.get("dsDivision")));
+        project.setProvince(getAsString(vData.get("province")));
+        project.setDistrict(getAsString(vData.get("district")));
         project.setStatus(getAsString(vData.get("status")));
         project.setCreatedAt(getAsLong(vData.get("createdAt")));
         project.setUpdatedAt(getAsLong(vData.get("updatedAt")));

@@ -10,6 +10,7 @@ import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DOApartmentProject;
 import com.mrg.propertyweb.dataobject.DOApartmentProjectListItem;
 import com.mrg.propertyweb.dataobject.DODistance;
@@ -20,8 +21,9 @@ import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-import java.util.UUID;
+import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.neo4j.driver.Result;
@@ -53,31 +55,57 @@ public class DAOApartmentProject implements IDAOApartmentProject {
 
         try {
 
-            String id = UUID.randomUUID().toString();
+            String id = DAOIDGenerator.getNumberId("ApartmentProject");
 
             long currentTime = Instant.now().getEpochSecond();
 
-            String qString = "CREATE (ap:ApartmentProject "
-                    + "{projectId:'" + id
-                    + "', type:'" + project.getType()
-                    + "', status:'" + DataUtil.STATUS_NEW
-                    + "', name:'" + project.getName()
-                    + "',company:'" + project.getCompany()
-                    + "',address:'" + project.getAddress()
-                    + "',contractor:'" + project.getContractor()
-                    + "',additionalNotes:'" + project.getAdditionalNotes()
-                    + "',garbageCollection:'" + project.getGarbageCollection()
-                    + "',deedStatus:'" + project.getDeedStatus()
-                    + "',petFriendly:'" + project.getPetFriendly()
-                    + "',standByGenerator:'" + project.getStandByGenerator()
-                    + "',locationLatitude:" + project.getLocationLatitude()
-                    + ",locationLongitude:" + project.getLocationLongitude()
-                    + ",locationCity:'" + project.getLocationCity()
-                    + "',waterSump:" + project.isWaterSump()
-                    + ",pressurePump:" + project.isPressurePump()
-                    + ", createdAt : " + currentTime
-                    + ", updatedAt : 0 , deleted : false } )"
-                    + " -[:" + DAOCommonDataUtil.R_PROJECT + "]->(p:Project  {projectId:'" + id + "', type:'" + project.getType() + "'} )";
+            Map<String, Object> params = new HashMap<>();
+            params.put("projectId", id);
+            params.put("type", project.getType());
+            params.put("name", project.getName());
+            params.put("company", project.getCompany());
+            params.put("address", project.getAddress());
+            params.put("contractor", project.getContractor());
+            params.put("additionalNotes", project.getAdditionalNotes());
+            params.put("garbageCollection", project.getGarbageCollection());
+            params.put("deedStatus", project.getDeedStatus());
+            params.put("petFriendly", project.getPetFriendly());
+            params.put("standByGenerator", project.getStandByGenerator());
+            params.put("locationLatitude", project.getLocationLatitude());
+            params.put("locationLongitude", project.getLocationLongitude());
+            params.put("locationCity", project.getLocationCity());
+            params.put("dsDivision", project.getDsDivision());
+            params.put("district", project.getDistrict());
+            params.put("province", project.getProvince());
+            params.put("waterSump", project.isWaterSump());
+            params.put("pressurePump", project.isPressurePump());
+            params.put("createdAt", currentTime);
+            params.put("status", DataUtil.STATUS_NEW);
+
+            String qString = "CREATE (ap:ApartmentProject {"
+                    + "projectId:$projectId,"
+                    + "type:$type,"
+                    + "status:$status,"
+                    + "name:$name,"
+                    + "company:$company,"
+                    + "address:$address,"
+                    + "contractor:$contractor,"
+                    + "additionalNotes:$additionalNotes,"
+                    + "garbageCollection:$garbageCollection,"
+                    + "deedStatus:$deedStatus,"
+                    + "petFriendly:$petFriendly,"
+                    + "standByGenerator:$standByGenerator,"
+                    + "locationLatitude:$locationLatitude,"
+                    + "locationLongitude:$locationLongitude,"
+                    + "locationCity:$locationCity,"
+                    + "dsDivision:$dsDivision,"
+                    + "district:$district,"
+                    + "province:$province,"
+                    + "waterSump:$waterSump,"
+                    + "pressurePump:$pressurePump,"
+                    + "createdAt:$createdAt,"
+                    + "updatedAt:0 , deleted : false} )"
+                    + " -[:" + DAOCommonDataUtil.R_PROJECT + "]->(p:Project  {projectId:$projectId,type:$type} )";
 
             if (!project.getLandmarks().isEmpty()) {
                 for (DODistance distance : project.getLandmarks()) {
@@ -131,7 +159,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
             System.out.println(queryString);
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(queryString, params);
                     return null;
                 });
             }
@@ -158,6 +186,28 @@ public class DAOApartmentProject implements IDAOApartmentProject {
 
             long currentTime = Instant.now().getEpochSecond();
 
+            Map<String, Object> params = new HashMap<>();
+            params.put("projectId", project.getProjectId());
+            params.put("type", project.getType());
+            params.put("name", project.getName());
+            params.put("company", project.getCompany());
+            params.put("address", project.getAddress());
+            params.put("contractor", project.getContractor());
+            params.put("additionalNotes", project.getAdditionalNotes());
+            params.put("garbageCollection", project.getGarbageCollection());
+            params.put("deedStatus", project.getDeedStatus());
+            params.put("petFriendly", project.getPetFriendly());
+            params.put("standByGenerator", project.getStandByGenerator());
+            params.put("locationLatitude", project.getLocationLatitude());
+            params.put("locationLongitude", project.getLocationLongitude());
+            params.put("locationCity", project.getLocationCity());
+            params.put("dsDivision", project.getDsDivision());
+            params.put("district", project.getDistrict());
+            params.put("province", project.getProvince());
+            params.put("waterSump", project.isWaterSump());
+            params.put("pressurePump", project.isPressurePump());
+            params.put("updatedAt", currentTime);
+
             String deleteQString = "MATCH (ap:ApartmentProject {projectId: '" + project.getProjectId() + "'}) OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
                     + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_TOWN + "]->(d2:Distance)"
                     + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(d3:Distance)"
@@ -169,21 +219,24 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                     + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]->(s3:Select)"
                     + " DETACH DELETE d1,d2,d3,d4,d5,t,s1,s2,s3";
 
-            String qString = "MATCH (ap:ApartmentProject {projectId:'" + project.getProjectId() + "'}) SET ap.name = '" + project.getName()
-                    + "', ap.company = '" + project.getCompany()
-                    + "', ap.address = '" + project.getAddress()
-                    + "', ap.contractor = '" + project.getContractor()
-                    + "', ap.additionalNotes = '" + project.getAdditionalNotes()
-                    + "', ap.garbageCollection = '" + project.getGarbageCollection()
-                    + "', ap.petFriendly = '" + project.getPetFriendly()
-                    + "', ap.deedStatus = '" + project.getDeedStatus()
-                    + "', ap.standByGenerator = '" + project.getStandByGenerator()
-                    + "',ap.locationLatitude = " + project.getLocationLatitude()
-                    + ",ap.locationLongitude = " + project.getLocationLongitude()
-                    + ",ap.locationCity = '" + project.getLocationCity()
-                    + "',ap.waterSump = " + project.isWaterSump()
-                    + ",ap.pressurePump = " + project.isPressurePump()
-                    + ", ap.updatedAt = " + currentTime;
+            String qString = "MATCH (ap:ApartmentProject {projectId:$projectId}) SET ap.name = $name"
+                    + ", ap.company = $company"
+                    + ", ap.address = $address"
+                    + ", ap.contractor = $contractor"
+                    + ", ap.additionalNotes = $additionalNotes"
+                    + ", ap.garbageCollection = $garbageCollection"
+                    + ", ap.petFriendly = $petFriendly"
+                    + ", ap.deedStatus = $deedStatus"
+                    + ", ap.standByGenerator = $standByGenerator"
+                    + ",ap.locationLatitude = $locationLatitude"
+                    + ",ap.locationLongitude = $locationLongitude"
+                    + ",ap.locationCity = $locationCity"
+                    + ",ap.dsDivision = $dsDivision"
+                    + ",ap.district = $district"
+                    + ",ap.province = $province"
+                    + ",ap.waterSump = $waterSump"
+                    + ",ap.pressurePump = $pressurePump"
+                    + ", ap.updatedAt = $updatedAt";
 
             String qs = "";
             if (!project.getLandmarks().isEmpty()) {
@@ -255,7 +308,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                 });
 
                 session.executeWrite(tx -> {
-                    tx.run(queryString);
+                    tx.run(queryString, params);
                     return null;
                 });
 
