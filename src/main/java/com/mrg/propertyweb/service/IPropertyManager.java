@@ -67,7 +67,7 @@ public interface IPropertyManager {
 
     public void republishPromotion(String pid, JsonObject promotion) throws CustomException;
 
-    public DOAgent getClosestLocation(String propertyClass, String transactionType, double longitude, double latitude) throws CustomException;
+    public DOAgent getClosestLocation(JsonObject request) throws CustomException;
 
     public ArrayList<DOBuyer> buyerList(String pid) throws CustomException;
 

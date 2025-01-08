@@ -518,15 +518,25 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public DOAgent getClosestAgent(String propertyClass, String transactionType, double longitude, double latitude) throws CustomException {
+    public DOAgent getClosestAgent(String propertyClass, String transactionType, String province, String district, String dsDivision, double price) throws CustomException {
         try {
-            String queryString = "WITH point({latitude: " + latitude + ", longitude: " + longitude + "}) AS targetLocation "
+            /*
+            String queryString = "WITH point({latitude: " + 0 + ", longitude: " + 0 + "}) AS targetLocation "
                     + "MATCH (a:Agent)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(loc:AllocateArea) "
                     + "WHERE a.propertyClass = '" + propertyClass + "' and a.transactionType = '" + transactionType + "' "
                     + "  AND a.status IN ['" + DataUtil.STATUS_ACTIVE_F_L1 + "', '" + DataUtil.STATUS_ACTIVE_F_L2 + "', '" + DataUtil.STATUS_ACTIVE + "']"
                     + "  AND point.distance(point({latitude: loc.latitude, longitude: loc.longitude}), targetLocation) <= (loc.radius * 1000) "
                     + "RETURN a, loc, point.distance(point({latitude: loc.latitude, longitude: loc.longitude}), targetLocation) AS distance "
-                    + "ORDER BY distance ASC LIMIT 1";
+                    + "ORDER BY distance ASC LIMIT 1";*/
+
+            String queryString = "MATCH (a:Agent) WITH a, apoc.convert.fromJsonList(a.allocateAreasSearch) AS allocateAreasSearch  WHERE "
+                    + " a.propertyClass = '" + propertyClass + "' AND"
+                    + " a.transactionType = '" + transactionType + "' AND"
+                    + " a.status IN ['" + DataUtil.STATUS_ACTIVE_F_L1 + "', '" + DataUtil.STATUS_ACTIVE_F_L2 + "', '" + DataUtil.STATUS_ACTIVE + "'] AND"
+                    + " a.priceRangeMax >=" + price + " AND"
+                    + " a.priceRangeMin <=" + price + " AND"
+                    + " (a.wholeCountry = true OR ANY(ar IN allocateAreasSearch WHERE ar.province = '" + province + "' AND (ar.district = '" + district + "' OR ar.district = '*') AND (ar.dsDivision = '" + dsDivision + "' OR ar.dsDivision = '*')))"
+                    + " RETURN a LIMIT 1";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {

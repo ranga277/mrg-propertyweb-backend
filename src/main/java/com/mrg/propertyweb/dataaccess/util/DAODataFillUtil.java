@@ -655,21 +655,30 @@ public class DAODataFillUtil {
         return agent;
     }
 
-    public static DOStaff getStaff(Value vData) {
+    public static DOStaff getStaff(Value vData, boolean isList) {
         DOStaff staff = new DOStaff();
         staff.setStaffId(getAsString(vData.get("staffId")));
+        staff.setSalutation(getAsString(vData.get("salutation")));
         staff.setFullName(getAsString(vData.get("fullName")));
-        staff.setEmail(getAsString(vData.get("email")));
         staff.setMobileNumber(getAsString(vData.get("mobileNumber")));
+        staff.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
         staff.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
+        staff.setOtherContactNumbers(getAsJsonArray(vData.get("otherContactNumbers")));
+        staff.setEmails(getAsArrayList(vData.get("emails")));
         staff.setAddress(getAsString(vData.get("address")));
-        staff.setIdNumber(getAsString(vData.get("idNumber")));
+        staff.setWholeCountry(getAsBoolean(vData.get("wholeCountry")));
         staff.setIdType(getAsString(vData.get("idType")));
-        staff.setType(getAsString(vData.get("type")));
+        staff.setIdNumber(getAsString(vData.get("idNumber")));
+        staff.setPriceRangeMin(getAsDouble(vData.get("priceRangeMin")));
+        staff.setPriceRangeMax(getAsDouble(vData.get("priceRangeMax")));
+        staff.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
         staff.setPropertyClass(getAsString(vData.get("propertyClass")));
         staff.setCategories(getAsArrayList(vData.get("categories")));
         staff.setTransactionType(getAsString(vData.get("transactionType")));
         staff.setStatus(getAsString(vData.get("status")));
+        if (!isList) {
+            staff.setAllocateAreas(getAsJsonArray(vData.get("allocateAreas")));
+        }
         staff.setCreatedAt(getAsLong(vData.get("createdAt")));
         staff.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return staff;

@@ -1030,22 +1030,23 @@ public class PropertyManager implements IPropertyManager {
     /**
      * get Closest location details
      *
-     * @param propertyClass
-     * @param transactionType
-     * @param longitude
-     * @param latitude
+     * @param request
      * @return property details
      * @throws CustomException
      */
     @Override
-    public DOAgent getClosestLocation(String propertyClass, String transactionType, double longitude, double latitude) throws CustomException {
+    public DOAgent getClosestLocation(JsonObject request) throws CustomException {
 
         daoProperty = daoFactory.getPropertyDAO();
         try {
 
-            propertyClass = InputValidatorUtil.validateStringProperty("Property Class", propertyClass).toUpperCase();
+            if (request == null) {
+                throw new InvalidInputException("Invalid input data");
+            }
 
-            transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", transactionType).toUpperCase();
+            String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", request.getString("propertyClass")).toUpperCase();
+
+            String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", request.getString("transactionType")).toUpperCase();
 
             if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
                 throw new InvalidInputException("Invalid Property Class.");
@@ -1055,7 +1056,12 @@ public class PropertyManager implements IPropertyManager {
                 throw new InvalidInputException("Invalid Transaction Type.");
             }
 
-            return daoProperty.getClosestAgent(propertyClass, transactionType, longitude, latitude);
+            String dsDivision = InputValidatorUtil.validateStringProperty("dsDivision", request.getString("dsDivision"));
+            String district = InputValidatorUtil.validateStringProperty("district", request.getString("district"));
+            String province = InputValidatorUtil.validateStringProperty("province", request.getString("province"));
+            double price = request.getDouble("price");
+
+            return daoProperty.getClosestAgent(propertyClass, transactionType, province, district, dsDivision, price);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

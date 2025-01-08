@@ -151,6 +151,10 @@ public class AgentManager implements IAgentManager {
                 }
             }
 
+            if (agent.getAllocateAreas() == null) {
+                agent.setAllocateAreas(new JsonArray());
+            }
+
             ArrayList<DODocument> documents = agent.getDocuments();
             if (documents == null || documents.isEmpty()) {
                 //throw new InvalidInputException("Invalid input data. document ids are Empty.");
@@ -281,6 +285,11 @@ public class AgentManager implements IAgentManager {
                     }
                 }
             }
+
+            if (agent.getAllocateAreas() == null) {
+                agent.setAllocateAreas(new JsonArray());
+            }
+            
             daoAgent.update(agent);
             DOAgent agentData = daoAgent.get(agentId);
 

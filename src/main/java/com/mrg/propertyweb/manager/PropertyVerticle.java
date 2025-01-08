@@ -210,7 +210,7 @@ public class PropertyVerticle extends AbstractVerticle {
     }
 
     private JsonObject getClosestAgent(JsonObject request) throws CustomException {
-        DOAgent result = propertyManager.getClosestLocation(request.getString("propertyClass"), request.getString("transactionType"), request.getDouble("longitude"), request.getDouble("latitude"));
+        DOAgent result = propertyManager.getClosestLocation(request);
         return new JsonObject(gson.toJson(result));
     }
 

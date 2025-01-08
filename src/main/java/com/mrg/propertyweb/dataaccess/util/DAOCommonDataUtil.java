@@ -48,7 +48,7 @@ public class DAOCommonDataUtil {
     public final static String R_OTHER_AMENITIES = "R_OTHER_AMENITIES";
     public final static String R_SPORTING_AND_RECREATIONAL = "R_SPORTING_AND_RECREATIONAL";
 
-    public final static String R_ALLOCATE_AREA = "R_ALLOCATE_AREA";
+    //public final static String R_ALLOCATE_AREA = "R_ALLOCATE_AREA";
 
     public final static String R_SHARE = "R_SHARE";
 

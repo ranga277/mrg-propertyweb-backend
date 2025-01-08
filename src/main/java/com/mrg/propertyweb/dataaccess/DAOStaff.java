@@ -17,6 +17,7 @@ import com.mrg.propertyweb.dataobject.DOStaff;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
+import com.mrg.propertyweb.util.JsonUtil;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -57,16 +58,20 @@ public class DAOStaff implements IDAOStaff {
         try {
 
             String id = UUID.randomUUID().toString();
+            String allocateAreasSearchStr = JsonUtil.getAllocateAreasSearch(staff.getAllocateAreas().toString());
 
             long currentTime = Instant.now().getEpochSecond();
 
             Map<String, Object> params = new HashMap<>();
             params.put("staffId", id);
             params.put("agentId", id);
+            params.put("salutation", staff.getSalutation());
             params.put("fullName", staff.getFullName());
-            params.put("email", staff.getEmail());
+            params.put("emails", staff.getEmails());
             params.put("mobileNumber", staff.getMobileNumber());
+            params.put("sameAsMobile", staff.isSameAsMobile());
             params.put("whatsAppNumber", staff.getWhatsAppNumber());
+            params.put("otherContactNumbers", gson.toJson(staff.getOtherContactNumbers()));
             params.put("address", staff.getAddress());
             params.put("propertyClass", staff.getPropertyClass());
             params.put("categories", staff.getCategories());
@@ -74,6 +79,11 @@ public class DAOStaff implements IDAOStaff {
             params.put("idNumber", staff.getIdNumber());
             params.put("idType", staff.getIdType());
             params.put("type", staff.getType());
+            params.put("priceRangeMin", staff.getPriceRangeMin());
+            params.put("priceRangeMax", staff.getPriceRangeMax());
+            params.put("wholeCountry", staff.isWholeCountry());
+            params.put("allocateAreas", gson.toJson(staff.getAllocateAreas()));
+            params.put("allocateAreasSearch", allocateAreasSearchStr);
             params.put("staff", true);
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
@@ -84,16 +94,24 @@ public class DAOStaff implements IDAOStaff {
                 queryStr = "CREATE (a:Staff:Agent {"
                         + "staffId:$staffId,"
                         + "agentId:$agentId,"
+                        + "salutation:$salutation,"
                         + "fullName:$fullName,"
-                        + "email:$email,"
+                        + "emails:$emails,"
                         + "mobileNumber:$mobileNumber,"
+                        + "sameAsMobile:$sameAsMobile,"
                         + "whatsAppNumber:$whatsAppNumber,"
+                        + "otherContactNumbers:$otherContactNumbers,"
                         + "address:$address,"
                         + "idNumber:$idNumber,"
                         + "idType:$idType,"
                         + "propertyClass:$propertyClass,"
                         + "categories:$categories,"
                         + "transactionType:$transactionType,"
+                        + "status:$status,"
+                        + "priceRangeMin:$priceRangeMin,"
+                        + "priceRangeMax:$priceRangeMax,"
+                        + "allocateAreas:$allocateAreas,"
+                        + "allocateAreasSearch:$allocateAreasSearch,"
                         + "type:$type,"
                         + "staff:$staff,"
                         + "status:$status,"
@@ -102,10 +120,13 @@ public class DAOStaff implements IDAOStaff {
             } else {
                 queryStr = "CREATE (a:Staff {"
                         + "staffId:$staffId,"
+                        + "salutation:$salutation,"
                         + "fullName:$fullName,"
-                        + "email:$email,"
+                        + "emails:$emails,"
                         + "mobileNumber:$mobileNumber,"
+                        + "sameAsMobile:$sameAsMobile,"
                         + "whatsAppNumber:$whatsAppNumber,"
+                        + "otherContactNumbers:$otherContactNumbers,"
                         + "address:$address,"
                         + "idNumber:$idNumber,"
                         + "idType:$idType,"
@@ -114,6 +135,10 @@ public class DAOStaff implements IDAOStaff {
                         + "transactionType:$transactionType,"
                         + "type:$type,"
                         + "status:$status,"
+                        + "priceRangeMin:$priceRangeMin,"
+                        + "priceRangeMax:$priceRangeMax,"
+                        + "allocateAreas:$allocateAreas,"
+                        + "allocateAreasSearch:$allocateAreasSearch,"
                         + "createdAt : $createdAt,"
                         + "updatedAt : 0} ) RETURN a";
             }
@@ -126,16 +151,15 @@ public class DAOStaff implements IDAOStaff {
                     return null;
                 });
 
-                for (DOLocation allocateArea : staff.getAllocateAreas()) {
-                    String allocateAreaId = UUID.randomUUID().toString();
-                    String sqlAllocateArea = "MATCH (a:Staff {staffId: '" + id + "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
-                            + ", radius:" + allocateArea.getRadius() + ",cities:" + gson.toJson(allocateArea.getCities()) + "} )";
-                    session.executeWrite(tx -> {
-                        tx.run(sqlAllocateArea);
-                        return null;
-                    });
-                }
-
+//                for (DOLocation allocateArea : staff.getAllocateAreas()) {
+//                    String allocateAreaId = UUID.randomUUID().toString();
+//                    String sqlAllocateArea = "MATCH (a:Staff {staffId: '" + id + "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
+//                            + ", radius:" + allocateArea.getRadius() + ",cities:" + gson.toJson(allocateArea.getCities()) + "} )";
+//                    session.executeWrite(tx -> {
+//                        tx.run(sqlAllocateArea);
+//                        return null;
+//                    });
+//                }
                 for (DODocument document : staff.getDocuments()) {
                     String sqlDocument = "MATCH (a:Staff {staffId: '" + id + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
                     session.executeWrite(tx -> {
@@ -167,13 +191,17 @@ public class DAOStaff implements IDAOStaff {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
+            String allocateAreasSearchStr = JsonUtil.getAllocateAreasSearch(staff.getAllocateAreas().toString());
 
             Map<String, Object> params = new HashMap<>();
             params.put("staffId", staff.getStaffId());
+            params.put("salutation", staff.getSalutation());
             params.put("fullName", staff.getFullName());
-            params.put("email", staff.getEmail());
+            params.put("emails", staff.getEmails());
             params.put("mobileNumber", staff.getMobileNumber());
+            params.put("sameAsMobile", staff.isSameAsMobile());
             params.put("whatsAppNumber", staff.getWhatsAppNumber());
+            params.put("otherContactNumbers", gson.toJson(staff.getOtherContactNumbers()));
             params.put("address", staff.getAddress());
             params.put("propertyClass", staff.getPropertyClass());
             params.put("categories", staff.getCategories());
@@ -181,20 +209,33 @@ public class DAOStaff implements IDAOStaff {
             params.put("idNumber", staff.getIdNumber());
             params.put("idType", staff.getIdType());
             params.put("type", staff.getType());
+            params.put("priceRangeMin", staff.getPriceRangeMin());
+            params.put("priceRangeMax", staff.getPriceRangeMax());
+            params.put("wholeCountry", staff.isWholeCountry());
+            params.put("allocateAreas", gson.toJson(staff.getAllocateAreas()));
+            params.put("allocateAreasSearch", allocateAreasSearchStr);
+            params.put("type", staff.getType());
             params.put("updatedAt", currentTime);
 
             String queryString = "MATCH (a:Staff {staffId:$staffId}) SET "
                     + "a.fullName = $fullName,"
                     + "a.mobileNumber = $mobileNumber,"
-                    + "a.email = $email,"
+                    + "a.emails = $emails,"
                     + "a.whatsAppNumber= $whatsAppNumber,"
+                    + "a.sameAsMobile= $sameAsMobile,"
+                    + "a.otherContactNumbers= $otherContactNumbers,"
                     + "a.idNumber = $idNumber,"
                     + "a.idType = $idType,"
                     + "a.address = $address,"
-                    + "a.type = $type,"
                     + "a.propertyClass = $propertyClass,"
                     + "a.categories = $categories,"
                     + "a.transactionType = $transactionType,"
+                    + "a.priceRangeMin = $priceRangeMin,"
+                    + "a.priceRangeMax = $priceRangeMax,"
+                    + "a.wholeCountry = $wholeCountry,"
+                    + "a.allocateAreas = $allocateAreas,"
+                    + "a.allocateAreasSearch = $allocateAreasSearch,"
+                    + "a.type = $type,"
                     + "a.updatedAt = $updatedAt"
                     + " RETURN a";
 
@@ -202,8 +243,7 @@ public class DAOStaff implements IDAOStaff {
 
                 String deleteQString = "MATCH (s:Staff {staffId:'" + staff.getStaffId() + "'})"
                         + " OPTIONAL MATCH (s) -[r:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document)"
-                        + " OPTIONAL MATCH (s) -[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]-(l:AllocateArea)"
-                        + " DELETE r DETACH DELETE l";
+                        + " DELETE r";
 
                 session.executeWrite(tx -> {
                     tx.run(deleteQString);
@@ -215,16 +255,15 @@ public class DAOStaff implements IDAOStaff {
                     return null;
                 });
 
-                for (DOLocation allocateArea : staff.getAllocateAreas()) {
-                    String allocateAreaId = UUID.randomUUID().toString();
-                    String sqlAllocateArea = "MATCH (a:Staff {staffId: '" + staff.getStaffId() + "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
-                            + ", radius:" + allocateArea.getRadius() + ",cities:" + gson.toJson(allocateArea.getCities()) + "} )";
-                    session.executeWrite(tx -> {
-                        tx.run(sqlAllocateArea);
-                        return null;
-                    });
-                }
-
+//                for (DOLocation allocateArea : staff.getAllocateAreas()) {
+//                    String allocateAreaId = UUID.randomUUID().toString();
+//                    String sqlAllocateArea = "MATCH (a:Staff {staffId: '" + staff.getStaffId() + "'}) CREATE (a)-[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]->(z:AllocateArea  {allocateAreaId:'" + allocateAreaId + "', longitude:" + allocateArea.getLongitude() + ", latitude:" + allocateArea.getLatitude()
+//                            + ", radius:" + allocateArea.getRadius() + ",cities:" + gson.toJson(allocateArea.getCities()) + "} )";
+//                    session.executeWrite(tx -> {
+//                        tx.run(sqlAllocateArea);
+//                        return null;
+//                    });
+//                }
                 for (DODocument document : staff.getDocuments()) {
                     String sqlDocument = "MATCH (a:Staff {staffId: '" + staff.getStaffId() + "'}),(d:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (a)-[r:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d)";
                     session.executeWrite(tx -> {
@@ -260,17 +299,17 @@ public class DAOStaff implements IDAOStaff {
                     Result result = (Result) tx.run(queryString);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
-                        staff = DAODataFillUtil.getStaff(vData);
+                        staff = DAODataFillUtil.getStaff(vData, false);
                         break;
                     }
 
                     if (staff != null) {
-                        String queryString2 = "MATCH (a:Staff {staffId: '" + staffId + "'}) -[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]-(z:AllocateArea) RETURN z";
-                        Result result2 = (Result) tx.run(queryString2);
-                        while (result2.hasNext()) {
-                            Value vData2 = result2.next().fields().get(0).value();
-                            staff.getAllocateAreas().add(DAODataFillUtil.getLocation(vData2));
-                        }
+//                        String queryString2 = "MATCH (a:Staff {staffId: '" + staffId + "'}) -[:" + DAOCommonDataUtil.R_ALLOCATE_AREA + "]-(z:AllocateArea) RETURN z";
+//                        Result result2 = (Result) tx.run(queryString2);
+//                        while (result2.hasNext()) {
+//                            Value vData2 = result2.next().fields().get(0).value();
+//                            staff.getAllocateAreas().add(DAODataFillUtil.getLocation(vData2));
+//                        }
 
                         String queryString3 = "MATCH (a:Staff {staffId: '" + staffId + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
                         Result result3 = (Result) tx.run(queryString3);
@@ -559,7 +598,7 @@ public class DAOStaff implements IDAOStaff {
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
-                        list.add(DAODataFillUtil.getStaff(vData));
+                        list.add(DAODataFillUtil.getStaff(vData, true));
                     }
                     return list;
                 });

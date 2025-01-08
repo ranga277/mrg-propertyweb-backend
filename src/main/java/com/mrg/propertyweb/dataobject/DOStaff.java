@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataobject;
 
+import com.google.gson.JsonArray;
 import java.util.ArrayList;
 
 /**
@@ -14,18 +15,24 @@ import java.util.ArrayList;
 public class DOStaff {
 
     private String staffId;
+    private String salutation;
     private String fullName;
-    private String email;
+    private ArrayList<String> emails = new ArrayList<>();
     private String mobileNumber;
+    private boolean sameAsMobile;
     private String whatsAppNumber;
+    private JsonArray otherContactNumbers;
     private String address;
     private String idNumber;
     private String idType;
     private String propertyClass;
     private ArrayList<String> categories = new ArrayList<>();
+    private double priceRangeMin;
+    private double priceRangeMax;
+    private boolean wholeCountry;
     private String transactionType;
     private String type;
-    ArrayList<DOLocation> allocateAreas = new ArrayList<>();
+    JsonArray allocateAreas;
     ArrayList<DODocument> documents = new ArrayList<>();
     private String status;
     private long createdAt;
@@ -39,6 +46,14 @@ public class DOStaff {
         this.staffId = staffId;
     }
 
+    public String getSalutation() {
+        return salutation;
+    }
+
+    public void setSalutation(String salutation) {
+        this.salutation = salutation;
+    }
+
     public String getFullName() {
         return fullName;
     }
@@ -47,12 +62,12 @@ public class DOStaff {
         this.fullName = fullName;
     }
 
-    public String getEmail() {
-        return email;
+    public ArrayList<String> getEmails() {
+        return emails;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setEmails(ArrayList<String> emails) {
+        this.emails = emails;
     }
 
     public String getMobileNumber() {
@@ -63,12 +78,28 @@ public class DOStaff {
         this.mobileNumber = mobileNumber;
     }
 
+    public boolean isSameAsMobile() {
+        return sameAsMobile;
+    }
+
+    public void setSameAsMobile(boolean sameAsMobile) {
+        this.sameAsMobile = sameAsMobile;
+    }
+
     public String getWhatsAppNumber() {
         return whatsAppNumber;
     }
 
     public void setWhatsAppNumber(String whatsAppNumber) {
         this.whatsAppNumber = whatsAppNumber;
+    }
+
+    public JsonArray getOtherContactNumbers() {
+        return otherContactNumbers;
+    }
+
+    public void setOtherContactNumbers(JsonArray otherContactNumbers) {
+        this.otherContactNumbers = otherContactNumbers;
     }
 
     public String getAddress() {
@@ -111,6 +142,30 @@ public class DOStaff {
         this.categories = categories;
     }
 
+    public double getPriceRangeMin() {
+        return priceRangeMin;
+    }
+
+    public void setPriceRangeMin(double priceRangeMin) {
+        this.priceRangeMin = priceRangeMin;
+    }
+
+    public double getPriceRangeMax() {
+        return priceRangeMax;
+    }
+
+    public void setPriceRangeMax(double priceRangeMax) {
+        this.priceRangeMax = priceRangeMax;
+    }
+
+    public boolean isWholeCountry() {
+        return wholeCountry;
+    }
+
+    public void setWholeCountry(boolean wholeCountry) {
+        this.wholeCountry = wholeCountry;
+    }
+
     public String getTransactionType() {
         return transactionType;
     }
@@ -127,11 +182,11 @@ public class DOStaff {
         this.type = type;
     }
 
-    public ArrayList<DOLocation> getAllocateAreas() {
+    public JsonArray getAllocateAreas() {
         return allocateAreas;
     }
 
-    public void setAllocateAreas(ArrayList<DOLocation> allocateAreas) {
+    public void setAllocateAreas(JsonArray allocateAreas) {
         this.allocateAreas = allocateAreas;
     }
 
