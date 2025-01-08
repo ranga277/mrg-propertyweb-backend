@@ -32,4 +32,10 @@ public interface IDAOApartmentProject {
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
 
+    public void commonFacilityCreate(String name) throws CustomException;
+
+    public ArrayList<String> commonFacilityList() throws CustomException;
+
+    public boolean isExistsByCommonFacility(String name) throws CustomException;
+
 }

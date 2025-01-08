@@ -593,4 +593,87 @@ public class DAOApartmentProject implements IDAOApartmentProject {
         }
 
     }
+
+    @Override
+    public void commonFacilityCreate(String name) throws CustomException {
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("name", name);
+            params.put("createdAt", currentTime);
+
+            String queryString = "CREATE (c:CommonFacility {"
+                    + "name:$name,"
+                    + "createdAt : $createdAt"
+                    + "} )";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<String> commonFacilityList() throws CustomException {
+
+        try {
+
+            String queryString = "MATCH (c:CommonFacility) RETURN c ORDER BY c.createdAt";
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<String> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        list.add(vData.get("name").asString());
+                    }
+                    return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public boolean isExistsByCommonFacility(String name) throws CustomException {
+        try {
+            String queryString = "MATCH (c:CommonFacility) WHERE c.name = '" + name + "' RETURN c";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
 }

@@ -91,7 +91,12 @@ public class ApartmentProjectVerticle extends AbstractVerticle {
                 case "project.list":
                     result = projectList(req.getJsonObject("data"));
                     break;
-
+                case "project.common_facility_create":
+                    result = commonFacilityCreate(req.getJsonObject("data"));
+                    break;
+                case "project.common_facility_list":
+                    result = commonFacilityList(req.getJsonObject("data"));
+                    break;
                 default:
                     throw new InvalidInputException("Invalid result");
             }
@@ -139,4 +144,13 @@ public class ApartmentProjectVerticle extends AbstractVerticle {
         return new JsonArray(gson.toJson(result));
     }
 
+    private JsonObject commonFacilityCreate(JsonObject request) throws CustomException {
+        projectManager.commonFacilityCreate(request.getString("name"));
+        return new JsonObject().put("name", request.getString("name"));
+    }
+
+    private JsonArray commonFacilityList(JsonObject request) throws CustomException {
+        ArrayList<String> result = projectManager.commonFacilityList();
+        return new JsonArray(gson.toJson(result));
+    }
 }

@@ -55,6 +55,9 @@ public class ApartmentProjectHandler {
         subRouter.delete(mountPoint + "/:pid").handler(ctx -> authorize(ctx, "apartment_project_delete")).handler(this::handleDeleteProject);
         subRouter.post(mountPoint + "/list").handler(ctx -> authorize(ctx, "apartment_project_list")).handler(this::handleProjectList);
         subRouter.post(mountPoint + "/count").handler(ctx -> authorize(ctx, "apartment_project_count")).handler(this::handleProjectCount);
+
+        subRouter.post(mountPoint + "/common_facilities/").handler(ctx -> authorize(ctx, "common_facility_create")).handler(this::handleCreateCommonFacility);
+        subRouter.post(mountPoint + "/common_facilities/list").handler(ctx -> authorize(ctx, "common_facility_list")).handler(this::handleCommonFacilityList);
     }
 
     public Router getSubRouter() {
@@ -96,6 +99,12 @@ public class ApartmentProjectHandler {
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
             case "apartment_project_delete":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "common_facility_create":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "common_facility_list":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
             default:
@@ -226,6 +235,44 @@ public class ApartmentProjectHandler {
                 JsonObject msgResult = (JsonObject) res.result().body();
                 if (msgResult.getBoolean("success")) {
                     response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handleCreateCommonFacility(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        JsonObject msg = EventBusMessageUtil.buildMessage("project.common_facility_create", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleCommonFacilityList(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        JsonObject msg = EventBusMessageUtil.buildMessage("project.common_facility_list", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
                 } else {
                     ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
                 }

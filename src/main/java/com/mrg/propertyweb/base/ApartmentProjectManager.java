@@ -252,4 +252,41 @@ public class ApartmentProjectManager implements IApartmentProjectManager {
         }
     }
 
+    @Override
+    public void commonFacilityCreate(String name) throws CustomException {
+        daoApartmentProject = daoFactory.getApartmentProjectDAO();
+        try {
+            name = InputValidatorUtil.validateStringProperty("Common Facilitie Name", name);
+
+            if (daoApartmentProject.isExistsByCommonFacility(name)) {
+                throw new AlreadyExistException("Already Exist. Common Facilitie Name : " + name);
+            }
+            daoApartmentProject.commonFacilityCreate(name);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+
+    }
+
+    @Override
+    public ArrayList<String> commonFacilityList() throws CustomException {
+        daoApartmentProject = daoFactory.getApartmentProjectDAO();
+        try {
+
+            return daoApartmentProject.commonFacilityList();
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
 }

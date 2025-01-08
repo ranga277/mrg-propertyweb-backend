@@ -78,4 +78,18 @@ public interface IApartmentProjectManager {
      */
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
 
+    /**
+     * 
+     * @param name
+     * @throws CustomException 
+     */
+    public void commonFacilityCreate(String name) throws CustomException;
+
+    /**
+     * 
+     * @return
+     * @throws CustomException 
+     */
+    public ArrayList<String> commonFacilityList() throws CustomException;
+
 }
