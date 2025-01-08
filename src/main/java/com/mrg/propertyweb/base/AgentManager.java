@@ -108,8 +108,8 @@ public class AgentManager implements IAgentManager {
             String mobileNumber = InputValidatorUtil.validateStringProperty("Mobile Number", agent.getMobileNumber());
             agent.setMobileNumber(mobileNumber);
 
-            String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", agent.getWhatsAppNumber());
-            agent.setWhatsAppNumber(whatsAppNumber);
+           // String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", agent.getWhatsAppNumber());
+            //agent.setWhatsAppNumber(whatsAppNumber);
 
             if (agent.getEmails() != null && !agent.getEmails().isEmpty()) {
                 for (String email : agent.getEmails()) {

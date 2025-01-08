@@ -110,8 +110,8 @@ public class BuyerManager implements IBuyerManager {
             String mobileNumber = InputValidatorUtil.validateStringProperty("Mobile Number", buyer.getMobileNumber());
             buyer.setMobileNumber(mobileNumber);
 
-            String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", buyer.getWhatsAppNumber());
-            buyer.setWhatsAppNumber(whatsAppNumber);
+            //String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", buyer.getWhatsAppNumber());
+            //buyer.setWhatsAppNumber(whatsAppNumber);
 
             String email = InputValidatorUtil.validateStringProperty("Email", buyer.getEmail());
             buyer.setEmail(email);
