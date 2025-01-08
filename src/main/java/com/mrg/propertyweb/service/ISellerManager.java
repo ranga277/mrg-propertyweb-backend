@@ -23,11 +23,12 @@ public interface ISellerManager {
     /**
      * Create Seller
      *
+     * @param userId
      * @param seller
      * @return seller details
      * @throws CustomException
      */
-    public DOSeller create(DOSeller seller) throws CustomException;
+    public DOSeller create(String userId,DOSeller seller) throws CustomException;
 
     /**
      * Update Seller

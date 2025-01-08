@@ -18,7 +18,7 @@ import java.util.List;
  */
 public interface IDAOSeller {
 
-    public String create(DOSeller seller) throws CustomException;
+    public String create(String userId, DOSeller seller) throws CustomException;
 
     public void update(DOSeller seller) throws CustomException;
 

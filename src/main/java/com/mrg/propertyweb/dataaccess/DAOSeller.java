@@ -47,12 +47,13 @@ public class DAOSeller implements IDAOSeller {
     /**
      * Seller create
      *
+     * @param userId
      * @param seller
      * @return id
      * @throws CustomException
      */
     @Override
-    public String create(DOSeller seller) throws CustomException {
+    public String create(String userId, DOSeller seller) throws CustomException {
 
         try {
 
@@ -85,6 +86,7 @@ public class DAOSeller implements IDAOSeller {
             params.put("directContact", seller.isDirectContact());
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
+            params.put("createdBy", userId);
 
             String queryString = "CREATE (a:Seller {"
                     + "sellerId:$sellerId,"
@@ -111,6 +113,7 @@ public class DAOSeller implements IDAOSeller {
                     + "dateOfAdvertisement:$dateOfAdvertisement,"
                     + "directContact :$directContact,"
                     + "createdAt :$createdAt,"
+                    + "createdBy :$createdBy,"
                     + "updatedAt : 0} ) RETURN a";
 
             try (Session session = dbFactory.getSession()) {
@@ -486,9 +489,9 @@ public class DAOSeller implements IDAOSeller {
             }
             if (own) {
                 if (!whereClause.isEmpty()) {
-                    queryString = "MATCH (a:Seller)-[R_SELLER]-(p:Property) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') AND " + whereClause;
+                    queryString = "MATCH (a:Seller) OPTIONAL MATCH (a)-[R_SELLER]-(p:Property) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "' OR a.createdBy = '" + userId + "') AND " + whereClause;
                 } else {
-                    queryString = "MATCH (a:Seller)-[R_SELLER]-(p:Property) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') ";
+                    queryString = "MATCH (a:Seller) OPTIONAL MATCH (a)-[R_SELLER]-(p:Property) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') ";
                 }
             } else {
                 if (!whereClause.isEmpty()) {
@@ -582,9 +585,9 @@ public class DAOSeller implements IDAOSeller {
 
             if (own) {
                 if (!whereClause.isEmpty()) {
-                    queryString = "MATCH (a:Seller)-[R_SELLER]-(p:Property) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') AND " + whereClause;
+                    queryString = "MATCH (a:Seller) OPTIONAL MATCH (a)-[R_SELLER]-(p:Property) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "' OR a.createdBy = '" + userId + "') AND " + whereClause;
                 } else {
-                    queryString = "MATCH (a:Seller)-[R_SELLER]-(p:Property) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') ";
+                    queryString = "MATCH (a:Seller) OPTIONAL MATCH (a)-[R_SELLER]-(p:Property) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') ";
                 }
             } else {
                 if (!whereClause.isEmpty()) {
