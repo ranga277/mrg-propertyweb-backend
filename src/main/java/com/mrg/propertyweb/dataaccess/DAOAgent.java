@@ -104,6 +104,7 @@ public class DAOAgent implements IDAOAgent {
                     + "status:$status,"
                     + "priceRangeMin:$priceRangeMin,"
                     + "priceRangeMax:$priceRangeMax,"
+                    + "wholeCountry:$wholeCountry,"
                     + "allocateAreas:$allocateAreas,"
                     + "allocateAreasSearch:$allocateAreasSearch,"
                     + "staff:$staff,"
