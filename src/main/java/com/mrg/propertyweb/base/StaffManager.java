@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.base;
 
+import com.google.gson.JsonArray;
 import com.mrg.propertyweb.dataaccess.IDAOAgent;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataaccess.IDAOStaff;
@@ -107,8 +108,13 @@ public class StaffManager implements IStaffManager {
             String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", staff.getWhatsAppNumber());
             staff.setWhatsAppNumber(whatsAppNumber);
 
-            String email = InputValidatorUtil.validateStringProperty("Email", staff.getEmail());
-            staff.setEmail(email);
+            if (staff.getEmails() != null && !staff.getEmails().isEmpty()) {
+                for (String email : staff.getEmails()) {
+                    if (!InputValidatorUtil.isValidEmail(email)) {
+                        throw new InvalidInputException("Invalid Email. Email : " + email);
+                    }
+                }
+            }
 
             String address = InputValidatorUtil.validateStringProperty("Address", staff.getAddress());
             staff.setAddress(address);
@@ -140,22 +146,12 @@ public class StaffManager implements IStaffManager {
                 throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
             }
 
-            if (!InputValidatorUtil.isValidEmail(email)) {
-                throw new InvalidInputException("Invalid Email. Email : " + email);
-            }
-
-            if (daoStaff.isExistsByEmail(email)) {
-                throw new AlreadyExistException("Email already exist. Email : " + email);
-            }
-
             if (daoStaff.isExistsByIdNumber(idNumber)) {
                 throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
             }
 
-            ArrayList<DOLocation> allocateAreas = staff.getAllocateAreas();
-
-            if (allocateAreas == null || allocateAreas.isEmpty()) {
-                throw new InvalidInputException("Invalid input data. Allocated Areas are Empty.");
+            if (staff.getAllocateAreas() == null) {
+                staff.setAllocateAreas(new JsonArray());
             }
 
             ArrayList<DODocument> documents = staff.getDocuments();
@@ -218,15 +214,20 @@ public class StaffManager implements IStaffManager {
             if (categories == null || categories.isEmpty()) {
                 throw new InvalidInputException("Invalid input data. categories are Empty.");
             }
-            
+
             String mobileNumber = InputValidatorUtil.fillDefaultPropertyValues(staff.getMobileNumber());
             staff.setMobileNumber(mobileNumber);
 
             String fullName = InputValidatorUtil.validateStringProperty("Full Name", staff.getFullName());
             staff.setFullName(fullName);
 
-            String email = InputValidatorUtil.fillDefaultPropertyValues(staff.getEmail());
-            staff.setEmail(email);
+            if (staff.getEmails() != null && !staff.getEmails().isEmpty()) {
+                for (String email : staff.getEmails()) {
+                    if (!InputValidatorUtil.isValidEmail(email)) {
+                        throw new InvalidInputException("Invalid Email. Email : " + email);
+                    }
+                }
+            }
 
             String idNumber = InputValidatorUtil.validateStringProperty("Id Number", staff.getIdNumber());
             staff.setIdNumber(idNumber);
@@ -257,26 +258,13 @@ public class StaffManager implements IStaffManager {
                 }
             }
 
-            if (!staffResult.getEmail().equals(email)) {
-                if (!InputValidatorUtil.isValidEmail(email)) {
-                    throw new InvalidInputException("Invalid Email. Email : " + email);
-                }
-
-                if (daoStaff.isExistsByEmail(email)) {
-                    throw new AlreadyExistException("Email already exist. Email : " + email);
-                }
-            }
-
             if (!staffResult.getIdNumber().equals(idNumber)) {
                 if (daoStaff.isExistsByIdNumber(idNumber)) {
                     throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
                 }
             }
-
-            ArrayList<DOLocation> allocateAreas = staff.getAllocateAreas();
-
-            if (allocateAreas == null || allocateAreas.isEmpty()) {
-                throw new InvalidInputException("Invalid input data. Allocated Areas are Empty.");
+            if (staff.getAllocateAreas() == null) {
+                staff.setAllocateAreas(new JsonArray());
             }
 
             ArrayList<DODocument> documents = staff.getDocuments();

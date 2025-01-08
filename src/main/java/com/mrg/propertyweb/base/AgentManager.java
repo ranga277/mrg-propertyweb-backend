@@ -24,7 +24,6 @@ import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOStatus;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.util.DataUtil;
-import com.mrg.propertyweb.util.JsonUtil;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -152,9 +151,8 @@ public class AgentManager implements IAgentManager {
                 }
             }
 
-            JsonArray allocateAreas = agent.getAllocateAreas();
-            if (allocateAreas == null) {
-                allocateAreas = new JsonArray();
+            if (agent.getAllocateAreas() == null) {
+                agent.setAllocateAreas(new JsonArray());
             }
 
             ArrayList<DODocument> documents = agent.getDocuments();
@@ -288,13 +286,10 @@ public class AgentManager implements IAgentManager {
                 }
             }
 
-            JsonArray allocateAreas = agent.getAllocateAreas();
-            if (allocateAreas == null) {
-                allocateAreas = new JsonArray();
+            if (agent.getAllocateAreas() == null) {
+                agent.setAllocateAreas(new JsonArray());
             }
-
-           
-
+            
             daoAgent.update(agent);
             DOAgent agentData = daoAgent.get(agentId);
 
