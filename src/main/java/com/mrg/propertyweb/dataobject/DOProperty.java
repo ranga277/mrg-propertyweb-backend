@@ -16,11 +16,14 @@ public class DOProperty {
     private String pid;
     private String sellerId;
     private String sellerName;
+    private String sellerSalutation;
     private String rentAgentId;
     private String rentAgentName;
+    private String rentAgentSalutation;
     private String rentAgetMobile;
     private String sellAgentId;
     private String sellAgentName;
+    private String sellAgentSalutation;
     private String sellAgentMobile;
     private String ownership;
     private String owners;
@@ -68,6 +71,13 @@ public class DOProperty {
     public void setSellerName(String sellerName) {
         this.sellerName = sellerName;
     }
+    public String getSellerSalutation() {
+        return sellerSalutation;
+    }
+
+    public void setSellerSalutation(String sellerSalutation) {
+        this.sellerSalutation = sellerSalutation;
+    }
 
     public String getRentAgentId() {
         return rentAgentId;
@@ -83,6 +93,14 @@ public class DOProperty {
 
     public void setRentAgentName(String rentAgentName) {
         this.rentAgentName = rentAgentName;
+    }
+
+    public String getRentAgentSalutation() {
+        return rentAgentSalutation;
+    }
+
+    public void setRentAgentSalutation(String rentAgentSalutation) {
+        this.rentAgentSalutation = rentAgentSalutation;
     }
 
     public String getRentAgetMobile() {
@@ -107,6 +125,13 @@ public class DOProperty {
 
     public void setSellAgentName(String sellAgentName) {
         this.sellAgentName = sellAgentName;
+    }
+    public String getSellAgentSalutation() {
+        return sellAgentSalutation;
+    }
+
+    public void setSellAgentSalutation(String sellAgentSalutation) {
+        this.sellAgentSalutation = sellAgentSalutation;
     }
 
     public String getSellAgentMobile() {
