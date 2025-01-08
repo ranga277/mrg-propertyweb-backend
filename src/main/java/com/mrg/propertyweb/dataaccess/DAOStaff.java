@@ -12,7 +12,6 @@ import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DODocument;
-import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dataobject.DOStaff;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
@@ -567,7 +566,7 @@ public class DAOStaff implements IDAOStaff {
             String queryString = "MATCH (a:" + label + ") ";
 
             String whereClause = "";
-            if (filterData != null && filterData.size() > 0) {
+            if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
             if (!whereClause.isEmpty()) {
@@ -575,7 +574,7 @@ public class DAOStaff implements IDAOStaff {
             }
             queryString = queryString + " RETURN a ";
 
-            if (orderFields != null && orderFields.size() > 0) {
+            if (orderFields != null && !orderFields.isEmpty()) {
                 String orderStr = String.join(",a.", orderFields);
                 queryString = queryString + "ORDER BY a." + orderStr;
                 if (isDescending) {
@@ -627,7 +626,7 @@ public class DAOStaff implements IDAOStaff {
             String whereClause = "";
             String label = "Staff";
             String queryString = "MATCH (a:" + label + ") ";
-            if (filterData != null && filterData.size() > 0) {
+            if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
             }
 

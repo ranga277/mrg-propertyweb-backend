@@ -1055,13 +1055,22 @@ public class PropertyManager implements IPropertyManager {
             if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
                 throw new InvalidInputException("Invalid Transaction Type.");
             }
+            if (!request.containsKey("categories")) {
+                throw new InvalidInputException("Invalid categories.");
+            }
+
+            JsonArray category = request.getJsonArray("categories");
+
+            if (category == null) {
+                throw new InvalidInputException("Invalid categories.");
+            }
 
             String dsDivision = InputValidatorUtil.validateStringProperty("dsDivision", request.getString("dsDivision"));
             String district = InputValidatorUtil.validateStringProperty("district", request.getString("district"));
             String province = InputValidatorUtil.validateStringProperty("province", request.getString("province"));
             double price = request.getDouble("price");
 
-            return daoProperty.getClosestAgent(propertyClass, transactionType, province, district, dsDivision, price);
+            return daoProperty.getClosestAgent(propertyClass, transactionType, province, district, dsDivision, price, category.encode());
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

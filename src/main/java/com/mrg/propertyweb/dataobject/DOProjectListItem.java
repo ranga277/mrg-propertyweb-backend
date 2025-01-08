@@ -19,6 +19,9 @@ public class DOProjectListItem {
     private double locationLatitude;
     private double locationLongitude;
     private String locationCity;
+    private String dsDivision;
+    private String province;
+    private String district;
     private String status;
     private long createdAt;
     private long updatedAt;
@@ -85,6 +88,30 @@ public class DOProjectListItem {
 
     public void setLocationCity(String locationCity) {
         this.locationCity = locationCity;
+    }
+
+    public String getDsDivision() {
+        return dsDivision;
+    }
+
+    public void setDsDivision(String dsDivision) {
+        this.dsDivision = dsDivision;
+    }
+
+    public String getProvince() {
+        return province;
+    }
+
+    public void setProvince(String province) {
+        this.province = province;
+    }
+
+    public String getDistrict() {
+        return district;
+    }
+
+    public void setDistrict(String district) {
+        this.district = district;
     }
 
     public String getStatus() {

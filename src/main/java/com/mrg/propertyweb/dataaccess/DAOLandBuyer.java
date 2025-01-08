@@ -419,7 +419,7 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                 queryString += " and p.rentOrSell in " + gson.toJson(rentOrSell);
             }
             if (!landBuyerRequirement.getCategories().isEmpty()) {
-                queryString += " and p.category in " + gson.toJson(landBuyerRequirement.getCategories());
+                queryString += " and any(ca in " + gson.toJson(landBuyerRequirement.getCategories()) + " where ca in p.categories)";
             }
 
             if (!landBuyerRequirement.getAcceptableLocations().isEmpty()) {

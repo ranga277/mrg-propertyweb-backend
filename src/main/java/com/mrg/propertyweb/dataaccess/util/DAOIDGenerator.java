@@ -61,6 +61,43 @@ public class DAOIDGenerator {
 
     }
 
+    public static String getNumberId(String labelName) throws CustomException {
+        try {
+            if (dbFactory == null) {
+                dbFactory = DBManager.getInstance().getFactory();
+            }
+            try (Session session = dbFactory.getSession()) {
+                final String queryString = "MERGE (seq:Sequence {name: '" + labelName + "', prefix:'" + getPrefix(labelName).toUpperCase() + "'}) ON CREATE SET seq.value = 0";
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+
+                final String queryString1 = "MATCH (seq:Sequence {name: '" + labelName + "'}) SET seq.value = seq.value + 1 "
+                        + "  WITH seq, TOSTRING(seq.value) AS valueString RETURN valueString AS nextId";
+
+                return session.executeWrite(tx -> {
+                    String id = null;
+                    Result result = (Result) tx.run(queryString1);
+                    while (result.hasNext()) {
+                        id = result.single().get("nextId").asString();
+                        break;
+                    }
+                    if (id == null) {
+                        logger.error("DAOIDGenerator error");
+                    }
+                    return id;
+                });
+
+            }
+
+        } catch (CustomException ex) {
+            logger.error("DAOIDGenerator:getId -------------> Custom Ex : " + ex);
+            throw ex;
+        }
+
+    }
+
     public static String getPrefix(String label) {
 
         Pattern pattern = Pattern.compile("[A-Z]");

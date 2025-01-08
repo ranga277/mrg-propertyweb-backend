@@ -495,7 +495,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             }
 
             if (!houseBuyerRequirement.getCategories().isEmpty()) {
-                queryString += " and p.category in " + gson.toJson(houseBuyerRequirement.getCategories());
+                queryString += " and any(ca in " + gson.toJson(houseBuyerRequirement.getCategories()) + " where ca in p.categories)";
             }
 
             if (!houseBuyerRequirement.getAcceptableLocations().isEmpty()) {

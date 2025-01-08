@@ -518,7 +518,7 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public DOAgent getClosestAgent(String propertyClass, String transactionType, String province, String district, String dsDivision, double price) throws CustomException {
+    public DOAgent getClosestAgent(String propertyClass, String transactionType, String province, String district, String dsDivision, double price, String categoryStr) throws CustomException {
         try {
             /*
             String queryString = "WITH point({latitude: " + 0 + ", longitude: " + 0 + "}) AS targetLocation "
@@ -535,6 +535,7 @@ public class DAOProperty implements IDAOProperty {
                     + " a.status IN ['" + DataUtil.STATUS_ACTIVE_F_L1 + "', '" + DataUtil.STATUS_ACTIVE_F_L2 + "', '" + DataUtil.STATUS_ACTIVE + "'] AND"
                     + " a.priceRangeMax >=" + price + " AND"
                     + " a.priceRangeMin <=" + price + " AND"
+                    + " ANY(ca IN " + categoryStr + " WHERE ca IN a.categories) AND"
                     + " (a.wholeCountry = true OR ANY(ar IN allocateAreasSearch WHERE ar.province = '" + province + "' AND (ar.district = '" + district + "' OR ar.district = '*') AND (ar.dsDivision = '" + dsDivision + "' OR ar.dsDivision = '*')))"
                     + " RETURN a LIMIT 1";
 
