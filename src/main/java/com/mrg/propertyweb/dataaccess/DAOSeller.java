@@ -489,7 +489,7 @@ public class DAOSeller implements IDAOSeller {
             }
             if (own) {
                 if (!whereClause.isEmpty()) {
-                    queryString = "MATCH (a:Seller) OPTIONAL MATCH (a)-[R_SELLER]-(p:Property) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "' OR a.createdBy = '" + userId + "') AND " + whereClause;
+                    queryString = "MATCH (a:Seller) OPTIONAL MATCH (a)-[R_SELLER]-(p:Property) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') AND " + whereClause;
                 } else {
                     queryString = "MATCH (a:Seller) OPTIONAL MATCH (a)-[R_SELLER]-(p:Property) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') ";
                 }
