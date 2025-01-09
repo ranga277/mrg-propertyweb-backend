@@ -112,9 +112,13 @@ public class BuyerManager implements IBuyerManager {
 
             //String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", buyer.getWhatsAppNumber());
             //buyer.setWhatsAppNumber(whatsAppNumber);
-
-            String email = InputValidatorUtil.validateStringProperty("Email", buyer.getEmail());
-            buyer.setEmail(email);
+            if (buyer.getEmails() != null && !buyer.getEmails().isEmpty()) {
+                for (String email : buyer.getEmails()) {
+                    if (!InputValidatorUtil.isValidEmail(email)) {
+                        throw new InvalidInputException("Invalid Email. Email : " + email);
+                    }
+                }
+            }
 
             String address = InputValidatorUtil.fillDefaultPropertyValues(buyer.getAddress());
             buyer.setAddress(address);
@@ -131,16 +135,12 @@ public class BuyerManager implements IBuyerManager {
             String idType = InputValidatorUtil.fillDefaultPropertyValues(buyer.getIdType());
             buyer.setIdType(idType);
 
+            if (buyer.getOverseasNumber() == null) {
+                buyer.setOverseasNumber(new com.google.gson.JsonObject());
+            }
+
             if (daoBuyer.isBuyerExistsByMobileNumber(mobileNumber)) {
                 throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
-            }
-
-            if (!InputValidatorUtil.isValidEmail(email)) {
-                throw new InvalidInputException("Invalid Email. Email : " + email);
-            }
-
-            if (daoBuyer.isBuyerExistsByEmail(email)) {
-                throw new AlreadyExistException("Email already exist. Email : " + email);
             }
 
             ArrayList<DODocument> documents = buyer.getDocuments();
@@ -205,8 +205,13 @@ public class BuyerManager implements IBuyerManager {
             String fullName = InputValidatorUtil.validateStringProperty("Full Name", buyer.getFullName());
             buyer.setFullName(fullName);
 
-            String email = InputValidatorUtil.fillDefaultPropertyValues(buyer.getEmail());
-            buyer.setEmail(email);
+            if (buyer.getEmails() != null && !buyer.getEmails().isEmpty()) {
+                for (String email : buyer.getEmails()) {
+                    if (!InputValidatorUtil.isValidEmail(email)) {
+                        throw new InvalidInputException("Invalid Email. Email : " + email);
+                    }
+                }
+            }
 
             String address = InputValidatorUtil.fillDefaultPropertyValues(buyer.getAddress());
             buyer.setAddress(address);
@@ -223,22 +228,15 @@ public class BuyerManager implements IBuyerManager {
                 }
             }
 
-            if (!buyerResult.getEmail().equals(email)) {
-                if (!InputValidatorUtil.isValidEmail(email)) {
-                    throw new InvalidInputException("Invalid Email. Email : " + email);
-                }
-
-                if (daoBuyer.isBuyerExistsByEmail(email)) {
-                    throw new AlreadyExistException("Email already exist. Email : " + email);
-                }
-            }
-
             String idNumber = InputValidatorUtil.fillDefaultPropertyValues(buyer.getIdNumber());
             buyer.setIdNumber(idNumber);
 
             String idType = InputValidatorUtil.fillDefaultPropertyValues(buyer.getIdType());
             buyer.setIdType(idType);
-
+            
+            if (buyer.getOverseasNumber() == null) {
+                buyer.setOverseasNumber(new com.google.gson.JsonObject());
+            }
             ArrayList<DODocument> documents = buyer.getDocuments();
             if (documents == null || documents.isEmpty()) {
                 //throw new InvalidInputException("Invalid input data. document ids are Empty.");

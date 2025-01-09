@@ -350,7 +350,6 @@ public class DAODataFillUtil {
         land.setStatus(getAsString(vProperty.get("status")));
         land.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
-
         land.setName(getAsString(vLand.get("name")));
         land.setAddress(getAsString(vLand.get("address")));
         land.setDescription(getAsString(vLand.get("description")));
@@ -505,14 +504,19 @@ public class DAODataFillUtil {
     public static DOBuyer getBuyer(Value vData) {
         DOBuyer buyer = new DOBuyer();
         buyer.setBuyerId(getAsString(vData.get("buyerId")));
+        buyer.setSalutation(getAsString(vData.get("salutation")));
         buyer.setFullName(getAsString(vData.get("fullName")));
-        buyer.setEmail(getAsString(vData.get("email")));
         buyer.setMobileNumber(getAsString(vData.get("mobileNumber")));
+        buyer.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
         buyer.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
+        buyer.setEmails(getAsArrayList(vData.get("emails")));
+        buyer.setOtherContactNumbers(getAsJsonArray(vData.get("otherContactNumbers")));
+        buyer.setOverseasNumber(getAsJsonObject(vData.get("overseasNumber")));
         buyer.setAddress(getAsString(vData.get("address")));
         buyer.setCity(getAsString(vData.get("city")));
         buyer.setCountry(getAsString(vData.get("country")));
         buyer.setIdNumber(getAsString(vData.get("idNumber")));
+        buyer.setIsIdNumberAvailable(getAsBoolean(vData.get("isIdNumberAvailable")));
         buyer.setIdType(getAsString(vData.get("idType")));
         buyer.setStatus(getAsString(vData.get("status")));
         buyer.setCreatedAt(getAsLong(vData.get("createdAt")));
@@ -523,14 +527,19 @@ public class DAODataFillUtil {
     public static DOBuyerListItem getBuyerListItem(Value vData) {
         DOBuyerListItem buyer = new DOBuyerListItem();
         buyer.setBuyerId(getAsString(vData.get("buyerId")));
+        buyer.setSalutation(getAsString(vData.get("salutation")));
         buyer.setFullName(getAsString(vData.get("fullName")));
-        buyer.setEmail(getAsString(vData.get("email")));
         buyer.setMobileNumber(getAsString(vData.get("mobileNumber")));
+        buyer.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
         buyer.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
+        buyer.setEmails(getAsArrayList(vData.get("emails")));
+        buyer.setOtherContactNumbers(getAsJsonArray(vData.get("otherContactNumbers")));
+        buyer.setOverseasNumber(getAsJsonObject(vData.get("overseasNumber")));
         buyer.setAddress(getAsString(vData.get("address")));
         buyer.setCity(getAsString(vData.get("city")));
         buyer.setCountry(getAsString(vData.get("country")));
         buyer.setIdNumber(getAsString(vData.get("idNumber")));
+        buyer.setIsIdNumberAvailable(getAsBoolean(vData.get("isIdNumberAvailable")));
         buyer.setIdType(getAsString(vData.get("idType")));
         buyer.setStatus(getAsString(vData.get("status")));
         buyer.setCreatedAt(getAsLong(vData.get("createdAt")));
@@ -548,9 +557,7 @@ public class DAODataFillUtil {
         seller.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
         seller.setEmails(getAsArrayList(vData.get("emails")));
         seller.setPrimaryContactNumber(getAsString(vData.get("primaryContactNumber")));
-        String otherContactNumbersString = getAsString(vData.get("otherContactNumbers"));
-        JsonArray contactNumbers = gson.fromJson(otherContactNumbersString, JsonArray.class);
-        seller.setOtherContactNumbers(contactNumbers);
+        seller.setOtherContactNumbers(getAsJsonArray(vData.get("otherContactNumbers")));
         seller.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
         seller.setAddress(getAsString(vData.get("address")));
         seller.setCity(getAsString(vData.get("city")));

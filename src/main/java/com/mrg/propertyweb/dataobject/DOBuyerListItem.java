@@ -1,9 +1,48 @@
 /*
+{
+    "buyerId": "sfd",
+    "salutation": "Mr",
+    "fullName": "Binara Sadaruwan",
+    "mobileNumber": "90239032",
+    "sameAsMobile": true,
+    "whatsAppNumber": "9247924792",
+    "emails": [
+        "sadun@gmakkda.com",
+        "kasun@gmakkda.com"
+    ],
+    "otherContactNumbers": [
+        {
+            "salutation": "Mr",
+            "contactNumber": "0428084204802",
+            "name": "nalin"
+        }
+    ],
+    "overseasNumber": {
+        "countryCode": "+94",
+        "contactNumber": "0428084204802",
+        "timeZone": "America/New_York",
+        "iso2": "US"
+    },
+    "address": "Matara",
+    "city": "Kekanadura",
+    "country": "sri lanaka",
+    "idNumber": "09420",
+    "isIdNumberAvailable": false,
+    "idType": "NIC",
+    "documents": [
+        {
+            "documentId": "{{documentId}}"
+        }
+    ]
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.mrg.propertyweb.dataobject;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import java.util.ArrayList;
 
 /**
  *
@@ -12,14 +51,19 @@ package com.mrg.propertyweb.dataobject;
 public class DOBuyerListItem {
 
     private String buyerId;
+    private String salutation;
     private String fullName;
-    private String email;
     private String mobileNumber;
+    private boolean sameAsMobile;
     private String whatsAppNumber;
+    private ArrayList<String> emails = new ArrayList<>();
+    private JsonArray otherContactNumbers;
+    private JsonObject overseasNumber;
     private String address;
     private String city;
     private String country;
     private String idNumber;
+    private boolean isIdNumberAvailable;
     private String idType;
     private String status;
     private long createdAt;
@@ -33,20 +77,20 @@ public class DOBuyerListItem {
         this.buyerId = buyerId;
     }
 
+    public String getSalutation() {
+        return salutation;
+    }
+
+    public void setSalutation(String salutation) {
+        this.salutation = salutation;
+    }
+
     public String getFullName() {
         return fullName;
     }
 
     public void setFullName(String fullName) {
         this.fullName = fullName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public String getMobileNumber() {
@@ -57,12 +101,44 @@ public class DOBuyerListItem {
         this.mobileNumber = mobileNumber;
     }
 
+    public boolean isSameAsMobile() {
+        return sameAsMobile;
+    }
+
+    public void setSameAsMobile(boolean sameAsMobile) {
+        this.sameAsMobile = sameAsMobile;
+    }
+
     public String getWhatsAppNumber() {
         return whatsAppNumber;
     }
 
     public void setWhatsAppNumber(String whatsAppNumber) {
         this.whatsAppNumber = whatsAppNumber;
+    }
+
+    public ArrayList<String> getEmails() {
+        return emails;
+    }
+
+    public void setEmails(ArrayList<String> emails) {
+        this.emails = emails;
+    }
+
+    public JsonArray getOtherContactNumbers() {
+        return otherContactNumbers;
+    }
+
+    public void setOtherContactNumbers(JsonArray otherContactNumbers) {
+        this.otherContactNumbers = otherContactNumbers;
+    }
+
+    public JsonObject getOverseasNumber() {
+        return overseasNumber;
+    }
+
+    public void setOverseasNumber(JsonObject overseasNumber) {
+        this.overseasNumber = overseasNumber;
     }
 
     public String getAddress() {
@@ -93,16 +169,24 @@ public class DOBuyerListItem {
         return idNumber;
     }
 
+    public void setIdNumber(String idNumber) {
+        this.idNumber = idNumber;
+    }
+
+    public boolean isIsIdNumberAvailable() {
+        return isIdNumberAvailable;
+    }
+
+    public void setIsIdNumberAvailable(boolean isIdNumberAvailable) {
+        this.isIdNumberAvailable = isIdNumberAvailable;
+    }
+
     public String getIdType() {
         return idType;
     }
 
     public void setIdType(String idType) {
         this.idType = idType;
-    }
-
-    public void setIdNumber(String idNumber) {
-        this.idNumber = idNumber;
     }
 
     public String getStatus() {
