@@ -797,6 +797,7 @@ public class DAODataFillUtil {
         tower.setNoOfFloors(getAsInt(vData.get("noOfFloors")));
         tower.setUnitsPerFloor(getAsInt(vData.get("unitsPerFloor")));
         tower.setNoOfElevators(getAsInt(vData.get("noOfElevators")));
+        tower.setFeatures(getAsJsonArray(vData.get("features")));
         return tower;
     }
 

@@ -596,42 +596,42 @@ public class DAOHouse implements IDAOHouse {
                         break;
                     }
                     if (house != null) {
-                        String landmarkQueryString = "MATCH (h:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d:Distance) RETURN d";
+                        String landmarkQueryString = "MATCH (h:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d:Distance) RETURN d ORDER BY d.name";
                         result = (Result) tx.run(landmarkQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             house.getLandmarks().add(DAODataFillUtil.getDistance(vData));
                         }
 
-                        String townQueryString = "MATCH (ap:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_TOWN + "]-(d:Distance) RETURN d";
+                        String townQueryString = "MATCH (ap:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_TOWN + "]-(d:Distance) RETURN d ORDER BY d.name";
                         result = (Result) tx.run(townQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             house.getTowns().add(DAODataFillUtil.getDistance(vData));
                         }
 
-                        String busStopQueryString = "MATCH (ap:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]-(d:Distance) RETURN d";
+                        String busStopQueryString = "MATCH (ap:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]-(d:Distance) RETURN d ORDER BY d.name";
                         result = (Result) tx.run(busStopQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             house.getBusStops().add(DAODataFillUtil.getDistance(vData));
                         }
 
-                        String railwayStationQueryString = "MATCH (ap:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]-(d:Distance) RETURN d";
+                        String railwayStationQueryString = "MATCH (ap:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]-(d:Distance) RETURN d ORDER BY d.name";
                         result = (Result) tx.run(railwayStationQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             house.getRailwayStations().add(DAODataFillUtil.getDistance(vData));
                         }
 
-                        String metroStationQueryString = "MATCH (ap:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]-(d:Distance) RETURN d";
+                        String metroStationQueryString = "MATCH (ap:House {pid: '" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]-(d:Distance) RETURN d ORDER BY d.name";
                         result = (Result) tx.run(metroStationQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             house.getMetroStations().add(DAODataFillUtil.getDistance(vData));
                         }
 
-                        String documentQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
+                        String documentQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d ORDER BY d.sortIndex";
                         result = (Result) tx.run(documentQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();

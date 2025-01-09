@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.google.gson.Gson;
 import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -38,6 +39,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
     IDbFactory dbFactory;
+    Gson gson = new Gson();
 
     DAOApartmentProject(IDbFactory db) {
         dbFactory = db;
@@ -135,7 +137,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
 
             if (!project.getTowers().isEmpty()) {
                 for (DOTower tower : project.getTowers()) {
-                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_TOWER + "]->(:Tower  {name:'" + tower.getName() + "', noOfFloors:" + tower.getNoOfFloors() + ", unitsPerFloor:" + tower.getUnitsPerFloor() + ", noOfElevators:" + tower.getNoOfElevators() + "} )";
+                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_TOWER + "]->(:Tower  {name:'" + tower.getName() + "', noOfFloors:" + tower.getNoOfFloors() + ", unitsPerFloor:" + tower.getUnitsPerFloor() + ", noOfElevators:" + tower.getNoOfElevators() + ", features:'" + gson.toJson(tower.getFeatures()) + "'} )";
                 }
             }
 
@@ -267,7 +269,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
 
             if (!project.getTowers().isEmpty()) {
                 for (DOTower tower : project.getTowers()) {
-                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_TOWER + "]->(:Tower  {name:'" + tower.getName() + "', noOfFloors:" + tower.getNoOfFloors() + ", unitsPerFloor:" + tower.getUnitsPerFloor() + ", noOfElevators:" + tower.getNoOfElevators() + "} )";
+                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_TOWER + "]->(:Tower  {name:'" + tower.getName() + "', noOfFloors:" + tower.getNoOfFloors() + ", unitsPerFloor:" + tower.getUnitsPerFloor() + ", noOfElevators:" + tower.getNoOfElevators() + ", features:'" + gson.toJson(tower.getFeatures()) + "'} )";
                 }
             }
 
@@ -345,63 +347,63 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                     }
 
                     if (project != null) {
-                        String landmarkQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d:Distance) RETURN d";
+                        String landmarkQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d:Distance) RETURN d ORDER BY d.name";
                         result = (Result) tx.run(landmarkQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             project.getLandmarks().add(DAODataFillUtil.getDistance(vData));
                         }
 
-                        String townQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_TOWN + "]-(d:Distance) RETURN d";
+                        String townQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_TOWN + "]-(d:Distance) RETURN d ORDER BY d.name";
                         result = (Result) tx.run(townQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             project.getTowns().add(DAODataFillUtil.getDistance(vData));
                         }
 
-                        String busStopQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]-(d:Distance) RETURN d";
+                        String busStopQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]-(d:Distance) RETURN d ORDER BY d.name";
                         result = (Result) tx.run(busStopQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             project.getBusStops().add(DAODataFillUtil.getDistance(vData));
                         }
 
-                        String railwayStationQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]-(d:Distance) RETURN d";
+                        String railwayStationQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]-(d:Distance) RETURN d ORDER BY d.name";
                         result = (Result) tx.run(railwayStationQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             project.getRailwayStations().add(DAODataFillUtil.getDistance(vData));
                         }
 
-                        String metroStationQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]-(d:Distance) RETURN d";
+                        String metroStationQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]-(d:Distance) RETURN d ORDER BY d.name";
                         result = (Result) tx.run(metroStationQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             project.getMetroStations().add(DAODataFillUtil.getDistance(vData));
                         }
 
-                        String towerQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_TOWER + "]-(t:Tower) RETURN t";
+                        String towerQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_TOWER + "]-(t:Tower) RETURN t ORDER BY t.name";
                         result = (Result) tx.run(towerQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             project.getTowers().add(DAODataFillUtil.getTower(vData));
                         }
 
-                        String parkingQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_PARKING + "]-(s:Select) RETURN s";
+                        String parkingQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_PARKING + "]-(s:Select) RETURN s ORDER BY s.name";
                         result = (Result) tx.run(parkingQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             project.getParking().add(DAODataFillUtil.getSelect(vData));
                         }
 
-                        String commonFacilitieQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_COMMON_FACILITIE + "]-(s:Select) RETURN s";
+                        String commonFacilitieQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_COMMON_FACILITIE + "]-(s:Select) RETURN s ORDER BY s.name";
                         result = (Result) tx.run(commonFacilitieQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             project.getCommonFacilities().add(DAODataFillUtil.getSelect(vData));
                         }
 
-                        String additionalFeatureQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]-(s:Select) RETURN s";
+                        String additionalFeatureQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]-(s:Select) RETURN s ORDER BY s.name";
                         result = (Result) tx.run(additionalFeatureQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
