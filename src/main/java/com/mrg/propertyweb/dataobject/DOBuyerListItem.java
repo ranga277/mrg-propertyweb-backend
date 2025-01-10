@@ -1,39 +1,4 @@
 /*
-{
-    "buyerId": "sfd",
-    "salutation": "Mr",
-    "fullName": "Binara Sadaruwan",
-    "mobileNumber": "90239032",
-    "sameAsMobile": true,
-    "whatsAppNumber": "9247924792",
-    "emails": [
-        "sadun@gmakkda.com",
-        "kasun@gmakkda.com"
-    ],
-    "otherContactNumbers": [
-        {
-            "salutation": "Mr",
-            "contactNumber": "0428084204802",
-            "name": "nalin"
-        }
-    ],
-    "overseasNumber": {
-        "countryCode": "+94",
-        "contactNumber": "0428084204802",
-        "timeZone": "America/New_York",
-        "iso2": "US"
-    },
-    "address": "Matara",
-    "city": "Kekanadura",
-    "country": "sri lanaka",
-    "idNumber": "09420",
-    "isIdNumberAvailable": false,
-    "idType": "NIC",
-    "documents": [
-        {
-            "documentId": "{{documentId}}"
-        }
-    ]
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
@@ -56,7 +21,7 @@ public class DOBuyerListItem {
     private String mobileNumber;
     private boolean sameAsMobile;
     private String whatsAppNumber;
-    private ArrayList<String> emails = new ArrayList<>();
+    private JsonArray emails;
     private JsonArray otherContactNumbers;
     private JsonObject overseasNumber;
     private String address;
@@ -117,11 +82,11 @@ public class DOBuyerListItem {
         this.whatsAppNumber = whatsAppNumber;
     }
 
-    public ArrayList<String> getEmails() {
+    public JsonArray getEmails() {
         return emails;
     }
 
-    public void setEmails(ArrayList<String> emails) {
+    public void setEmails(JsonArray emails) {
         this.emails = emails;
     }
 

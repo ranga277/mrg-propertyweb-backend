@@ -74,7 +74,7 @@ public class DAOIDGenerator {
                 });
 
                 final String queryString1 = "MATCH (seq:Sequence {name: '" + labelName + "'}) SET seq.value = seq.value + 1 "
-                        + "  WITH seq, TOSTRING(seq.value) AS valueString RETURN valueString AS nextId";
+                        + "  WITH seq, TOSTRING(seq.value) AS valueString RETURN SUBSTRING('0000', size(valueString)) + valueString AS nextId";
 
                 return session.executeWrite(tx -> {
                     String id = null;

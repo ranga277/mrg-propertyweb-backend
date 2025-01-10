@@ -71,7 +71,7 @@ public class DAOSeller implements IDAOSeller {
             params.put("sameAsMobile", seller.isSameAsMobile());
             params.put("whatsAppNumber", seller.getWhatsAppNumber());
             params.put("otherContactNumbers", gson.toJson(seller.getOtherContactNumbers()));
-            params.put("emails", seller.getEmails());
+            params.put("emails", gson.toJson(seller.getEmails()));
             params.put("address", seller.getAddress());
             params.put("city", seller.getCity());
             params.put("country", seller.getCountry());
@@ -164,7 +164,7 @@ public class DAOSeller implements IDAOSeller {
             params.put("sameAsMobile", seller.isSameAsMobile());
             params.put("whatsAppNumber", seller.getWhatsAppNumber());
             params.put("otherContactNumbers", gson.toJson(seller.getOtherContactNumbers()));
-            params.put("emails", seller.getEmails());
+            params.put("emails", gson.toJson(seller.getEmails()));
             params.put("address", seller.getAddress());
             params.put("city", seller.getCity());
             params.put("country", seller.getCountry());

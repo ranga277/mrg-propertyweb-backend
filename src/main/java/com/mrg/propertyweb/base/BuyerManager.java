@@ -112,13 +112,13 @@ public class BuyerManager implements IBuyerManager {
 
             //String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", buyer.getWhatsAppNumber());
             //buyer.setWhatsAppNumber(whatsAppNumber);
-            if (buyer.getEmails() != null && !buyer.getEmails().isEmpty()) {
-                for (String email : buyer.getEmails()) {
-                    if (!InputValidatorUtil.isValidEmail(email)) {
-                        throw new InvalidInputException("Invalid Email. Email : " + email);
-                    }
-                }
-            }
+//            if (buyer.getEmails() != null && !buyer.getEmails().isEmpty()) {
+//                for (String email : buyer.getEmails()) {
+//                    if (!InputValidatorUtil.isValidEmail(email)) {
+//                        throw new InvalidInputException("Invalid Email. Email : " + email);
+//                    }
+//                }
+//            }
 
             String address = InputValidatorUtil.fillDefaultPropertyValues(buyer.getAddress());
             buyer.setAddress(address);
@@ -205,13 +205,13 @@ public class BuyerManager implements IBuyerManager {
             String fullName = InputValidatorUtil.validateStringProperty("Full Name", buyer.getFullName());
             buyer.setFullName(fullName);
 
-            if (buyer.getEmails() != null && !buyer.getEmails().isEmpty()) {
-                for (String email : buyer.getEmails()) {
-                    if (!InputValidatorUtil.isValidEmail(email)) {
-                        throw new InvalidInputException("Invalid Email. Email : " + email);
-                    }
-                }
-            }
+//            if (buyer.getEmails() != null && !buyer.getEmails().isEmpty()) {
+//                for (String email : buyer.getEmails()) {
+//                    if (!InputValidatorUtil.isValidEmail(email)) {
+//                        throw new InvalidInputException("Invalid Email. Email : " + email);
+//                    }
+//                }
+//            }
 
             String address = InputValidatorUtil.fillDefaultPropertyValues(buyer.getAddress());
             buyer.setAddress(address);

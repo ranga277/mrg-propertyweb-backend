@@ -68,7 +68,7 @@ public class DAOBuyer implements IDAOBuyer {
             params.put("sameAsMobile", buyer.isSameAsMobile());
             params.put("whatsAppNumber", buyer.getWhatsAppNumber());
             params.put("otherContactNumbers", gson.toJson(buyer.getOtherContactNumbers()));
-            params.put("emails", buyer.getEmails());
+            params.put("emails", gson.toJson(buyer.getEmails()));
             params.put("address", buyer.getAddress());
             params.put("city", buyer.getCity());
             params.put("country", buyer.getCountry());

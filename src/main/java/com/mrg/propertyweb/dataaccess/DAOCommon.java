@@ -1,0 +1,146 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mrg.propertyweb.dataaccess;
+
+import com.google.gson.Gson;
+import com.mrg.propertyweb.exceptions.CustomException;
+import com.mrg.propertyweb.exceptions.DatabaseException;
+import com.mrg.propertyweb.dbmanager.IDbFactory;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.neo4j.driver.Result;
+import org.neo4j.driver.Session;
+import org.neo4j.driver.Value;
+
+/**
+ *
+ * @author Suranga
+ */
+public class DAOCommon implements IDAOCommon {
+
+    private final Logger logger = LogManager.getLogger(this.getClass().getName());
+    IDbFactory dbFactory;
+    Gson gson = new Gson();
+
+    DAOCommon(IDbFactory db) {
+        dbFactory = db;
+    }
+
+    @Override
+    public void create(String type, String name) throws CustomException {
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("name", name);
+            params.put("createdAt", currentTime);
+
+            String queryString = "CREATE (n:" + type + "{"
+                    + "name:$name,"
+                    + "createdAt : $createdAt"
+                    + "} )";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<String> list(String type) throws CustomException {
+
+        try {
+
+            String queryString = "MATCH (n:" + type + ") RETURN n ORDER BY n.createdAt";
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<String> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        list.add(vData.get("name").asString());
+                    }
+                    return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void delete(String type, String name) throws CustomException {
+        try {
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("name", name);
+
+            String queryString = "MATCH (n:" + type + ") WHERE n.name = $name DELETE n";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public boolean isExists(String type, String name) throws CustomException {
+        try {
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("name", name);
+            String queryString = "MATCH (n:" + type + ") WHERE n.name = $name RETURN n";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString, params);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+}

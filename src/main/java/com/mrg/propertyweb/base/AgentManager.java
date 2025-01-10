@@ -111,13 +111,13 @@ public class AgentManager implements IAgentManager {
            // String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", agent.getWhatsAppNumber());
             //agent.setWhatsAppNumber(whatsAppNumber);
 
-            if (agent.getEmails() != null && !agent.getEmails().isEmpty()) {
-                for (String email : agent.getEmails()) {
-                    if (!InputValidatorUtil.isValidEmail(email)) {
-                        throw new InvalidInputException("Invalid Email. Email : " + email);
-                    }
-                }
-            }
+//            if (agent.getEmails() != null && !agent.getEmails().isEmpty()) {
+//                for (String email : agent.getEmails()) {
+//                    if (!InputValidatorUtil.isValidEmail(email)) {
+//                        throw new InvalidInputException("Invalid Email. Email : " + email);
+//                    }
+//                }
+//            }
 
             String address = InputValidatorUtil.fillDefaultPropertyValues(agent.getAddress());
             agent.setAddress(address);
@@ -223,13 +223,13 @@ public class AgentManager implements IAgentManager {
             String fullName = InputValidatorUtil.validateStringProperty("Full Name", agent.getFullName());
             agent.setFullName(fullName);
 
-            if (agent.getEmails() != null && !agent.getEmails().isEmpty()) {
-                for (String email : agent.getEmails()) {
-                    if (!InputValidatorUtil.isValidEmail(email)) {
-                        throw new InvalidInputException("Invalid Email. Email : " + email);
-                    }
-                }
-            }
+//            if (agent.getEmails() != null && !agent.getEmails().isEmpty()) {
+//                for (String email : agent.getEmails()) {
+//                    if (!InputValidatorUtil.isValidEmail(email)) {
+//                        throw new InvalidInputException("Invalid Email. Email : " + email);
+//                    }
+//                }
+//            }
 
             JsonArray contactNumbers = agent.getOtherContactNumbers();
             if (contactNumbers == null) {

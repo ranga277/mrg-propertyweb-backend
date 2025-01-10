@@ -104,13 +104,13 @@ public class StaffManager implements IStaffManager {
 
             //String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", staff.getWhatsAppNumber());
             //staff.setWhatsAppNumber(whatsAppNumber);
-            if (staff.getEmails() != null && !staff.getEmails().isEmpty()) {
-                for (String email : staff.getEmails()) {
-                    if (!InputValidatorUtil.isValidEmail(email)) {
-                        throw new InvalidInputException("Invalid Email. Email : " + email);
-                    }
-                }
-            }
+//            if (staff.getEmails() != null && !staff.getEmails().isEmpty()) {
+//                for (String email : staff.getEmails()) {
+//                    if (!InputValidatorUtil.isValidEmail(email)) {
+//                        throw new InvalidInputException("Invalid Email. Email : " + email);
+//                    }
+//                }
+//            }
 
             //String address = InputValidatorUtil.validateStringProperty("Address", staff.getAddress());
             //staff.setAddress(address);
@@ -214,13 +214,13 @@ public class StaffManager implements IStaffManager {
             String fullName = InputValidatorUtil.validateStringProperty("Full Name", staff.getFullName());
             staff.setFullName(fullName);
 
-            if (staff.getEmails() != null && !staff.getEmails().isEmpty()) {
-                for (String email : staff.getEmails()) {
-                    if (!InputValidatorUtil.isValidEmail(email)) {
-                        throw new InvalidInputException("Invalid Email. Email : " + email);
-                    }
-                }
-            }
+//            if (staff.getEmails() != null && !staff.getEmails().isEmpty()) {
+//                for (String email : staff.getEmails()) {
+//                    if (!InputValidatorUtil.isValidEmail(email)) {
+//                        throw new InvalidInputException("Invalid Email. Email : " + email);
+//                    }
+//                }
+//            }
 
             //String idNumber = InputValidatorUtil.validateStringProperty("Id Number", staff.getIdNumber());
             //staff.setIdNumber(idNumber);

@@ -24,7 +24,7 @@ public class DOSellerListItem {
     private boolean sameAsMobile;
     private String whatsAppNumber;
     private JsonArray otherContactNumbers;
-    private ArrayList<String> emails = new ArrayList<>();
+    private JsonArray emails;
     private String address;
     private String sourceType;
     private long dateOfAdvertisement;
@@ -114,11 +114,11 @@ public class DOSellerListItem {
         this.otherContactNumbers = otherContactNumbers;
     }
 
-    public ArrayList<String> getEmails() {
+    public JsonArray getEmails() {
         return emails;
     }
 
-    public void setEmails(ArrayList<String> emails) {
+    public void setEmails(JsonArray emails) {
         this.emails = emails;
     }
 
