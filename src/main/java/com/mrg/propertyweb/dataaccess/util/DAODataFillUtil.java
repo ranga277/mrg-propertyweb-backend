@@ -567,6 +567,7 @@ public class DAODataFillUtil {
         seller.setIdType(getAsString(vData.get("idType")));
         seller.setOverseasNumber(getAsJsonObject(vData.get("overseasNumber")));
         seller.setSourceType(getAsString(vData.get("sourceType")));
+        seller.setSourceData(getAsJsonObject(vData.get("sourceData")));
         seller.setDateOfAdvertisement(getAsLong(vData.get("dateOfAdvertisement")));
         seller.setDirectContact(getAsBoolean(vData.get("directContact")));
         seller.setNote(getAsString(vData.get("note")));
@@ -597,6 +598,7 @@ public class DAODataFillUtil {
         seller.setIdType(getAsString(vData.get("idType")));
         seller.setOverseasNumber(getAsJsonObject(vData.get("overseasNumber")));
         seller.setSourceType(getAsString(vData.get("sourceType")));
+        seller.setSourceData(getAsJsonObject(vData.get("sourceData")));
         seller.setDateOfAdvertisement(getAsLong(vData.get("dateOfAdvertisement")));
         seller.setDirectContact(getAsBoolean(vData.get("directContact")));
         seller.setNote(getAsString(vData.get("note")));

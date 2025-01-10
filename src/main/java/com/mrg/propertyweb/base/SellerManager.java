@@ -120,6 +120,9 @@ public class SellerManager implements ISellerManager {
                 seller.setOverseasNumber(new JsonObject());
             }
 
+            if (seller.getSourceData() == null) {
+                seller.setSourceData(new JsonObject());
+            }
             //String overseasNumber = InputValidatorUtil.fillDefaultPropertyValues(seller.getOverseasNumber());
             //seller.setOverseasNumber(overseasNumber);
             String idNumber = InputValidatorUtil.fillDefaultPropertyValues(seller.getIdNumber());
@@ -204,7 +207,9 @@ public class SellerManager implements ISellerManager {
             if (seller.getOverseasNumber() == null) {
                 seller.setOverseasNumber(new JsonObject());
             }
-
+            if (seller.getSourceData() == null) {
+                seller.setSourceData(new JsonObject());
+            }
             String primaryContactNumber = InputValidatorUtil.validateStringProperty("Primary Contact Number", seller.getPrimaryContactNumber());
             seller.setPrimaryContactNumber(primaryContactNumber);
 
