@@ -104,4 +104,9 @@ public class Neo4jDbDAOFactory implements IDAOFactory {
         return new DAOLandBuyer(dbFactory);
     }
 
+    @Override
+    public IDAOCommon getCommonDAO() {
+        return new DAOCommon(dbFactory);
+    }
+
 }

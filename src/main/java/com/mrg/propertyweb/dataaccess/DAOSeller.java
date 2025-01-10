@@ -71,7 +71,7 @@ public class DAOSeller implements IDAOSeller {
             params.put("sameAsMobile", seller.isSameAsMobile());
             params.put("whatsAppNumber", seller.getWhatsAppNumber());
             params.put("otherContactNumbers", gson.toJson(seller.getOtherContactNumbers()));
-            params.put("emails", seller.getEmails());
+            params.put("emails", gson.toJson(seller.getEmails()));
             params.put("address", seller.getAddress());
             params.put("city", seller.getCity());
             params.put("country", seller.getCountry());
@@ -79,6 +79,7 @@ public class DAOSeller implements IDAOSeller {
             params.put("idType", seller.getIdType());
             params.put("overseasNumber", gson.toJson(seller.getOverseasNumber()));
             params.put("sourceType", seller.getSourceType());
+            params.put("sourceData", gson.toJson(seller.getSourceData()));
             params.put("note", seller.getNote());
             params.put("remark", seller.getRemark());
             params.put("isIdNumberAvailable", seller.isIsIdNumberAvailable());
@@ -87,7 +88,6 @@ public class DAOSeller implements IDAOSeller {
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
-
             String queryString = "CREATE (a:Seller {"
                     + "sellerId:$sellerId,"
                     + "type:$type,"
@@ -106,6 +106,7 @@ public class DAOSeller implements IDAOSeller {
                     + "idType:$idType,"
                     + "overseasNumber:$overseasNumber,"
                     + "sourceType:$sourceType,"
+                    + "sourceData:$sourceData,"
                     + "note:$note,"
                     + "remark:$remark,"
                     + "isIdNumberAvailable:$isIdNumberAvailable,"
@@ -164,7 +165,7 @@ public class DAOSeller implements IDAOSeller {
             params.put("sameAsMobile", seller.isSameAsMobile());
             params.put("whatsAppNumber", seller.getWhatsAppNumber());
             params.put("otherContactNumbers", gson.toJson(seller.getOtherContactNumbers()));
-            params.put("emails", seller.getEmails());
+            params.put("emails", gson.toJson(seller.getEmails()));
             params.put("address", seller.getAddress());
             params.put("city", seller.getCity());
             params.put("country", seller.getCountry());
@@ -172,6 +173,7 @@ public class DAOSeller implements IDAOSeller {
             params.put("idType", seller.getIdType());
             params.put("overseasNumber", gson.toJson(seller.getOverseasNumber()));
             params.put("sourceType", seller.getSourceType());
+            params.put("sourceData", gson.toJson(seller.getSourceData()));
             params.put("note", seller.getNote());
             params.put("remark", seller.getRemark());
             params.put("isIdNumberAvailable", seller.isIsIdNumberAvailable());
@@ -194,6 +196,7 @@ public class DAOSeller implements IDAOSeller {
                     + "a.country = $country,"
                     + "a.overseasNumber = $overseasNumber,"
                     + "a.sourceType = $sourceType,"
+                    + "a.sourceData = $sourceData,"
                     + "a.idNumber = $idNumber,"
                     + "a.idType = $idType,"
                     + "a.note = $note,"

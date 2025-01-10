@@ -66,7 +66,7 @@ public class DAOStaff implements IDAOStaff {
             params.put("agentId", id);
             params.put("salutation", staff.getSalutation());
             params.put("fullName", staff.getFullName());
-            params.put("emails", staff.getEmails());
+            params.put("emails", gson.toJson(staff.getEmails()));
             params.put("mobileNumber", staff.getMobileNumber());
             params.put("sameAsMobile", staff.isSameAsMobile());
             params.put("whatsAppNumber", staff.getWhatsAppNumber());
@@ -198,7 +198,7 @@ public class DAOStaff implements IDAOStaff {
             params.put("staffId", staff.getStaffId());
             params.put("salutation", staff.getSalutation());
             params.put("fullName", staff.getFullName());
-            params.put("emails", staff.getEmails());
+            params.put("emails", gson.toJson(staff.getEmails()));
             params.put("mobileNumber", staff.getMobileNumber());
             params.put("sameAsMobile", staff.isSameAsMobile());
             params.put("whatsAppNumber", staff.getWhatsAppNumber());

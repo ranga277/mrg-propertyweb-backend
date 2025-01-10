@@ -66,7 +66,7 @@ public class DAOAgent implements IDAOAgent {
             params.put("agentId", id);
             params.put("salutation", agent.getSalutation());
             params.put("fullName", agent.getFullName());
-            params.put("emails", agent.getEmails());
+            params.put("emails", gson.toJson(agent.getEmails()));
             params.put("mobileNumber", agent.getMobileNumber());
             params.put("sameAsMobile", agent.isSameAsMobile());
             params.put("whatsAppNumber", agent.getWhatsAppNumber());
@@ -162,7 +162,7 @@ public class DAOAgent implements IDAOAgent {
             params.put("agentId", agent.getAgentId());
             params.put("salutation", agent.getSalutation());
             params.put("fullName", agent.getFullName());
-            params.put("emails", agent.getEmails());
+            params.put("emails", gson.toJson(agent.getEmails()));
             params.put("mobileNumber", agent.getMobileNumber());
             params.put("sameAsMobile", agent.isSameAsMobile());
             params.put("whatsAppNumber", agent.getWhatsAppNumber());

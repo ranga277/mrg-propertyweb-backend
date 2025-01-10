@@ -196,6 +196,17 @@ public class PropertyManager implements IPropertyManager {
                 throw new InvalidInputException("Action not allowed in current status.");
             }
 
+            if (status.equals(DataUtil.STATUS_READY_TO_SELL)) {
+
+                DOProperty property = daoProperty.getProperty(pid);
+
+                String fullName = InputValidatorUtil.fillDefaultPropertyValues(property.getSellerName());
+                if (fullName.isEmpty()) {
+                    throw new ValidationFailedException("Action not allowed. Seller Name is empty.");
+                }
+
+            }
+
             daoProperty.setStatus(pid, status);
             DOCommunicationTrail communicationTrail = new DOCommunicationTrail();
             communicationTrail.setPropertyId(pid);

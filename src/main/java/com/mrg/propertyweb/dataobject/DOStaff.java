@@ -17,7 +17,7 @@ public class DOStaff {
     private String staffId;
     private String salutation;
     private String fullName;
-    private ArrayList<String> emails = new ArrayList<>();
+    private JsonArray emails;
     private String mobileNumber;
     private boolean sameAsMobile;
     private String whatsAppNumber;
@@ -62,11 +62,11 @@ public class DOStaff {
         this.fullName = fullName;
     }
 
-    public ArrayList<String> getEmails() {
+    public JsonArray getEmails() {
         return emails;
     }
 
-    public void setEmails(ArrayList<String> emails) {
+    public void setEmails(JsonArray emails) {
         this.emails = emails;
     }
 

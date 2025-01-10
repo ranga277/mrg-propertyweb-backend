@@ -90,9 +90,8 @@ public class SellerManager implements ISellerManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String fullName = InputValidatorUtil.validateStringProperty("Full Name", seller.getFullName());
-            seller.setFullName(fullName);
-
+//            String fullName = InputValidatorUtil.validateStringProperty("Full Name", seller.getFullName());
+//            seller.setFullName(fullName);
             String primaryContactNumber = InputValidatorUtil.validateStringProperty("Primary Contact Number", seller.getPrimaryContactNumber());
             seller.setPrimaryContactNumber(primaryContactNumber);
 
@@ -107,14 +106,13 @@ public class SellerManager implements ISellerManager {
 
             //String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", seller.getWhatsAppNumber());
             //seller.setWhatsAppNumber(whatsAppNumber);
-            if (seller.getEmails() != null && !seller.getEmails().isEmpty()) {
-                for (String email : seller.getEmails()) {
-                    if (!InputValidatorUtil.isValidEmail(email)) {
-                        throw new InvalidInputException("Invalid Email. Email : " + email);
-                    }
-                }
-            }
-
+//            if (seller.getEmails() != null && !seller.getEmails().isEmpty()) {
+//                for (String email : seller.getEmails()) {
+//                    if (!InputValidatorUtil.isValidEmail(email)) {
+//                        throw new InvalidInputException("Invalid Email. Email : " + email);
+//                    }
+//                }
+//            }
             String address = InputValidatorUtil.fillDefaultPropertyValues(seller.getAddress());
             seller.setAddress(address);
 
@@ -122,6 +120,9 @@ public class SellerManager implements ISellerManager {
                 seller.setOverseasNumber(new JsonObject());
             }
 
+            if (seller.getSourceData() == null) {
+                seller.setSourceData(new JsonObject());
+            }
             //String overseasNumber = InputValidatorUtil.fillDefaultPropertyValues(seller.getOverseasNumber());
             //seller.setOverseasNumber(overseasNumber);
             String idNumber = InputValidatorUtil.fillDefaultPropertyValues(seller.getIdNumber());
@@ -206,20 +207,21 @@ public class SellerManager implements ISellerManager {
             if (seller.getOverseasNumber() == null) {
                 seller.setOverseasNumber(new JsonObject());
             }
-
+            if (seller.getSourceData() == null) {
+                seller.setSourceData(new JsonObject());
+            }
             String primaryContactNumber = InputValidatorUtil.validateStringProperty("Primary Contact Number", seller.getPrimaryContactNumber());
             seller.setPrimaryContactNumber(primaryContactNumber);
 
             //String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", seller.getWhatsAppNumber());
             //seller.setWhatsAppNumber(whatsAppNumber);
-            if (seller.getEmails() != null && !seller.getEmails().isEmpty()) {
-                for (String email : seller.getEmails()) {
-                    if (!InputValidatorUtil.isValidEmail(email)) {
-                        throw new InvalidInputException("Invalid Email. Email : " + email);
-                    }
-                }
-            }
-
+//            if (seller.getEmails() != null && !seller.getEmails().isEmpty()) {
+//                for (String email : seller.getEmails()) {
+//                    if (!InputValidatorUtil.isValidEmail(email)) {
+//                        throw new InvalidInputException("Invalid Email. Email : " + email);
+//                    }
+//                }
+//            }
             String address = InputValidatorUtil.fillDefaultPropertyValues(seller.getAddress());
             seller.setAddress(address);
 
@@ -442,6 +444,15 @@ public class SellerManager implements ISellerManager {
 
             if (!isValid) {
                 throw new InvalidInputException("Action not allowed in current status.");
+            }
+
+            if (status.equals(DataUtil.STATUS_ACTIVE)) {
+
+                String fullName = InputValidatorUtil.fillDefaultPropertyValues(sellerResult.getFullName());
+                if (fullName.isEmpty()) {
+                    throw new ValidationFailedException("Action not allowed. Seller Name is empty.");
+                }
+
             }
 
             daoSeller.setStatus(sellerId, status);

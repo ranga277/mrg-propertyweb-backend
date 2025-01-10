@@ -5,6 +5,8 @@
  */
 package com.mrg.propertyweb.dataobject;
 
+import com.google.gson.JsonArray;
+
 /**
  *
  * @author suranga
@@ -15,6 +17,7 @@ public class DOTower {
     private int noOfFloors;
     private int unitsPerFloor;
     private int noOfElevators;
+    private JsonArray features;
 
     public String getName() {
         return name;
@@ -48,6 +51,12 @@ public class DOTower {
         this.noOfElevators = noOfElevators;
     }
 
-   
+    public JsonArray getFeatures() {
+        return features;
+    }
+
+    public void setFeatures(JsonArray features) {
+        this.features = features;
+    }
 
 }

@@ -7,7 +7,6 @@ package com.mrg.propertyweb.dataobject;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import java.util.ArrayList;
 
 /**
  *
@@ -24,9 +23,10 @@ public class DOSellerListItem {
     private boolean sameAsMobile;
     private String whatsAppNumber;
     private JsonArray otherContactNumbers;
-    private ArrayList<String> emails = new ArrayList<>();
+    private JsonArray emails;
     private String address;
     private String sourceType;
+    private JsonObject sourceData;
     private long dateOfAdvertisement;
     private JsonObject overseasNumber;
     private boolean directContact;
@@ -114,11 +114,11 @@ public class DOSellerListItem {
         this.otherContactNumbers = otherContactNumbers;
     }
 
-    public ArrayList<String> getEmails() {
+    public JsonArray getEmails() {
         return emails;
     }
 
-    public void setEmails(ArrayList<String> emails) {
+    public void setEmails(JsonArray emails) {
         this.emails = emails;
     }
 
@@ -136,6 +136,14 @@ public class DOSellerListItem {
 
     public void setSourceType(String sourceType) {
         this.sourceType = sourceType;
+    }
+
+    public JsonObject getSourceData() {
+        return sourceData;
+    }
+
+    public void setSourceData(JsonObject sourceData) {
+        this.sourceData = sourceData;
     }
 
     public long getDateOfAdvertisement() {
