@@ -23,11 +23,13 @@ import com.mrg.propertyweb.dataobject.DOListCountResult;
 import java.util.ArrayList;
 import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
+import com.mrg.propertyweb.dataaccess.IDAOSeller;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOProperty;
+import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOStatus;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.service.IPropertyManager;
@@ -179,6 +181,7 @@ public class PropertyManager implements IPropertyManager {
     public void setStatus(String pid, String status) throws CustomException {
 
         daoProperty = daoFactory.getPropertyDAO();
+        IDAOSeller daoSeller = daoFactory.getSellerDAO();
         IDAOCommunicationTrail daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
         try {
 
@@ -199,10 +202,14 @@ public class PropertyManager implements IPropertyManager {
             if (status.equals(DataUtil.STATUS_READY_TO_SELL)) {
 
                 DOProperty property = daoProperty.getProperty(pid);
+                DOSeller seller = daoSeller.get(property.getSellerId());
+                String fullName = InputValidatorUtil.fillDefaultPropertyValues(seller.getFullName());
 
-                String fullName = InputValidatorUtil.fillDefaultPropertyValues(property.getSellerName());
+                if (!seller.getStatus().equals(DataUtil.STATUS_ACTIVE)) {
+                    throw new CustomException(519, "Action not allowed. Seller is not active.", "ValidationFailed", "Validation Failed");
+                }
                 if (fullName.isEmpty()) {
-                    throw new ValidationFailedException("Action not allowed. Seller Name is empty.");
+                    throw new CustomException(520, "Action not allowed. Seller Name is empty.", "ValidationFailed", "Validation Failed");
                 }
 
             }
