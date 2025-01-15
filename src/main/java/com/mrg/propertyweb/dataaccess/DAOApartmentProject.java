@@ -389,21 +389,21 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                             project.getTowers().add(DAODataFillUtil.getTower(vData));
                         }
 
-                        String parkingQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_PARKING + "]-(s:Select) RETURN s ORDER BY s.name";
+                        String parkingQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_PARKING + "]-(s:Select) RETURN s ORDER BY toLower(s.name)";
                         result = (Result) tx.run(parkingQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             project.getParking().add(DAODataFillUtil.getSelect(vData));
                         }
 
-                        String commonFacilitieQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_COMMON_FACILITIE + "]-(s:Select) RETURN s ORDER BY s.name";
+                        String commonFacilitieQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_COMMON_FACILITIE + "]-(s:Select) RETURN s ORDER BY toLower(s.name)";
                         result = (Result) tx.run(commonFacilitieQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             project.getCommonFacilities().add(DAODataFillUtil.getSelect(vData));
                         }
 
-                        String additionalFeatureQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]-(s:Select) RETURN s ORDER BY s.name";
+                        String additionalFeatureQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]-(s:Select) RETURN s ORDER BY toLower(s.name)";
                         result = (Result) tx.run(additionalFeatureQueryString);
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
