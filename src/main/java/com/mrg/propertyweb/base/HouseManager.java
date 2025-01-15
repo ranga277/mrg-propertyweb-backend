@@ -58,7 +58,7 @@ public class HouseManager implements IHouseManager {
      * @throws CustomException
      */
     @Override
-    public DOHouse create(DOHouse house) throws CustomException {
+    public DOHouse create(String userId,DOHouse house) throws CustomException {
         daoHouse = daoFactory.getHouseDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
@@ -204,7 +204,7 @@ public class HouseManager implements IHouseManager {
 
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, house.getRentOrSell());
 
-            daoHouse.create(house, predefinedDocuments, noOfRooms, noOfBathRooms);
+            daoHouse.create(userId,house, predefinedDocuments, noOfRooms, noOfBathRooms);
 
             DOHouse propertyData = daoHouse.get(pid);
 

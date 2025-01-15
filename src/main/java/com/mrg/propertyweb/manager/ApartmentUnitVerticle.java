@@ -104,7 +104,7 @@ public class ApartmentUnitVerticle extends AbstractVerticle {
 
     private JsonObject apartmentUnitCreate(JsonObject request) throws CustomException {
         DOApartmentUnit apartment = gson.fromJson(request.encode(), DOApartmentUnit.class);
-        DOApartmentUnit result = apartmentUnitManager.create(apartment);
+        DOApartmentUnit result = apartmentUnitManager.create(request.getString("userId"), apartment);
         return new JsonObject(gson.toJson(result));
     }
 

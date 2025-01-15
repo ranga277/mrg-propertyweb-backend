@@ -29,10 +29,18 @@ public class FilterUtil {
                     pClause += " <> " + pFilter.getValue() + " ";
                     break;
                 case STRING_EQUAL:
-                    pClause += " = '" + pFilter.getValue() + "' ";
+                    if (!(pFilter.getValue() == null || pFilter.getValue().toString().isEmpty())) {
+                        pClause += " = '" + pFilter.getValue() + "' ";
+                    } else {
+                        pClause = null;
+                    }
                     break;
                 case STRING_NOT_EQUAL:
-                    pClause += " <> '" + pFilter.getValue() + "' ";
+                    if (!(pFilter.getValue() == null || pFilter.getValue().toString().isEmpty())) {
+                        pClause += " <> '" + pFilter.getValue() + "' ";
+                    } else {
+                        pClause = null;
+                    }
                     break;
                 case LESS_THAN:
                     pClause += " < " + pFilter.getValue() + " ";
