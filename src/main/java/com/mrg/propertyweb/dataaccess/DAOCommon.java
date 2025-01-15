@@ -69,7 +69,7 @@ public class DAOCommon implements IDAOCommon {
 
         try {
 
-            String queryString = "MATCH (n:" + type + ") RETURN n ORDER BY n.name";
+            String queryString = "MATCH (n:" + type + ") RETURN n ORDER BY toLower(n.name)";
 
             try (Session session = dbFactory.getSession()) {
 
