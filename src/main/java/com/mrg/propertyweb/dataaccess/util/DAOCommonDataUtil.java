@@ -19,12 +19,12 @@ public class DAOCommonDataUtil {
     public final static String R_BUS_STOP = "R_BUS_STOP";
     public final static String R_RAILWAY_STATION = "R_RAILWAY_STATION";
     public final static String R_METRO_STATION = "R_METRO_STATION";
-
-    public final static String R_TOWER = "R_TOWER";
-
+//
+//    public final static String R_TOWER = "R_TOWER";
+//
     public final static String R_PARKING = "R_PARKING";
-    public final static String R_COMMON_FACILITIE = "R_COMMON_FACILITIE";
-    public final static String R_ADDITIONAL_FEATURE = "R_ADDITIONAL_FEATURE";
+//    public final static String R_COMMON_FACILITIE = "R_COMMON_FACILITIE";
+//    public final static String R_ADDITIONAL_FEATURE = "R_ADDITIONAL_FEATURE";
 
     public final static String R_UNIT_LAYOUT = "R_UNIT_LAYOUT";
     public final static String R_ATTACHED_PHOTO = "R_ATTACHED_PHOTO";
@@ -36,7 +36,7 @@ public class DAOCommonDataUtil {
     public final static String R_LOCATION = "R_LOCATION";
     public final static String R_PROMOTION = "R_PROMOTION";
     public final static String R_DOCUMENT = "R_DOCUMENT";
-    
+
     public final static String R_REPUBLISH = "R_REPUBLISH";
 
     public final static String R_FINAL_AD_IMAGE = "R_FINAL_AD_IMAGE";
@@ -49,7 +49,6 @@ public class DAOCommonDataUtil {
     public final static String R_SPORTING_AND_RECREATIONAL = "R_SPORTING_AND_RECREATIONAL";
 
     //public final static String R_ALLOCATE_AREA = "R_ALLOCATE_AREA";
-
     public final static String R_SHARE = "R_SHARE";
 
     public final static String R_PROPERTY = "R_PROPERTY";

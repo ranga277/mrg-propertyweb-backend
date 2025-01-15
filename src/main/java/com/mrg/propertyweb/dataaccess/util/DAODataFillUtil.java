@@ -100,6 +100,33 @@ public class DAODataFillUtil {
         return gson.fromJson(value.asString(), com.google.gson.JsonObject.class);
     }
 
+    private static ArrayList<DODistance> getDistanceArrayList(Value value) {
+        if (value.isNull()) {
+            return null;
+        }
+        return (ArrayList<DODistance>) gson.fromJson(value.asString(),
+                new TypeToken<ArrayList<DODistance>>() {
+                }.getType());
+    }
+
+    private static ArrayList<DOSelect> getSelectArrayList(Value value) {
+        if (value.isNull()) {
+            return null;
+        }
+        return (ArrayList<DOSelect>) gson.fromJson(value.asString(),
+                new TypeToken<ArrayList<DOSelect>>() {
+                }.getType());
+    }
+
+    private static ArrayList<DOTower> getTowerArrayList(Value value) {
+        if (value.isNull()) {
+            return null;
+        }
+        return (ArrayList<DOTower>) gson.fromJson(value.asString(),
+                new TypeToken<ArrayList<DOTower>>() {
+                }.getType());
+    }
+
     private static com.google.gson.JsonArray getAsJsonArray(Value value) {
 
         if (value.isNull()) {
@@ -766,6 +793,18 @@ public class DAODataFillUtil {
         project.setStandByGenerator(getAsString(vData.get("standByGenerator")));
         project.setWaterSump(getAsBoolean(vData.get("waterSump")));
         project.setPressurePump(getAsBoolean(vData.get("pressurePump")));
+
+        project.setLandmarks(getDistanceArrayList(vData.get("landmarks")));
+        project.setTowns(getDistanceArrayList(vData.get("towns")));
+        project.setBusStops(getDistanceArrayList(vData.get("busStops")));
+        project.setRailwayStations(getDistanceArrayList(vData.get("railwayStations")));
+        project.setMetroStations(getDistanceArrayList(vData.get("metroStations")));
+
+        project.setTowers(getTowerArrayList(vData.get("towers")));
+
+        project.setParking(getSelectArrayList(vData.get("parking")));
+        project.setCommonFacilities(getSelectArrayList(vData.get("commonFacilities")));
+        project.setAdditionalFeatures(getSelectArrayList(vData.get("additionalFeatures")));
 
         return project;
     }
