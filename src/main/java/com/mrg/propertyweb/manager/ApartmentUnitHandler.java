@@ -118,7 +118,9 @@ public class ApartmentUnitHandler {
 
     private void handleCreateApartmentUnit(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
+        String userId = ctx.queryParams().get("userId");
         JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("userId", userId);
         JsonObject msg = EventBusMessageUtil.buildMessage("apartment_unit.create", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, res -> {
             if (res.succeeded()) {

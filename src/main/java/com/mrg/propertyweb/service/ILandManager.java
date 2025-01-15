@@ -21,11 +21,12 @@ public interface ILandManager {
     /**
      * Create land
      *
+     * @param userId
      * @param land
      * @return property details
      * @throws CustomException
      */
-    public DOLand create(DOLand land) throws CustomException;
+    public DOLand create(String userId, DOLand land) throws CustomException;
 
     /**
      * Update land

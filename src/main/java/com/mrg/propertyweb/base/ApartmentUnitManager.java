@@ -58,7 +58,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
      * @throws CustomException
      */
     @Override
-    public DOApartmentUnit create(DOApartmentUnit apartmentUnit) throws CustomException {
+    public DOApartmentUnit create(String userId, DOApartmentUnit apartmentUnit) throws CustomException {
         daoApartment = daoFactory.getApartmentUnitDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
@@ -74,7 +74,6 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
 
             //String category = InputValidatorUtil.validateStringProperty("Category", apartmentUnit.getCategory());
             //apartmentUnit.setCategory(category);
-
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", apartmentUnit.getRentOrSell()).toUpperCase();
             apartmentUnit.setRentOrSell(rentOrSell);
 
@@ -183,7 +182,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
 
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, apartmentUnit.getRentOrSell());
 
-            String pid = daoApartment.create(apartmentUnit, predefinedDocuments);
+            String pid = daoApartment.create(userId, apartmentUnit, predefinedDocuments);
 
             DOApartmentUnit propertyData = daoApartment.get(pid);
 

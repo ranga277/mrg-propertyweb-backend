@@ -165,6 +165,7 @@ public class DAODataFillUtil {
         house.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         house.setStatus(getAsString(vProperty.get("status")));
         house.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        house.setCreatedBy(getAsString(vProperty.get("createdBy")));
         house.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         house.setName(getAsString(vHouse.get("name")));
@@ -250,6 +251,7 @@ public class DAODataFillUtil {
         houseShare.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         houseShare.setStatus(getAsString(vProperty.get("status")));
         houseShare.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        houseShare.setCreatedBy(getAsString(vProperty.get("createdBy")));
         houseShare.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         houseShare.setName(getAsString(vHouse.get("name")));
@@ -349,7 +351,9 @@ public class DAODataFillUtil {
         land.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         land.setStatus(getAsString(vProperty.get("status")));
         land.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        land.setCreatedBy(getAsString(vProperty.get("createdBy")));
         land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
+
         land.setName(getAsString(vLand.get("name")));
         land.setAddress(getAsString(vLand.get("address")));
         land.setDescription(getAsString(vLand.get("description")));
@@ -420,6 +424,7 @@ public class DAODataFillUtil {
         apartmentUnit.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        apartmentUnit.setCreatedBy(getAsString(vProperty.get("createdBy")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
@@ -469,6 +474,7 @@ public class DAODataFillUtil {
         apartmentUnit.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        apartmentUnit.setCreatedBy(getAsString(vProperty.get("createdBy")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
@@ -944,6 +950,7 @@ public class DAODataFillUtil {
         property.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         property.setStatus(getAsString(vProperty.get("status")));
         property.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        property.setCreatedBy(getAsString(vProperty.get("createdBy")));
         property.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
         return property;
     }
@@ -1142,6 +1149,7 @@ public class DAODataFillUtil {
         land.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         land.setStatus(getAsString(vProperty.get("status")));
         land.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        land.setCreatedBy(getAsString(vProperty.get("createdBy")));
         land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         land.setName(getAsString(vLand.get("name")));

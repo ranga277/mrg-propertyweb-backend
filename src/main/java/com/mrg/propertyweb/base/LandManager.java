@@ -56,7 +56,7 @@ public class LandManager implements ILandManager {
      * @throws CustomException
      */
     @Override
-    public DOLand create(DOLand land) throws CustomException {
+    public DOLand create(String userId, DOLand land) throws CustomException {
         daoLand = daoFactory.getLandDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
@@ -191,7 +191,7 @@ public class LandManager implements ILandManager {
 
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, land.getRentOrSell());
 
-            daoLand.create(land, predefinedDocuments);
+            daoLand.create(userId, land, predefinedDocuments);
 
             DOLand propertyData = daoLand.get(pid);
 

@@ -46,6 +46,7 @@ public class DOProperty {
     private ArrayList<DODocument> documents = new ArrayList<>();
     private String status;
     private long createdAt;
+    private String createdBy;
     private long updatedAt;
 
     public String getPid() {
@@ -71,6 +72,7 @@ public class DOProperty {
     public void setSellerName(String sellerName) {
         this.sellerName = sellerName;
     }
+
     public String getSellerSalutation() {
         return sellerSalutation;
     }
@@ -126,6 +128,7 @@ public class DOProperty {
     public void setSellAgentName(String sellAgentName) {
         this.sellAgentName = sellAgentName;
     }
+
     public String getSellAgentSalutation() {
         return sellAgentSalutation;
     }
@@ -308,6 +311,14 @@ public class DOProperty {
 
     public void setCreatedAt(long createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
     }
 
     public long getUpdatedAt() {

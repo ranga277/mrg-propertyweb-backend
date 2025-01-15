@@ -49,13 +49,14 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
     /**
      * Apartment Unit create
      *
+     * @param userId
      * @param apartmentUnit
      * @param predefinedDocuments
      * @return id
      * @throws CustomException
      */
     @Override
-    public String create(DOApartmentUnit apartmentUnit, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException {
+    public String create(String userId, DOApartmentUnit apartmentUnit, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException {
 
         try {
 
@@ -107,6 +108,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("isLocationCanShare", apartmentUnit.isIsLocationCanShare());
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
+            params.put("createdBy", userId);
 
             String qString = "CREATE (au:ApartmentUnit {"
                     + "pid:$pid,"
@@ -153,6 +155,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "managementFee:$managementFee,"
                     + "rentOrSell:$rentOrSell,"
                     + "createdAt:$createdAt,"
+                    + "createdBy:$createdBy, "
                     + "exclusive: $exclusive,"
                     + "isLocationCanShare: $isLocationCanShare,"
                     + "updatedAt:0,"

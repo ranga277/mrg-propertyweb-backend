@@ -55,7 +55,7 @@ public class DAOLand implements IDAOLand {
      * @throws CustomException
      */
     @Override
-    public String create(DOLand land, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException {
+    public String create(String userId, DOLand land, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException {
 
         try {
 
@@ -110,6 +110,7 @@ public class DAOLand implements IDAOLand {
             params.put("exclusive", land.isExclusive());
             params.put("isLocationCanShare", land.isIsLocationCanShare());
             params.put("createdAt", currentTime);
+            params.put("createdBy", userId);
 
             String qString = "CREATE (l:Land {"
                     + "pid:$pid, "
@@ -163,6 +164,7 @@ public class DAOLand implements IDAOLand {
                     + "exclusive:$exclusive, "
                     + "isLocationCanShare: $isLocationCanShare,"
                     + "createdAt:$createdAt, "
+                    + "createdBy:$createdBy, "
                     + "updatedAt:0, "
                     + "deleted:false"
                     + "})";

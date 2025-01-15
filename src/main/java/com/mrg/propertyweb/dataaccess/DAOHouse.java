@@ -58,7 +58,7 @@ public class DAOHouse implements IDAOHouse {
      * @throws CustomException
      */
     @Override
-    public String create(DOHouse house, ArrayList<DOPredefinedDocument> predefinedDocuments, int noOfRooms, int noOfBathRooms) throws CustomException {
+    public String create(String userId, DOHouse house, ArrayList<DOPredefinedDocument> predefinedDocuments, int noOfRooms, int noOfBathRooms) throws CustomException {
 
         try {
 
@@ -117,6 +117,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("exclusive", house.isExclusive());
             params.put("isLocationCanShare", house.isIsLocationCanShare());
             params.put("createdAt", currentTime);
+            params.put("createdBy", userId);
 
             String qString = "CREATE (h:House {"
                     + "pid:$pid, "
@@ -174,6 +175,7 @@ public class DAOHouse implements IDAOHouse {
                     + "exclusive:$exclusive, "
                     + "isLocationCanShare: $isLocationCanShare,"
                     + "createdAt:$createdAt, "
+                    + "createdBy:$createdBy, "
                     + "updatedAt:0, "
                     + "deleted:false"
                     + "})";
