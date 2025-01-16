@@ -49,6 +49,7 @@ public class DAOLand implements IDAOLand {
     /**
      * Land create
      *
+     * @param userId
      * @param land
      * @param predefinedDocuments
      * @return id
@@ -729,10 +730,10 @@ public class DAOLand implements IDAOLand {
         try {
 
             String label = "Land";
-            String queryString = "MATCH (l:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH l,p,s,sa,ra,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName WHERE p.deleted = false ";
+            String queryString = "MATCH (l:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH l,p,s,sa,ra,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName,p.createdBy as createdBy WHERE p.deleted = false ";
 
             String[] values = {"l", "p", "s", "sa", "ra"};
-            String[] optional = {"sellerName", "rentAgentName", "sellAgentName"};
+            String[] optional = {"sellerName", "rentAgentName", "sellAgentName", "createdBy"};
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
@@ -814,10 +815,10 @@ public class DAOLand implements IDAOLand {
 
             String whereClause = "";
             String label = "Land";
-            String queryString = "MATCH (l:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH l,p,s,s.fullName as sellerName WHERE p.deleted = false ";
+            String queryString = "MATCH (l:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH l,p,s,s.fullName as sellerName,p.createdBy as createdBy WHERE p.deleted = false ";
 
             String[] values = {"l", "p", "s"};
-            String[] optional = {"sellerName"};
+            String[] optional = {"sellerName", "createdBy"};
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
             }

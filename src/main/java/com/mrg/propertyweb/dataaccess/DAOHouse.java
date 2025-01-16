@@ -761,10 +761,10 @@ public class DAOHouse implements IDAOHouse {
         try {
 
             String label = "House";
-            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH h,p,s,sa,ra,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName WHERE p.deleted = false ";
+            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH h,p,s,sa,ra,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName,p.createdBy as createdBy WHERE p.deleted = false ";
 
             String[] values = {"h", "p", "s", "sa", "ra"};
-            String[] optional = {"sellerName", "rentAgentName", "sellAgentName"};
+            String[] optional = {"sellerName", "rentAgentName", "sellAgentName", "createdBy"};
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
@@ -846,10 +846,10 @@ public class DAOHouse implements IDAOHouse {
 
             String whereClause = "";
             String label = "House";
-            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,s,s.fullName as sellerName WHERE p.deleted = false ";
+            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,s,s.fullName as sellerName,p.createdBy as createdBy WHERE p.deleted = false ";
 
             String[] values = {"h", "p", "s"};
-            String[] optional = {"sellerName"};
+            String[] optional = {"sellerName", "createdBy"};
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
             }
