@@ -28,7 +28,7 @@ public class DOApartmentProject extends DOApartmentProjectListItem {
     private ArrayList<DOTower> towers = new ArrayList<>();
     private ArrayList<DOSelect> commonFacilities = new ArrayList<>();
     private ArrayList<DOSelect> additionalFeatures = new ArrayList<>();
-    private String deedStatus;
+
 
     public String getAdditionalNotes() {
         return additionalNotes;
@@ -150,12 +150,6 @@ public class DOApartmentProject extends DOApartmentProjectListItem {
         this.additionalFeatures = additionalFeatures;
     }
 
-    public String getDeedStatus() {
-        return deedStatus;
-    }
 
-    public void setDeedStatus(String deedStatus) {
-        this.deedStatus = deedStatus;
-    }
 
 }

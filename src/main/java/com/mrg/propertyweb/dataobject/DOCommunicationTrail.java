@@ -20,6 +20,7 @@ public class DOCommunicationTrail {
     private String type;
     private String action;
     private String comment;
+    private String referenceId;
     private long actionAt;
     private ArrayList<DODocument> attachments = new ArrayList<>();
     private long createdAt;
@@ -79,6 +80,14 @@ public class DOCommunicationTrail {
 
     public void setComment(String comment) {
         this.comment = comment;
+    }
+
+    public String getReferenceId() {
+        return referenceId;
+    }
+
+    public void setReferenceId(String referenceId) {
+        this.referenceId = referenceId;
     }
 
     public long getActionAt() {

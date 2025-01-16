@@ -14,6 +14,7 @@ import com.google.gson.JsonArray;
 public class DOTower {
 
     private String name;
+    private String deedStatus;
     private int noOfFloors;
     private int unitsPerFloor;
     private int noOfElevators;
@@ -25,6 +26,14 @@ public class DOTower {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getDeedStatus() {
+        return deedStatus;
+    }
+
+    public void setDeedStatus(String deedStatus) {
+        this.deedStatus = deedStatus;
     }
 
     public int getNoOfFloors() {

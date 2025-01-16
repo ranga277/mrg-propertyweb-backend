@@ -633,12 +633,12 @@ public class PropertyManager implements IPropertyManager {
 
             String promotionId = daoPromotion.createPromotion(pid, promotion, status);
 
-            addToCommunicationTrailByPromotion(pid, "Promotion Initiated", DataUtil.STATUS_PLANNING);
+            addToCommunicationTrailByPromotion(pid, promotionId, "Promotion Initiated", DataUtil.STATUS_PLANNING);
             if (inprogress) {
-                addToCommunicationTrailByPromotion(pid, "Ad details updated", DataUtil.STATUS_IN_PROGRESS);
+                addToCommunicationTrailByPromotion(pid, promotionId, "Ad details updated", DataUtil.STATUS_IN_PROGRESS);
             }
             if (finalAdImageAdded) {
-                addToCommunicationTrailByPromotion(pid, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS);
+                addToCommunicationTrailByPromotion(pid, promotionId, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS);
             }
 
             return daoPromotion.getPromotion(pid, promotionId);
@@ -877,17 +877,17 @@ public class PropertyManager implements IPropertyManager {
 
             daoPromotion.updatePromotion(pid, promotion);
 
-            addToCommunicationTrailByPromotion(pid, "Ad details updated", DataUtil.STATUS_IN_PROGRESS);
+            addToCommunicationTrailByPromotion(pid, promotionId, "Ad details updated", DataUtil.STATUS_IN_PROGRESS);
 
             switch (finalAdImageIndex) {
                 case 1:
-                    addToCommunicationTrailByPromotion(pid, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS);
+                    addToCommunicationTrailByPromotion(pid, promotionId, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS);
                     break;
                 case 2:
-                    addToCommunicationTrailByPromotion(pid, "Final Advertiesment image reupload", DataUtil.STATUS_IN_PROGRESS);
+                    addToCommunicationTrailByPromotion(pid, promotionId, "Final Advertiesment image reupload", DataUtil.STATUS_IN_PROGRESS);
                     break;
                 case 3:
-                    addToCommunicationTrailByPromotion(pid, "Final Advertiesment image delete", DataUtil.STATUS_IN_PROGRESS);
+                    addToCommunicationTrailByPromotion(pid, promotionId, "Final Advertiesment image delete", DataUtil.STATUS_IN_PROGRESS);
                     break;
                 case 4:
                     break;
@@ -1193,7 +1193,7 @@ public class PropertyManager implements IPropertyManager {
 
             daoPromotion.publishPromotion(pid, promotionId);
 
-            addToCommunicationTrailByPromotion(pid, "Advertiesment published", DataUtil.STATUS_PUBLISHED);
+            addToCommunicationTrailByPromotion(pid, promotionId, "Advertiesment published", DataUtil.STATUS_PUBLISHED);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -1230,7 +1230,7 @@ public class PropertyManager implements IPropertyManager {
 
             daoPromotion.republishPromotion(promotion);
 
-            addToCommunicationTrailByPromotion(pid, "Advertiesment republished", DataUtil.STATUS_REPUBLISHED);
+            addToCommunicationTrailByPromotion(pid, promotionId, "Advertiesment republished", DataUtil.STATUS_REPUBLISHED);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -1241,7 +1241,7 @@ public class PropertyManager implements IPropertyManager {
         }
     }
 
-    private void addToCommunicationTrailByPromotion(String pid, String comment, String ownerName) throws CustomException {
+    private void addToCommunicationTrailByPromotion(String pid, String promotionId, String comment, String ownerName) throws CustomException {
         IDAOCommunicationTrail daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
         DOCommunicationTrail communicationTrail = new DOCommunicationTrail();
         communicationTrail.setPropertyId(pid);
@@ -1251,6 +1251,7 @@ public class PropertyManager implements IPropertyManager {
         communicationTrail.setComment(comment);
         communicationTrail.setOwnerName(ownerName);
         communicationTrail.setActionAt(Instant.now().getEpochSecond());
+        communicationTrail.setReferenceId(promotionId);
         daoCommunicationTrail.create(communicationTrail);
     }
 
