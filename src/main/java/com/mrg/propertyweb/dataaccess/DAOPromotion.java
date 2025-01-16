@@ -8,6 +8,7 @@ package com.mrg.propertyweb.dataaccess;
 import com.google.gson.Gson;
 import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -19,7 +20,6 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.neo4j.driver.Result;
@@ -44,7 +44,8 @@ public class DAOPromotion implements IDAOPromotion {
     public String createPromotion(String pid, JsonObject promotion, String status) throws CustomException {
         try {
 
-            String id = UUID.randomUUID().toString();
+            // String id = UUID.randomUUID().toString();
+            String id = DAOIDGenerator.getId("Promotion");
             long currentTime = Instant.now().getEpochSecond();
             JsonArray attachments = null;
             JsonObject finalAdImage = null;

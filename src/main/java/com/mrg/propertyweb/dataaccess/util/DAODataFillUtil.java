@@ -745,6 +745,7 @@ public class DAODataFillUtil {
         communicationTrail.setAction(getAsString(vData.get("action")));
         communicationTrail.setActionAt(getAsLong(vData.get("actionAt")));
         communicationTrail.setComment(getAsString(vData.get("comment")));
+        communicationTrail.setReferenceId(getAsString(vData.get("referenceId")));
         communicationTrail.setCreatedAt(getAsLong(vData.get("createdAt")));
         communicationTrail.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return communicationTrail;
@@ -789,19 +790,15 @@ public class DAODataFillUtil {
         project.setAdditionalNotes(getAsString(vData.get("additionalNotes")));
         project.setGarbageCollection(getAsString(vData.get("garbageCollection")));
         project.setPetFriendly(getAsString(vData.get("petFriendly")));
-        project.setDeedStatus(getAsString(vData.get("deedStatus")));
         project.setStandByGenerator(getAsString(vData.get("standByGenerator")));
         project.setWaterSump(getAsBoolean(vData.get("waterSump")));
         project.setPressurePump(getAsBoolean(vData.get("pressurePump")));
-
         project.setLandmarks(getDistanceArrayList(vData.get("landmarks")));
         project.setTowns(getDistanceArrayList(vData.get("towns")));
         project.setBusStops(getDistanceArrayList(vData.get("busStops")));
         project.setRailwayStations(getDistanceArrayList(vData.get("railwayStations")));
         project.setMetroStations(getDistanceArrayList(vData.get("metroStations")));
-
         project.setTowers(getTowerArrayList(vData.get("towers")));
-
         project.setParking(getSelectArrayList(vData.get("parking")));
         project.setCommonFacilities(getSelectArrayList(vData.get("commonFacilities")));
         project.setAdditionalFeatures(getSelectArrayList(vData.get("additionalFeatures")));

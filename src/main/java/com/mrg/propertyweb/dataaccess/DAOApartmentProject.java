@@ -67,7 +67,6 @@ public class DAOApartmentProject implements IDAOApartmentProject {
             params.put("contractor", project.getContractor());
             params.put("additionalNotes", project.getAdditionalNotes());
             params.put("garbageCollection", project.getGarbageCollection());
-            params.put("deedStatus", project.getDeedStatus());
             params.put("petFriendly", project.getPetFriendly());
             params.put("standByGenerator", project.getStandByGenerator());
             params.put("locationLatitude", project.getLocationLatitude());
@@ -100,7 +99,6 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                     + "contractor:$contractor,"
                     + "additionalNotes:$additionalNotes,"
                     + "garbageCollection:$garbageCollection,"
-                    + "deedStatus:$deedStatus,"
                     + "petFriendly:$petFriendly,"
                     + "standByGenerator:$standByGenerator,"
                     + "locationLatitude:$locationLatitude,"
@@ -164,7 +162,6 @@ public class DAOApartmentProject implements IDAOApartmentProject {
             params.put("contractor", project.getContractor());
             params.put("additionalNotes", project.getAdditionalNotes());
             params.put("garbageCollection", project.getGarbageCollection());
-            params.put("deedStatus", project.getDeedStatus());
             params.put("petFriendly", project.getPetFriendly());
             params.put("standByGenerator", project.getStandByGenerator());
             params.put("locationLatitude", project.getLocationLatitude());
@@ -194,7 +191,6 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                     + "ap.additionalNotes = $additionalNotes,"
                     + "ap.garbageCollection = $garbageCollection,"
                     + "ap.petFriendly = $petFriendly,"
-                    + "ap.deedStatus = $deedStatus,"
                     + "ap.standByGenerator = $standByGenerator,"
                     + "ap.locationLatitude = $locationLatitude,"
                     + "ap.locationLongitude = $locationLongitude,"
