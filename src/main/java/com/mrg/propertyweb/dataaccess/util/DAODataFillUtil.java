@@ -430,6 +430,7 @@ public class DAODataFillUtil {
         DOApartmentUnit apartmentUnit = new DOApartmentUnit();
 
         apartmentUnit.setPid(getAsString(vProperty.get("pid")));
+        apartmentUnit.setPropertyId(getAsString(vProperty.get("propertyId")));
         apartmentUnit.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         apartmentUnit.setCategories(getAsArrayList(vProperty.get("categories")));
         apartmentUnit.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -448,6 +449,7 @@ public class DAODataFillUtil {
         apartmentUnit.setManagementFee(getAsInt(vProperty.get("managementFee")));
         apartmentUnit.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
         apartmentUnit.setExclusive(getAsBoolean(vProperty.get("exclusive")));
+        apartmentUnit.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         apartmentUnit.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
@@ -483,6 +485,7 @@ public class DAODataFillUtil {
         DOApartmentUnitShare apartmentUnit = new DOApartmentUnitShare();
 
         apartmentUnit.setPid(getAsString(vProperty.get("pid")));
+        apartmentUnit.setPropertyId(getAsString(vProperty.get("propertyId")));
         apartmentUnit.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         apartmentUnit.setCategories(getAsArrayList(vProperty.get("categories")));
         apartmentUnit.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -498,6 +501,7 @@ public class DAODataFillUtil {
         apartmentUnit.setManagementFee(getAsInt(vProperty.get("managementFee")));
         apartmentUnit.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
         apartmentUnit.setExclusive(getAsBoolean(vProperty.get("exclusive")));
+        apartmentUnit.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         apartmentUnit.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
@@ -870,6 +874,9 @@ public class DAODataFillUtil {
         sellInformation.setManagementFee(getAsInt(vData.get("managementFee")));
         sellInformation.setIncludingSinkingFund(getAsBoolean(vData.get("includingSinkingFund")));
         sellInformation.setSinkingFund(getAsInt(vData.get("sinkingFund")));
+        sellInformation.setManagementFeeType(getAsString(vData.get("managementFeeType")));
+        sellInformation.setCurrencyType(getAsString(vData.get("currencyType")));
+        sellInformation.setCurrencyValue(getAsDouble(vData.get("currencyValue")));
         return sellInformation;
     }
 
@@ -886,6 +893,7 @@ public class DAODataFillUtil {
         rentInformation.setNegotiable(getAsBoolean(vData.get("negotiable")));
         rentInformation.setIncludingSinkingFund(getAsBoolean(vData.get("includingSinkingFund")));
         rentInformation.setSinkingFund(getAsInt(vData.get("sinkingFund")));
+        rentInformation.setManagementFeeType(getAsString(vData.get("managementFeeType")));
         return rentInformation;
     }
 

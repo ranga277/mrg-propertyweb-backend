@@ -80,7 +80,7 @@ public class DataUtil {
     public final static String TRANSACTION_TYPE_SELL = "SELL";
     public final static String TRANSACTION_TYPE_BUY = "BUY";
     public final static String TRANSACTION_TYPE_RENT = "RENT";
-    public final static String TRANSACTION_TYPE_BOTH = "BOTH";
+    //public final static String TRANSACTION_TYPE_BOTH = "BOTH";
 
     public final static String PROPERTY_CLASS_APARTMENT = "APARTMENT";
     public final static String PROPERTY_CLASS_HOUSE = "HOUSE";
@@ -104,4 +104,7 @@ public class DataUtil {
     public final static String PROMOTION_BROCHURE = "Brochure";
     public final static String PROMOTION_E_FLYER = "E-flyer";
 
+    public final static String FORMAT_5 = "00000";
+    public final static String PREFIX_APARTMENT_SELL = "SA";
+    public final static String PREFIX_APARTMENT_RENT = "LA";
 }

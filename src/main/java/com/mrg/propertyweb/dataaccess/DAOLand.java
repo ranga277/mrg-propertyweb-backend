@@ -170,7 +170,7 @@ public class DAOLand implements IDAOLand {
                     + "deleted:false"
                     + "})";
 
-            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && land.getSellInformation() != null) {
+            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && land.getSellInformation() != null) {
 
                 params.put("paymentStatusSI", land.getSellInformation().getPaymentStatus());
                 params.put("deedStatusSI", land.getSellInformation().getDeedStatus());
@@ -193,7 +193,7 @@ public class DAOLand implements IDAOLand {
                         + "} )";
             }
 
-            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && land.getRentInformation() != null) {
+            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT)) && land.getRentInformation() != null) {
 
                 params.put("paymentStatusRI", land.getRentInformation().getPaymentStatus());
                 params.put("onlyForeignersRI", land.getRentInformation().isOnlyForeigners());
@@ -415,7 +415,7 @@ public class DAOLand implements IDAOLand {
                     + "p.isLocationCanShare = $isLocationCanShare, "
                     + "p.updatedAt = $updatedAt";
 
-            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && land.getSellInformation() != null) {
+            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && land.getSellInformation() != null) {
                 params.put("paymentStatusSI", land.getSellInformation().getPaymentStatus());
                 params.put("deedStatusSI", land.getSellInformation().getDeedStatus());
                 params.put("priceSI", land.getSellInformation().getPrice());
@@ -437,7 +437,7 @@ public class DAOLand implements IDAOLand {
                         + "})";
             }
 
-            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && land.getRentInformation() != null) {
+            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT)) && land.getRentInformation() != null) {
                 params.put("paymentStatusRI", land.getRentInformation().getPaymentStatus());
                 params.put("onlyForeignersRI", land.getRentInformation().isOnlyForeigners());
                 params.put("minimumTermMonthsRI", land.getRentInformation().getMinimumTermMonths());
@@ -623,7 +623,7 @@ public class DAOLand implements IDAOLand {
                             land.getAttachedPhotos().add(DAODataFillUtil.getDocument(vData));
                         }
 
-                        if (land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+                        if (land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT)) {
                             String rentQueryString = "MATCH (p:Property {pid:'" + land.getPid() + "'}) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(r:RentInformation) RETURN r";
                             result = (Result) tx.run(rentQueryString);
                             while (result.hasNext()) {
@@ -632,7 +632,7 @@ public class DAOLand implements IDAOLand {
                             }
                         }
 
-                        if (land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+                        if (land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) {
                             String sellQueryString = "MATCH (p:Property {pid:'" + land.getPid() + "'}) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(s:SellInformation) RETURN s";
                             result = (Result) tx.run(sellQueryString);
                             while (result.hasNext()) {

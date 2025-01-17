@@ -85,14 +85,14 @@ public class LandManager implements ILandManager {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
                     break;
-                case DataUtil.TRANSACTION_TYPE_BOTH:
+                /*case DataUtil.TRANSACTION_TYPE_BOTH:
                     if (land.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
                     if (land.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
-                    break;
+                    break;*/
                 default:
                     throw new InvalidInputException("Invalid Rent Or Sell.");
             }
@@ -246,14 +246,14 @@ public class LandManager implements ILandManager {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
                     break;
-                case DataUtil.TRANSACTION_TYPE_BOTH:
+                /*case DataUtil.TRANSACTION_TYPE_BOTH:
                     if (land.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
                     if (land.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
-                    break;
+                    break;*/
                 default:
                     throw new InvalidInputException("Invalid Rent Or Sell.");
             }

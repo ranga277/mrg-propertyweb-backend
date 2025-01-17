@@ -50,6 +50,7 @@ public class DAOHouse implements IDAOHouse {
     /**
      * House create
      *
+     * @param userId
      * @param house
      * @param predefinedDocuments
      * @param noOfRooms
@@ -180,7 +181,7 @@ public class DAOHouse implements IDAOHouse {
                     + "deleted:false"
                     + "})";
 
-            if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getSellInformation() != null) {
+            if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && house.getSellInformation() != null) {
 
                 params.put("paymentStatusSI", house.getSellInformation().getPaymentStatus());
                 params.put("deedStatusSI", house.getSellInformation().getDeedStatus());
@@ -203,7 +204,7 @@ public class DAOHouse implements IDAOHouse {
                         + "} )";
             }
 
-            if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getRentInformation() != null) {
+            if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT)) && house.getRentInformation() != null) {
 
                 params.put("paymentStatusRI", house.getRentInformation().getPaymentStatus());
                 params.put("onlyForeignersRI", house.getRentInformation().isOnlyForeigners());
@@ -434,7 +435,7 @@ public class DAOHouse implements IDAOHouse {
                     + "p.isLocationCanShare = $isLocationCanShare, "
                     + "p.updatedAt = $updatedAt";
 
-            if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getSellInformation() != null) {
+            if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && house.getSellInformation() != null) {
                 params.put("paymentStatusSI", house.getSellInformation().getPaymentStatus());
                 params.put("deedStatusSI", house.getSellInformation().getDeedStatus());
                 params.put("priceSI", house.getSellInformation().getPrice());
@@ -456,7 +457,7 @@ public class DAOHouse implements IDAOHouse {
                         + "})";
             }
 
-            if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && house.getRentInformation() != null) {
+            if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT)) && house.getRentInformation() != null) {
                 params.put("paymentStatusRI", house.getRentInformation().getPaymentStatus());
                 params.put("onlyForeignersRI", house.getRentInformation().isOnlyForeigners());
                 params.put("minimumTermMonthsRI", house.getRentInformation().getMinimumTermMonths());
@@ -654,7 +655,7 @@ public class DAOHouse implements IDAOHouse {
                             house.getAttachedPhotos().add(DAODataFillUtil.getDocument(vData));
                         }
 
-                        if (house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+                        if (house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT)) {
                             String rentQueryString = "MATCH (p:Property {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(r:RentInformation) RETURN r";
                             result = (Result) tx.run(rentQueryString);
                             while (result.hasNext()) {
@@ -663,7 +664,7 @@ public class DAOHouse implements IDAOHouse {
                             }
                         }
 
-                        if (house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+                        if (house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) {
                             String sellQueryString = "MATCH (p:Property {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(s:SellInformation) RETURN s";
                             result = (Result) tx.run(sellQueryString);
                             while (result.hasNext()) {

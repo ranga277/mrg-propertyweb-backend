@@ -58,7 +58,7 @@ public class HouseManager implements IHouseManager {
      * @throws CustomException
      */
     @Override
-    public DOHouse create(String userId,DOHouse house) throws CustomException {
+    public DOHouse create(String userId, DOHouse house) throws CustomException {
         daoHouse = daoFactory.getHouseDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
@@ -73,7 +73,6 @@ public class HouseManager implements IHouseManager {
 
             //String category = InputValidatorUtil.validateStringProperty("Category", house.getCategory());
             //house.setCategory(category);
-
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", house.getRentOrSell()).toUpperCase();
             house.setRentOrSell(rentOrSell);
 
@@ -88,14 +87,14 @@ public class HouseManager implements IHouseManager {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
                     break;
-                case DataUtil.TRANSACTION_TYPE_BOTH:
+                /*case DataUtil.TRANSACTION_TYPE_BOTH:
                     if (house.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
                     if (house.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
-                    break;
+                    break;*/
                 default:
                     throw new InvalidInputException("Invalid Rent Or Sell.");
             }
@@ -191,6 +190,8 @@ public class HouseManager implements IHouseManager {
                 pid = DAOIDGenerator.getId("house");
                 name = pid + "-" + name;
             }
+            
+            
             house.setPid(pid);
             house.setName(name);
 
@@ -204,7 +205,7 @@ public class HouseManager implements IHouseManager {
 
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, house.getRentOrSell());
 
-            daoHouse.create(userId,house, predefinedDocuments, noOfRooms, noOfBathRooms);
+            daoHouse.create(userId, house, predefinedDocuments, noOfRooms, noOfBathRooms);
 
             DOHouse propertyData = daoHouse.get(pid);
 
@@ -259,14 +260,14 @@ public class HouseManager implements IHouseManager {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
                     break;
-                case DataUtil.TRANSACTION_TYPE_BOTH:
+                /*case DataUtil.TRANSACTION_TYPE_BOTH:
                     if (house.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
                     if (house.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
-                    break;
+                    break;*/
                 default:
                     throw new InvalidInputException("Invalid Rent Or Sell.");
             }

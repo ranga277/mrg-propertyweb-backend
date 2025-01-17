@@ -22,6 +22,7 @@ import com.mrg.propertyweb.dataaccess.IDAOApartmentUnit;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
+import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.service.IApartmentUnitManager;
@@ -68,6 +69,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             if (apartmentUnit == null) {
                 throw new InvalidInputException("Invalid input data");
             }
+            String prefix = "";
 
             String propertyClass = DataUtil.PROPERTY_CLASS_APARTMENT;
             apartmentUnit.setPropertyClass(propertyClass);
@@ -82,12 +84,15 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                     if (apartmentUnit.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
+                    prefix = DataUtil.PREFIX_APARTMENT_SELL;
                     break;
                 case DataUtil.TRANSACTION_TYPE_RENT:
                     if (apartmentUnit.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
+                    prefix = DataUtil.PREFIX_APARTMENT_RENT;
                     break;
+                /*
                 case DataUtil.TRANSACTION_TYPE_BOTH:
                     if (apartmentUnit.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
@@ -95,19 +100,28 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                     if (apartmentUnit.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
-                    break;
+                    break;*/
                 default:
                     throw new InvalidInputException("Invalid Rent Or Sell.");
             }
 
-            String projectId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getProjectId());
+            String projectId = InputValidatorUtil.validateStringProperty("projectId", apartmentUnit.getProjectId());
+
+            if (!daoApartmentProject.isExistsById(projectId)) {
+                throw new DoesNotExistException("Apartment Project does not exists. Apartment Project Id : " + projectId);
+            }
             apartmentUnit.setProjectId(projectId);
 
-            if (!projectId.isEmpty()) {
-                if (!daoApartmentProject.isExistsById(projectId)) {
-                    throw new DoesNotExistException("Apartment Project does not exists. Apartment Project Id : " + projectId);
+            String propertyId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getPropertyId());
+
+            if (!propertyId.isEmpty()) {
+                propertyId = prefix + propertyId;
+                if (daoApartment.isExistsByPropertyId(propertyId)) {
+                    throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
                 }
             }
+            apartmentUnit.setPropertyId(propertyId);
+            apartmentUnit.setPrefix(prefix);
 
             String sellerId = InputValidatorUtil.validateStringProperty("Seller Id", apartmentUnit.getSellerId());
             apartmentUnit.setSellerId(sellerId);
@@ -217,22 +231,14 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             if (apartmentUnit == null) {
                 throw new InvalidInputException("Invalid input data");
             }
-
+            String prefix = "";
             String pid = InputValidatorUtil.validateStringProperty("Pid", apartmentUnit.getPid());
             apartmentUnit.setPid(pid);
 
             if (!daoApartment.isExistsById(pid)) {
                 throw new DoesNotExistException("Pid does not exist. pid : " + pid);
             }
-
-            String projectId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getProjectId());
-            apartmentUnit.setProjectId(projectId);
-
-            if (!projectId.isEmpty()) {
-                if (!daoApartmentProject.isExistsById(projectId)) {
-                    throw new DoesNotExistException("Apartment Project does not exists. Apartment Project Id : " + projectId);
-                }
-            }
+            DOApartmentUnit propertyData = daoApartment.get(pid);
 
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", apartmentUnit.getRentOrSell()).toUpperCase();
             apartmentUnit.setRentOrSell(rentOrSell);
@@ -242,12 +248,15 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                     if (apartmentUnit.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
+                    prefix = DataUtil.PREFIX_APARTMENT_SELL;
                     break;
                 case DataUtil.TRANSACTION_TYPE_RENT:
                     if (apartmentUnit.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
+                    prefix = DataUtil.PREFIX_APARTMENT_RENT;
                     break;
+                /*
                 case DataUtil.TRANSACTION_TYPE_BOTH:
                     if (apartmentUnit.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
@@ -255,10 +264,27 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                     if (apartmentUnit.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
-                    break;
+                    break;*/
                 default:
                     throw new InvalidInputException("Invalid Rent Or Sell.");
             }
+
+            String projectId = InputValidatorUtil.validateStringProperty("projectId", apartmentUnit.getProjectId());
+
+            if (!daoApartmentProject.isExistsById(projectId)) {
+                throw new DoesNotExistException("Apartment Project does not exists. Apartment Project Id : " + projectId);
+            }
+            apartmentUnit.setProjectId(projectId);
+
+            String propertyId = InputValidatorUtil.validateStringProperty("Property Id", apartmentUnit.getPropertyId());
+
+            if (!propertyData.getPropertyId().equals(propertyId)) {
+                if (daoApartment.isExistsByPropertyId(propertyId)) {
+                    throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
+                }
+            }
+            apartmentUnit.setPropertyId(propertyId);
+            apartmentUnit.setPrefix(prefix);
 
             String towerNoOrName = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getTowerNoOrName());
             apartmentUnit.setTowerNoOrName(towerNoOrName);
@@ -331,9 +357,8 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             apartmentUnit.setPreviewImageUrl(previewImageUrl);
 
             daoApartment.update(apartmentUnit);
-            DOApartmentUnit propertyData = daoApartment.get(pid);
 
-            return propertyData;
+            return daoApartment.get(pid);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

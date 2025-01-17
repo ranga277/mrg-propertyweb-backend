@@ -19,6 +19,9 @@ public class DOSellInformation {
     private boolean negotiable;
     private boolean includingSinkingFund;
     private int sinkingFund;
+    private String managementFeeType;
+    private String currencyType;
+    private double currencyValue;
 
     public String getPaymentStatus() {
         return paymentStatus;
@@ -82,6 +85,30 @@ public class DOSellInformation {
 
     public void setSinkingFund(int sinkingFund) {
         this.sinkingFund = sinkingFund;
+    }
+
+    public String getManagementFeeType() {
+        return managementFeeType;
+    }
+
+    public void setManagementFeeType(String managementFeeType) {
+        this.managementFeeType = managementFeeType;
+    }
+
+    public String getCurrencyType() {
+        return currencyType;
+    }
+
+    public void setCurrencyType(String currencyType) {
+        this.currencyType = currencyType;
+    }
+
+    public double getCurrencyValue() {
+        return currencyValue;
+    }
+
+    public void setCurrencyValue(double currencyValue) {
+        this.currencyValue = currencyValue;
     }
 
 }
