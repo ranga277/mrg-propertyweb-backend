@@ -22,7 +22,6 @@ import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOHouse;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
-import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOHouseFloor;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
@@ -67,7 +66,7 @@ public class HouseManager implements IHouseManager {
             if (house == null) {
                 throw new InvalidInputException("Invalid input data");
             }
-
+            String prefix = "";
             String propertyClass = DataUtil.PROPERTY_CLASS_HOUSE;
             house.setPropertyClass(propertyClass);
 
@@ -81,11 +80,13 @@ public class HouseManager implements IHouseManager {
                     if (house.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
+                    prefix = DataUtil.PREFIX_HOUSE_SELL;
                     break;
                 case DataUtil.TRANSACTION_TYPE_RENT:
                     if (house.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
+                    prefix = DataUtil.PREFIX_HOUSE_RENT;
                     break;
                 /*case DataUtil.TRANSACTION_TYPE_BOTH:
                     if (house.getRentInformation() == null) {
@@ -99,9 +100,20 @@ public class HouseManager implements IHouseManager {
                     throw new InvalidInputException("Invalid Rent Or Sell.");
             }
 
-            String pid = InputValidatorUtil.fillDefaultPropertyValues(house.getPid());
+            //String pid = InputValidatorUtil.fillDefaultPropertyValues(house.getPid());
+            String propertyId = InputValidatorUtil.fillDefaultPropertyValues(house.getPropertyId());
+
+            if (!propertyId.isEmpty()) {
+                propertyId = prefix + propertyId;
+                if (daoProperty.isExistsByPropertyId(propertyId)) {
+                    throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
+                }
+            }
+            house.setPropertyId(propertyId);
+            house.setPrefix(prefix);
 
             String name = InputValidatorUtil.fillDefaultPropertyValues(house.getName());
+            house.setName(name);
 
             String address = InputValidatorUtil.fillDefaultPropertyValues(house.getAddress());
             house.setAddress(address);
@@ -186,15 +198,6 @@ public class HouseManager implements IHouseManager {
             }
             house.setPreviewImageUrl(previewImageUrl);
 
-            if (pid.isEmpty()) {
-                pid = DAOIDGenerator.getId("house");
-                name = pid + "-" + name;
-            }
-            
-            
-            house.setPid(pid);
-            house.setName(name);
-
             int noOfBathRooms = 0;
             int noOfRooms = 0;
 
@@ -205,7 +208,7 @@ public class HouseManager implements IHouseManager {
 
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, house.getRentOrSell());
 
-            daoHouse.create(userId, house, predefinedDocuments, noOfRooms, noOfBathRooms);
+            String pid = daoHouse.create(userId, house, predefinedDocuments, noOfRooms, noOfBathRooms);
 
             DOHouse propertyData = daoHouse.get(pid);
 
@@ -233,6 +236,7 @@ public class HouseManager implements IHouseManager {
         daoHouse = daoFactory.getHouseDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
+        IDAOProperty daoProperty = daoFactory.getPropertyDAO();
         try {
 
             if (house == null) {
@@ -242,9 +246,11 @@ public class HouseManager implements IHouseManager {
             String pid = InputValidatorUtil.validateStringProperty("Pid", house.getPid());
             house.setPid(pid);
 
-            if (!daoHouse.isExistsById(pid)) {
+            if (!daoProperty.isExistsById(pid)) {
                 throw new DoesNotExistException("Pid does not exist. pid : " + pid);
             }
+
+            DOHouse houseData = daoHouse.get(pid);
 
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", house.getRentOrSell()).toUpperCase();
             house.setRentOrSell(rentOrSell);
@@ -271,6 +277,15 @@ public class HouseManager implements IHouseManager {
                 default:
                     throw new InvalidInputException("Invalid Rent Or Sell.");
             }
+
+            String propertyId = InputValidatorUtil.validateStringProperty("Property Id", house.getPropertyId());
+
+            if (!houseData.getPropertyId().equals(propertyId)) {
+                if (daoProperty.isExistsByPropertyId(propertyId)) {
+                    throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
+                }
+            }
+            house.setPropertyId(propertyId);
 
             String name = InputValidatorUtil.fillDefaultPropertyValues(house.getName());
             house.setName(name);

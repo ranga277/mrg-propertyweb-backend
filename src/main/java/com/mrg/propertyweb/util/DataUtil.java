@@ -107,4 +107,11 @@ public class DataUtil {
     public final static String FORMAT_5 = "00000";
     public final static String PREFIX_APARTMENT_SELL = "SA";
     public final static String PREFIX_APARTMENT_RENT = "LA";
+
+    public final static String PREFIX_HOUSE_SELL = "SH";
+    public final static String PREFIX_HOUSE_RENT = "LH";
+
+    public final static String PREFIX_LAND_SELL = "SL";
+    public final static String PREFIX_LAND_RENT = "RL";
+
 }

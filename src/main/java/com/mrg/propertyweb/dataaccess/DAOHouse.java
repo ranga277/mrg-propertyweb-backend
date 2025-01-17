@@ -11,6 +11,7 @@ import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DODistance;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOHouse;
@@ -65,8 +66,19 @@ public class DAOHouse implements IDAOHouse {
 
             long currentTime = Instant.now().getEpochSecond();
 
+            String id = UUID.randomUUID().toString();
+
+            String propertyId = house.getPropertyId();
+
+            if (propertyId.isEmpty()) {
+                propertyId = DAOIDGenerator.getId("house", house.getPrefix(), DataUtil.FORMAT_5);
+                String name = propertyId + "-" + house.getName();
+                house.setName(name);
+            }
+
             Map<String, Object> params = new HashMap<>();
-            params.put("pid", house.getPid());
+            params.put("pid", id);
+            params.put("propertyId", propertyId);
             params.put("name", house.getName());
             params.put("address", house.getAddress());
             params.put("description", house.getDescription());
@@ -116,6 +128,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("managementFee", house.getManagementFee());
             params.put("rentOrSell", house.getRentOrSell());
             params.put("exclusive", house.isExclusive());
+            params.put("sameAsOwner", house.isSameAsOwner());
             params.put("isLocationCanShare", house.isIsLocationCanShare());
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
@@ -155,6 +168,7 @@ public class DAOHouse implements IDAOHouse {
                     + "})"
                     + " -[:HAS_PROPERTY]->(p:Property  {"
                     + "pid:$pid, "
+                    + "propertyId:$propertyId,"
                     + "locationLatitude:$locationLatitude, "
                     + "locationLongitude:$locationLongitude, "
                     + "locationCity:$locationCity, "
@@ -174,6 +188,7 @@ public class DAOHouse implements IDAOHouse {
                     + "managementFee:$managementFee, "
                     + "rentOrSell:$rentOrSell, "
                     + "exclusive:$exclusive, "
+                    + "sameAsOwner: $sameAsOwner,"
                     + "isLocationCanShare: $isLocationCanShare,"
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
@@ -191,6 +206,9 @@ public class DAOHouse implements IDAOHouse {
                 params.put("includingSinkingFundSI", house.getSellInformation().isIncludingSinkingFund());
                 params.put("negotiableSI", house.getSellInformation().isNegotiable());
                 params.put("sinkingFundSI", house.getSellInformation().getSinkingFund());
+                params.put("managementFeeTypeSI", house.getSellInformation().getManagementFeeType());
+                params.put("currencyTypeSI", house.getSellInformation().getCurrencyType());
+                params.put("currencyValueSI", house.getSellInformation().getCurrencyValue());
 
                 qString += " ,(p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation  {"
                         + "paymentStatus:$paymentStatusSI,"
@@ -200,7 +218,10 @@ public class DAOHouse implements IDAOHouse {
                         + "managementFee:$managementFeeSI,"
                         + "negotiable:$negotiableSI,"
                         + "includingSinkingFund:$includingSinkingFundSI,"
-                        + "sinkingFund:$sinkingFundSI"
+                        + "sinkingFund:$sinkingFundSI,"
+                        + "managementFeeType:$managementFeeTypeSI,"
+                        + "currencyType:$currencyTypeSI,"
+                        + "currencyValue:$currencyValueSI"
                         + "} )";
             }
 
@@ -217,6 +238,7 @@ public class DAOHouse implements IDAOHouse {
                 params.put("negotiableRI", house.getRentInformation().isNegotiable());
                 params.put("includingSinkingFundRI", house.getRentInformation().isIncludingSinkingFund());
                 params.put("sinkingFundRI", house.getRentInformation().getSinkingFund());
+                params.put("managementFeeTypeFI", house.getRentInformation().getManagementFeeType());
 
                 qString += " ,(p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation  {"
                         + "paymentStatus:$paymentStatusRI, "
@@ -229,7 +251,8 @@ public class DAOHouse implements IDAOHouse {
                         + "managementFee:$managementFeeRI, "
                         + "negotiable:$negotiableRI, "
                         + "includingSinkingFund:$includingSinkingFundRI, "
-                        + "sinkingFund:$sinkingFundRI"
+                        + "sinkingFund:$sinkingFundRI,"
+                        + "managementFeeType:$managementFeeTypeFI"
                         + "} )";
             }
 
@@ -291,7 +314,7 @@ public class DAOHouse implements IDAOHouse {
                 });
             }
 
-            return house.getPid();
+            return id;
 
         } catch (CustomException ex) {
             throw ex;
@@ -318,6 +341,7 @@ public class DAOHouse implements IDAOHouse {
             Map<String, Object> params = new HashMap<>();
             params.put("pid", house.getPid());
             params.put("name", house.getName());
+            params.put("propertyId", house.getPropertyId());
             params.put("address", house.getAddress());
             params.put("description", house.getDescription());
             params.put("localAuthorityArea", house.getLocalAuthorityArea());
@@ -365,6 +389,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("managementFee", house.getManagementFee());
             params.put("rentOrSell", house.getRentOrSell());
             params.put("exclusive", house.isExclusive());
+            params.put("sameAsOwner", house.isSameAsOwner());
             params.put("isLocationCanShare", house.isIsLocationCanShare());
             params.put("updatedAt", currentTime);
 
@@ -415,6 +440,7 @@ public class DAOHouse implements IDAOHouse {
                     + "h.inspectionInstruction = $inspectionInstruction, "
                     + "h.inspectionPersonContact = $inspectionPersonContact, "
                     + "p.sellerId = $sellerId, "
+                    + "p.propertyId = $propertyId,"
                     + "p.locationLatitude = $locationLatitude, "
                     + "p.locationLongitude = $locationLongitude, "
                     + "p.locationCity = $locationCity, "
@@ -432,6 +458,7 @@ public class DAOHouse implements IDAOHouse {
                     + "p.managementFee = $managementFee, "
                     + "p.rentOrSell = $rentOrSell, "
                     + "p.exclusive = $exclusive, "
+                    + "p.sameAsOwner = $sameAsOwner, "
                     + "p.isLocationCanShare = $isLocationCanShare, "
                     + "p.updatedAt = $updatedAt";
 
@@ -444,6 +471,9 @@ public class DAOHouse implements IDAOHouse {
                 params.put("includingSinkingFundSI", house.getSellInformation().isIncludingSinkingFund());
                 params.put("negotiableSI", house.getSellInformation().isNegotiable());
                 params.put("sinkingFundSI", house.getSellInformation().getSinkingFund());
+                params.put("managementFeeTypeSI", house.getSellInformation().getManagementFeeType());
+                params.put("currencyTypeSI", house.getSellInformation().getCurrencyType());
+                params.put("currencyValueSI", house.getSellInformation().getCurrencyValue());
 
                 qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(:SellInformation {"
                         + "paymentStatus:$paymentStatusSI,"
@@ -453,7 +483,10 @@ public class DAOHouse implements IDAOHouse {
                         + "managementFee:$managementFeeSI,"
                         + "negotiable:$negotiableSI,"
                         + "includingSinkingFund:$includingSinkingFundSI,"
-                        + "sinkingFund:$sinkingFundSI"
+                        + "sinkingFund:$sinkingFundSI,"
+                        + "managementFeeType:$managementFeeTypeSI,"
+                        + "currencyType:$currencyTypeSI,"
+                        + "currencyValue:$currencyValueSI"
                         + "})";
             }
 
@@ -468,6 +501,7 @@ public class DAOHouse implements IDAOHouse {
                 params.put("negotiableRI", house.getRentInformation().isNegotiable());
                 params.put("includingSinkingFundRI", house.getRentInformation().isIncludingSinkingFund());
                 params.put("sinkingFundRI", house.getRentInformation().getSinkingFund());
+                params.put("managementFeeTypeFI", house.getRentInformation().getManagementFeeType());
 
                 qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(:RentInformation {"
                         + "paymentStatus:$paymentStatusRI, "
@@ -479,7 +513,8 @@ public class DAOHouse implements IDAOHouse {
                         + "includeManagementFee:$includeManagementFeeRI, "
                         + "negotiable:$negotiableRI, "
                         + "includingSinkingFund:$includingSinkingFundRI, "
-                        + "sinkingFund:$sinkingFundRI"
+                        + "sinkingFund:$sinkingFundRI,"
+                        + "managementFeeType:$managementFeeTypeFI"
                         + "})";
             }
 
@@ -884,4 +919,5 @@ public class DAOHouse implements IDAOHouse {
         }
 
     }
+
 }
