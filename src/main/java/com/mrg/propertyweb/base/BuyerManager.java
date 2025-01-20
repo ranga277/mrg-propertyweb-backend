@@ -506,7 +506,7 @@ public class BuyerManager implements IBuyerManager {
             String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", buyerRequirement.getString("transactionType")).toUpperCase();
             buyerRequirement.put("transactionType", transactionType);
 
-            if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_BUY) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+            if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_BUY) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT)) {
                 throw new InvalidInputException("Invalid Transaction Type.");
             }
 
@@ -594,7 +594,7 @@ public class BuyerManager implements IBuyerManager {
             String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", buyerRequirement.getString("transactionType")).toUpperCase();
             buyerRequirement.put("transactionType", transactionType);
 
-            if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_BUY) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+            if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_BUY) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT)) {
                 throw new InvalidInputException("Invalid Transaction Type.");
             }
 

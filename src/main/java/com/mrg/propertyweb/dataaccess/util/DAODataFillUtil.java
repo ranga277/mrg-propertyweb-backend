@@ -171,6 +171,8 @@ public class DAODataFillUtil {
     public static DOHouse getHouse(Value vHouse, Value vProperty) {
         DOHouse house = new DOHouse();
         house.setPid(getAsString(vProperty.get("pid")));
+        house.setPropertyId(getAsString(vProperty.get("propertyId")));
+        house.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         house.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         house.setCategories(getAsArrayList(vProperty.get("categories")));
         house.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -257,6 +259,8 @@ public class DAODataFillUtil {
     public static DOHouseShare getHouseShare(Value vHouse, Value vProperty, Value shareData) {
         DOHouseShare houseShare = new DOHouseShare();
         houseShare.setPid(getAsString(vProperty.get("pid")));
+        houseShare.setPropertyId(getAsString(vProperty.get("propertyId")));
+        houseShare.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         houseShare.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         houseShare.setCategories(getAsArrayList(vProperty.get("categories")));
         houseShare.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -357,6 +361,8 @@ public class DAODataFillUtil {
     public static DOLand getLand(Value vLand, Value vProperty) {
         DOLand land = new DOLand();
         land.setPid(getAsString(vProperty.get("pid")));
+        land.setPropertyId(getAsString(vProperty.get("propertyId")));
+        land.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         land.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         land.setCategories(getAsArrayList(vProperty.get("categories")));
         land.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -430,6 +436,8 @@ public class DAODataFillUtil {
         DOApartmentUnit apartmentUnit = new DOApartmentUnit();
 
         apartmentUnit.setPid(getAsString(vProperty.get("pid")));
+        apartmentUnit.setPropertyId(getAsString(vProperty.get("propertyId")));
+        apartmentUnit.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         apartmentUnit.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         apartmentUnit.setCategories(getAsArrayList(vProperty.get("categories")));
         apartmentUnit.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -483,6 +491,8 @@ public class DAODataFillUtil {
         DOApartmentUnitShare apartmentUnit = new DOApartmentUnitShare();
 
         apartmentUnit.setPid(getAsString(vProperty.get("pid")));
+        apartmentUnit.setPropertyId(getAsString(vProperty.get("propertyId")));
+        apartmentUnit.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         apartmentUnit.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         apartmentUnit.setCategories(getAsArrayList(vProperty.get("categories")));
         apartmentUnit.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -870,6 +880,9 @@ public class DAODataFillUtil {
         sellInformation.setManagementFee(getAsInt(vData.get("managementFee")));
         sellInformation.setIncludingSinkingFund(getAsBoolean(vData.get("includingSinkingFund")));
         sellInformation.setSinkingFund(getAsInt(vData.get("sinkingFund")));
+        sellInformation.setManagementFeeType(getAsString(vData.get("managementFeeType")));
+        sellInformation.setCurrencyType(getAsString(vData.get("currencyType")));
+        sellInformation.setCurrencyValue(getAsDouble(vData.get("currencyValue")));
         return sellInformation;
     }
 
@@ -886,6 +899,7 @@ public class DAODataFillUtil {
         rentInformation.setNegotiable(getAsBoolean(vData.get("negotiable")));
         rentInformation.setIncludingSinkingFund(getAsBoolean(vData.get("includingSinkingFund")));
         rentInformation.setSinkingFund(getAsInt(vData.get("sinkingFund")));
+        rentInformation.setManagementFeeType(getAsString(vData.get("managementFeeType")));
         return rentInformation;
     }
 
@@ -965,6 +979,8 @@ public class DAODataFillUtil {
 
         DOProperty property = new DOProperty();
         property.setPid(getAsString(vProperty.get("pid")));
+        property.setPropertyId(getAsString(vProperty.get("propertyId")));
+        property.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         property.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         property.setCategories(getAsArrayList(vProperty.get("categories")));
         property.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -1164,6 +1180,8 @@ public class DAODataFillUtil {
     public static DOLandShare getLandShare(Value vLand, Value vProperty, Value shareData) {
         DOLandShare land = new DOLandShare();
         land.setPid(getAsString(vProperty.get("pid")));
+        land.setPropertyId(getAsString(vProperty.get("propertyId")));
+        land.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         land.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         land.setCategories(getAsArrayList(vProperty.get("categories")));
         land.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));

@@ -1070,7 +1070,7 @@ public class PropertyManager implements IPropertyManager {
                 throw new InvalidInputException("Invalid Property Class.");
             }
 
-            if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+            if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT)) {
                 throw new InvalidInputException("Invalid Transaction Type.");
             }
             if (!request.containsKey("categories")) {

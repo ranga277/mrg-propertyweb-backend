@@ -23,6 +23,8 @@ public interface IDAOProperty {
 
     public boolean isExistsById(String pid) throws CustomException;
 
+    public boolean isExistsByPropertyId(String propertyId) throws CustomException;
+
     public DOProperty getProperty(String pid) throws CustomException;
 
     public void setPropertyStatus(String pid, String status) throws CustomException;
@@ -49,7 +51,7 @@ public interface IDAOProperty {
 
     public boolean isExistsByActivityId(String pid, String promotionId, String activityId) throws CustomException;
 
-    public DOAgent getClosestAgent(String propertyClass, String transactionType, String province, String district, String dsDivision, double price,String categoryStr) throws CustomException;
+    public DOAgent getClosestAgent(String propertyClass, String transactionType, String province, String district, String dsDivision, double price, String categoryStr) throws CustomException;
 
     public void setStatus(String pid, String status) throws CustomException;
 

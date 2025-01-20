@@ -27,7 +27,7 @@ public interface IDAOApartmentProject {
     public boolean delete(String pid) throws CustomException;
 
     public boolean isExistsById(String pid) throws CustomException;
-
+    
     public ArrayList<DOApartmentProjectListItem> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;

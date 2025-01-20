@@ -470,6 +470,7 @@ public class DAOSeller implements IDAOSeller {
     public ArrayList<DOSellerListItem> list(String userId, int skip, int limit, List<DOPropertyFilter> filterData,
             ArrayList<String> orderFields, boolean isDescending) throws CustomException {
         boolean own = false;
+        boolean createdByUser = false;
         try {
 
             String label = "Seller";
@@ -482,7 +483,9 @@ public class DAOSeller implements IDAOSeller {
                     if (f.getOperator() == FilterOperator.CUSTOM && f.getValue() != null) {
                         if (f.getProperty() != null && f.getProperty().equals("own") && (boolean) f.getValue()) {
                             own = true;
-                            break;
+                        }
+                        if (f.getProperty() != null && f.getProperty().equals("createdBy") && f.getValue() != null) {
+                            createdByUser = true;
                         }
                     }
                 }
@@ -527,15 +530,29 @@ public class DAOSeller implements IDAOSeller {
                 ArrayList<DOSellerListItem> list = new ArrayList<>();
                 final String sql = queryString;
                 final boolean isOwn = own;
+                final boolean isCreatedByUser = createdByUser;
                 return session.executeRead(tx -> {
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
                         DOSellerListItem sellerListItem = DAODataFillUtil.getSellerListItem(vData);
-                        String queryString2 = "MATCH (p:Property {sellerId: '" + sellerListItem.getSellerId() + "'}) RETURN count(p) as count";
+                        String wClause = "";
                         if (isOwn) {
-                            queryString2 = "MATCH (p:Property {sellerId: '" + sellerListItem.getSellerId() + "'}) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') RETURN count(p) as count";
+                            wClause = " WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "')";
+                            if (isCreatedByUser) {
+                                wClause = " AND p.createdBy = '" + userId + "' AND p.status = 'REGISTERED'";
+                            }
+                        } else {
+                            if (isCreatedByUser) {
+                                wClause = " WHERE p.createdBy = '" + userId + "' AND p.status = 'REGISTERED'";
+                            }
                         }
+
+                        String queryString2 = "MATCH (p:Property {sellerId: '" + sellerListItem.getSellerId() + "'})" + wClause + " RETURN count(p) as count";
+
+//                        if (isOwn) {
+//                            queryString2 = "MATCH (p:Property {sellerId: '" + sellerListItem.getSellerId() + "'}) WHERE (p.sellAgentId = '" + userId + "' OR p.rentAgentId = '" + userId + "') RETURN count(p) as count";
+//                        }
                         Result result2 = (Result) tx.run(queryString2);
                         while (result2.hasNext()) {
                             Value vData2 = result2.next().fields().get(0).value();

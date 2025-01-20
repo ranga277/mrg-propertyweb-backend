@@ -14,6 +14,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.neo4j.driver.Result;
 import org.neo4j.driver.Session;
+import org.neo4j.driver.Value;
 
 /**
  *
@@ -23,6 +24,43 @@ public class DAOIDGenerator {
 
     public static IDbFactory dbFactory;
     private static final Logger logger = LogManager.getLogger(DAOIDGenerator.class);
+
+    public static String getId(String labelName, String prefix, String format) throws CustomException {
+        try {
+            if (dbFactory == null) {
+                dbFactory = DBManager.getInstance().getFactory();
+            }
+            try (Session session = dbFactory.getSession()) {
+                final String queryString = "MERGE (seq:Sequence {name: '" + labelName + "', prefix:'" + prefix.toUpperCase() + "'}) ON CREATE SET seq.value = 0";
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+
+                final String queryString1 = "MATCH (seq:Sequence {name: '" + labelName + "', prefix:'" + prefix.toUpperCase() + "'}) SET seq.value = seq.value + 1 "
+                        + "  WITH seq, TOSTRING(seq.value) AS valueString RETURN seq.prefix + '_' + SUBSTRING('" + format + "', size(valueString)) + valueString AS nextId";
+
+                return session.executeWrite(tx -> {
+                    String id = null;
+                    Result result = (Result) tx.run(queryString1);
+                    while (result.hasNext()) {
+                        id = result.single().get("nextId").asString();
+                        break;
+                    }
+                    if (id == null) {
+                        logger.error("DAOIDGenerator error");
+                    }
+                    return id;
+                });
+
+            }
+
+        } catch (CustomException ex) {
+            logger.error("DAOIDGenerator:getId -------------> Custom Ex : " + ex);
+            throw ex;
+        }
+
+    }
 
     public static String getId(String labelName) throws CustomException {
         try {

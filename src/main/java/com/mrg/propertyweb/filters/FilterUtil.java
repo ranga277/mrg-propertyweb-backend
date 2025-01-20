@@ -210,7 +210,13 @@ public class FilterUtil {
             case NOT_EQUAL:
                 return property + " <> " + pFilter.getValue() + " ";
             case STRING_EQUAL:
-                return property + " = '" + pFilter.getValue() + "' ";
+
+                if (!(pFilter.getValue() == null || pFilter.getValue().toString().isEmpty())) {
+                    return property + " = '" + pFilter.getValue() + "' ";
+                } else {
+                    return null;
+                }
+
             case STRING_NOT_EQUAL:
                 return property + " <> '" + pFilter.getValue() + "' ";
             case LESS_THAN:

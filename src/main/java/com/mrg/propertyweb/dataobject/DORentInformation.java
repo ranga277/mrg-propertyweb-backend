@@ -22,6 +22,7 @@ public class DORentInformation {
     private boolean negotiable;
     private boolean includingSinkingFund;
     private int sinkingFund;
+    private String managementFeeType;
 
     public String getPaymentStatus() {
         return paymentStatus;
@@ -109,6 +110,14 @@ public class DORentInformation {
 
     public void setSinkingFund(int sinkingFund) {
         this.sinkingFund = sinkingFund;
+    }
+
+    public String getManagementFeeType() {
+        return managementFeeType;
+    }
+
+    public void setManagementFeeType(String managementFeeType) {
+        this.managementFeeType = managementFeeType;
     }
 
 }

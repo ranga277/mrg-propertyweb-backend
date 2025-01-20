@@ -34,6 +34,7 @@ public class DOApartmentUnit extends DOProperty {
     private ArrayList<DOApartmentUnitParking> parkings = new ArrayList<>();
     private ArrayList<DODocument> unitLayouts = new ArrayList<>();
     private ArrayList<DODocument> attachedPhotos = new ArrayList<>();
+    private ArrayList<DODocument> attachedVideos = new ArrayList<>();
     private String occupation;
     private String inspectionPersonName;
     private String inspectionPersonContact;
@@ -205,6 +206,14 @@ public class DOApartmentUnit extends DOProperty {
 
     public void setAttachedPhotos(ArrayList<DODocument> attachedPhotos) {
         this.attachedPhotos = attachedPhotos;
+    }
+
+    public ArrayList<DODocument> getAttachedVideos() {
+        return attachedVideos;
+    }
+
+    public void setAttachedVideos(ArrayList<DODocument> attachedVideos) {
+        this.attachedVideos = attachedVideos;
     }
 
     public String getOccupation() {
