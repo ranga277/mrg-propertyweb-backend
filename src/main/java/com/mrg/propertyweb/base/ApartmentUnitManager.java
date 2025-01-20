@@ -193,6 +193,20 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             }
             apartmentUnit.setPreviewImageUrl(previewImageUrl);
 
+            ArrayList<DODocument> attachedVideos = apartmentUnit.getAttachedVideos();
+            if (attachedVideos != null && !attachedVideos.isEmpty()) {
+                for (DODocument document : attachedVideos) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    DODocument documentExists = daoDocument.get(documentId);
+                    if (documentExists == null) {
+                        throw new DoesNotExistException("Document Id does not exist in attachedVideos. Document Id : " + documentId);
+                    }
+
+                }
+            }
+
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, apartmentUnit.getRentOrSell());
 
             String pid = daoApartment.create(userId, apartmentUnit, predefinedDocuments);
@@ -354,7 +368,19 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                 }
             }
             apartmentUnit.setPreviewImageUrl(previewImageUrl);
+            ArrayList<DODocument> attachedVideos = apartmentUnit.getAttachedVideos();
+            if (attachedVideos != null && !attachedVideos.isEmpty()) {
+                for (DODocument document : attachedVideos) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
 
+                    DODocument documentExists = daoDocument.get(documentId);
+                    if (documentExists == null) {
+                        throw new DoesNotExistException("Document Id does not exist in attachedVideos. Document Id : " + documentId);
+                    }
+
+                }
+            }
             daoApartment.update(apartmentUnit);
 
             return daoApartment.get(pid);

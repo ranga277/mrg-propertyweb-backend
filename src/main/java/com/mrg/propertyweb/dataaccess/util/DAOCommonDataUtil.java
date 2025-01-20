@@ -28,6 +28,7 @@ public class DAOCommonDataUtil {
 
     public final static String R_UNIT_LAYOUT = "R_UNIT_LAYOUT";
     public final static String R_ATTACHED_PHOTO = "R_ATTACHED_PHOTO";
+    public final static String R_ATTACHED_VIDEO = "R_ATTACHED_VIDEO";
 
     public final static String R_SELL_INFORMATION = "R_SELL_INFORMATION";
     public final static String R_RENT_INFORMATION = "R_RENT_INFORMATION";
