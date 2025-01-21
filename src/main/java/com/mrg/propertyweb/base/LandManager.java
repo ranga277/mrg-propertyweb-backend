@@ -161,6 +161,20 @@ public class LandManager implements ILandManager {
             }
             land.setPreviewImageUrl(previewImageUrl);
 
+            ArrayList<DODocument> attachedVideos = land.getAttachedVideos();
+            if (attachedVideos != null && !attachedVideos.isEmpty()) {
+                for (DODocument document : attachedVideos) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    DODocument documentExists = daoDocument.get(documentId);
+                    if (documentExists == null) {
+                        throw new DoesNotExistException("Document Id does not exist in attachedVideos. Document Id : " + documentId);
+                    }
+
+                }
+            }
+
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, land.getRentOrSell());
 
             String pid = daoLand.create(userId, land, predefinedDocuments);
@@ -295,9 +309,22 @@ public class LandManager implements ILandManager {
                 }
             }
             land.setPreviewImageUrl(previewImageUrl);
-
-            daoLand.update(land);
             
+            ArrayList<DODocument> attachedVideos = land.getAttachedVideos();
+            if (attachedVideos != null && !attachedVideos.isEmpty()) {
+                for (DODocument document : attachedVideos) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    DODocument documentExists = daoDocument.get(documentId);
+                    if (documentExists == null) {
+                        throw new DoesNotExistException("Document Id does not exist in attachedVideos. Document Id : " + documentId);
+                    }
+
+                }
+            }
+            daoLand.update(land);
+
             return daoLand.get(pid);
 
         } catch (CustomException ex) {

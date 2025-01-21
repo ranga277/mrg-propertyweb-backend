@@ -288,6 +288,12 @@ public class DAOLand implements IDAOLand {
                 }
             }
 
+            if (land.getAttachedVideos() != null && !land.getAttachedVideos().isEmpty()) {
+                for (DODocument attachedVideo : land.getAttachedVideos()) {
+                    qString += " WITH l MATCH (av:Document {documentId: '" + attachedVideo.getDocumentId() + "'}) SET av.sortIndex = " + attachedVideo.getSortIndex() + " CREATE (l)-[:" + DAOCommonDataUtil.R_ATTACHED_VIDEO + "]->(av)";
+                }
+            }
+
             final String queryString = qString;
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -385,10 +391,11 @@ public class DAOLand implements IDAOLand {
                     + " OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(d5:Distance)"
                     + " OPTIONAL MATCH (pr) -[r_s:" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)"
                     + " OPTIONAL MATCH (l) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
+                    + " OPTIONAL MATCH (l) -[r_av:" + DAOCommonDataUtil.R_ATTACHED_VIDEO + "]->(av:Document)"
                     + " OPTIONAL MATCH (l) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document{predefined:false})"
                     + " OPTIONAL MATCH (pr) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation)"
                     + " OPTIONAL MATCH (pr) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
-                    + " DELETE r_ap,r_d,r_s "
+                    + " DELETE r_ap,r_d,r_s,r_av "
                     + " DETACH DELETE  d1,d2,d3,d4,d5,r,si";
 
             String qString = "MATCH (l:Land {pid:$pid}), (p:Property {pid:$pid}) "
@@ -532,7 +539,11 @@ public class DAOLand implements IDAOLand {
                     qString += " WITH l MATCH (dc:Document {documentId: '" + document.getDocumentId() + "'}) SET dc.referenceId = '" + document.getReferenceId() + "', dc.remark = '" + document.getRemark() + "', dc.name = '" + document.getName() + "',dc.description = '" + document.getDescription() + "',dc.type = '" + document.getType() + "' ,dc.sortIndex = " + document.getSortIndex() + ", dc.updatedAt = " + currentTime + " CREATE (l)-[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(dc) ";
                 }
             }
-
+            if (land.getAttachedVideos() != null && !land.getAttachedVideos().isEmpty()) {
+                for (DODocument attachedVideo : land.getAttachedVideos()) {
+                    qString += " WITH l MATCH (av:Document {documentId: '" + attachedVideo.getDocumentId() + "'}) SET av.sortIndex = " + attachedVideo.getSortIndex() + " CREATE (l)-[:" + DAOCommonDataUtil.R_ATTACHED_VIDEO + "]->(av)";
+                }
+            }
             if (!land.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : land.getAttachedPhotos()) {
                     qString += " WITH l MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (l)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
@@ -655,6 +666,13 @@ public class DAOLand implements IDAOLand {
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             land.getAttachedPhotos().add(DAODataFillUtil.getDocument(vData));
+                        }
+
+                        String attachVideosQueryString = "MATCH (l:Land {pid:'" + land.getPid() + "'}) -[:" + DAOCommonDataUtil.R_ATTACHED_VIDEO + "]-(d:Document) RETURN d order by d.sortIndex";
+                        result = (Result) tx.run(attachVideosQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            land.getAttachedVideos().add(DAODataFillUtil.getDocument(vData));
                         }
 
                         if (land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT)) {

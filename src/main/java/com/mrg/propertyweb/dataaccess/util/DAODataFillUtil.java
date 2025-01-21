@@ -720,6 +720,7 @@ public class DAODataFillUtil {
         staff.setAddress(getAsString(vData.get("address")));
         staff.setWholeCountry(getAsBoolean(vData.get("wholeCountry")));
         staff.setIdType(getAsString(vData.get("idType")));
+        staff.setType(getAsString(vData.get("type")));
         staff.setIdNumber(getAsString(vData.get("idNumber")));
         staff.setPriceRangeMin(getAsDouble(vData.get("priceRangeMin")));
         staff.setPriceRangeMax(getAsDouble(vData.get("priceRangeMax")));
