@@ -114,7 +114,6 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             String propertyId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getPropertyId());
 
             if (!propertyId.isEmpty()) {
-                propertyId = prefix + propertyId;
                 if (daoApartment.isExistsByPropertyId(propertyId)) {
                     throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
                 }

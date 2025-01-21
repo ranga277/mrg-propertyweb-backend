@@ -306,6 +306,12 @@ public class DAOHouse implements IDAOHouse {
                 }
             }
 
+            if (house.getAttachedVideos() != null && !house.getAttachedVideos().isEmpty()) {
+                for (DODocument attachedVideo : house.getAttachedVideos()) {
+                    qString += " WITH h MATCH (av:Document {documentId: '" + attachedVideo.getDocumentId() + "'}) SET av.sortIndex = " + attachedVideo.getSortIndex() + " CREATE (h)-[:" + DAOCommonDataUtil.R_ATTACHED_VIDEO + "]->(av)";
+                }
+            }
+
             final String queryString = qString;
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -402,10 +408,11 @@ public class DAOHouse implements IDAOHouse {
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(fl:HouseFloor)"
                     + " OPTIONAL MATCH (pr) -[r_s:" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)"
                     + " OPTIONAL MATCH (h) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
+                    + " OPTIONAL MATCH (h) -[r_av:" + DAOCommonDataUtil.R_ATTACHED_VIDEO + "]->(av:Document)"
                     + " OPTIONAL MATCH (h) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document{predefined:false})"
                     + " OPTIONAL MATCH (pr) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation)"
                     + " OPTIONAL MATCH (pr) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
-                    + " DELETE r_ap,r_d,r_s "
+                    + " DELETE r_ap,r_d,r_s,r_av "
                     + " DETACH DELETE  d1,d2,d3,d4,d5,fl,r,si";
 
             String qString = "MATCH (h:House {pid:$pid}), (p:Property {pid:$pid}) "
@@ -565,7 +572,11 @@ public class DAOHouse implements IDAOHouse {
                     qString += " WITH h MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (h)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
                 }
             }
-
+            if (house.getAttachedVideos() != null && !house.getAttachedVideos().isEmpty()) {
+                for (DODocument attachedVideo : house.getAttachedVideos()) {
+                    qString += " WITH h MATCH (av:Document {documentId: '" + attachedVideo.getDocumentId() + "'}) SET av.sortIndex = " + attachedVideo.getSortIndex() + " CREATE (h)-[:" + DAOCommonDataUtil.R_ATTACHED_VIDEO + "]->(av)";
+                }
+            }
             final String queryString = qString;
             System.out.println(deleteQString);
             try (Session session = dbFactory.getSession()) {
@@ -688,6 +699,13 @@ public class DAOHouse implements IDAOHouse {
                         while (result.hasNext()) {
                             Value vData = result.next().fields().get(0).value();
                             house.getAttachedPhotos().add(DAODataFillUtil.getDocument(vData));
+                        }
+
+                        String attachVideosQueryString = "MATCH (h:House {pid:'" + house.getPid() + "'}) -[:" + DAOCommonDataUtil.R_ATTACHED_VIDEO + "]-(d:Document) RETURN d order by d.sortIndex";
+                        result = (Result) tx.run(attachVideosQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            house.getAttachedVideos().add(DAODataFillUtil.getDocument(vData));
                         }
 
                         if (house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT)) {

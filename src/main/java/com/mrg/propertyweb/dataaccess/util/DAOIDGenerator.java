@@ -14,7 +14,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.neo4j.driver.Result;
 import org.neo4j.driver.Session;
-import org.neo4j.driver.Value;
 
 /**
  *
@@ -38,7 +37,7 @@ public class DAOIDGenerator {
                 });
 
                 final String queryString1 = "MATCH (seq:Sequence {name: '" + labelName + "', prefix:'" + prefix.toUpperCase() + "'}) SET seq.value = seq.value + 1 "
-                        + "  WITH seq, TOSTRING(seq.value) AS valueString RETURN seq.prefix + '_' + SUBSTRING('" + format + "', size(valueString)) + valueString AS nextId";
+                        + "  WITH seq, TOSTRING(seq.value) AS valueString RETURN seq.prefix + SUBSTRING('" + format + "', size(valueString)) + valueString AS nextId";
 
                 return session.executeWrite(tx -> {
                     String id = null;

@@ -104,7 +104,6 @@ public class HouseManager implements IHouseManager {
             String propertyId = InputValidatorUtil.fillDefaultPropertyValues(house.getPropertyId());
 
             if (!propertyId.isEmpty()) {
-                propertyId = prefix + propertyId;
                 if (daoProperty.isExistsByPropertyId(propertyId)) {
                     throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
                 }
@@ -197,6 +196,20 @@ public class HouseManager implements IHouseManager {
                 }
             }
             house.setPreviewImageUrl(previewImageUrl);
+
+            ArrayList<DODocument> attachedVideos = house.getAttachedVideos();
+            if (attachedVideos != null && !attachedVideos.isEmpty()) {
+                for (DODocument document : attachedVideos) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    DODocument documentExists = daoDocument.get(documentId);
+                    if (documentExists == null) {
+                        throw new DoesNotExistException("Document Id does not exist in attachedVideos. Document Id : " + documentId);
+                    }
+
+                }
+            }
 
             int noOfBathRooms = 0;
             int noOfRooms = 0;
@@ -373,6 +386,20 @@ public class HouseManager implements IHouseManager {
                 }
             }
             house.setPreviewImageUrl(previewImageUrl);
+
+            ArrayList<DODocument> attachedVideos = house.getAttachedVideos();
+            if (attachedVideos != null && !attachedVideos.isEmpty()) {
+                for (DODocument document : attachedVideos) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    DODocument documentExists = daoDocument.get(documentId);
+                    if (documentExists == null) {
+                        throw new DoesNotExistException("Document Id does not exist in attachedVideos. Document Id : " + documentId);
+                    }
+
+                }
+            }
 
             int noOfBathRooms = 0;
             int noOfRooms = 0;
