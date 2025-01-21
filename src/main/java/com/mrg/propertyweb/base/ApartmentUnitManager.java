@@ -22,6 +22,7 @@ import com.mrg.propertyweb.dataaccess.IDAOApartmentUnit;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
+import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DOApartmentProject;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
@@ -126,6 +127,14 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                 if (daoApartment.isExistsByPropertyId(propertyId)) {
                     throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
                 }
+                if (propertyId.length() > 2) {
+                    String projectIdNumber = propertyId.substring(2, propertyId.length());
+                    int maxNumber = Integer.parseInt(projectIdNumber);
+                    if (!DAOIDGenerator.isValidId("apartmentUnit", prefix, maxNumber)) {
+                        throw new InvalidInputException("Invalid Property Id. Property Id : " + propertyId);
+                    }
+                }
+
             }
             apartmentUnit.setPropertyId(propertyId);
             apartmentUnit.setPrefix(prefix);
@@ -311,7 +320,15 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                 if (daoApartment.isExistsByPropertyId(propertyId)) {
                     throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
                 }
+                if (propertyId.length() > 2) {
+                    String projectIdNumber = propertyId.substring(2, propertyId.length());
+                    int maxNumber = Integer.parseInt(projectIdNumber);
+                    if (!DAOIDGenerator.isValidId("apartmentUnit", prefix, maxNumber)) {
+                        throw new InvalidInputException("Invalid Property Id. Property Id : " + propertyId);
+                    }
+                }
             }
+
             apartmentUnit.setPropertyId(propertyId);
             apartmentUnit.setPrefix(prefix);
 

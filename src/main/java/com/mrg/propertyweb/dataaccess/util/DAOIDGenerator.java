@@ -8,6 +8,7 @@ package com.mrg.propertyweb.dataaccess.util;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.CustomException;
+import com.mrg.propertyweb.exceptions.DatabaseException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.apache.logging.log4j.LogManager;
@@ -131,6 +132,32 @@ public class DAOIDGenerator {
         } catch (CustomException ex) {
             logger.error("DAOIDGenerator:getId -------------> Custom Ex : " + ex);
             throw ex;
+        }
+
+    }
+
+    public static boolean isValidId(String labelName, String prefix, int number) throws CustomException {
+        try {
+            if (dbFactory == null) {
+                dbFactory = DBManager.getInstance().getFactory();
+            }
+
+            String queryString = "MATCH (s:Sequence ) WHERE s.name ='" + labelName + "' and s.prefix = '" + prefix + "' and s.value > " + number + " RETURN s";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
         }
 
     }
