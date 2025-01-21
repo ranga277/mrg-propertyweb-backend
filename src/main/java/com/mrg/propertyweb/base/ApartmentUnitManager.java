@@ -22,6 +22,7 @@ import com.mrg.propertyweb.dataaccess.IDAOApartmentUnit;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
+import com.mrg.propertyweb.dataobject.DOApartmentProject;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.service.IApartmentUnitManager;
@@ -110,6 +111,14 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                 throw new DoesNotExistException("Apartment Project does not exists. Apartment Project Id : " + projectId);
             }
             apartmentUnit.setProjectId(projectId);
+
+            DOApartmentProject apartmentProject = daoApartmentProject.get(projectId);
+            apartmentUnit.setLocationLatitude(apartmentProject.getLocationLatitude());
+            apartmentUnit.setLocationLongitude(apartmentProject.getLocationLongitude());
+            apartmentUnit.setLocationCity(apartmentProject.getLocationCity());
+            apartmentUnit.setDistrict(apartmentProject.getDistrict());
+            apartmentUnit.setProvince(apartmentProject.getProvince());
+            apartmentUnit.setDsDivision(apartmentProject.getDsDivision());
 
             String propertyId = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getPropertyId());
 
@@ -287,6 +296,14 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                 throw new DoesNotExistException("Apartment Project does not exists. Apartment Project Id : " + projectId);
             }
             apartmentUnit.setProjectId(projectId);
+
+            DOApartmentProject apartmentProject = daoApartmentProject.get(projectId);
+            apartmentUnit.setLocationLatitude(apartmentProject.getLocationLatitude());
+            apartmentUnit.setLocationLongitude(apartmentProject.getLocationLongitude());
+            apartmentUnit.setLocationCity(apartmentProject.getLocationCity());
+            apartmentUnit.setDistrict(apartmentProject.getDistrict());
+            apartmentUnit.setProvince(apartmentProject.getProvince());
+            apartmentUnit.setDsDivision(apartmentProject.getDsDivision());
 
             String propertyId = InputValidatorUtil.validateStringProperty("Property Id", apartmentUnit.getPropertyId());
 

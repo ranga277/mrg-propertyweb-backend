@@ -22,11 +22,11 @@ public interface IDAOApartmentProject {
 
     public void update(DOApartmentProject project) throws CustomException;
 
-    public DOApartmentProject get(String pid) throws CustomException;
+    public DOApartmentProject get(String projectId) throws CustomException;
 
     public boolean delete(String pid) throws CustomException;
 
-    public boolean isExistsById(String pid) throws CustomException;
+    public boolean isExistsById(String projectId) throws CustomException;
     
     public ArrayList<DOApartmentProjectListItem> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
