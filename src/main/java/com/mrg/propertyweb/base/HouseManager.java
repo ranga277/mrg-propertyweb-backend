@@ -104,7 +104,6 @@ public class HouseManager implements IHouseManager {
             String propertyId = InputValidatorUtil.fillDefaultPropertyValues(house.getPropertyId());
 
             if (!propertyId.isEmpty()) {
-                propertyId = prefix + propertyId;
                 if (daoProperty.isExistsByPropertyId(propertyId)) {
                     throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
                 }

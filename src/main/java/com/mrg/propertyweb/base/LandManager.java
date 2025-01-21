@@ -101,7 +101,6 @@ public class LandManager implements ILandManager {
             String propertyId = InputValidatorUtil.fillDefaultPropertyValues(land.getPropertyId());
 
             if (!propertyId.isEmpty()) {
-                propertyId = prefix + propertyId;
                 if (daoProperty.isExistsByPropertyId(propertyId)) {
                     throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
                 }
@@ -309,7 +308,7 @@ public class LandManager implements ILandManager {
                 }
             }
             land.setPreviewImageUrl(previewImageUrl);
-            
+
             ArrayList<DODocument> attachedVideos = land.getAttachedVideos();
             if (attachedVideos != null && !attachedVideos.isEmpty()) {
                 for (DODocument document : attachedVideos) {
