@@ -22,6 +22,7 @@ import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOLand;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
+import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.util.DataUtil;
@@ -103,6 +104,14 @@ public class LandManager implements ILandManager {
             if (!propertyId.isEmpty()) {
                 if (daoProperty.isExistsByPropertyId(propertyId)) {
                     throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
+                }
+
+                if (propertyId.length() > 2) {
+                    String projectIdNumber = propertyId.substring(2, propertyId.length());
+                    int maxNumber = Integer.parseInt(projectIdNumber);
+                    if (!DAOIDGenerator.isValidId("land", prefix, maxNumber)) {
+                        throw new InvalidInputException("Invalid Property Id. Property Id : " + propertyId);
+                    }
                 }
             }
             land.setPropertyId(propertyId);
@@ -253,6 +262,14 @@ public class LandManager implements ILandManager {
             if (!landData.getPropertyId().equals(propertyId)) {
                 if (daoProperty.isExistsByPropertyId(propertyId)) {
                     throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
+                }
+
+                if (propertyId.length() > 2) {
+                    String projectIdNumber = propertyId.substring(2, propertyId.length());
+                    int maxNumber = Integer.parseInt(projectIdNumber);
+                    if (!DAOIDGenerator.isValidId("land", prefix, maxNumber)) {
+                        throw new InvalidInputException("Invalid Property Id. Property Id : " + propertyId);
+                    }
                 }
             }
             land.setPropertyId(propertyId);

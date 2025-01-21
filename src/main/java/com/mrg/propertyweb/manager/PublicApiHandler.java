@@ -58,6 +58,11 @@ public class PublicApiHandler {
 
     private void authorize(RoutingContext ctx) {
         String token = ctx.request().getHeader("Authorization");
+
+        System.out.println("-------------------------------------------------------");
+        System.out.println("Header key :" + token);
+        System.out.println("backend key :" + DataUtil.BACKEND_TOKEN);
+        System.out.println("-------------------------------------------------------");
         if (token != null) {
             if (token.equals(DataUtil.BACKEND_TOKEN)) {
                 ctx.next();

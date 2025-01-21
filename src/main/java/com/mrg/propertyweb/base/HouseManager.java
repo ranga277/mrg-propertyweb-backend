@@ -22,6 +22,7 @@ import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOHouse;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
+import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOHouseFloor;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
@@ -106,6 +107,13 @@ public class HouseManager implements IHouseManager {
             if (!propertyId.isEmpty()) {
                 if (daoProperty.isExistsByPropertyId(propertyId)) {
                     throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
+                }
+                if (propertyId.length() > 2) {
+                    String projectIdNumber = propertyId.substring(2, propertyId.length());
+                    int maxNumber = Integer.parseInt(projectIdNumber);
+                    if (!DAOIDGenerator.isValidId("house", prefix, maxNumber)) {
+                        throw new InvalidInputException("Invalid Property Id. Property Id : " + propertyId);
+                    }
                 }
             }
             house.setPropertyId(propertyId);
@@ -255,7 +263,7 @@ public class HouseManager implements IHouseManager {
             if (house == null) {
                 throw new InvalidInputException("Invalid input data");
             }
-
+            String prefix = "";
             String pid = InputValidatorUtil.validateStringProperty("Pid", house.getPid());
             house.setPid(pid);
 
@@ -273,11 +281,13 @@ public class HouseManager implements IHouseManager {
                     if (house.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
+                    prefix = DataUtil.PREFIX_HOUSE_SELL;
                     break;
                 case DataUtil.TRANSACTION_TYPE_RENT:
                     if (house.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
+                    prefix = DataUtil.PREFIX_HOUSE_RENT;
                     break;
                 /*case DataUtil.TRANSACTION_TYPE_BOTH:
                     if (house.getRentInformation() == null) {
@@ -297,8 +307,17 @@ public class HouseManager implements IHouseManager {
                 if (daoProperty.isExistsByPropertyId(propertyId)) {
                     throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
                 }
+
+                if (propertyId.length() > 2) {
+                    String projectIdNumber = propertyId.substring(2, propertyId.length());
+                    int maxNumber = Integer.parseInt(projectIdNumber);
+                    if (!DAOIDGenerator.isValidId("house", prefix, maxNumber)) {
+                        throw new InvalidInputException("Invalid Property Id. Property Id : " + propertyId);
+                    }
+                }
             }
             house.setPropertyId(propertyId);
+            house.setPrefix(prefix);
 
             String name = InputValidatorUtil.fillDefaultPropertyValues(house.getName());
             house.setName(name);
