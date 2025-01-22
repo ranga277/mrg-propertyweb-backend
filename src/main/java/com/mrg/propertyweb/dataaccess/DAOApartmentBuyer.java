@@ -373,6 +373,10 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                         if (apartmentBuyerRequirement.getBudgetMax() > 0) {
                             queryString += " and coalesce(ri.rentFee, 0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) <=" + apartmentBuyerRequirement.getBudgetMax();
                         }
+
+                        if (apartmentBuyerRequirement.isForeignersOnly()) {
+                            queryString += " and ri.onlyForeigners = true ";
+                        }
                     }
                     break;
                 default:
@@ -517,7 +521,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
     public ArrayList<DOApartmentUnitShare> buyerRequirementShareList(String buyerRequirementId) throws CustomException {
         try {
 
-            String queryString = "MATCH (br:BuyerRequirement{buyerRequirementId:'" + buyerRequirementId + "'})-[r:R_SHARE]->(p:Property)-[HAS_PROPERTY]-(au:ApartmentUnit) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(osi:SellInformation) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ori:RentInformation) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) RETURN au,p,r,ori,osi,s,ra,sa";
+            String queryString = "MATCH (br:BuyerRequirement{buyerRequirementId:'" + buyerRequirementId + "'})-[r:R_SHARE]->(p:Property)-[HAS_PROPERTY]-(au:ApartmentUnit) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(osi:SellInformation) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ori:RentInformation) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) RETURN au,p,r,ori,osi,s,ra,sa,pr";
 
             try (Session session = dbFactory.getSession()) {
 
