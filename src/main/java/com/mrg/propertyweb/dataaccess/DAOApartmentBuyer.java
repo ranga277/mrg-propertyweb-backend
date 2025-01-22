@@ -373,10 +373,10 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                         if (apartmentBuyerRequirement.getBudgetMax() > 0) {
                             queryString += " and coalesce(ri.rentFee, 0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) <=" + apartmentBuyerRequirement.getBudgetMax();
                         }
+                    }
 
-                        if (apartmentBuyerRequirement.isForeignersOnly()) {
-                            queryString += " and ri.onlyForeigners = true ";
-                        }
+                    if (apartmentBuyerRequirement.isForeignersOnly()) {
+                        queryString += " and ri.onlyForeigners = true ";
                     }
                     break;
                 default:

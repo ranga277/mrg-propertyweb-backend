@@ -401,11 +401,12 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                         if (houseBuyerRequirement.getBudgetMax() > 0) {
                             queryString += " and coalesce(ri.rentFee, 0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) <=" + houseBuyerRequirement.getBudgetMax();
                         }
-
-                        if (houseBuyerRequirement.isForeignersOnly()) {
-                            queryString += " and ri.onlyForeigners = true ";
-                        }
                     }
+
+                    if (houseBuyerRequirement.isForeignersOnly()) {
+                        queryString += " and ri.onlyForeigners = true ";
+                    }
+
                     break;
                 default:
                     throw new InvalidInputException("Invalid Transaction Type. Transaction Type : " + houseBuyerRequirement.getTransactionType());
