@@ -47,7 +47,7 @@ public class DocumentHandler {
         this.router = router;
 
         deliveryOptions = new DeliveryOptions();
-        deliveryOptions.setSendTimeout(1000 * 120);
+        deliveryOptions.setSendTimeout(1000 * 1200);
 
         subRouter = Router.router(vertx);
         subRouter.route().handler(BodyHandler.create());
