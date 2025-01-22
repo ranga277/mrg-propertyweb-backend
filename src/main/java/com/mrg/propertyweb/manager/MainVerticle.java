@@ -50,7 +50,7 @@ public class MainVerticle extends AbstractVerticle {
 
         VertxOptions vertxOptions = new VertxOptions();
         vertxOptions.setBlockedThreadCheckIntervalUnit(TimeUnit.MINUTES);
-        vertxOptions.setBlockedThreadCheckInterval(10);
+        vertxOptions.setBlockedThreadCheckInterval(20);
         vertx = Vertx.vertx(vertxOptions);
 
         DeploymentOptions options = new DeploymentOptions().setConfig(config());
