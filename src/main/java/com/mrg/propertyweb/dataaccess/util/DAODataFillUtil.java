@@ -973,6 +973,10 @@ public class DAODataFillUtil {
         location.setRadius(getAsDouble(vData.get("radius")));
         List<String> cities = vData.get("cities").asList(val -> val.asString());
         location.setCities(new ArrayList<>(cities));
+        location.setDsDivision(getAsString(vData.get("dsDivision")));
+        location.setProvince(getAsString(vData.get("province")));
+        location.setDistrict(getAsString(vData.get("district")));
+
         return location;
     }
 
