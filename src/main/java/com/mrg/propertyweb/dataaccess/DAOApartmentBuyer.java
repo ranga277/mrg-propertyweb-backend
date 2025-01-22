@@ -121,7 +121,14 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
                 for (DOLocation location : buyerRequirement.getAcceptableLocations()) {
-                    qString += ",(br) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   {latitude:" + location.getLatitude() + ", longitude:" + location.getLongitude() + ", radius:" + location.getRadius() + ",cities:" + gson.toJson(location.getCities()) + "} )";
+                    qString += ",(br) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   "
+                            + "{latitude:" + location.getLatitude()
+                            + ", longitude:" + location.getLongitude()
+                            + ", province:'" + location.getProvince() + "'"
+                            + ", district:'" + location.getDistrict() + "'"
+                            + ", dsDivision:'" + location.getDsDivision() + "'"
+                            + ", radius:" + location.getRadius()
+                            + ",cities:" + gson.toJson(location.getCities()) + "} )";
                 }
             }
 
@@ -219,7 +226,14 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
                 for (DOLocation location : buyerRequirement.getAcceptableLocations()) {
-                    qString += ",(br) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   {latitude:" + location.getLatitude() + ", longitude:" + location.getLongitude() + ", radius:" + location.getRadius() + ",cities:" + gson.toJson(location.getCities()) + "} )";
+                    qString += ",(br) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   "
+                            + "{latitude:" + location.getLatitude()
+                            + ", longitude:" + location.getLongitude()
+                            + ", province:'" + location.getProvince() + "'"
+                            + ", district:'" + location.getDistrict() + "'"
+                            + ", dsDivision:'" + location.getDsDivision() + "'"
+                            + ", radius:" + location.getRadius()
+                            + ",cities:" + gson.toJson(location.getCities()) + "} )";
                 }
             }
 

@@ -15,6 +15,9 @@ public class DOLocation {
 
     private double latitude;
     private double longitude;
+    private String dsDivision;
+    private String province;
+    private String district;
     private double radius;
     private ArrayList<String> cities = new ArrayList<>();
 
@@ -34,6 +37,30 @@ public class DOLocation {
         this.longitude = longitude;
     }
 
+    public String getDsDivision() {
+        return dsDivision;
+    }
+
+    public void setDsDivision(String dsDivision) {
+        this.dsDivision = dsDivision;
+    }
+
+    public String getProvince() {
+        return province;
+    }
+
+    public void setProvince(String province) {
+        this.province = province;
+    }
+
+    public String getDistrict() {
+        return district;
+    }
+
+    public void setDistrict(String district) {
+        this.district = district;
+    }
+
     public double getRadius() {
         return radius;
     }
@@ -50,4 +77,5 @@ public class DOLocation {
         this.cities = cities;
     }
 
+    
 }
