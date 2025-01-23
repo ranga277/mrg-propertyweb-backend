@@ -56,7 +56,7 @@ public class LandManager implements ILandManager {
      * @throws CustomException
      */
     @Override
-    public DOLand create(DOLand land) throws CustomException {
+    public DOLand create(String userId, DOLand land) throws CustomException {
         daoLand = daoFactory.getLandDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
@@ -65,7 +65,7 @@ public class LandManager implements ILandManager {
             if (land == null) {
                 throw new InvalidInputException("Invalid input data");
             }
-
+            String prefix = "";
             String propertyClass = DataUtil.PROPERTY_CLASS_LAND;
             land.setPropertyClass(propertyClass);
 
@@ -79,27 +79,46 @@ public class LandManager implements ILandManager {
                     if (land.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
+                    prefix = DataUtil.PREFIX_LAND_SELL;
                     break;
                 case DataUtil.TRANSACTION_TYPE_RENT:
                     if (land.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
+                    prefix = DataUtil.PREFIX_LAND_RENT;
                     break;
-                case DataUtil.TRANSACTION_TYPE_BOTH:
+                /*case DataUtil.TRANSACTION_TYPE_BOTH:
                     if (land.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
                     if (land.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
-                    break;
+                    break;*/
                 default:
                     throw new InvalidInputException("Invalid Rent Or Sell.");
             }
 
-            String pid = InputValidatorUtil.fillDefaultPropertyValues(land.getPid());
+            String propertyId = InputValidatorUtil.fillDefaultPropertyValues(land.getPropertyId());
+
+            if (!propertyId.isEmpty()) {
+                if (daoProperty.isExistsByPropertyId(propertyId)) {
+                    throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
+                }
+
+                if (propertyId.length() > 2) {
+                    String projectIdNumber = propertyId.substring(2, propertyId.length());
+                    int maxNumber = Integer.parseInt(projectIdNumber);
+                    if (!DAOIDGenerator.isValidId("land", prefix, maxNumber)) {
+                        throw new InvalidInputException("Invalid Property Id. Property Id : " + propertyId);
+                    }
+                }
+            }
+            land.setPropertyId(propertyId);
+            land.setPrefix(prefix);
 
             String name = InputValidatorUtil.fillDefaultPropertyValues(land.getName());
+            land.setName(name);
 
             String address = InputValidatorUtil.fillDefaultPropertyValues(land.getAddress());
             land.setAddress(address);
@@ -132,38 +151,6 @@ public class LandManager implements ILandManager {
             String note = InputValidatorUtil.fillDefaultPropertyValues(land.getNote());
             land.setNote(note);
 
-//            String condition = InputValidatorUtil.fillDefaultPropertyValues(land.getCondition());
-//            land.setCondition(condition);
-//
-//            String accessRoad = InputValidatorUtil.fillDefaultPropertyValues(land.getAccessRoad());
-//            land.setAccessRoad(accessRoad);
-//
-//            String application = InputValidatorUtil.fillDefaultPropertyValues(land.getApplication());
-//            land.setApplication(application);
-//
-//            ArrayList<String> indoorFeaturesArr = new ArrayList<>();
-//            for (DOSelect indoorFeature : land.getIndoorFeatures()) {
-//                if (indoorFeature.isSelected()) {
-//                    indoorFeaturesArr.add(indoorFeature.getName());
-//                }
-//            }
-//            land.setIndoorFeaturesArr(indoorFeaturesArr);
-//
-//            ArrayList<String> otherAmenitiesArr = new ArrayList<>();
-//            for (DOSelect otherAmenity : land.getOtherAmenities()) {
-//                if (otherAmenity.isSelected()) {
-//                    otherAmenitiesArr.add(otherAmenity.getName());
-//                }
-//            }
-//            land.setOtherAmenitiesArr(otherAmenitiesArr);
-//
-//            ArrayList<String> sportingAndRecreationalArr = new ArrayList<>();
-//            for (DOSelect sportingAndRecreational : land.getSportingAndRecreational()) {
-//                if (sportingAndRecreational.isSelected()) {
-//                    sportingAndRecreationalArr.add(sportingAndRecreational.getName());
-//                }
-//            }
-//            land.setSportingAndRecreationalArr(sportingAndRecreationalArr);
             String previewImageUrl = "";
             ArrayList<DODocument> attachedPhotos = land.getAttachedPhotos();
             if (attachedPhotos != null && !attachedPhotos.isEmpty()) {
@@ -182,16 +169,23 @@ public class LandManager implements ILandManager {
             }
             land.setPreviewImageUrl(previewImageUrl);
 
-            if (pid.isEmpty()) {
-                pid = DAOIDGenerator.getId("land");
-                name = pid + "-" + name;
+            ArrayList<DODocument> attachedVideos = land.getAttachedVideos();
+            if (attachedVideos != null && !attachedVideos.isEmpty()) {
+                for (DODocument document : attachedVideos) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
+
+                    DODocument documentExists = daoDocument.get(documentId);
+                    if (documentExists == null) {
+                        throw new DoesNotExistException("Document Id does not exist in attachedVideos. Document Id : " + documentId);
+                    }
+
+                }
             }
-            land.setPid(pid);
-            land.setName(name);
 
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, land.getRentOrSell());
 
-            daoLand.create(land, predefinedDocuments);
+            String pid = daoLand.create(userId, land, predefinedDocuments);
 
             DOLand propertyData = daoLand.get(pid);
 
@@ -219,18 +213,21 @@ public class LandManager implements ILandManager {
         daoLand = daoFactory.getLandDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
+        IDAOProperty daoProperty = daoFactory.getPropertyDAO();
         try {
 
             if (land == null) {
                 throw new InvalidInputException("Invalid input data");
             }
-
+            String prefix = "";
             String pid = InputValidatorUtil.validateStringProperty("Pid", land.getPid());
             land.setPid(pid);
 
-            if (!daoLand.isExistsById(pid)) {
+            if (!daoProperty.isExistsById(pid)) {
                 throw new DoesNotExistException("Pid does not exist. pid : " + pid);
             }
+
+            DOLand landData = daoLand.get(pid);
 
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", land.getRentOrSell()).toUpperCase();
             land.setRentOrSell(rentOrSell);
@@ -240,23 +237,42 @@ public class LandManager implements ILandManager {
                     if (land.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
+                    prefix = DataUtil.PREFIX_LAND_SELL;
                     break;
                 case DataUtil.TRANSACTION_TYPE_RENT:
                     if (land.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
+                    prefix = DataUtil.PREFIX_LAND_RENT;
                     break;
-                case DataUtil.TRANSACTION_TYPE_BOTH:
+                /*case DataUtil.TRANSACTION_TYPE_BOTH:
                     if (land.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
                     if (land.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
-                    break;
+                    break;*/
                 default:
                     throw new InvalidInputException("Invalid Rent Or Sell.");
             }
+
+            String propertyId = InputValidatorUtil.validateStringProperty("Property Id", land.getPropertyId());
+
+            if (!landData.getPropertyId().equals(propertyId)) {
+                if (daoProperty.isExistsByPropertyId(propertyId)) {
+                    throw new AlreadyExistException("Property Id Already Exist. Property Id : " + propertyId);
+                }
+
+                if (propertyId.length() > 2) {
+                    String projectIdNumber = propertyId.substring(2, propertyId.length());
+                    int maxNumber = Integer.parseInt(projectIdNumber);
+                    if (!DAOIDGenerator.isValidId("land", prefix, maxNumber)) {
+                        throw new InvalidInputException("Invalid Property Id. Property Id : " + propertyId);
+                    }
+                }
+            }
+            land.setPropertyId(propertyId);
 
             String name = InputValidatorUtil.fillDefaultPropertyValues(land.getName());
             land.setName(name);
@@ -292,39 +308,6 @@ public class LandManager implements ILandManager {
             String note = InputValidatorUtil.fillDefaultPropertyValues(land.getNote());
             land.setNote(note);
 
-//            String condition = InputValidatorUtil.fillDefaultPropertyValues(land.getCondition());
-//            land.setCondition(condition);
-//
-//            String accessRoad = InputValidatorUtil.fillDefaultPropertyValues(land.getAccessRoad());
-//            land.setAccessRoad(accessRoad);
-//
-//            String application = InputValidatorUtil.fillDefaultPropertyValues(land.getApplication());
-//            land.setApplication(application);
-//
-//            ArrayList<String> indoorFeaturesArr = new ArrayList<>();
-//            for (DOSelect indoorFeature : land.getIndoorFeatures()) {
-//                if (indoorFeature.isSelected()) {
-//                    indoorFeaturesArr.add(indoorFeature.getName());
-//                }
-//            }
-//            land.setIndoorFeaturesArr(indoorFeaturesArr);
-//
-//            ArrayList<String> otherAmenitiesArr = new ArrayList<>();
-//            for (DOSelect otherAmenity : land.getOtherAmenities()) {
-//                if (otherAmenity.isSelected()) {
-//                    otherAmenitiesArr.add(otherAmenity.getName());
-//                }
-//            }
-//
-//            land.setOtherAmenitiesArr(otherAmenitiesArr);
-//
-//            ArrayList<String> sportingAndRecreationalArr = new ArrayList<>();
-//            for (DOSelect sportingAndRecreational : land.getSportingAndRecreational()) {
-//                if (sportingAndRecreational.isSelected()) {
-//                    sportingAndRecreationalArr.add(sportingAndRecreational.getName());
-//                }
-//            }
-//            land.setSportingAndRecreationalArr(sportingAndRecreationalArr);
             String previewImageUrl = "";
             ArrayList<DODocument> attachedPhotos = land.getAttachedPhotos();
             if (attachedPhotos != null && !attachedPhotos.isEmpty()) {
@@ -343,10 +326,22 @@ public class LandManager implements ILandManager {
             }
             land.setPreviewImageUrl(previewImageUrl);
 
-            daoLand.update(land);
-            DOLand propertyData = daoLand.get(pid);
+            ArrayList<DODocument> attachedVideos = land.getAttachedVideos();
+            if (attachedVideos != null && !attachedVideos.isEmpty()) {
+                for (DODocument document : attachedVideos) {
+                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                    document.setDocumentId(documentId);
 
-            return propertyData;
+                    DODocument documentExists = daoDocument.get(documentId);
+                    if (documentExists == null) {
+                        throw new DoesNotExistException("Document Id does not exist in attachedVideos. Document Id : " + documentId);
+                    }
+
+                }
+            }
+            daoLand.update(land);
+
+            return daoLand.get(pid);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

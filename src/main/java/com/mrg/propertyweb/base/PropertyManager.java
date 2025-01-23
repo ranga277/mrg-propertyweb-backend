@@ -23,11 +23,13 @@ import com.mrg.propertyweb.dataobject.DOListCountResult;
 import java.util.ArrayList;
 import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
+import com.mrg.propertyweb.dataaccess.IDAOSeller;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOProperty;
+import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOStatus;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.service.IPropertyManager;
@@ -179,6 +181,7 @@ public class PropertyManager implements IPropertyManager {
     public void setStatus(String pid, String status) throws CustomException {
 
         daoProperty = daoFactory.getPropertyDAO();
+        IDAOSeller daoSeller = daoFactory.getSellerDAO();
         IDAOCommunicationTrail daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
         try {
 
@@ -194,6 +197,21 @@ public class PropertyManager implements IPropertyManager {
 
             if (!isValid) {
                 throw new InvalidInputException("Action not allowed in current status.");
+            }
+
+            if (status.equals(DataUtil.STATUS_READY_TO_SELL)) {
+
+                DOProperty property = daoProperty.getProperty(pid);
+                DOSeller seller = daoSeller.get(property.getSellerId());
+                String fullName = InputValidatorUtil.fillDefaultPropertyValues(seller.getFullName());
+
+                if (!seller.getStatus().equals(DataUtil.STATUS_ACTIVE)) {
+                    throw new CustomException(519, "Action not allowed. Seller is not active.", "ValidationFailed", "Validation Failed");
+                }
+                if (fullName.isEmpty()) {
+                    throw new CustomException(520, "Action not allowed. Seller Name is empty.", "ValidationFailed", "Validation Failed");
+                }
+
             }
 
             daoProperty.setStatus(pid, status);
@@ -615,12 +633,12 @@ public class PropertyManager implements IPropertyManager {
 
             String promotionId = daoPromotion.createPromotion(pid, promotion, status);
 
-            addToCommunicationTrailByPromotion(pid, "Promotion Initiated", DataUtil.STATUS_PLANNING);
+            addToCommunicationTrailByPromotion(pid, promotionId, "Promotion Initiated", DataUtil.STATUS_PLANNING);
             if (inprogress) {
-                addToCommunicationTrailByPromotion(pid, "Ad details updated", DataUtil.STATUS_IN_PROGRESS);
+                addToCommunicationTrailByPromotion(pid, promotionId, "Ad details updated", DataUtil.STATUS_IN_PROGRESS);
             }
             if (finalAdImageAdded) {
-                addToCommunicationTrailByPromotion(pid, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS);
+                addToCommunicationTrailByPromotion(pid, promotionId, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS);
             }
 
             return daoPromotion.getPromotion(pid, promotionId);
@@ -859,17 +877,17 @@ public class PropertyManager implements IPropertyManager {
 
             daoPromotion.updatePromotion(pid, promotion);
 
-            addToCommunicationTrailByPromotion(pid, "Ad details updated", DataUtil.STATUS_IN_PROGRESS);
+            addToCommunicationTrailByPromotion(pid, promotionId, "Ad details updated", DataUtil.STATUS_IN_PROGRESS);
 
             switch (finalAdImageIndex) {
                 case 1:
-                    addToCommunicationTrailByPromotion(pid, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS);
+                    addToCommunicationTrailByPromotion(pid, promotionId, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS);
                     break;
                 case 2:
-                    addToCommunicationTrailByPromotion(pid, "Final Advertiesment image reupload", DataUtil.STATUS_IN_PROGRESS);
+                    addToCommunicationTrailByPromotion(pid, promotionId, "Final Advertiesment image reupload", DataUtil.STATUS_IN_PROGRESS);
                     break;
                 case 3:
-                    addToCommunicationTrailByPromotion(pid, "Final Advertiesment image delete", DataUtil.STATUS_IN_PROGRESS);
+                    addToCommunicationTrailByPromotion(pid, promotionId, "Final Advertiesment image delete", DataUtil.STATUS_IN_PROGRESS);
                     break;
                 case 4:
                     break;
@@ -1052,7 +1070,7 @@ public class PropertyManager implements IPropertyManager {
                 throw new InvalidInputException("Invalid Property Class.");
             }
 
-            if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+            if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT)) {
                 throw new InvalidInputException("Invalid Transaction Type.");
             }
             if (!request.containsKey("categories")) {
@@ -1175,7 +1193,7 @@ public class PropertyManager implements IPropertyManager {
 
             daoPromotion.publishPromotion(pid, promotionId);
 
-            addToCommunicationTrailByPromotion(pid, "Advertiesment published", DataUtil.STATUS_PUBLISHED);
+            addToCommunicationTrailByPromotion(pid, promotionId, "Advertiesment published", DataUtil.STATUS_PUBLISHED);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -1212,7 +1230,7 @@ public class PropertyManager implements IPropertyManager {
 
             daoPromotion.republishPromotion(promotion);
 
-            addToCommunicationTrailByPromotion(pid, "Advertiesment republished", DataUtil.STATUS_REPUBLISHED);
+            addToCommunicationTrailByPromotion(pid, promotionId, "Advertiesment republished", DataUtil.STATUS_REPUBLISHED);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -1223,7 +1241,7 @@ public class PropertyManager implements IPropertyManager {
         }
     }
 
-    private void addToCommunicationTrailByPromotion(String pid, String comment, String ownerName) throws CustomException {
+    private void addToCommunicationTrailByPromotion(String pid, String promotionId, String comment, String ownerName) throws CustomException {
         IDAOCommunicationTrail daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
         DOCommunicationTrail communicationTrail = new DOCommunicationTrail();
         communicationTrail.setPropertyId(pid);
@@ -1233,6 +1251,7 @@ public class PropertyManager implements IPropertyManager {
         communicationTrail.setComment(comment);
         communicationTrail.setOwnerName(ownerName);
         communicationTrail.setActionAt(Instant.now().getEpochSecond());
+        communicationTrail.setReferenceId(promotionId);
         daoCommunicationTrail.create(communicationTrail);
     }
 

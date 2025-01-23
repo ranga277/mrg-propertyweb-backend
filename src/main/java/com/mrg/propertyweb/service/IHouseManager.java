@@ -8,7 +8,6 @@ package com.mrg.propertyweb.service;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
-import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,11 +21,12 @@ public interface IHouseManager {
     /**
      * Create house
      *
+     * @param userId
      * @param house
      * @return property details
      * @throws CustomException
      */
-    public DOHouse create(DOHouse house) throws CustomException;
+    public DOHouse create(String userId,DOHouse house) throws CustomException;
 
     /**
      * Update house

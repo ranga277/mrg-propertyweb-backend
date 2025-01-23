@@ -64,6 +64,7 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
             params.put("action", communicationTrail.getAction());
             params.put("comment", communicationTrail.getComment());
             params.put("actionAt", communicationTrail.getActionAt());
+            params.put("referenceId", communicationTrail.getReferenceId());
             params.put("createdAt", currentTime);
             params.put("updatedAt", 0);
             params.put("deleted", false);
@@ -76,6 +77,7 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
                     + "ownerName:$ownerName, "
                     + "action:$action, "
                     + "comment:$comment, "
+                    + "referenceId:$referenceId, "
                     + "actionAt:$actionAt, "
                     + "createdAt:$createdAt, "
                     + "updatedAt:$updatedAt, "

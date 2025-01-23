@@ -93,58 +93,52 @@ public class StaffManager implements IStaffManager {
             }
             ArrayList<String> categories = staff.getCategories();
 
-            if (categories == null || categories.isEmpty()) {
-                throw new InvalidInputException("Invalid input data. categories are Empty.");
-            }
             String fullName = InputValidatorUtil.validateStringProperty("Full Name", staff.getFullName());
             staff.setFullName(fullName);
 
             String mobileNumber = InputValidatorUtil.validateStringProperty("Mobile Number", staff.getMobileNumber());
             staff.setMobileNumber(mobileNumber);
 
-            //String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", staff.getWhatsAppNumber());
-            //staff.setWhatsAppNumber(whatsAppNumber);
-            if (staff.getEmails() != null && !staff.getEmails().isEmpty()) {
-                for (String email : staff.getEmails()) {
-                    if (!InputValidatorUtil.isValidEmail(email)) {
-                        throw new InvalidInputException("Invalid Email. Email : " + email);
-                    }
-                }
-            }
-
-            //String address = InputValidatorUtil.validateStringProperty("Address", staff.getAddress());
-            //staff.setAddress(address);
-            //String idNumber = InputValidatorUtil.validateStringProperty("Id Number", staff.getIdNumber());
-            //staff.setIdNumber(idNumber);
-            String idType = InputValidatorUtil.fillDefaultPropertyValues(staff.getIdType());
-            staff.setIdType(idType);
-
-            String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", staff.getPropertyClass()).toUpperCase();
-            staff.setPropertyClass(propertyClass);
-
-            String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", staff.getTransactionType()).toUpperCase();
-            staff.setTransactionType(transactionType);
-
-            String type = InputValidatorUtil.validateStringProperty("Type", staff.getType());
-            staff.setType(type);
-
-            if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
-                throw new InvalidInputException("Invalid Property Class.");
-            }
-
-            if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
-                throw new InvalidInputException("Invalid Transaction Type.");
-            }
-
             if (daoStaff.isExistsByMobileNumber(mobileNumber)) {
                 throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
             }
 
-            // if (daoStaff.isExistsByIdNumber(idNumber)) {
-            //     throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
-            // }
-            if (staff.getAllocateAreas() == null) {
+            String idType = InputValidatorUtil.fillDefaultPropertyValues(staff.getIdType());
+            staff.setIdType(idType);
+
+            String type = InputValidatorUtil.validateStringProperty("Type", staff.getType());
+            staff.setType(type);
+
+            if (staff.getType().equals(DataUtil.STAFF_TYPE_BDE)) {
+
+                String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", staff.getPropertyClass()).toUpperCase();
+                staff.setPropertyClass(propertyClass);
+
+                String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", staff.getTransactionType()).toUpperCase();
+                staff.setTransactionType(transactionType);
+                if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
+                    throw new InvalidInputException("Invalid Property Class.");
+                }
+
+                if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT)) {
+                    throw new InvalidInputException("Invalid Transaction Type.");
+                }
+
+                if (categories == null || categories.isEmpty()) {
+                    throw new InvalidInputException("Invalid input data. categories are Empty.");
+                }
+
+                if (staff.getAllocateAreas() == null) {
+                    staff.setAllocateAreas(new JsonArray());
+                }
+            } else {
                 staff.setAllocateAreas(new JsonArray());
+                staff.setWholeCountry(false);
+                staff.setPriceRangeMax(0);
+                staff.setPriceRangeMin(0);
+                staff.setPropertyClass("");
+                staff.setTransactionType("");
+                staff.setCategories(new ArrayList<>());
             }
 
             ArrayList<DODocument> documents = staff.getDocuments();
@@ -204,46 +198,8 @@ public class StaffManager implements IStaffManager {
             }
             ArrayList<String> categories = staff.getCategories();
 
-            if (categories == null || categories.isEmpty()) {
-                throw new InvalidInputException("Invalid input data. categories are Empty.");
-            }
-
             String mobileNumber = InputValidatorUtil.fillDefaultPropertyValues(staff.getMobileNumber());
             staff.setMobileNumber(mobileNumber);
-
-            String fullName = InputValidatorUtil.validateStringProperty("Full Name", staff.getFullName());
-            staff.setFullName(fullName);
-
-            if (staff.getEmails() != null && !staff.getEmails().isEmpty()) {
-                for (String email : staff.getEmails()) {
-                    if (!InputValidatorUtil.isValidEmail(email)) {
-                        throw new InvalidInputException("Invalid Email. Email : " + email);
-                    }
-                }
-            }
-
-            //String idNumber = InputValidatorUtil.validateStringProperty("Id Number", staff.getIdNumber());
-            //staff.setIdNumber(idNumber);
-
-            String idType = InputValidatorUtil.fillDefaultPropertyValues(staff.getIdType());
-            staff.setIdType(idType);
-
-            String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", staff.getPropertyClass()).toUpperCase();
-            staff.setPropertyClass(propertyClass);
-
-            String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", staff.getTransactionType()).toUpperCase();
-            staff.setTransactionType(transactionType);
-
-            String type = InputValidatorUtil.validateStringProperty("Type", staff.getType());
-            staff.setType(type);
-
-            if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
-                throw new InvalidInputException("Invalid Property Class.");
-            }
-
-            if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
-                throw new InvalidInputException("Invalid Transaction Type.");
-            }
 
             if (!staffResult.getMobileNumber().equals(mobileNumber)) {
                 if (daoStaff.isExistsByMobileNumber(mobileNumber)) {
@@ -251,13 +207,45 @@ public class StaffManager implements IStaffManager {
                 }
             }
 
-//            if (!staffResult.getIdNumber().equals(idNumber)) {
-//                if (daoStaff.isExistsByIdNumber(idNumber)) {
-//                    throw new AlreadyExistException("Id Number already exist. Id Number : " + idNumber);
-//                }
-//            }
-            if (staff.getAllocateAreas() == null) {
+            String fullName = InputValidatorUtil.validateStringProperty("Full Name", staff.getFullName());
+            staff.setFullName(fullName);
+
+            String idType = InputValidatorUtil.fillDefaultPropertyValues(staff.getIdType());
+            staff.setIdType(idType);
+
+            String type = InputValidatorUtil.validateStringProperty("Type", staff.getType());
+            staff.setType(type);
+
+            if (staff.getType().equals(DataUtil.STAFF_TYPE_BDE)) {
+
+                String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", staff.getPropertyClass()).toUpperCase();
+                staff.setPropertyClass(propertyClass);
+
+                String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", staff.getTransactionType()).toUpperCase();
+                staff.setTransactionType(transactionType);
+                if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
+                    throw new InvalidInputException("Invalid Property Class.");
+                }
+
+                if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT)) {
+                    throw new InvalidInputException("Invalid Transaction Type.");
+                }
+
+                if (categories == null || categories.isEmpty()) {
+                    throw new InvalidInputException("Invalid input data. categories are Empty.");
+                }
+
+                if (staff.getAllocateAreas() == null) {
+                    staff.setAllocateAreas(new JsonArray());
+                }
+            } else {
                 staff.setAllocateAreas(new JsonArray());
+                staff.setWholeCountry(false);
+                staff.setPriceRangeMax(0);
+                staff.setPriceRangeMin(0);
+                staff.setPropertyClass("");
+                staff.setTransactionType("");
+                staff.setCategories(new ArrayList<>());
             }
 
             ArrayList<DODocument> documents = staff.getDocuments();

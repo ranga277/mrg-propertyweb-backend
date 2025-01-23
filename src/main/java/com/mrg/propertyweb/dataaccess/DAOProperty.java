@@ -73,6 +73,34 @@ public class DAOProperty implements IDAOProperty {
     }
 
     /**
+     *
+     * @param propertyId
+     * @return
+     * @throws CustomException
+     */
+    @Override
+    public boolean isExistsByPropertyId(String propertyId) throws CustomException {
+        try {
+            String queryString = "MATCH (p:Property ) WHERE p.deleted = false and  p.propertyId = '" + propertyId + "' RETURN p";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    /**
      * Property get
      *
      *

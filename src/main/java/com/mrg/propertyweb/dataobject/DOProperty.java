@@ -14,6 +14,8 @@ import java.util.ArrayList;
 public class DOProperty {
 
     private String pid;
+    private String propertyId;
+    private String prefix;
     private String sellerId;
     private String sellerName;
     private String sellerSalutation;
@@ -41,11 +43,13 @@ public class DOProperty {
     private int managementFee;
     private boolean exclusive;
     private String rentOrSell;
+    private boolean sameAsOwner;
     private DORentInformation rentInformation;
     private DOSellInformation sellInformation;
     private ArrayList<DODocument> documents = new ArrayList<>();
     private String status;
     private long createdAt;
+    private String createdBy;
     private long updatedAt;
 
     public String getPid() {
@@ -54,6 +58,22 @@ public class DOProperty {
 
     public void setPid(String pid) {
         this.pid = pid;
+    }
+
+    public String getPropertyId() {
+        return propertyId;
+    }
+
+    public void setPropertyId(String propertyId) {
+        this.propertyId = propertyId;
+    }
+
+    public String getPrefix() {
+        return prefix;
+    }
+
+    public void setPrefix(String prefix) {
+        this.prefix = prefix;
     }
 
     public String getSellerId() {
@@ -71,6 +91,7 @@ public class DOProperty {
     public void setSellerName(String sellerName) {
         this.sellerName = sellerName;
     }
+
     public String getSellerSalutation() {
         return sellerSalutation;
     }
@@ -126,6 +147,7 @@ public class DOProperty {
     public void setSellAgentName(String sellAgentName) {
         this.sellAgentName = sellAgentName;
     }
+
     public String getSellAgentSalutation() {
         return sellAgentSalutation;
     }
@@ -270,6 +292,14 @@ public class DOProperty {
         this.rentOrSell = rentOrSell;
     }
 
+    public boolean isSameAsOwner() {
+        return sameAsOwner;
+    }
+
+    public void setSameAsOwner(boolean sameAsOwner) {
+        this.sameAsOwner = sameAsOwner;
+    }
+
     public DORentInformation getRentInformation() {
         return rentInformation;
     }
@@ -308,6 +338,14 @@ public class DOProperty {
 
     public void setCreatedAt(long createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
     }
 
     public long getUpdatedAt() {

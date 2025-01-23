@@ -41,7 +41,7 @@ public class DataUtil {
     public final static String STATUS_PLANNING = "Planning";
     public final static String STATUS_IN_PROGRESS = "In progress";
     public final static String STATUS_PUBLISHED = "Published";
-    public final static String STATUS_REPUBLISHED = "Reublished";
+    public final static String STATUS_REPUBLISHED = "Republished";
 
     //public final static String STATUS_ACTIVE_SELLER = "ACTIVE_SELLER";
     public final static String STATUS_BUYER_ENGAGED = "BUYER_ENGAGED";
@@ -80,7 +80,7 @@ public class DataUtil {
     public final static String TRANSACTION_TYPE_SELL = "SELL";
     public final static String TRANSACTION_TYPE_BUY = "BUY";
     public final static String TRANSACTION_TYPE_RENT = "RENT";
-    public final static String TRANSACTION_TYPE_BOTH = "BOTH";
+    //public final static String TRANSACTION_TYPE_BOTH = "BOTH";
 
     public final static String PROPERTY_CLASS_APARTMENT = "APARTMENT";
     public final static String PROPERTY_CLASS_HOUSE = "HOUSE";
@@ -103,5 +103,15 @@ public class DataUtil {
     public final static String PROMOTION_ONSITE_HOARDING = "Onsite-Hoarding";
     public final static String PROMOTION_BROCHURE = "Brochure";
     public final static String PROMOTION_E_FLYER = "E-flyer";
+
+    public final static String FORMAT_5 = "00000";
+    public final static String PREFIX_APARTMENT_SELL = "SA";
+    public final static String PREFIX_APARTMENT_RENT = "LA";
+
+    public final static String PREFIX_HOUSE_SELL = "SH";
+    public final static String PREFIX_HOUSE_RENT = "LH";
+
+    public final static String PREFIX_LAND_SELL = "SL";
+    public final static String PREFIX_LAND_RENT = "RL";
 
 }

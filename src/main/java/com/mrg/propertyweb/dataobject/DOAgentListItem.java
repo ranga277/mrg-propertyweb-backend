@@ -21,7 +21,7 @@ public class DOAgentListItem {
     private boolean sameAsMobile;
     private String whatsAppNumber;
     private JsonArray otherContactNumbers;
-    private ArrayList<String> emails = new ArrayList<>();
+    private JsonArray emails;
     private String address;
     private String idNumber;
     private String idType;
@@ -92,11 +92,11 @@ public class DOAgentListItem {
         this.otherContactNumbers = otherContactNumbers;
     }
 
-    public ArrayList<String> getEmails() {
+    public JsonArray getEmails() {
         return emails;
     }
 
-    public void setEmails(ArrayList<String> emails) {
+    public void setEmails(JsonArray emails) {
         this.emails = emails;
     }
 

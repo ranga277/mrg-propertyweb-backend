@@ -8,7 +8,6 @@ package com.mrg.propertyweb.service;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
-import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,11 +21,12 @@ public interface IApartmentUnitManager {
     /**
      * Create apartment
      *
+     * @param userId
      * @param apartment
      * @return property details
      * @throws CustomException
      */
-    public DOApartmentUnit create(DOApartmentUnit apartment) throws CustomException;
+    public DOApartmentUnit create(String userId,DOApartmentUnit apartment) throws CustomException;
 
     /**
      * Update apartment

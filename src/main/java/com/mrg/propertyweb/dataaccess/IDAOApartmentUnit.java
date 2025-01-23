@@ -18,7 +18,7 @@ import java.util.List;
  */
 public interface IDAOApartmentUnit {
 
-    public String create(DOApartmentUnit apartmentUnit, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException;
+    public String create(String userId, DOApartmentUnit apartmentUnit, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException;
 
     public void update(DOApartmentUnit apartmentUnit) throws CustomException;
 
@@ -27,6 +27,8 @@ public interface IDAOApartmentUnit {
     public boolean delete(String pid) throws CustomException;
 
     public boolean isExistsById(String pid) throws CustomException;
+
+    public boolean isExistsByPropertyId(String propertyId) throws CustomException;
 
     public ArrayList<DOApartmentUnit> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 

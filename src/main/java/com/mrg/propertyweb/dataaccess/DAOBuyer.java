@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.google.gson.Gson;
 import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -37,6 +38,7 @@ public class DAOBuyer implements IDAOBuyer {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
     IDbFactory dbFactory;
+    Gson gson = new Gson();
 
     DAOBuyer(IDbFactory db) {
         dbFactory = db;
@@ -60,28 +62,38 @@ public class DAOBuyer implements IDAOBuyer {
 
             Map<String, Object> params = new HashMap<>();
             params.put("buyerId", id);
+            params.put("salutation", buyer.getSalutation());
             params.put("fullName", buyer.getFullName());
-            params.put("email", buyer.getEmail());
             params.put("mobileNumber", buyer.getMobileNumber());
+            params.put("sameAsMobile", buyer.isSameAsMobile());
             params.put("whatsAppNumber", buyer.getWhatsAppNumber());
+            params.put("otherContactNumbers", gson.toJson(buyer.getOtherContactNumbers()));
+            params.put("emails", gson.toJson(buyer.getEmails()));
             params.put("address", buyer.getAddress());
             params.put("city", buyer.getCity());
             params.put("country", buyer.getCountry());
             params.put("idNumber", buyer.getIdNumber());
+            params.put("isIdNumberAvailable", buyer.isIsIdNumberAvailable());
             params.put("idType", buyer.getIdType());
+            params.put("overseasNumber", gson.toJson(buyer.getOverseasNumber()));
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
 
             String queryString = "CREATE (a:Buyer {"
                     + "buyerId:$buyerId,"
+                    + "salutation:$salutation,"
                     + "fullName: $fullName,"
-                    + "email:$email,"
                     + "mobileNumber:$mobileNumber,"
+                    + "sameAsMobile:$sameAsMobile,"
                     + "whatsAppNumber:$whatsAppNumber,"
+                    + "emails:$emails,"
+                    + "otherContactNumbers:$otherContactNumbers,"
+                    + "overseasNumber:$overseasNumber,"
                     + "address:$address,"
                     + "city:$city,"
                     + "country:$country,"
                     + "idNumber:$idNumber,"
+                    + "isIdNumberAvailable:$isIdNumberAvailable,"
                     + "idType:$idType,"
                     + "status:$status,"
                     + "createdAt : $createdAt,"
@@ -127,25 +139,36 @@ public class DAOBuyer implements IDAOBuyer {
 
             Map<String, Object> params = new HashMap<>();
             params.put("buyerId", buyer.getBuyerId());
+            params.put("salutation", buyer.getSalutation());
             params.put("fullName", buyer.getFullName());
-            params.put("email", buyer.getEmail());
             params.put("mobileNumber", buyer.getMobileNumber());
+            params.put("sameAsMobile", buyer.isSameAsMobile());
             params.put("whatsAppNumber", buyer.getWhatsAppNumber());
+            params.put("otherContactNumbers", gson.toJson(buyer.getOtherContactNumbers()));
+            params.put("emails", buyer.getEmails());
             params.put("address", buyer.getAddress());
             params.put("city", buyer.getCity());
             params.put("country", buyer.getCountry());
             params.put("idNumber", buyer.getIdNumber());
+            params.put("isIdNumberAvailable", buyer.isIsIdNumberAvailable());
             params.put("idType", buyer.getIdType());
+            params.put("overseasNumber", gson.toJson(buyer.getOverseasNumber()));
             params.put("updatedAt", currentTime);
 
             String queryString = "MATCH (a:Buyer {buyerId:$buyerId}) SET "
+                    + "a.salutation = $salutation,"
                     + "a.fullName = $fullName,"
                     + "a.mobileNumber = $mobileNumber,"
+                    + "a.sameAsMobile = $sameAsMobile,"
+                    + "a.whatsAppNumber = $whatsAppNumber,"
+                    + "a.emails = $emails,"
+                    + "a.otherContactNumbers = $otherContactNumbers,"
+                    + "a.overseasNumber = $overseasNumber,"
                     + "a.address = $address,"
                     + "a.city = $city,"
                     + "a.country = $country,"
-                    + "a.email = $email,"
                     + "a.idNumber = $idNumber,"
+                    + "a.isIdNumberAvailable = $isIdNumberAvailable,"
                     + "a.idType = $idType,"
                     + "a.updatedAt = $updatedAt"
                     + " RETURN a";

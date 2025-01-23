@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.google.gson.Gson;
 import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -13,9 +14,6 @@ import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DOApartmentProject;
 import com.mrg.propertyweb.dataobject.DOApartmentProjectListItem;
-import com.mrg.propertyweb.dataobject.DODistance;
-import com.mrg.propertyweb.dataobject.DOSelect;
-import com.mrg.propertyweb.dataobject.DOTower;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
@@ -38,6 +36,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
 
     private final Logger logger = LogManager.getLogger(this.getClass().getName());
     IDbFactory dbFactory;
+    Gson gson = new Gson();
 
     DAOApartmentProject(IDbFactory db) {
         dbFactory = db;
@@ -68,7 +67,6 @@ public class DAOApartmentProject implements IDAOApartmentProject {
             params.put("contractor", project.getContractor());
             params.put("additionalNotes", project.getAdditionalNotes());
             params.put("garbageCollection", project.getGarbageCollection());
-            params.put("deedStatus", project.getDeedStatus());
             params.put("petFriendly", project.getPetFriendly());
             params.put("standByGenerator", project.getStandByGenerator());
             params.put("locationLatitude", project.getLocationLatitude());
@@ -79,6 +77,15 @@ public class DAOApartmentProject implements IDAOApartmentProject {
             params.put("province", project.getProvince());
             params.put("waterSump", project.isWaterSump());
             params.put("pressurePump", project.isPressurePump());
+            params.put("landmarks", gson.toJson(project.getLandmarks()));
+            params.put("towns", gson.toJson(project.getTowns()));
+            params.put("busStops", gson.toJson(project.getBusStops()));
+            params.put("railwayStations", gson.toJson(project.getRailwayStations()));
+            params.put("metroStations", gson.toJson(project.getMetroStations()));
+            params.put("towers", gson.toJson(project.getTowers()));
+            params.put("parking", gson.toJson(project.getParking()));
+            params.put("commonFacilities", gson.toJson(project.getCommonFacilities()));
+            params.put("additionalFeatures", gson.toJson(project.getAdditionalFeatures()));
             params.put("createdAt", currentTime);
             params.put("status", DataUtil.STATUS_NEW);
 
@@ -92,7 +99,6 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                     + "contractor:$contractor,"
                     + "additionalNotes:$additionalNotes,"
                     + "garbageCollection:$garbageCollection,"
-                    + "deedStatus:$deedStatus,"
                     + "petFriendly:$petFriendly,"
                     + "standByGenerator:$standByGenerator,"
                     + "locationLatitude:$locationLatitude,"
@@ -103,57 +109,18 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                     + "province:$province,"
                     + "waterSump:$waterSump,"
                     + "pressurePump:$pressurePump,"
+                    + "landmarks:$landmarks,"
+                    + "towns:$towns,"
+                    + "busStops:$busStops,"
+                    + "railwayStations:$railwayStations,"
+                    + "metroStations:$metroStations,"
+                    + "towers:$towers,"
+                    + "parking:$parking,"
+                    + "commonFacilities:$commonFacilities,"
+                    + "additionalFeatures:$additionalFeatures,"
                     + "createdAt:$createdAt,"
                     + "updatedAt:0 , deleted : false} )"
                     + " -[:" + DAOCommonDataUtil.R_PROJECT + "]->(p:Project  {projectId:$projectId,type:$type} )";
-
-            if (!project.getLandmarks().isEmpty()) {
-                for (DODistance distance : project.getLandmarks()) {
-                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_LANDMARK + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
-                }
-            }
-            if (!project.getTowns().isEmpty()) {
-                for (DODistance distance : project.getTowns()) {
-                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_TOWN + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
-                }
-            }
-            if (!project.getBusStops().isEmpty()) {
-                for (DODistance distance : project.getBusStops()) {
-                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
-                }
-            }
-            if (!project.getRailwayStations().isEmpty()) {
-                for (DODistance distance : project.getRailwayStations()) {
-                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
-                }
-            }
-            if (!project.getMetroStations().isEmpty()) {
-                for (DODistance distance : project.getMetroStations()) {
-                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
-                }
-            }
-
-            if (!project.getTowers().isEmpty()) {
-                for (DOTower tower : project.getTowers()) {
-                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_TOWER + "]->(:Tower  {name:'" + tower.getName() + "', noOfFloors:" + tower.getNoOfFloors() + ", unitsPerFloor:" + tower.getUnitsPerFloor() + ", noOfElevators:" + tower.getNoOfElevators() + "} )";
-                }
-            }
-
-            if (!project.getParking().isEmpty()) {
-                for (DOSelect select : project.getParking()) {
-                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_PARKING + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
-                }
-            }
-            if (!project.getCommonFacilities().isEmpty()) {
-                for (DOSelect select : project.getCommonFacilities()) {
-                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_COMMON_FACILITIE + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
-                }
-            }
-            if (!project.getAdditionalFeatures().isEmpty()) {
-                for (DOSelect select : project.getAdditionalFeatures()) {
-                    qString += ",(ap) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
-                }
-            }
 
             final String queryString = qString;
             System.out.println(queryString);
@@ -195,7 +162,6 @@ public class DAOApartmentProject implements IDAOApartmentProject {
             params.put("contractor", project.getContractor());
             params.put("additionalNotes", project.getAdditionalNotes());
             params.put("garbageCollection", project.getGarbageCollection());
-            params.put("deedStatus", project.getDeedStatus());
             params.put("petFriendly", project.getPetFriendly());
             params.put("standByGenerator", project.getStandByGenerator());
             params.put("locationLatitude", project.getLocationLatitude());
@@ -206,107 +172,50 @@ public class DAOApartmentProject implements IDAOApartmentProject {
             params.put("province", project.getProvince());
             params.put("waterSump", project.isWaterSump());
             params.put("pressurePump", project.isPressurePump());
+            params.put("landmarks", gson.toJson(project.getLandmarks()));
+            params.put("towns", gson.toJson(project.getTowns()));
+            params.put("busStops", gson.toJson(project.getBusStops()));
+            params.put("railwayStations", gson.toJson(project.getRailwayStations()));
+            params.put("metroStations", gson.toJson(project.getMetroStations()));
+            params.put("towers", gson.toJson(project.getTowers()));
+            params.put("parking", gson.toJson(project.getParking()));
+            params.put("commonFacilities", gson.toJson(project.getCommonFacilities()));
+            params.put("additionalFeatures", gson.toJson(project.getAdditionalFeatures()));
             params.put("updatedAt", currentTime);
 
-            String deleteQString = "MATCH (ap:ApartmentProject {projectId: '" + project.getProjectId() + "'}) OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
-                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_TOWN + "]->(d2:Distance)"
-                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(d3:Distance)"
-                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(d4:Distance)"
-                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(d5:Distance)"
-                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_TOWER + "]->(t:Tower)"
-                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_PARKING + "]->(s1:Select)"
-                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_COMMON_FACILITIE + "]->(s2:Select)"
-                    + " OPTIONAL MATCH (ap) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]->(s3:Select)"
-                    + " DETACH DELETE d1,d2,d3,d4,d5,t,s1,s2,s3";
+            String qString = "MATCH (ap:ApartmentProject {projectId:$projectId}) SET "
+                    + "ap.name = $name,"
+                    + "ap.company = $company,"
+                    + "ap.address = $address,"
+                    + "ap.contractor = $contractor,"
+                    + "ap.additionalNotes = $additionalNotes,"
+                    + "ap.garbageCollection = $garbageCollection,"
+                    + "ap.petFriendly = $petFriendly,"
+                    + "ap.standByGenerator = $standByGenerator,"
+                    + "ap.locationLatitude = $locationLatitude,"
+                    + "ap.locationLongitude = $locationLongitude,"
+                    + "ap.locationCity = $locationCity,"
+                    + "ap.dsDivision = $dsDivision,"
+                    + "ap.district = $district,"
+                    + "ap.province = $province,"
+                    + "ap.waterSump = $waterSump,"
+                    + "ap.pressurePump = $pressurePump,"
+                    + "ap.landmarks = $landmarks,"
+                    + "ap.towns = $towns,"
+                    + "ap.busStops = $busStops,"
+                    + "ap.railwayStations = $railwayStations,"
+                    + "ap.metroStations = $metroStations,"
+                    + "ap.towers = $towers,"
+                    + "ap.parking = $parking,"
+                    + "ap.commonFacilities = $commonFacilities,"
+                    + "ap.additionalFeatures = $additionalFeatures,"
+                    + "ap.updatedAt = $updatedAt";
 
-            String qString = "MATCH (ap:ApartmentProject {projectId:$projectId}) SET ap.name = $name"
-                    + ", ap.company = $company"
-                    + ", ap.address = $address"
-                    + ", ap.contractor = $contractor"
-                    + ", ap.additionalNotes = $additionalNotes"
-                    + ", ap.garbageCollection = $garbageCollection"
-                    + ", ap.petFriendly = $petFriendly"
-                    + ", ap.deedStatus = $deedStatus"
-                    + ", ap.standByGenerator = $standByGenerator"
-                    + ",ap.locationLatitude = $locationLatitude"
-                    + ",ap.locationLongitude = $locationLongitude"
-                    + ",ap.locationCity = $locationCity"
-                    + ",ap.dsDivision = $dsDivision"
-                    + ",ap.district = $district"
-                    + ",ap.province = $province"
-                    + ",ap.waterSump = $waterSump"
-                    + ",ap.pressurePump = $pressurePump"
-                    + ", ap.updatedAt = $updatedAt";
-
-            String qs = "";
-            if (!project.getLandmarks().isEmpty()) {
-                for (DODistance distance : project.getLandmarks()) {
-                    qs += " , (ap) -[:" + DAOCommonDataUtil.R_LANDMARK + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
-                }
-            }
-            if (!project.getTowns().isEmpty()) {
-                for (DODistance distance : project.getTowns()) {
-                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_TOWN + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
-                }
-            }
-            if (!project.getBusStops().isEmpty()) {
-                for (DODistance distance : project.getBusStops()) {
-                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
-                }
-            }
-            if (!project.getRailwayStations().isEmpty()) {
-                for (DODistance distance : project.getRailwayStations()) {
-                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
-                }
-            }
-            if (!project.getMetroStations().isEmpty()) {
-                for (DODistance distance : project.getMetroStations()) {
-                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
-                }
-            }
-
-            if (!project.getTowers().isEmpty()) {
-                for (DOTower tower : project.getTowers()) {
-                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_TOWER + "]->(:Tower  {name:'" + tower.getName() + "', noOfFloors:" + tower.getNoOfFloors() + ", unitsPerFloor:" + tower.getUnitsPerFloor() + ", noOfElevators:" + tower.getNoOfElevators() + "} )";
-                }
-            }
-
-            if (!project.getParking().isEmpty()) {
-                for (DOSelect select : project.getParking()) {
-                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_PARKING + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
-                }
-            }
-            if (!project.getCommonFacilities().isEmpty()) {
-                for (DOSelect select : project.getCommonFacilities()) {
-                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_COMMON_FACILITIE + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
-                }
-            }
-            if (!project.getAdditionalFeatures().isEmpty()) {
-                for (DOSelect select : project.getAdditionalFeatures()) {
-                    qs += ",(ap) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]->(:Select  {name:'" + select.getName() + "', selected:" + select.isSelected() + ", checkBoxVisible:" + select.isCheckBoxVisible() + "} )";
-                }
-            }
-
-            if (!qs.isEmpty()) {
-                qs = qs.replaceFirst(",", " CREATE");
-            }
-
-            final String deleteQueryString = deleteQString;
-            System.out.println("----------------deleteQueryString---------------------------");
-            System.out.println(deleteQueryString);
-
-            final String queryString = qString + qs;
+            final String queryString = qString;
             System.out.println("----------------queryString---------------------------");
-            System.out.println(qs);
             System.out.println(queryString);
 
             try (Session session = dbFactory.getSession()) {
-
-                session.executeWrite(tx -> {
-                    tx.run(deleteQueryString);
-                    return null;
-                });
-
                 session.executeWrite(tx -> {
                     tx.run(queryString, params);
                     return null;
@@ -342,72 +251,6 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                         Value vData = result.next().fields().get(0).value();
                         project = DAODataFillUtil.getApartmentProject(vData);
                         break;
-                    }
-
-                    if (project != null) {
-                        String landmarkQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d:Distance) RETURN d";
-                        result = (Result) tx.run(landmarkQueryString);
-                        while (result.hasNext()) {
-                            Value vData = result.next().fields().get(0).value();
-                            project.getLandmarks().add(DAODataFillUtil.getDistance(vData));
-                        }
-
-                        String townQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_TOWN + "]-(d:Distance) RETURN d";
-                        result = (Result) tx.run(townQueryString);
-                        while (result.hasNext()) {
-                            Value vData = result.next().fields().get(0).value();
-                            project.getTowns().add(DAODataFillUtil.getDistance(vData));
-                        }
-
-                        String busStopQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_BUS_STOP + "]-(d:Distance) RETURN d";
-                        result = (Result) tx.run(busStopQueryString);
-                        while (result.hasNext()) {
-                            Value vData = result.next().fields().get(0).value();
-                            project.getBusStops().add(DAODataFillUtil.getDistance(vData));
-                        }
-
-                        String railwayStationQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_RAILWAY_STATION + "]-(d:Distance) RETURN d";
-                        result = (Result) tx.run(railwayStationQueryString);
-                        while (result.hasNext()) {
-                            Value vData = result.next().fields().get(0).value();
-                            project.getRailwayStations().add(DAODataFillUtil.getDistance(vData));
-                        }
-
-                        String metroStationQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]-(d:Distance) RETURN d";
-                        result = (Result) tx.run(metroStationQueryString);
-                        while (result.hasNext()) {
-                            Value vData = result.next().fields().get(0).value();
-                            project.getMetroStations().add(DAODataFillUtil.getDistance(vData));
-                        }
-
-                        String towerQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_TOWER + "]-(t:Tower) RETURN t";
-                        result = (Result) tx.run(towerQueryString);
-                        while (result.hasNext()) {
-                            Value vData = result.next().fields().get(0).value();
-                            project.getTowers().add(DAODataFillUtil.getTower(vData));
-                        }
-
-                        String parkingQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_PARKING + "]-(s:Select) RETURN s";
-                        result = (Result) tx.run(parkingQueryString);
-                        while (result.hasNext()) {
-                            Value vData = result.next().fields().get(0).value();
-                            project.getParking().add(DAODataFillUtil.getSelect(vData));
-                        }
-
-                        String commonFacilitieQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_COMMON_FACILITIE + "]-(s:Select) RETURN s";
-                        result = (Result) tx.run(commonFacilitieQueryString);
-                        while (result.hasNext()) {
-                            Value vData = result.next().fields().get(0).value();
-                            project.getCommonFacilities().add(DAODataFillUtil.getSelect(vData));
-                        }
-
-                        String additionalFeatureQueryString = "MATCH (ap:ApartmentProject {projectId: '" + projectId + "'}) -[:" + DAOCommonDataUtil.R_ADDITIONAL_FEATURE + "]-(s:Select) RETURN s";
-                        result = (Result) tx.run(additionalFeatureQueryString);
-                        while (result.hasNext()) {
-                            Value vData = result.next().fields().get(0).value();
-                            project.getAdditionalFeatures().add(DAODataFillUtil.getSelect(vData));
-                        }
-
                     }
                     return project;
                 });

@@ -100,6 +100,33 @@ public class DAODataFillUtil {
         return gson.fromJson(value.asString(), com.google.gson.JsonObject.class);
     }
 
+    private static ArrayList<DODistance> getDistanceArrayList(Value value) {
+        if (value.isNull()) {
+            return null;
+        }
+        return (ArrayList<DODistance>) gson.fromJson(value.asString(),
+                new TypeToken<ArrayList<DODistance>>() {
+                }.getType());
+    }
+
+    private static ArrayList<DOSelect> getSelectArrayList(Value value) {
+        if (value.isNull()) {
+            return null;
+        }
+        return (ArrayList<DOSelect>) gson.fromJson(value.asString(),
+                new TypeToken<ArrayList<DOSelect>>() {
+                }.getType());
+    }
+
+    private static ArrayList<DOTower> getTowerArrayList(Value value) {
+        if (value.isNull()) {
+            return null;
+        }
+        return (ArrayList<DOTower>) gson.fromJson(value.asString(),
+                new TypeToken<ArrayList<DOTower>>() {
+                }.getType());
+    }
+
     private static com.google.gson.JsonArray getAsJsonArray(Value value) {
 
         if (value.isNull()) {
@@ -144,6 +171,8 @@ public class DAODataFillUtil {
     public static DOHouse getHouse(Value vHouse, Value vProperty) {
         DOHouse house = new DOHouse();
         house.setPid(getAsString(vProperty.get("pid")));
+        house.setPropertyId(getAsString(vProperty.get("propertyId")));
+        house.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         house.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         house.setCategories(getAsArrayList(vProperty.get("categories")));
         house.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -165,6 +194,7 @@ public class DAODataFillUtil {
         house.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         house.setStatus(getAsString(vProperty.get("status")));
         house.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        house.setCreatedBy(getAsString(vProperty.get("createdBy")));
         house.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         house.setName(getAsString(vHouse.get("name")));
@@ -229,6 +259,8 @@ public class DAODataFillUtil {
     public static DOHouseShare getHouseShare(Value vHouse, Value vProperty, Value shareData) {
         DOHouseShare houseShare = new DOHouseShare();
         houseShare.setPid(getAsString(vProperty.get("pid")));
+        houseShare.setPropertyId(getAsString(vProperty.get("propertyId")));
+        houseShare.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         houseShare.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         houseShare.setCategories(getAsArrayList(vProperty.get("categories")));
         houseShare.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -250,6 +282,7 @@ public class DAODataFillUtil {
         houseShare.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         houseShare.setStatus(getAsString(vProperty.get("status")));
         houseShare.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        houseShare.setCreatedBy(getAsString(vProperty.get("createdBy")));
         houseShare.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         houseShare.setName(getAsString(vHouse.get("name")));
@@ -328,6 +361,8 @@ public class DAODataFillUtil {
     public static DOLand getLand(Value vLand, Value vProperty) {
         DOLand land = new DOLand();
         land.setPid(getAsString(vProperty.get("pid")));
+        land.setPropertyId(getAsString(vProperty.get("propertyId")));
+        land.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         land.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         land.setCategories(getAsArrayList(vProperty.get("categories")));
         land.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -349,6 +384,7 @@ public class DAODataFillUtil {
         land.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         land.setStatus(getAsString(vProperty.get("status")));
         land.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        land.setCreatedBy(getAsString(vProperty.get("createdBy")));
         land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         land.setName(getAsString(vLand.get("name")));
@@ -400,6 +436,8 @@ public class DAODataFillUtil {
         DOApartmentUnit apartmentUnit = new DOApartmentUnit();
 
         apartmentUnit.setPid(getAsString(vProperty.get("pid")));
+        apartmentUnit.setPropertyId(getAsString(vProperty.get("propertyId")));
+        apartmentUnit.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         apartmentUnit.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         apartmentUnit.setCategories(getAsArrayList(vProperty.get("categories")));
         apartmentUnit.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -421,6 +459,7 @@ public class DAODataFillUtil {
         apartmentUnit.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        apartmentUnit.setCreatedBy(getAsString(vProperty.get("createdBy")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
@@ -452,6 +491,8 @@ public class DAODataFillUtil {
         DOApartmentUnitShare apartmentUnit = new DOApartmentUnitShare();
 
         apartmentUnit.setPid(getAsString(vProperty.get("pid")));
+        apartmentUnit.setPropertyId(getAsString(vProperty.get("propertyId")));
+        apartmentUnit.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         apartmentUnit.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         apartmentUnit.setCategories(getAsArrayList(vProperty.get("categories")));
         apartmentUnit.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -470,6 +511,7 @@ public class DAODataFillUtil {
         apartmentUnit.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        apartmentUnit.setCreatedBy(getAsString(vProperty.get("createdBy")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
@@ -505,14 +547,19 @@ public class DAODataFillUtil {
     public static DOBuyer getBuyer(Value vData) {
         DOBuyer buyer = new DOBuyer();
         buyer.setBuyerId(getAsString(vData.get("buyerId")));
+        buyer.setSalutation(getAsString(vData.get("salutation")));
         buyer.setFullName(getAsString(vData.get("fullName")));
-        buyer.setEmail(getAsString(vData.get("email")));
         buyer.setMobileNumber(getAsString(vData.get("mobileNumber")));
+        buyer.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
         buyer.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
+        buyer.setEmails(getAsJsonArray(vData.get("emails")));
+        buyer.setOtherContactNumbers(getAsJsonArray(vData.get("otherContactNumbers")));
+        buyer.setOverseasNumber(getAsJsonObject(vData.get("overseasNumber")));
         buyer.setAddress(getAsString(vData.get("address")));
         buyer.setCity(getAsString(vData.get("city")));
         buyer.setCountry(getAsString(vData.get("country")));
         buyer.setIdNumber(getAsString(vData.get("idNumber")));
+        buyer.setIsIdNumberAvailable(getAsBoolean(vData.get("isIdNumberAvailable")));
         buyer.setIdType(getAsString(vData.get("idType")));
         buyer.setStatus(getAsString(vData.get("status")));
         buyer.setCreatedAt(getAsLong(vData.get("createdAt")));
@@ -523,14 +570,19 @@ public class DAODataFillUtil {
     public static DOBuyerListItem getBuyerListItem(Value vData) {
         DOBuyerListItem buyer = new DOBuyerListItem();
         buyer.setBuyerId(getAsString(vData.get("buyerId")));
+        buyer.setSalutation(getAsString(vData.get("salutation")));
         buyer.setFullName(getAsString(vData.get("fullName")));
-        buyer.setEmail(getAsString(vData.get("email")));
         buyer.setMobileNumber(getAsString(vData.get("mobileNumber")));
+        buyer.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
         buyer.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
+        buyer.setEmails(getAsJsonArray(vData.get("emails")));
+        buyer.setOtherContactNumbers(getAsJsonArray(vData.get("otherContactNumbers")));
+        buyer.setOverseasNumber(getAsJsonObject(vData.get("overseasNumber")));
         buyer.setAddress(getAsString(vData.get("address")));
         buyer.setCity(getAsString(vData.get("city")));
         buyer.setCountry(getAsString(vData.get("country")));
         buyer.setIdNumber(getAsString(vData.get("idNumber")));
+        buyer.setIsIdNumberAvailable(getAsBoolean(vData.get("isIdNumberAvailable")));
         buyer.setIdType(getAsString(vData.get("idType")));
         buyer.setStatus(getAsString(vData.get("status")));
         buyer.setCreatedAt(getAsLong(vData.get("createdAt")));
@@ -546,11 +598,9 @@ public class DAODataFillUtil {
         seller.setAuthorizedPerson(getAsString(vData.get("authorizedPerson")));
         seller.setFullName(getAsString(vData.get("fullName")));
         seller.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
-        seller.setEmails(getAsArrayList(vData.get("emails")));
+        seller.setEmails(getAsJsonArray(vData.get("emails")));
         seller.setPrimaryContactNumber(getAsString(vData.get("primaryContactNumber")));
-        String otherContactNumbersString = getAsString(vData.get("otherContactNumbers"));
-        JsonArray contactNumbers = gson.fromJson(otherContactNumbersString, JsonArray.class);
-        seller.setOtherContactNumbers(contactNumbers);
+        seller.setOtherContactNumbers(getAsJsonArray(vData.get("otherContactNumbers")));
         seller.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
         seller.setAddress(getAsString(vData.get("address")));
         seller.setCity(getAsString(vData.get("city")));
@@ -560,6 +610,7 @@ public class DAODataFillUtil {
         seller.setIdType(getAsString(vData.get("idType")));
         seller.setOverseasNumber(getAsJsonObject(vData.get("overseasNumber")));
         seller.setSourceType(getAsString(vData.get("sourceType")));
+        seller.setSourceData(getAsJsonObject(vData.get("sourceData")));
         seller.setDateOfAdvertisement(getAsLong(vData.get("dateOfAdvertisement")));
         seller.setDirectContact(getAsBoolean(vData.get("directContact")));
         seller.setNote(getAsString(vData.get("note")));
@@ -578,7 +629,7 @@ public class DAODataFillUtil {
         seller.setAuthorizedPerson(getAsString(vData.get("authorizedPerson")));
         seller.setFullName(getAsString(vData.get("fullName")));
         seller.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
-        seller.setEmails(getAsArrayList(vData.get("emails")));
+        seller.setEmails(getAsJsonArray(vData.get("emails")));
         seller.setPrimaryContactNumber(getAsString(vData.get("primaryContactNumber")));
         seller.setOtherContactNumbers(getAsJsonArray(vData.get("otherContactNumbers")));
         seller.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
@@ -590,6 +641,7 @@ public class DAODataFillUtil {
         seller.setIdType(getAsString(vData.get("idType")));
         seller.setOverseasNumber(getAsJsonObject(vData.get("overseasNumber")));
         seller.setSourceType(getAsString(vData.get("sourceType")));
+        seller.setSourceData(getAsJsonObject(vData.get("sourceData")));
         seller.setDateOfAdvertisement(getAsLong(vData.get("dateOfAdvertisement")));
         seller.setDirectContact(getAsBoolean(vData.get("directContact")));
         seller.setNote(getAsString(vData.get("note")));
@@ -609,7 +661,7 @@ public class DAODataFillUtil {
         agent.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
         agent.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
         agent.setOtherContactNumbers(getAsJsonArray(vData.get("otherContactNumbers")));
-        agent.setEmails(getAsArrayList(vData.get("emails")));
+        agent.setEmails(getAsJsonArray(vData.get("emails")));
         agent.setAddress(getAsString(vData.get("address")));
         agent.setWholeCountry(getAsBoolean(vData.get("wholeCountry")));
         agent.setIdType(getAsString(vData.get("idType")));
@@ -637,7 +689,7 @@ public class DAODataFillUtil {
         agent.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
         agent.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
         agent.setOtherContactNumbers(getAsJsonArray(vData.get("otherContactNumbers")));
-        agent.setEmails(getAsArrayList(vData.get("emails")));
+        agent.setEmails(getAsJsonArray(vData.get("emails")));
         agent.setAddress(getAsString(vData.get("address")));
         agent.setWholeCountry(getAsBoolean(vData.get("wholeCountry")));
         agent.setIdType(getAsString(vData.get("idType")));
@@ -664,10 +716,11 @@ public class DAODataFillUtil {
         staff.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
         staff.setWhatsAppNumber(getAsString(vData.get("whatsAppNumber")));
         staff.setOtherContactNumbers(getAsJsonArray(vData.get("otherContactNumbers")));
-        staff.setEmails(getAsArrayList(vData.get("emails")));
+        staff.setEmails(getAsJsonArray(vData.get("emails")));
         staff.setAddress(getAsString(vData.get("address")));
         staff.setWholeCountry(getAsBoolean(vData.get("wholeCountry")));
         staff.setIdType(getAsString(vData.get("idType")));
+        staff.setType(getAsString(vData.get("type")));
         staff.setIdNumber(getAsString(vData.get("idNumber")));
         staff.setPriceRangeMin(getAsDouble(vData.get("priceRangeMin")));
         staff.setPriceRangeMax(getAsDouble(vData.get("priceRangeMax")));
@@ -703,6 +756,7 @@ public class DAODataFillUtil {
         communicationTrail.setAction(getAsString(vData.get("action")));
         communicationTrail.setActionAt(getAsLong(vData.get("actionAt")));
         communicationTrail.setComment(getAsString(vData.get("comment")));
+        communicationTrail.setReferenceId(getAsString(vData.get("referenceId")));
         communicationTrail.setCreatedAt(getAsLong(vData.get("createdAt")));
         communicationTrail.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return communicationTrail;
@@ -747,10 +801,18 @@ public class DAODataFillUtil {
         project.setAdditionalNotes(getAsString(vData.get("additionalNotes")));
         project.setGarbageCollection(getAsString(vData.get("garbageCollection")));
         project.setPetFriendly(getAsString(vData.get("petFriendly")));
-        project.setDeedStatus(getAsString(vData.get("deedStatus")));
         project.setStandByGenerator(getAsString(vData.get("standByGenerator")));
         project.setWaterSump(getAsBoolean(vData.get("waterSump")));
         project.setPressurePump(getAsBoolean(vData.get("pressurePump")));
+        project.setLandmarks(getDistanceArrayList(vData.get("landmarks")));
+        project.setTowns(getDistanceArrayList(vData.get("towns")));
+        project.setBusStops(getDistanceArrayList(vData.get("busStops")));
+        project.setRailwayStations(getDistanceArrayList(vData.get("railwayStations")));
+        project.setMetroStations(getDistanceArrayList(vData.get("metroStations")));
+        project.setTowers(getTowerArrayList(vData.get("towers")));
+        project.setParking(getSelectArrayList(vData.get("parking")));
+        project.setCommonFacilities(getSelectArrayList(vData.get("commonFacilities")));
+        project.setAdditionalFeatures(getSelectArrayList(vData.get("additionalFeatures")));
 
         return project;
     }
@@ -790,6 +852,7 @@ public class DAODataFillUtil {
         tower.setNoOfFloors(getAsInt(vData.get("noOfFloors")));
         tower.setUnitsPerFloor(getAsInt(vData.get("unitsPerFloor")));
         tower.setNoOfElevators(getAsInt(vData.get("noOfElevators")));
+        tower.setFeatures(getAsJsonArray(vData.get("features")));
         return tower;
     }
 
@@ -818,6 +881,9 @@ public class DAODataFillUtil {
         sellInformation.setManagementFee(getAsInt(vData.get("managementFee")));
         sellInformation.setIncludingSinkingFund(getAsBoolean(vData.get("includingSinkingFund")));
         sellInformation.setSinkingFund(getAsInt(vData.get("sinkingFund")));
+        sellInformation.setManagementFeeType(getAsString(vData.get("managementFeeType")));
+        sellInformation.setCurrencyType(getAsString(vData.get("currencyType")));
+        sellInformation.setCurrencyValue(getAsDouble(vData.get("currencyValue")));
         return sellInformation;
     }
 
@@ -834,6 +900,7 @@ public class DAODataFillUtil {
         rentInformation.setNegotiable(getAsBoolean(vData.get("negotiable")));
         rentInformation.setIncludingSinkingFund(getAsBoolean(vData.get("includingSinkingFund")));
         rentInformation.setSinkingFund(getAsInt(vData.get("sinkingFund")));
+        rentInformation.setManagementFeeType(getAsString(vData.get("managementFeeType")));
         return rentInformation;
     }
 
@@ -906,6 +973,10 @@ public class DAODataFillUtil {
         location.setRadius(getAsDouble(vData.get("radius")));
         List<String> cities = vData.get("cities").asList(val -> val.asString());
         location.setCities(new ArrayList<>(cities));
+        location.setDsDivision(getAsString(vData.get("dsDivision")));
+        location.setProvince(getAsString(vData.get("province")));
+        location.setDistrict(getAsString(vData.get("district")));
+
         return location;
     }
 
@@ -913,6 +984,8 @@ public class DAODataFillUtil {
 
         DOProperty property = new DOProperty();
         property.setPid(getAsString(vProperty.get("pid")));
+        property.setPropertyId(getAsString(vProperty.get("propertyId")));
+        property.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         property.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         property.setCategories(getAsArrayList(vProperty.get("categories")));
         property.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -934,6 +1007,7 @@ public class DAODataFillUtil {
         property.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         property.setStatus(getAsString(vProperty.get("status")));
         property.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        property.setCreatedBy(getAsString(vProperty.get("createdBy")));
         property.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
         return property;
     }
@@ -1111,6 +1185,8 @@ public class DAODataFillUtil {
     public static DOLandShare getLandShare(Value vLand, Value vProperty, Value shareData) {
         DOLandShare land = new DOLandShare();
         land.setPid(getAsString(vProperty.get("pid")));
+        land.setPropertyId(getAsString(vProperty.get("propertyId")));
+        land.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         land.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         land.setCategories(getAsArrayList(vProperty.get("categories")));
         land.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -1132,6 +1208,7 @@ public class DAODataFillUtil {
         land.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         land.setStatus(getAsString(vProperty.get("status")));
         land.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        land.setCreatedBy(getAsString(vProperty.get("createdBy")));
         land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         land.setName(getAsString(vLand.get("name")));

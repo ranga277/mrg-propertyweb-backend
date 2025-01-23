@@ -11,6 +11,7 @@ import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DODistance;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOLand;
@@ -49,20 +50,31 @@ public class DAOLand implements IDAOLand {
     /**
      * Land create
      *
+     * @param userId
      * @param land
      * @param predefinedDocuments
      * @return id
      * @throws CustomException
      */
     @Override
-    public String create(DOLand land, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException {
+    public String create(String userId, DOLand land, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException {
 
         try {
 
             long currentTime = Instant.now().getEpochSecond();
+            String id = UUID.randomUUID().toString();
+
+            String propertyId = land.getPropertyId();
+
+            if (propertyId.isEmpty()) {
+                propertyId = DAOIDGenerator.getId("land", land.getPrefix(), DataUtil.FORMAT_5);
+                String name = propertyId + "-" + land.getName();
+                land.setName(name);
+            }
 
             Map<String, Object> params = new HashMap<>();
-            params.put("pid", land.getPid());
+            params.put("pid", id);
+            params.put("propertyId", propertyId);
             params.put("name", land.getName());
             params.put("address", land.getAddress());
             params.put("description", land.getDescription());
@@ -108,8 +120,10 @@ public class DAOLand implements IDAOLand {
             params.put("managementFee", land.getManagementFee());
             params.put("rentOrSell", land.getRentOrSell());
             params.put("exclusive", land.isExclusive());
+            params.put("sameAsOwner", land.isSameAsOwner());
             params.put("isLocationCanShare", land.isIsLocationCanShare());
             params.put("createdAt", currentTime);
+            params.put("createdBy", userId);
 
             String qString = "CREATE (l:Land {"
                     + "pid:$pid, "
@@ -142,6 +156,7 @@ public class DAOLand implements IDAOLand {
                     + "})"
                     + " -[:HAS_PROPERTY]->(p:Property  {"
                     + "pid:$pid, "
+                    + "propertyId:$propertyId,"
                     + "locationLatitude:$locationLatitude, "
                     + "locationLongitude:$locationLongitude, "
                     + "locationCity:$locationCity, "
@@ -161,13 +176,15 @@ public class DAOLand implements IDAOLand {
                     + "managementFee:$managementFee, "
                     + "rentOrSell:$rentOrSell, "
                     + "exclusive:$exclusive, "
+                    + "sameAsOwner: $sameAsOwner,"
                     + "isLocationCanShare: $isLocationCanShare,"
                     + "createdAt:$createdAt, "
+                    + "createdBy:$createdBy, "
                     + "updatedAt:0, "
                     + "deleted:false"
                     + "})";
 
-            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && land.getSellInformation() != null) {
+            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && land.getSellInformation() != null) {
 
                 params.put("paymentStatusSI", land.getSellInformation().getPaymentStatus());
                 params.put("deedStatusSI", land.getSellInformation().getDeedStatus());
@@ -177,6 +194,9 @@ public class DAOLand implements IDAOLand {
                 params.put("includingSinkingFundSI", land.getSellInformation().isIncludingSinkingFund());
                 params.put("negotiableSI", land.getSellInformation().isNegotiable());
                 params.put("sinkingFundSI", land.getSellInformation().getSinkingFund());
+                params.put("managementFeeTypeSI", land.getSellInformation().getManagementFeeType());
+                params.put("currencyTypeSI", land.getSellInformation().getCurrencyType());
+                params.put("currencyValueSI", land.getSellInformation().getCurrencyValue());
 
                 qString += " ,(p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(s:SellInformation  {"
                         + "paymentStatus:$paymentStatusSI,"
@@ -186,11 +206,14 @@ public class DAOLand implements IDAOLand {
                         + "managementFee:$managementFeeSI,"
                         + "negotiable:$negotiableSI,"
                         + "includingSinkingFund:$includingSinkingFundSI,"
-                        + "sinkingFund:$sinkingFundSI"
+                        + "sinkingFund:$sinkingFundSI,"
+                        + "managementFeeType:$managementFeeTypeSI,"
+                        + "currencyType:$currencyTypeSI,"
+                        + "currencyValue:$currencyValueSI"
                         + "} )";
             }
 
-            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && land.getRentInformation() != null) {
+            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT)) && land.getRentInformation() != null) {
 
                 params.put("paymentStatusRI", land.getRentInformation().getPaymentStatus());
                 params.put("onlyForeignersRI", land.getRentInformation().isOnlyForeigners());
@@ -203,6 +226,7 @@ public class DAOLand implements IDAOLand {
                 params.put("negotiableRI", land.getRentInformation().isNegotiable());
                 params.put("includingSinkingFundRI", land.getRentInformation().isIncludingSinkingFund());
                 params.put("sinkingFundRI", land.getRentInformation().getSinkingFund());
+                params.put("managementFeeTypeFI", land.getRentInformation().getManagementFeeType());
 
                 qString += " ,(p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation  {"
                         + "paymentStatus:$paymentStatusRI, "
@@ -215,7 +239,8 @@ public class DAOLand implements IDAOLand {
                         + "managementFee:$managementFeeRI, "
                         + "negotiable:$negotiableRI, "
                         + "includingSinkingFund:$includingSinkingFundRI, "
-                        + "sinkingFund:$sinkingFundRI"
+                        + "sinkingFund:$sinkingFundRI,"
+                        + "managementFeeType:$managementFeeTypeFI"
                         + "} )";
             }
 
@@ -263,6 +288,12 @@ public class DAOLand implements IDAOLand {
                 }
             }
 
+            if (land.getAttachedVideos() != null && !land.getAttachedVideos().isEmpty()) {
+                for (DODocument attachedVideo : land.getAttachedVideos()) {
+                    qString += " WITH l MATCH (av:Document {documentId: '" + attachedVideo.getDocumentId() + "'}) SET av.sortIndex = " + attachedVideo.getSortIndex() + " CREATE (l)-[:" + DAOCommonDataUtil.R_ATTACHED_VIDEO + "]->(av)";
+                }
+            }
+
             final String queryString = qString;
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
@@ -271,7 +302,7 @@ public class DAOLand implements IDAOLand {
                 });
             }
 
-            return land.getPid();
+            return id;
 
         } catch (CustomException ex) {
             throw ex;
@@ -295,6 +326,7 @@ public class DAOLand implements IDAOLand {
 
             Map<String, Object> params = new HashMap<>();
             params.put("pid", land.getPid());
+            params.put("propertyId", land.getPropertyId());
             params.put("name", land.getName());
             params.put("address", land.getAddress());
             params.put("description", land.getDescription());
@@ -347,6 +379,7 @@ public class DAOLand implements IDAOLand {
             params.put("managementFee", land.getManagementFee());
             params.put("rentOrSell", land.getRentOrSell());
             params.put("exclusive", land.isExclusive());
+            params.put("sameAsOwner", land.isSameAsOwner());
             params.put("isLocationCanShare", land.isIsLocationCanShare());
             params.put("updatedAt", currentTime);
 
@@ -358,10 +391,11 @@ public class DAOLand implements IDAOLand {
                     + " OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(d5:Distance)"
                     + " OPTIONAL MATCH (pr) -[r_s:" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)"
                     + " OPTIONAL MATCH (l) -[r_ap:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap:Document)"
-                    + " OPTIONAL MATCH (l) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document{predefined:false})"
+                    + " OPTIONAL MATCH (l) -[r_av:" + DAOCommonDataUtil.R_ATTACHED_VIDEO + "]->(av:Document)"
+                    + " OPTIONAL MATCH (l) -[r_d:" + DAOCommonDataUtil.R_DOCUMENT + "]->(d:Document)"
                     + " OPTIONAL MATCH (pr) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation)"
                     + " OPTIONAL MATCH (pr) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(r:RentInformation)"
-                    + " DELETE r_ap,r_d,r_s "
+                    + " DELETE r_ap,r_d,r_s,r_av "
                     + " DETACH DELETE  d1,d2,d3,d4,d5,r,si";
 
             String qString = "MATCH (l:Land {pid:$pid}), (p:Property {pid:$pid}) "
@@ -392,6 +426,7 @@ public class DAOLand implements IDAOLand {
                     + "l.inspectionPersonContact = $inspectionPersonContact, "
                     + "l.inspectionInstruction = $inspectionInstruction, "
                     + "p.sellerId = $sellerId, "
+                    + "p.propertyId = $propertyId,"
                     + "p.locationLatitude = $locationLatitude, "
                     + "p.locationLongitude = $locationLongitude, "
                     + "p.locationCity = $locationCity, "
@@ -409,10 +444,11 @@ public class DAOLand implements IDAOLand {
                     + "p.managementFee = $managementFee, "
                     + "p.rentOrSell = $rentOrSell, "
                     + "p.exclusive = $exclusive, "
+                    + "p.sameAsOwner = $sameAsOwner, "
                     + "p.isLocationCanShare = $isLocationCanShare, "
                     + "p.updatedAt = $updatedAt";
 
-            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && land.getSellInformation() != null) {
+            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && land.getSellInformation() != null) {
                 params.put("paymentStatusSI", land.getSellInformation().getPaymentStatus());
                 params.put("deedStatusSI", land.getSellInformation().getDeedStatus());
                 params.put("priceSI", land.getSellInformation().getPrice());
@@ -421,6 +457,9 @@ public class DAOLand implements IDAOLand {
                 params.put("includingSinkingFundSI", land.getSellInformation().isIncludingSinkingFund());
                 params.put("negotiableSI", land.getSellInformation().isNegotiable());
                 params.put("sinkingFundSI", land.getSellInformation().getSinkingFund());
+                params.put("managementFeeTypeSI", land.getSellInformation().getManagementFeeType());
+                params.put("currencyTypeSI", land.getSellInformation().getCurrencyType());
+                params.put("currencyValueSI", land.getSellInformation().getCurrencyValue());
 
                 qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(:SellInformation {"
                         + "paymentStatus:$paymentStatusSI,"
@@ -430,11 +469,14 @@ public class DAOLand implements IDAOLand {
                         + "managementFee:$managementFeeSI,"
                         + "negotiable:$negotiableSI,"
                         + "includingSinkingFund:$includingSinkingFundSI,"
-                        + "sinkingFund:$sinkingFundSI"
+                        + "sinkingFund:$sinkingFundSI,"
+                        + "managementFeeType:$managementFeeTypeSI,"
+                        + "currencyType:$currencyTypeSI,"
+                        + "currencyValue:$currencyValueSI"
                         + "})";
             }
 
-            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) && land.getRentInformation() != null) {
+            if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT)) && land.getRentInformation() != null) {
                 params.put("paymentStatusRI", land.getRentInformation().getPaymentStatus());
                 params.put("onlyForeignersRI", land.getRentInformation().isOnlyForeigners());
                 params.put("minimumTermMonthsRI", land.getRentInformation().getMinimumTermMonths());
@@ -445,6 +487,7 @@ public class DAOLand implements IDAOLand {
                 params.put("negotiableRI", land.getRentInformation().isNegotiable());
                 params.put("includingSinkingFundRI", land.getRentInformation().isIncludingSinkingFund());
                 params.put("sinkingFundRI", land.getRentInformation().getSinkingFund());
+                params.put("managementFeeTypeFI", land.getRentInformation().getManagementFeeType());
 
                 qString += " CREATE (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(:RentInformation {"
                         + "paymentStatus:$paymentStatusRI, "
@@ -456,7 +499,8 @@ public class DAOLand implements IDAOLand {
                         + "includeManagementFee:$includeManagementFeeRI, "
                         + "negotiable:$negotiableRI, "
                         + "includingSinkingFund:$includingSinkingFundRI, "
-                        + "sinkingFund:$sinkingFundRI"
+                        + "sinkingFund:$sinkingFundRI,"
+                        + "managementFeeType:$managementFeeTypeFI"
                         + "})";
             }
 
@@ -495,7 +539,11 @@ public class DAOLand implements IDAOLand {
                     qString += " WITH l MATCH (dc:Document {documentId: '" + document.getDocumentId() + "'}) SET dc.referenceId = '" + document.getReferenceId() + "', dc.remark = '" + document.getRemark() + "', dc.name = '" + document.getName() + "',dc.description = '" + document.getDescription() + "',dc.type = '" + document.getType() + "' ,dc.sortIndex = " + document.getSortIndex() + ", dc.updatedAt = " + currentTime + " CREATE (l)-[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(dc) ";
                 }
             }
-
+            if (land.getAttachedVideos() != null && !land.getAttachedVideos().isEmpty()) {
+                for (DODocument attachedVideo : land.getAttachedVideos()) {
+                    qString += " WITH l MATCH (av:Document {documentId: '" + attachedVideo.getDocumentId() + "'}) SET av.sortIndex = " + attachedVideo.getSortIndex() + " CREATE (l)-[:" + DAOCommonDataUtil.R_ATTACHED_VIDEO + "]->(av)";
+                }
+            }
             if (!land.getAttachedPhotos().isEmpty()) {
                 for (DODocument attachedPhoto : land.getAttachedPhotos()) {
                     qString += " WITH l MATCH (ap:Document {documentId: '" + attachedPhoto.getDocumentId() + "'}) SET ap.sortIndex = " + attachedPhoto.getSortIndex() + " CREATE (l)-[:" + DAOCommonDataUtil.R_ATTACHED_PHOTO + "]->(ap)";
@@ -620,7 +668,14 @@ public class DAOLand implements IDAOLand {
                             land.getAttachedPhotos().add(DAODataFillUtil.getDocument(vData));
                         }
 
-                        if (land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT) || land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+                        String attachVideosQueryString = "MATCH (l:Land {pid:'" + land.getPid() + "'}) -[:" + DAOCommonDataUtil.R_ATTACHED_VIDEO + "]-(d:Document) RETURN d order by d.sortIndex";
+                        result = (Result) tx.run(attachVideosQueryString);
+                        while (result.hasNext()) {
+                            Value vData = result.next().fields().get(0).value();
+                            land.getAttachedVideos().add(DAODataFillUtil.getDocument(vData));
+                        }
+
+                        if (land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_RENT)) {
                             String rentQueryString = "MATCH (p:Property {pid:'" + land.getPid() + "'}) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(r:RentInformation) RETURN r";
                             result = (Result) tx.run(rentQueryString);
                             while (result.hasNext()) {
@@ -629,7 +684,7 @@ public class DAOLand implements IDAOLand {
                             }
                         }
 
-                        if (land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL) || land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_BOTH)) {
+                        if (land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) {
                             String sellQueryString = "MATCH (p:Property {pid:'" + land.getPid() + "'}) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(s:SellInformation) RETURN s";
                             result = (Result) tx.run(sellQueryString);
                             while (result.hasNext()) {
@@ -727,10 +782,10 @@ public class DAOLand implements IDAOLand {
         try {
 
             String label = "Land";
-            String queryString = "MATCH (l:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH l,p,s,sa,ra,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName WHERE p.deleted = false ";
+            String queryString = "MATCH (l:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH l,p,s,sa,ra,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName,p.createdBy as createdBy WHERE p.deleted = false ";
 
             String[] values = {"l", "p", "s", "sa", "ra"};
-            String[] optional = {"sellerName", "rentAgentName", "sellAgentName"};
+            String[] optional = {"sellerName", "rentAgentName", "sellAgentName", "createdBy"};
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
@@ -812,10 +867,10 @@ public class DAOLand implements IDAOLand {
 
             String whereClause = "";
             String label = "Land";
-            String queryString = "MATCH (l:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH l,p,s,s.fullName as sellerName WHERE p.deleted = false ";
+            String queryString = "MATCH (l:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH l,p,s,s.fullName as sellerName,p.createdBy as createdBy WHERE p.deleted = false ";
 
             String[] values = {"l", "p", "s"};
-            String[] optional = {"sellerName"};
+            String[] optional = {"sellerName", "createdBy"};
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
             }

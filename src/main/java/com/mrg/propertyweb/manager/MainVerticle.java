@@ -50,7 +50,7 @@ public class MainVerticle extends AbstractVerticle {
 
         VertxOptions vertxOptions = new VertxOptions();
         vertxOptions.setBlockedThreadCheckIntervalUnit(TimeUnit.MINUTES);
-        vertxOptions.setBlockedThreadCheckInterval(10);
+        vertxOptions.setBlockedThreadCheckInterval(20);
         vertx = Vertx.vertx(vertxOptions);
 
         DeploymentOptions options = new DeploymentOptions().setConfig(config());
@@ -123,6 +123,11 @@ public class MainVerticle extends AbstractVerticle {
                 vertx,
                 options2,
                 PropertyVerticle.class.getName()
+        ));
+        list.add(VerticleDeployHelper.deployHelper(
+                vertx,
+                options2,
+                CommonVerticle.class.getName()
         ));
         CompositeFuture.all(list)
                 .onComplete(
