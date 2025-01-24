@@ -57,26 +57,26 @@ public class DAODataFillUtil {
 
     static Gson gson = new Gson();
 
-    private static String getAsString(Value value) {
+    public static String getAsString(Value value) {
         return value.isNull() ? null : value.asString();
 
     }
 
-    private static Integer getAsInt(Value value) {
+    public static Integer getAsInt(Value value) {
         return value.isNull() ? 0 : value.asInt();
 
     }
 
-    private static Long getAsLong(Value value) {
+    public static Long getAsLong(Value value) {
         return value.isNull() ? 0 : value.asLong();
     }
 
-    private static Boolean getAsBoolean(Value value) {
+    public static Boolean getAsBoolean(Value value) {
         return value.isNull() ? false : value.asBoolean();
 
     }
 
-    private static Double getAsDouble(Value value) {
+    public static Double getAsDouble(Value value) {
         return value.isNull() ? 0 : value.asDouble();
 
     }
@@ -1104,6 +1104,16 @@ public class DAODataFillUtil {
         promotion.put("status", getAsString(vData.get("status")));
         promotion.put("createdAt", getAsLong(vData.get("createdAt")));
         promotion.put("updatedAt", getAsLong(vData.get("updatedAt")));
+        return promotion;
+    }
+
+    public static JsonObject getRepublishPromotion(Value vData) {
+        JsonObject promotion = new JsonObject();
+        promotion.put("description", getAsString(vData.get("description")));
+        promotion.put("publisingCost", getAsDouble(vData.get("publisingCost")));
+        promotion.put("republishDate", getAsLong(vData.get("republishDate")));
+        promotion.put("createdAt", getAsLong(vData.get("createdAt")));
+
         return promotion;
     }
 
