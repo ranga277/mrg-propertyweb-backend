@@ -454,7 +454,14 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             }
 
             if (houseBuyerRequirement.isNoOfParkingsFilter()) {
-                queryString += " and h.noOfCoveredParkings = " + houseBuyerRequirement.getNoOfCoveredParkings() + " and  h.noOfUnCoveredParkings = " + houseBuyerRequirement.getNoOfUnCoveredParkings();
+                //queryString += " and h.noOfCoveredParkings = " + houseBuyerRequirement.getNoOfCoveredParkings() + " and  h.noOfUnCoveredParkings = " + houseBuyerRequirement.getNoOfUnCoveredParkings();
+                if (houseBuyerRequirement.getNoOfCoveredParkings() > 0) {
+                    queryString += " and h.noOfCoveredParkings = " + houseBuyerRequirement.getNoOfCoveredParkings();
+                }
+
+                if (houseBuyerRequirement.getNoOfUnCoveredParkings() > 0) {
+                    queryString += " and h.noOfUnCoveredParkings = " + houseBuyerRequirement.getNoOfUnCoveredParkings();
+                }
             }
 
             if (houseBuyerRequirement.isNoOfAttachedBathRoomsFilter()) {
