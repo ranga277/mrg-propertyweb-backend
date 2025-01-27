@@ -18,6 +18,7 @@ public class DOProperty {
     private String prefix;
     private String sellerId;
     private String sellerName;
+    private String sellerMobile;
     private String sellerSalutation;
     private String rentAgentId;
     private String rentAgentName;
@@ -354,6 +355,14 @@ public class DOProperty {
 
     public void setUpdatedAt(long updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public String getSellerMobile() {
+        return sellerMobile;
+    }
+
+    public void setSellerMobile(String sellerMobile) {
+        this.sellerMobile = sellerMobile;
     }
 
 }

@@ -628,6 +628,7 @@ public class DAOHouse implements IDAOHouse {
                         house = DAODataFillUtil.getHouse(houseValue, propertyValue);
                         if (!sellerValue.isNull()) {
                             house.setSellerName(sellerValue.get("fullName").asString());
+                            house.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
                             house.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
                         if (!sellAgentValue.isNull()) {
@@ -859,6 +860,7 @@ public class DAOHouse implements IDAOHouse {
                         house = DAODataFillUtil.getHouse(houseValue, propertyValue);
                         if (!sellerValue.isNull()) {
                             house.setSellerName(sellerValue.get("fullName").asString());
+                            house.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
                             house.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
                         if (!sellAgentValue.isNull()) {
