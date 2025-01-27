@@ -9,6 +9,7 @@ import com.google.gson.Gson;
 import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
+import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -328,6 +329,18 @@ public class DAOPromotion implements IDAOPromotion {
                     }
 
                     if (promotion != null) {
+
+                        String queryStringPublisingCost = "MATCH (n:RepublishPromotion) where n.promotionId = '" + promotionId + "' RETURN SUM(n.publisingCost) as republishCost ,COUNT(n) as republishCount";
+                        Result resultPublisingCost = (Result) tx.run(queryStringPublisingCost);
+                        while (resultPublisingCost.hasNext()) {
+                            org.neo4j.driver.Record record = resultPublisingCost.next();
+                            double republishCost = record.get("republishCost").asDouble();
+                            int republishCount = record.get("republishCount").asInt();
+                            promotion.put("republishCost", republishCost);
+                            promotion.put("republishCount", republishCount);
+                            break;
+                        }
+
                         ArrayList<DODocument> documents = new ArrayList<>();
                         String queryStringDocument = "MATCH (p:Promotion {promotionId: '" + promotionId + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
                         Result resultDocument = (Result) tx.run(queryStringDocument);
@@ -355,6 +368,25 @@ public class DAOPromotion implements IDAOPromotion {
                         if (finalAdImage != null) {
                             promotion.put("finalAdImage", new JsonObject(gson.toJson(finalAdImage)));
                         }
+
+                        JsonArray republish = new JsonArray();
+                        String queryStringRepublish = "MATCH (p:Promotion {promotionId: '" + promotionId + "'}) -[:" + DAOCommonDataUtil.R_REPUBLISH + "]-(rp:RepublishPromotion) RETURN rp";
+                        Result resultRepublish = (Result) tx.run(queryStringRepublish);
+                        while (resultRepublish.hasNext()) {
+                            Value vDataRepublish = resultRepublish.next().fields().get(0).value();
+                            republish.add(DAODataFillUtil.getRepublishPromotion(vDataRepublish));
+                        }
+                        promotion.put("republish", republish);
+
+                        ArrayList<DOCommunicationTrail> summary = new ArrayList<>();
+                        String queryStringSummary = "MATCH (c:CommunicationTrail) WHERE c.deleted = false and c.propertyId = '" + pid + "' and c.referenceId ='" + promotionId + "' RETURN c ORDER BY c.createdAt";
+                        Result resultSummary = (Result) tx.run(queryStringSummary);
+                        while (resultSummary.hasNext()) {
+                            Value vDataSummary = resultSummary.next().fields().get(0).value();
+                            summary.add(DAODataFillUtil.getCommunicationTrail(vDataSummary));
+                        }
+                        promotion.put("summary", new JsonArray(gson.toJson(summary)));
+
                     }
 
                     return promotion;
@@ -423,7 +455,20 @@ public class DAOPromotion implements IDAOPromotion {
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
-                        list.add(DAODataFillUtil.getPromotion(vData));
+                        JsonObject p = DAODataFillUtil.getPromotion(vData);
+
+                        String queryStringPublisingCost = "MATCH (n:RepublishPromotion) where n.promotionId = '" + vData.get("promotionId").asString() + "' RETURN SUM(n.publisingCost) as republishCost ,COUNT(n) as republishCount";
+                        Result resultPublisingCost = (Result) tx.run(queryStringPublisingCost);
+                        while (resultPublisingCost.hasNext()) {
+                            org.neo4j.driver.Record record = resultPublisingCost.next();
+                            double republishCost = record.get("republishCost").asDouble();
+                            int republishCount = record.get("republishCount").asInt();
+                            p.put("republishCost", republishCost);
+                            p.put("republishCount", republishCount);
+                            break;
+                        }
+
+                        list.add(p);
                     }
                     return list;
                 });

@@ -602,6 +602,7 @@ public class DAOLand implements IDAOLand {
 
                         if (!sellerValue.isNull()) {
                             land.setSellerName(sellerValue.get("fullName").asString());
+                            land.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
                             land.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
                         if (!sellAgentValue.isNull()) {
@@ -826,6 +827,7 @@ public class DAOLand implements IDAOLand {
                         land = DAODataFillUtil.getLand(landValue, propertyValue);
                         if (!sellerValue.isNull()) {
                             land.setSellerName(sellerValue.get("fullName").asString());
+                            land.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
                             land.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
                         if (!sellAgentValue.isNull()) {

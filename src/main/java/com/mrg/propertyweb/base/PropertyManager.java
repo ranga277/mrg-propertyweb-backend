@@ -633,12 +633,12 @@ public class PropertyManager implements IPropertyManager {
 
             String promotionId = daoPromotion.createPromotion(pid, promotion, status);
 
-            addToCommunicationTrailByPromotion(pid, promotionId, "Promotion Initiated", DataUtil.STATUS_PLANNING);
+            addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Promotion Initiated", DataUtil.STATUS_PLANNING);
             if (inprogress) {
-                addToCommunicationTrailByPromotion(pid, promotionId, "Ad details updated", DataUtil.STATUS_IN_PROGRESS);
+                addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Ad details updated", DataUtil.STATUS_IN_PROGRESS);
             }
             if (finalAdImageAdded) {
-                addToCommunicationTrailByPromotion(pid, promotionId, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS);
+                addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS);
             }
 
             return daoPromotion.getPromotion(pid, promotionId);
@@ -877,17 +877,17 @@ public class PropertyManager implements IPropertyManager {
 
             daoPromotion.updatePromotion(pid, promotion);
 
-            addToCommunicationTrailByPromotion(pid, promotionId, "Ad details updated", DataUtil.STATUS_IN_PROGRESS);
+            addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Ad details updated", DataUtil.STATUS_IN_PROGRESS);
 
             switch (finalAdImageIndex) {
                 case 1:
-                    addToCommunicationTrailByPromotion(pid, promotionId, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS);
+                    addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS);
                     break;
                 case 2:
-                    addToCommunicationTrailByPromotion(pid, promotionId, "Final Advertiesment image reupload", DataUtil.STATUS_IN_PROGRESS);
+                    addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image reupload", DataUtil.STATUS_IN_PROGRESS);
                     break;
                 case 3:
-                    addToCommunicationTrailByPromotion(pid, promotionId, "Final Advertiesment image delete", DataUtil.STATUS_IN_PROGRESS);
+                    addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image delete", DataUtil.STATUS_IN_PROGRESS);
                     break;
                 case 4:
                     break;
@@ -1191,9 +1191,15 @@ public class PropertyManager implements IPropertyManager {
                 throw new InvalidInputException("Action not allowed in current status.");
             }
 
+            double publisingCost = currentPromotion.getDouble("publisingCost", 0.0);
+            double designCost = currentPromotion.getDouble("designCost", 0.0);
+            double totalCost = publisingCost + designCost;
+
+            String comment = "Advertiesment published. Cost: " + publisingCost + " Total Cost: " + totalCost;
+
             daoPromotion.publishPromotion(pid, promotionId);
 
-            addToCommunicationTrailByPromotion(pid, promotionId, "Advertiesment published", DataUtil.STATUS_PUBLISHED);
+            addToCommunicationTrailByPromotion(pid, promotionId, currentPromotion.getString("promotionType"), comment, DataUtil.STATUS_PUBLISHED);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -1228,9 +1234,17 @@ public class PropertyManager implements IPropertyManager {
                 throw new InvalidInputException("Action not allowed in current status.");
             }
 
+            double publisingCost = promotion.getDouble("publisingCost", 0.0);
+            double currentPublisingCost = currentPromotion.getDouble("publisingCost", 0.0);
+            double currentDesignCost = currentPromotion.getDouble("designCost", 0.0);
+            double currentRepublishCost = currentPromotion.getDouble("republishCost", 0.0);
+            double totalCost = publisingCost + currentPublisingCost + currentDesignCost + currentRepublishCost;
+
+            String comment = "Advertisement  Re-published. Cost: " + publisingCost + " Total Cost: " + totalCost;
+
             daoPromotion.republishPromotion(promotion);
 
-            addToCommunicationTrailByPromotion(pid, promotionId, "Advertiesment republished", DataUtil.STATUS_REPUBLISHED);
+            addToCommunicationTrailByPromotion(pid, promotionId, currentPromotion.getString("promotionType"), comment, DataUtil.STATUS_REPUBLISHED);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -1241,15 +1255,15 @@ public class PropertyManager implements IPropertyManager {
         }
     }
 
-    private void addToCommunicationTrailByPromotion(String pid, String promotionId, String comment, String ownerName) throws CustomException {
+    private void addToCommunicationTrailByPromotion(String pid, String promotionId, String promotionType, String comment, String state) throws CustomException {
         IDAOCommunicationTrail daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
         DOCommunicationTrail communicationTrail = new DOCommunicationTrail();
         communicationTrail.setPropertyId(pid);
         communicationTrail.setOwnerId("System");
         communicationTrail.setType(DataUtil.PROMOTION);
-        communicationTrail.setAction(DataUtil.ACTION_STATE);
+        communicationTrail.setAction(state);
         communicationTrail.setComment(comment);
-        communicationTrail.setOwnerName(ownerName);
+        communicationTrail.setOwnerName(promotionType);
         communicationTrail.setActionAt(Instant.now().getEpochSecond());
         communicationTrail.setReferenceId(promotionId);
         daoCommunicationTrail.create(communicationTrail);
