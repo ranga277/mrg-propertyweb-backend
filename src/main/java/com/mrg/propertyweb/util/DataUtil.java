@@ -43,6 +43,8 @@ public class DataUtil {
     public final static String STATUS_PUBLISHED = "Published";
     public final static String STATUS_REPUBLISHED = "Republished";
 
+    public final static String STATUS_REPUBLISH_IN_PROGRESS = "Re-publish In Progress";
+
     //public final static String STATUS_ACTIVE_SELLER = "ACTIVE_SELLER";
     public final static String STATUS_BUYER_ENGAGED = "BUYER_ENGAGED";
     public final static String STATUS_RETIRE = "RETIRE";

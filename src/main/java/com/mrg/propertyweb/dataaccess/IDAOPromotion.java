@@ -15,7 +15,7 @@ import io.vertx.core.json.JsonObject;
  */
 public interface IDAOPromotion {
 
-    public String createPromotion(String pid, JsonObject promotion,String status) throws CustomException;
+    public String createPromotion(String pid, JsonObject promotion, String status) throws CustomException;
 
     public void updatePromotion(String pid, JsonObject promotion) throws CustomException;
 
@@ -31,6 +31,8 @@ public interface IDAOPromotion {
 
     public void publishPromotion(String pid, String promotionId) throws CustomException;
 
-    public void republishPromotion(JsonObject promotion) throws CustomException;
+    public void republishPromotionData(JsonObject promotion) throws CustomException;
+
+    public void republishPromotion(String pid, String promotionId) throws CustomException;
 
 }

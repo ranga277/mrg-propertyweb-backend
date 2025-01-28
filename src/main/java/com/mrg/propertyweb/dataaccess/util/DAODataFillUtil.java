@@ -1112,6 +1112,7 @@ public class DAODataFillUtil {
         promotion.put("description", getAsString(vData.get("description")));
         promotion.put("publisingCost", getAsDouble(vData.get("publisingCost")));
         promotion.put("republishDate", getAsLong(vData.get("republishDate")));
+        promotion.put("republishAt", getAsLong(vData.get("republishAt")));
         promotion.put("createdAt", getAsLong(vData.get("createdAt")));
 
         return promotion;
@@ -1182,8 +1183,8 @@ public class DAODataFillUtil {
         houseBuyerRequirement.setNoOfFloors(getAsInt(vDataHouseBuyerRequirement.get("noOfFloors")));
         houseBuyerRequirement.setNoOfRoomsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfRoomsFilter")));
         houseBuyerRequirement.setNoOfRooms(getAsInt(vDataHouseBuyerRequirement.get("noOfRooms")));
-        houseBuyerRequirement.setNoOfAttachedBathRoomsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfAttachedBathRoomsFilter")));
-        houseBuyerRequirement.setNoOfAttachedBathRooms(getAsInt(vDataHouseBuyerRequirement.get("noOfAttachedBathRooms")));
+        houseBuyerRequirement.setNoOfAttachedBathroomsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfAttachedBathroomsFilter")));
+        houseBuyerRequirement.setNoOfAttachedBathrooms(getAsInt(vDataHouseBuyerRequirement.get("noOfAttachedBathrooms")));
         houseBuyerRequirement.setNoOfParkingsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfParkingsFilter")));
         houseBuyerRequirement.setNoOfCoveredParkings(getAsInt(vDataHouseBuyerRequirement.get("noOfCoveredParkings")));
         houseBuyerRequirement.setNoOfUnCoveredParkings(getAsInt(vDataHouseBuyerRequirement.get("noOfUnCoveredParkings")));

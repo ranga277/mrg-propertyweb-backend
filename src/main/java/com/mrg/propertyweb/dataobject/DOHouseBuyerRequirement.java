@@ -38,8 +38,8 @@ public class DOHouseBuyerRequirement extends DOBuyerRequirement {
     private int noOfFloors;
     private boolean noOfRoomsFilter;
     private int noOfRooms;
-    private boolean noOfAttachedBathRoomsFilter;
-    private int noOfAttachedBathRooms;
+    private boolean noOfAttachedBathroomsFilter;
+    private int noOfAttachedBathrooms;
     private boolean noOfParkingsFilter;
     private int noOfCoveredParkings;
     private int noOfUnCoveredParkings;
@@ -244,20 +244,20 @@ public class DOHouseBuyerRequirement extends DOBuyerRequirement {
         this.noOfRooms = noOfRooms;
     }
 
-    public boolean isNoOfAttachedBathRoomsFilter() {
-        return noOfAttachedBathRoomsFilter;
+    public boolean isNoOfAttachedBathroomsFilter() {
+        return noOfAttachedBathroomsFilter;
     }
 
-    public void setNoOfAttachedBathRoomsFilter(boolean noOfAttachedBathRoomsFilter) {
-        this.noOfAttachedBathRoomsFilter = noOfAttachedBathRoomsFilter;
+    public void setNoOfAttachedBathroomsFilter(boolean noOfAttachedBathroomsFilter) {
+        this.noOfAttachedBathroomsFilter = noOfAttachedBathroomsFilter;
     }
 
-    public int getNoOfAttachedBathRooms() {
-        return noOfAttachedBathRooms;
+    public int getNoOfAttachedBathrooms() {
+        return noOfAttachedBathrooms;
     }
 
-    public void setNoOfAttachedBathRooms(int noOfAttachedBathRooms) {
-        this.noOfAttachedBathRooms = noOfAttachedBathRooms;
+    public void setNoOfAttachedBathrooms(int noOfAttachedBathrooms) {
+        this.noOfAttachedBathrooms = noOfAttachedBathrooms;
     }
 
     public boolean isNoOfParkingsFilter() {

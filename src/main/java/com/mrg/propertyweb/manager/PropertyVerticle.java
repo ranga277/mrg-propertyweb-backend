@@ -114,6 +114,9 @@ public class PropertyVerticle extends AbstractVerticle {
                 case "property.publish":
                     result = publishPromotion(req.getJsonObject("data"));
                     break;
+                case "property.republish_data":
+                    result = republishPromotionData(req.getJsonObject("data"));
+                    break;
                 case "property.republish":
                     result = republishPromotion(req.getJsonObject("data"));
                     break;
@@ -204,8 +207,13 @@ public class PropertyVerticle extends AbstractVerticle {
         return new JsonObject();
     }
 
+    private JsonObject republishPromotionData(JsonObject request) throws CustomException {
+        propertyManager.republishPromotionData(request.getString("pid"), request);
+        return new JsonObject();
+    }
+
     private JsonObject republishPromotion(JsonObject request) throws CustomException {
-        propertyManager.republishPromotion(request.getString("pid"), request);
+        propertyManager.republishPromotion(request.getString("pid"), request.getString("promotionId"));
         return new JsonObject();
     }
 

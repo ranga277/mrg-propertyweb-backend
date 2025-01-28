@@ -55,12 +55,12 @@ public class DAOHouse implements IDAOHouse {
      * @param house
      * @param predefinedDocuments
      * @param noOfRooms
-     * @param noOfBathRooms
+     * @param noOfBathrooms
      * @return id
      * @throws CustomException
      */
     @Override
-    public String create(String userId, DOHouse house, ArrayList<DOPredefinedDocument> predefinedDocuments, int noOfRooms, int noOfBathRooms) throws CustomException {
+    public String create(String userId, DOHouse house, ArrayList<DOPredefinedDocument> predefinedDocuments, int noOfRooms, int noOfBathrooms) throws CustomException {
 
         try {
 
@@ -100,7 +100,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("application", house.getApplication());
             params.put("views", house.getViews());
             params.put("noOfRooms", noOfRooms);
-            params.put("noOfBathRooms", noOfBathRooms);
+            params.put("noOfBathrooms", noOfBathrooms);
             params.put("indoorFeatures", gson.toJson(house.getIndoorFeatures()));
             params.put("indoorFeaturesArr", house.getIndoorFeaturesArr());
             params.put("otherAmenities", gson.toJson(house.getOtherAmenities()));
@@ -156,7 +156,7 @@ public class DAOHouse implements IDAOHouse {
                     + "application:$application, "
                     + "views:$views, "
                     + "noOfRooms:$noOfRooms, "
-                    + "noOfBathRooms:$noOfBathRooms, "
+                    + "noOfBathrooms:$noOfBathrooms, "
                     + "indoorFeatures:$indoorFeatures, "
                     + "indoorFeaturesArr:$indoorFeaturesArr, "
                     + "otherAmenities:$otherAmenities, "
@@ -335,11 +335,11 @@ public class DAOHouse implements IDAOHouse {
      *
      * @param house
      * @param noOfRooms
-     * @param noOfBathRooms
+     * @param noOfBathrooms
      * @throws CustomException
      */
     @Override
-    public void update(DOHouse house, int noOfRooms, int noOfBathRooms) throws CustomException {
+    public void update(DOHouse house, int noOfRooms, int noOfBathrooms) throws CustomException {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
@@ -367,7 +367,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("application", house.getApplication());
             params.put("views", house.getViews());
             params.put("noOfRooms", noOfRooms);
-            params.put("noOfBathRooms", noOfBathRooms);
+            params.put("noOfBathrooms", noOfBathrooms);
             params.put("indoorFeatures", gson.toJson(house.getIndoorFeatures()));
             params.put("indoorFeaturesArr", house.getIndoorFeaturesArr());
             params.put("otherAmenities", gson.toJson(house.getOtherAmenities()));
@@ -436,7 +436,7 @@ public class DAOHouse implements IDAOHouse {
                     + "h.application = $application, "
                     + "h.views = $views, "
                     + "h.noOfRooms = $noOfRooms, "
-                    + "h.noOfBathRooms = $noOfBathRooms, "
+                    + "h.noOfBathrooms = $noOfBathrooms, "
                     + "h.indoorFeatures = $indoorFeatures, "
                     + "h.indoorFeaturesArr = $indoorFeaturesArr, "
                     + "h.otherAmenities = $otherAmenities, "
