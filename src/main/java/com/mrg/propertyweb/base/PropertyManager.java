@@ -1211,7 +1211,7 @@ public class PropertyManager implements IPropertyManager {
     }
 
     @Override
-    public void republishPromotion(String pid, JsonObject promotion) throws CustomException {
+    public void republishPromotionData(String pid, JsonObject promotion) throws CustomException {
         daoProperty = daoFactory.getPropertyDAO();
         IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
 
@@ -1230,11 +1230,60 @@ public class PropertyManager implements IPropertyManager {
             }
 
             JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
-            if (!currentPromotion.getString("status").equals(DataUtil.STATUS_PUBLISHED)) {
+            if (currentPromotion.getString("status").equals(DataUtil.STATUS_PLANNING) || currentPromotion.getString("status").equals(DataUtil.STATUS_REPUBLISH_IN_PROGRESS)) {
                 throw new InvalidInputException("Action not allowed in current status.");
             }
 
-            double publisingCost = promotion.getDouble("publisingCost", 0.0);
+            //double publisingCost = promotion.getDouble("publisingCost", 0.0);
+            //double currentPublisingCost = currentPromotion.getDouble("publisingCost", 0.0);
+            //double currentDesignCost = currentPromotion.getDouble("designCost", 0.0);
+            //double currentRepublishCost = currentPromotion.getDouble("republishCost", 0.0);
+            //double totalCost = publisingCost + currentPublisingCost + currentDesignCost + currentRepublishCost;
+            //String comment = "Advertisement  Re-published. Cost: " + publisingCost + " Total Cost: " + totalCost;
+            daoPromotion.republishPromotionData(promotion);
+
+            //addToCommunicationTrailByPromotion(pid, promotionId, currentPromotion.getString("promotionType"), comment, DataUtil.STATUS_REPUBLISHED);
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void republishPromotion(String pid, String promotionId) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
+
+        try {
+
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotionId);
+
+            if (!daoPromotion.isExistsByPromotionId(pid, promotionId)) {
+                throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
+            }
+
+            JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
+            if (!currentPromotion.getString("status").equals(DataUtil.STATUS_REPUBLISH_IN_PROGRESS)) {
+                throw new InvalidInputException("Action not allowed in current status.");
+            }
+
+            JsonArray republish = currentPromotion.getJsonArray("republish");
+            double publisingCost = 0;
+            if (republish != null && !republish.isEmpty()) {
+                int size = republish.size();
+                JsonObject promotion = republish.getJsonObject(size - 1);
+                publisingCost = promotion.getDouble("publisingCost", 0.0);
+            }
+
             double currentPublisingCost = currentPromotion.getDouble("publisingCost", 0.0);
             double currentDesignCost = currentPromotion.getDouble("designCost", 0.0);
             double currentRepublishCost = currentPromotion.getDouble("republishCost", 0.0);
@@ -1242,7 +1291,7 @@ public class PropertyManager implements IPropertyManager {
 
             String comment = "Advertisement  Re-published. Cost: " + publisingCost + " Total Cost: " + totalCost;
 
-            daoPromotion.republishPromotion(promotion);
+            daoPromotion.republishPromotion(pid, promotionId);
 
             addToCommunicationTrailByPromotion(pid, promotionId, currentPromotion.getString("promotionType"), comment, DataUtil.STATUS_REPUBLISHED);
 

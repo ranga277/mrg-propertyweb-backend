@@ -1112,6 +1112,7 @@ public class DAODataFillUtil {
         promotion.put("description", getAsString(vData.get("description")));
         promotion.put("publisingCost", getAsDouble(vData.get("publisingCost")));
         promotion.put("republishDate", getAsLong(vData.get("republishDate")));
+        promotion.put("republishAt", getAsLong(vData.get("republishAt")));
         promotion.put("createdAt", getAsLong(vData.get("createdAt")));
 
         return promotion;
