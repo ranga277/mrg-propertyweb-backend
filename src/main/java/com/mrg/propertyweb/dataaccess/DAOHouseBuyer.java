@@ -85,8 +85,8 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             params.put("noOfFloors", buyerRequirement.getNoOfFloors());
             params.put("noOfRoomsFilter", buyerRequirement.isNoOfRoomsFilter());
             params.put("noOfRooms", buyerRequirement.getNoOfRooms());
-            params.put("noOfAttachedBathRoomsFilter", buyerRequirement.isNoOfAttachedBathRoomsFilter());
-            params.put("noOfAttachedBathRooms", buyerRequirement.getNoOfAttachedBathRooms());
+            params.put("noOfAttachedBathroomsFilter", buyerRequirement.isNoOfAttachedBathroomsFilter());
+            params.put("noOfAttachedBathrooms", buyerRequirement.getNoOfAttachedBathrooms());
             params.put("noOfParkingsFilter", buyerRequirement.isNoOfParkingsFilter());
             params.put("noOfCoveredParkings", buyerRequirement.getNoOfCoveredParkings());
             params.put("noOfUnCoveredParkings", buyerRequirement.getNoOfUnCoveredParkings());
@@ -128,8 +128,8 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     + "noOfFloors:$noOfFloors,"
                     + "noOfRoomsFilter:$noOfRoomsFilter,"
                     + "noOfRooms:$noOfRooms,"
-                    + "noOfAttachedBathRoomsFilter:$noOfAttachedBathRoomsFilter,"
-                    + "noOfAttachedBathRooms:$noOfAttachedBathRooms,"
+                    + "noOfAttachedBathroomsFilter:$noOfAttachedBathroomsFilter,"
+                    + "noOfAttachedBathrooms:$noOfAttachedBathrooms,"
                     + "noOfParkingsFilter:$noOfParkingsFilter,"
                     + "noOfCoveredParkings:$noOfCoveredParkings,"
                     + "noOfUnCoveredParkings:$noOfUnCoveredParkings"
@@ -207,8 +207,8 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             params.put("noOfFloors", buyerRequirement.getNoOfFloors());
             params.put("noOfRoomsFilter", buyerRequirement.isNoOfRoomsFilter());
             params.put("noOfRooms", buyerRequirement.getNoOfRooms());
-            params.put("noOfAttachedBathRoomsFilter", buyerRequirement.isNoOfAttachedBathRoomsFilter());
-            params.put("noOfAttachedBathRooms", buyerRequirement.getNoOfAttachedBathRooms());
+            params.put("noOfAttachedBathroomsFilter", buyerRequirement.isNoOfAttachedBathroomsFilter());
+            params.put("noOfAttachedBathrooms", buyerRequirement.getNoOfAttachedBathrooms());
             params.put("noOfParkingsFilter", buyerRequirement.isNoOfParkingsFilter());
             params.put("noOfCoveredParkings", buyerRequirement.getNoOfCoveredParkings());
             params.put("noOfUnCoveredParkings", buyerRequirement.getNoOfUnCoveredParkings());
@@ -245,8 +245,8 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     + "noOfFloors:$noOfFloors,"
                     + "noOfRoomsFilter:$noOfRoomsFilter,"
                     + "noOfRooms:$noOfRooms,"
-                    + "noOfAttachedBathRoomsFilter:$noOfAttachedBathRoomsFilter,"
-                    + "noOfAttachedBathRooms:$noOfAttachedBathRooms,"
+                    + "noOfAttachedBathroomsFilter:$noOfAttachedBathroomsFilter,"
+                    + "noOfAttachedBathrooms:$noOfAttachedBathrooms,"
                     + "noOfParkingsFilter:$noOfParkingsFilter,"
                     + "noOfCoveredParkings:$noOfCoveredParkings,"
                     + "noOfUnCoveredParkings:$noOfUnCoveredParkings"
@@ -464,8 +464,8 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                 }
             }
 
-            if (houseBuyerRequirement.isNoOfAttachedBathRoomsFilter()) {
-                queryString += " and h.noOfBathRooms = " + houseBuyerRequirement.getNoOfAttachedBathRooms();
+            if (houseBuyerRequirement.isNoOfAttachedBathroomsFilter()) {
+                queryString += " and h.noOfBathrooms = " + houseBuyerRequirement.getNoOfAttachedBathrooms();
             }
 
             if (houseBuyerRequirement.isNoOfRoomsFilter()) {

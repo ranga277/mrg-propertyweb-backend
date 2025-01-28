@@ -219,17 +219,17 @@ public class HouseManager implements IHouseManager {
                 }
             }
 
-            int noOfBathRooms = 0;
+            int noOfBathrooms = 0;
             int noOfRooms = 0;
 
             for (DOHouseFloor floor : house.getFloors()) {
-                noOfBathRooms += floor.getNoOfAttachedBathrooms();
+                noOfBathrooms += floor.getNoOfAttachedBathrooms();
                 noOfRooms += floor.getNoOfBedRooms();
             }
 
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, house.getRentOrSell());
 
-            String pid = daoHouse.create(userId, house, predefinedDocuments, noOfRooms, noOfBathRooms);
+            String pid = daoHouse.create(userId, house, predefinedDocuments, noOfRooms, noOfBathrooms);
 
             DOHouse propertyData = daoHouse.get(pid);
 
@@ -420,15 +420,15 @@ public class HouseManager implements IHouseManager {
                 }
             }
 
-            int noOfBathRooms = 0;
+            int noOfBathrooms = 0;
             int noOfRooms = 0;
 
             for (DOHouseFloor floor : house.getFloors()) {
-                noOfBathRooms += floor.getNoOfAttachedBathrooms();
+                noOfBathrooms += floor.getNoOfAttachedBathrooms();
                 noOfRooms += floor.getNoOfBedRooms();
             }
 
-            daoHouse.update(house, noOfRooms, noOfBathRooms);
+            daoHouse.update(house, noOfRooms, noOfBathrooms);
             DOHouse propertyData = daoHouse.get(pid);
 
             return propertyData;

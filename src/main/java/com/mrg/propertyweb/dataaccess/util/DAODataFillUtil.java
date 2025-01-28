@@ -1183,8 +1183,8 @@ public class DAODataFillUtil {
         houseBuyerRequirement.setNoOfFloors(getAsInt(vDataHouseBuyerRequirement.get("noOfFloors")));
         houseBuyerRequirement.setNoOfRoomsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfRoomsFilter")));
         houseBuyerRequirement.setNoOfRooms(getAsInt(vDataHouseBuyerRequirement.get("noOfRooms")));
-        houseBuyerRequirement.setNoOfAttachedBathRoomsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfAttachedBathRoomsFilter")));
-        houseBuyerRequirement.setNoOfAttachedBathRooms(getAsInt(vDataHouseBuyerRequirement.get("noOfAttachedBathRooms")));
+        houseBuyerRequirement.setNoOfAttachedBathroomsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfAttachedBathroomsFilter")));
+        houseBuyerRequirement.setNoOfAttachedBathrooms(getAsInt(vDataHouseBuyerRequirement.get("noOfAttachedBathrooms")));
         houseBuyerRequirement.setNoOfParkingsFilter(getAsBoolean(vDataHouseBuyerRequirement.get("noOfParkingsFilter")));
         houseBuyerRequirement.setNoOfCoveredParkings(getAsInt(vDataHouseBuyerRequirement.get("noOfCoveredParkings")));
         houseBuyerRequirement.setNoOfUnCoveredParkings(getAsInt(vDataHouseBuyerRequirement.get("noOfUnCoveredParkings")));
