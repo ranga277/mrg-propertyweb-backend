@@ -23,6 +23,7 @@ import com.mrg.propertyweb.dataobject.DOApartmentUnitShare;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOBuyerListItem;
 import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
+import com.mrg.propertyweb.dataobject.DOCommercial;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DODistance;
 import com.mrg.propertyweb.dataobject.DOHouse;
@@ -1314,6 +1315,66 @@ public class DAODataFillUtil {
         landBuyerRequirement.setSoilCondition(new ArrayList<>(soilCondition));
 
         return landBuyerRequirement;
+    }
+
+    public static DOCommercial getCommercial(Value vCommercial, Value vProperty) {
+        DOCommercial commercial = new DOCommercial();
+        commercial.setPid(getAsString(vProperty.get("pid")));
+        commercial.setPropertyId(getAsString(vProperty.get("propertyId")));
+        commercial.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
+        commercial.setPropertyClass(getAsString(vProperty.get("propertyClass")));
+        commercial.setCategories(getAsArrayList(vProperty.get("categories")));
+        commercial.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
+        commercial.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
+        commercial.setLocationCity(getAsString(vProperty.get("locationCity")));
+        commercial.setDsDivision(getAsString(vProperty.get("dsDivision")));
+        commercial.setProvince(getAsString(vProperty.get("province")));
+        commercial.setDistrict(getAsString(vProperty.get("district")));
+        commercial.setSellerId(getAsString(vProperty.get("sellerId")));
+        commercial.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
+        commercial.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
+        commercial.setOwnership(getAsString(vProperty.get("ownership")));
+        commercial.setOwners(getAsString(vProperty.get("owners")));
+        commercial.setNote(getAsString(vProperty.get("note")));
+        commercial.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
+        commercial.setManagementFee(getAsInt(vProperty.get("managementFee")));
+        commercial.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
+        commercial.setExclusive(getAsBoolean(vProperty.get("exclusive")));
+        commercial.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
+        commercial.setStatus(getAsString(vProperty.get("status")));
+        commercial.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        commercial.setCreatedBy(getAsString(vProperty.get("createdBy")));
+        commercial.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
+
+        commercial.setName(getAsString(vCommercial.get("name")));
+        commercial.setAddress(getAsString(vCommercial.get("address")));
+        commercial.setDescription(getAsString(vCommercial.get("description")));
+        commercial.setLocalAuthorityArea(getAsString(vCommercial.get("localAuthorityArea")));
+        commercial.setApprovedSurveyPlan(getAsBoolean(vCommercial.get("approvedSurveyPlan")));
+        commercial.setApprovedDate(getAsLong(vCommercial.get("approvedDate")));
+        commercial.setLandAreaPerch(getAsDouble(vCommercial.get("landAreaPerch")));
+        commercial.setDirection(getAsString(vCommercial.get("direction")));
+        commercial.setLandShape(getAsString(vCommercial.get("landShape")));
+        commercial.setSoilCondition(getAsString(vCommercial.get("soilCondition")));
+        commercial.setAccessRoad(getAsString(vCommercial.get("accessRoad")));
+        commercial.setRoadWidth(getAsDouble(vCommercial.get("roadWidth")));
+        commercial.setApplication(getAsString(vCommercial.get("application")));
+        commercial.setMainRoadFacing(getAsBoolean(vCommercial.get("mainRoadFacing")));
+        commercial.setNeighbourhood(getAsString(vCommercial.get("neighbourhood")));
+        commercial.setNoiseAndPopulation(getAsString(vCommercial.get("noiseAndPopulation")));
+        commercial.setLevel(getAsString(vCommercial.get("level")));
+        commercial.setLevelDifference(getAsInt(vCommercial.get("levelDifference")));
+
+        commercial.setFloodRisk(getAsBoolean(vCommercial.get("floodRisk")));
+        commercial.setViews(getAsArrayList(vCommercial.get("views")));
+        commercial.setBoundaries(getSelectArrayList(vCommercial.get("boundaries")));
+        commercial.setComment(getAsString(vCommercial.get("comment")));
+        commercial.setUtilitiesAndInfrastructure(getSelectArrayList(vCommercial.get("utilitiesAndInfrastructure")));
+        commercial.setInspectionPersonName(getAsString(vCommercial.get("inspectionPersonName")));
+        commercial.setInspectionPersonContact(getAsString(vCommercial.get("inspectionPersonContact")));
+        commercial.setInspectionInstruction(getAsString(vCommercial.get("inspectionInstruction")));
+
+        return commercial;
     }
 
 }
