@@ -547,6 +547,7 @@ public class DAOHouse implements IDAOHouse {
                 params.put("securityDepositRI", house.getRentInformation().getSecurityDeposit());
                 params.put("rentFeeRI", house.getRentInformation().getRentFee());
                 params.put("includeManagementFeeRI", house.getRentInformation().isIncludeManagementFee());
+                params.put("managementFeeRI", house.getRentInformation().getManagementFee());
                 params.put("negotiableRI", house.getRentInformation().isNegotiable());
                 params.put("includingSinkingFundRI", house.getRentInformation().isIncludingSinkingFund());
                 params.put("sinkingFundRI", house.getRentInformation().getSinkingFund());
@@ -560,6 +561,7 @@ public class DAOHouse implements IDAOHouse {
                         + "securityDeposit:$securityDepositRI, "
                         + "rentFee:$rentFeeRI, "
                         + "includeManagementFee:$includeManagementFeeRI, "
+                        + "managementFee:$managementFeeRI, "
                         + "negotiable:$negotiableRI, "
                         + "includingSinkingFund:$includingSinkingFundRI, "
                         + "sinkingFund:$sinkingFundRI,"
