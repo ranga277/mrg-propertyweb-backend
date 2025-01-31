@@ -468,7 +468,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             }
 
             if (houseBuyerRequirement.isNoOfRoomsFilter()) {
-                queryString += " and h.noOfBedrooms + h.noOfCommonBathrooms  = " + houseBuyerRequirement.getNoOfRooms();
+                queryString += " and h.noOfBedrooms + h.noOfOtherRooms  = " + houseBuyerRequirement.getNoOfRooms();
             }
 
             if (houseBuyerRequirement.isNoOfFloorsFilter()) {
