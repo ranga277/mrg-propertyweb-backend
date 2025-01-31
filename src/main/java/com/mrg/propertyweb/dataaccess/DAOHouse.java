@@ -163,7 +163,6 @@ public class DAOHouse implements IDAOHouse {
                     + "solar:$solar,"
                     + "solarType:$solarType,"
                     + "solarPowerValue:$solarPowerValue,"
-                    + "keyIsAvailable:$keyIsAvailable,"
                     + "noOfCoveredParkings:$noOfCoveredParkings, "
                     + "noOfUnCoveredParkings:$noOfUnCoveredParkings, "
                     + "furniture:$furniture, "
@@ -209,6 +208,7 @@ public class DAOHouse implements IDAOHouse {
                     + "rentOrSell:$rentOrSell, "
                     + "exclusive:$exclusive, "
                     + "sameAsOwner: $sameAsOwner,"
+                    + "keyIsAvailable:$keyIsAvailable,"
                     + "isLocationCanShare: $isLocationCanShare,"
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
@@ -478,7 +478,6 @@ public class DAOHouse implements IDAOHouse {
                     + "h.solar = $solar, "
                     + "h.solarType = $solarType, "
                     + "h.solarPowerValue = $solarPowerValue, "
-                    + "h.keyIsAvailable = $keyIsAvailable, "
                     + "h.indoorFeatures = $indoorFeatures, "
                     + "h.indoorFeaturesArr = $indoorFeaturesArr, "
                     + "h.otherAmenities = $otherAmenities, "
@@ -508,6 +507,7 @@ public class DAOHouse implements IDAOHouse {
                     + "p.rentOrSell = $rentOrSell, "
                     + "p.exclusive = $exclusive, "
                     + "p.sameAsOwner = $sameAsOwner, "
+                    + "p.keyIsAvailable = $keyIsAvailable, "
                     + "p.isLocationCanShare = $isLocationCanShare, "
                     + "p.updatedAt = $updatedAt";
 

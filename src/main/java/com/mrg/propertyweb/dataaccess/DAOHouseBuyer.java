@@ -454,7 +454,6 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             }
 
             if (houseBuyerRequirement.isNoOfParkingsFilter()) {
-                //queryString += " and h.noOfCoveredParkings = " + houseBuyerRequirement.getNoOfCoveredParkings() + " and  h.noOfUnCoveredParkings = " + houseBuyerRequirement.getNoOfUnCoveredParkings();
                 if (houseBuyerRequirement.getNoOfCoveredParkings() > 0) {
                     queryString += " and h.noOfCoveredParkings = " + houseBuyerRequirement.getNoOfCoveredParkings();
                 }
@@ -465,11 +464,11 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             }
 
             if (houseBuyerRequirement.isNoOfAttachedBathroomsFilter()) {
-                queryString += " and h.noOfBathrooms = " + houseBuyerRequirement.getNoOfAttachedBathrooms();
+                queryString += " and h.noOfAttachedBathrooms = " + houseBuyerRequirement.getNoOfAttachedBathrooms();
             }
 
             if (houseBuyerRequirement.isNoOfRoomsFilter()) {
-                queryString += " and h.noOfRooms = " + houseBuyerRequirement.getNoOfRooms();
+                queryString += " and h.noOfBedrooms + h.noOfCommonBathrooms  = " + houseBuyerRequirement.getNoOfRooms();
             }
 
             if (houseBuyerRequirement.isNoOfFloorsFilter()) {

@@ -218,8 +218,9 @@ public class DAODataFillUtil {
         house.setNoOfCommonBathrooms(getAsInt(vHouse.get("noOfCommonBathrooms")));
         house.setNoOfOtherRooms(getAsInt(vHouse.get("noOfOtherRooms")));
         house.setPetsAllowed(getAsBoolean(vHouse.get("petsAllowed")));
-        house.setNoOfBedrooms(getAsInt(vHouse.get("noOfBedrooms")));
-        house.setKeyIsAvailable(getAsBoolean(vHouse.get("keyIsAvailable")));
+        house.setSolar(getAsBoolean(vHouse.get("solar")));
+        house.setSolarType(getAsString(vHouse.get("solarType")));
+        house.setSolarPowerValue(getAsInt(vHouse.get("solarPowerValue")));
 
         house.setNoOfCoveredParkings(getAsInt(vHouse.get("noOfCoveredParkings")));
         house.setNoOfUnCoveredParkings(getAsInt(vHouse.get("noOfUnCoveredParkings")));
@@ -311,14 +312,17 @@ public class DAODataFillUtil {
         houseShare.setLandAreaPerch(getAsDouble(vHouse.get("landAreaPerch")));
         houseShare.setHouseDirection(getAsString(vHouse.get("houseDirection")));
         houseShare.setNoOfFloors(getAsInt(vHouse.get("noOfFloors")));
+
         houseShare.setNoOfBedrooms(getAsInt(vHouse.get("noOfBedrooms")));
         houseShare.setNoOfACs(getAsInt(vHouse.get("noOfACs")));
         houseShare.setNoOfAttachedBathrooms(getAsInt(vHouse.get("noOfAttachedBathrooms")));
         houseShare.setNoOfCommonBathrooms(getAsInt(vHouse.get("noOfCommonBathrooms")));
         houseShare.setNoOfOtherRooms(getAsInt(vHouse.get("noOfOtherRooms")));
         houseShare.setPetsAllowed(getAsBoolean(vHouse.get("petsAllowed")));
-        houseShare.setNoOfBedrooms(getAsInt(vHouse.get("noOfBedrooms")));
-        houseShare.setKeyIsAvailable(getAsBoolean(vHouse.get("keyIsAvailable")));
+        houseShare.setSolar(getAsBoolean(vHouse.get("solar")));
+        houseShare.setSolarType(getAsString(vHouse.get("solarType")));
+        houseShare.setSolarPowerValue(getAsInt(vHouse.get("solarPowerValue")));
+
         houseShare.setNoOfCoveredParkings(getAsInt(vHouse.get("noOfCoveredParkings")));
         houseShare.setNoOfUnCoveredParkings(getAsInt(vHouse.get("noOfUnCoveredParkings")));
         houseShare.setFurniture(getAsString(vHouse.get("furniture")));
