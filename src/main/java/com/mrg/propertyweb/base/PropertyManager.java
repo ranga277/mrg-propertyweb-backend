@@ -27,6 +27,7 @@ import com.mrg.propertyweb.dataaccess.IDAOSeller;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
+import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOSeller;
@@ -182,6 +183,7 @@ public class PropertyManager implements IPropertyManager {
 
         daoProperty = daoFactory.getPropertyDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
+        IDAOHouse daoHouse = daoFactory.getHouseDAO();
         IDAOCommunicationTrail daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
         try {
 
@@ -210,6 +212,17 @@ public class PropertyManager implements IPropertyManager {
                 }
                 if (fullName.isEmpty()) {
                     throw new CustomException(520, "Action not allowed. Seller Name is empty.", "ValidationFailed", "Validation Failed");
+                }
+
+                if (property.getPropertyClass().equals(DataUtil.PROPERTY_CLASS_HOUSE)) {
+
+                    DOHouse house = daoHouse.get(pid);
+
+                    if (house.getAddressAssessmentNo().isEmpty()) {
+
+                        throw new CustomException(521, "Action not allowed. Address Assessment No is empty.", "ValidationFailed", "Validation Failed");
+
+                    }
                 }
 
             }

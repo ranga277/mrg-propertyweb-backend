@@ -45,6 +45,7 @@ public class DOProperty {
     private boolean exclusive;
     private String rentOrSell;
     private boolean sameAsOwner;
+    private boolean keyIsAvailable;
     private DORentInformation rentInformation;
     private DOSellInformation sellInformation;
     private ArrayList<DODocument> documents = new ArrayList<>();
@@ -299,6 +300,14 @@ public class DOProperty {
 
     public void setSameAsOwner(boolean sameAsOwner) {
         this.sameAsOwner = sameAsOwner;
+    }
+
+    public boolean isKeyIsAvailable() {
+        return keyIsAvailable;
+    }
+
+    public void setKeyIsAvailable(boolean keyIsAvailable) {
+        this.keyIsAvailable = keyIsAvailable;
     }
 
     public DORentInformation getRentInformation() {

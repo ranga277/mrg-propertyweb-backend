@@ -72,22 +72,26 @@ public class DAOHouse implements IDAOHouse {
 
             if (propertyId.isEmpty()) {
                 propertyId = DAOIDGenerator.getId("house", house.getPrefix(), DataUtil.FORMAT_5);
-                String name = propertyId + "-" + house.getName();
-                house.setName(name);
             }
 
             Map<String, Object> params = new HashMap<>();
             params.put("pid", id);
             params.put("propertyId", propertyId);
             params.put("name", house.getName());
-            params.put("address", house.getAddress());
+            params.put("addressAssessmentNo", house.getAddressAssessmentNo());
+            params.put("addressStreetName", house.getAddressStreetName());
+            params.put("addressTown", house.getAddressTown());
             params.put("description", house.getDescription());
             params.put("localAuthorityArea", house.getLocalAuthorityArea());
             params.put("houseAreaSqft", house.getHouseAreaSqft());
             params.put("landAreaPerch", house.getLandAreaPerch());
             params.put("houseDirection", house.getHouseDirection());
             params.put("noOfFloors", house.getNoOfFloors());
-            params.put("noOfOtherBathrooms", house.getNoOfOtherBathrooms());
+            params.put("noOfBedrooms", house.getNoOfBedrooms());
+            params.put("noOfACs", house.getNoOfACs());
+            params.put("noOfAttachedBathrooms", house.getNoOfAttachedBathrooms());
+            params.put("noOfCommonBathrooms", house.getNoOfCommonBathrooms());
+            params.put("noOfOtherRooms", house.getNoOfOtherRooms());
             params.put("noOfCoveredParkings", house.getNoOfCoveredParkings());
             params.put("noOfUnCoveredParkings", house.getNoOfUnCoveredParkings());
             params.put("furniture", house.getFurniture());
@@ -95,6 +99,11 @@ public class DAOHouse implements IDAOHouse {
             params.put("hotWater", house.getHotWater());
             params.put("electricity", house.getElectricity());
             params.put("condition", house.getCondition());
+            params.put("petsAllowed", house.isPetsAllowed());
+            params.put("solar", house.isSolar());
+            params.put("solarType", house.getSolarType());
+            params.put("solarPowerValue", house.getSolarPowerValue());
+            params.put("keyIsAvailable", house.isKeyIsAvailable());
             params.put("accessRoad", house.getAccessRoad());
             params.put("roadWidth", house.getRoadWidth());
             params.put("application", house.getApplication());
@@ -136,14 +145,25 @@ public class DAOHouse implements IDAOHouse {
             String qString = "CREATE (h:House {"
                     + "pid:$pid, "
                     + "name:$name, "
-                    + "address:$address, "
-                    + "description:$description, "
-                    + "localAuthorityArea:$localAuthorityArea, "
-                    + "houseAreaSqft:$houseAreaSqft, "
-                    + "landAreaPerch:$landAreaPerch, "
-                    + "houseDirection:$houseDirection, "
-                    + "noOfFloors:$noOfFloors, "
-                    + "noOfOtherBathrooms:$noOfOtherBathrooms, "
+                    + "addressAssessmentNo:$addressAssessmentNo,"
+                    + "addressStreetName:$addressStreetName,"
+                    + "addressTown:$addressTown,"
+                    + "description:$description,"
+                    + "localAuthorityArea:$localAuthorityArea,"
+                    + "houseAreaSqft:$houseAreaSqft,"
+                    + "landAreaPerch:$landAreaPerch,"
+                    + "houseDirection:$houseDirection,"
+                    + "noOfBedrooms:$noOfBedrooms,"
+                    + "noOfFloors:$noOfFloors,"
+                    + "noOfACs:$noOfACs,"
+                    + "noOfAttachedBathrooms:$noOfAttachedBathrooms,"
+                    + "noOfCommonBathrooms:$noOfCommonBathrooms,"
+                    + "noOfOtherRooms:$noOfOtherRooms,"
+                    + "petsAllowed:$petsAllowed,"
+                    + "solar:$solar,"
+                    + "solarType:$solarType,"
+                    + "solarPowerValue:$solarPowerValue,"
+                    + "keyIsAvailable:$keyIsAvailable,"
                     + "noOfCoveredParkings:$noOfCoveredParkings, "
                     + "noOfUnCoveredParkings:$noOfUnCoveredParkings, "
                     + "furniture:$furniture, "
@@ -348,20 +368,32 @@ public class DAOHouse implements IDAOHouse {
             params.put("pid", house.getPid());
             params.put("name", house.getName());
             params.put("propertyId", house.getPropertyId());
-            params.put("address", house.getAddress());
+            params.put("addressAssessmentNo", house.getAddressAssessmentNo());
+            params.put("addressStreetName", house.getAddressStreetName());
+            params.put("addressTown", house.getAddressTown());
             params.put("description", house.getDescription());
             params.put("localAuthorityArea", house.getLocalAuthorityArea());
-            params.put("furniture", house.getFurniture());
             params.put("houseAreaSqft", house.getHouseAreaSqft());
             params.put("landAreaPerch", house.getLandAreaPerch());
             params.put("houseDirection", house.getHouseDirection());
             params.put("noOfFloors", house.getNoOfFloors());
-            params.put("noOfOtherBathrooms", house.getNoOfOtherBathrooms());
+            params.put("noOfBedrooms", house.getNoOfBedrooms());
+            params.put("noOfACs", house.getNoOfACs());
+            params.put("noOfAttachedBathrooms", house.getNoOfAttachedBathrooms());
+            params.put("noOfCommonBathrooms", house.getNoOfCommonBathrooms());
+            params.put("noOfOtherRooms", house.getNoOfOtherRooms());
             params.put("noOfCoveredParkings", house.getNoOfCoveredParkings());
             params.put("noOfUnCoveredParkings", house.getNoOfUnCoveredParkings());
+            params.put("furniture", house.getFurniture());
+            params.put("inspectionPersonName", house.getInspectionPersonName());
             params.put("hotWater", house.getHotWater());
             params.put("electricity", house.getElectricity());
             params.put("condition", house.getCondition());
+            params.put("petsAllowed", house.isPetsAllowed());
+            params.put("solar", house.isSolar());
+            params.put("solarType", house.getSolarType());
+            params.put("solarPowerValue", house.getSolarPowerValue());
+            params.put("keyIsAvailable", house.isKeyIsAvailable());
             params.put("accessRoad", house.getAccessRoad());
             params.put("roadWidth", house.getRoadWidth());
             params.put("application", house.getApplication());
@@ -417,7 +449,9 @@ public class DAOHouse implements IDAOHouse {
 
             String qString = "MATCH (h:House {pid:$pid}), (p:Property {pid:$pid}) "
                     + "SET h.name = $name, "
-                    + "h.address = $address, "
+                    + "h.addressAssessmentNo = $addressAssessmentNo, "
+                    + "h.addressStreetName = $addressStreetName, "
+                    + "h.addressTown = $addressTown, "
                     + "h.description = $description, "
                     + "h.localAuthorityArea = $localAuthorityArea, "
                     + "h.furniture = $furniture, "
@@ -425,7 +459,6 @@ public class DAOHouse implements IDAOHouse {
                     + "h.landAreaPerch = $landAreaPerch, "
                     + "h.houseDirection = $houseDirection, "
                     + "h.noOfFloors = $noOfFloors, "
-                    + "h.noOfOtherBathrooms = $noOfOtherBathrooms, "
                     + "h.noOfCoveredParkings = $noOfCoveredParkings, "
                     + "h.noOfUnCoveredParkings = $noOfUnCoveredParkings, "
                     + "h.hotWater = $hotWater, "
@@ -437,6 +470,15 @@ public class DAOHouse implements IDAOHouse {
                     + "h.views = $views, "
                     + "h.noOfRooms = $noOfRooms, "
                     + "h.noOfBathrooms = $noOfBathrooms, "
+                    + "h.noOfACs = $noOfACs, "
+                    + "h.noOfAttachedBathrooms = $noOfAttachedBathrooms, "
+                    + "h.noOfCommonBathrooms = $noOfCommonBathrooms, "
+                    + "h.noOfOtherRooms = $noOfOtherRooms, "
+                    + "h.petsAllowed = $petsAllowed, "
+                    + "h.solar = $solar, "
+                    + "h.solarType = $solarType, "
+                    + "h.solarPowerValue = $solarPowerValue, "
+                    + "h.keyIsAvailable = $keyIsAvailable, "
                     + "h.indoorFeatures = $indoorFeatures, "
                     + "h.indoorFeaturesArr = $indoorFeaturesArr, "
                     + "h.otherAmenities = $otherAmenities, "

@@ -14,7 +14,9 @@ import java.util.ArrayList;
 public class DOHouse extends DOProperty {
 
     private String name;
-    private String address;
+    private String addressAssessmentNo;
+    private String addressStreetName;
+    private String addressTown;
     private String description;
     private String localAuthorityArea;
     private ArrayList<DODistance> landmarks = new ArrayList<>();
@@ -32,12 +34,21 @@ public class DOHouse extends DOProperty {
     private ArrayList<String> views = new ArrayList<>();
     private int noOfFloors;
     private ArrayList<DOHouseFloor> floors = new ArrayList<>();
-    private int noOfOtherBathrooms;
+    private int noOfBedrooms;
+    private int noOfACs;
+    private int noOfAttachedBathrooms;
+    private int noOfCommonBathrooms;
+    private int noOfOtherRooms;
+    private boolean petsAllowed;
     private int noOfCoveredParkings;
     private int noOfUnCoveredParkings;
     private String furniture;
     private String hotWater;
     private String electricity;
+    private boolean solar;
+    private String solarType;
+    private int solarPowerValue;
+
     private ArrayList<DOSelect> indoorFeatures = new ArrayList<>();
     private ArrayList<String> indoorFeaturesArr = new ArrayList<>();
     private ArrayList<DOSelect> otherAmenities = new ArrayList<>();
@@ -58,12 +69,28 @@ public class DOHouse extends DOProperty {
         this.name = name;
     }
 
-    public String getAddress() {
-        return address;
+    public String getAddressAssessmentNo() {
+        return addressAssessmentNo;
     }
 
-    public void setAddress(String address) {
-        this.address = address;
+    public void setAddressAssessmentNo(String addressAssessmentNo) {
+        this.addressAssessmentNo = addressAssessmentNo;
+    }
+
+    public String getAddressStreetName() {
+        return addressStreetName;
+    }
+
+    public void setAddressStreetName(String addressStreetName) {
+        this.addressStreetName = addressStreetName;
+    }
+
+    public String getAddressTown() {
+        return addressTown;
+    }
+
+    public void setAddressTown(String addressTown) {
+        this.addressTown = addressTown;
     }
 
     public String getDescription() {
@@ -202,12 +229,52 @@ public class DOHouse extends DOProperty {
         this.floors = floors;
     }
 
-    public int getNoOfOtherBathrooms() {
-        return noOfOtherBathrooms;
+    public int getNoOfBedrooms() {
+        return noOfBedrooms;
     }
 
-    public void setNoOfOtherBathrooms(int noOfOtherBathrooms) {
-        this.noOfOtherBathrooms = noOfOtherBathrooms;
+    public void setNoOfBedrooms(int noOfBedrooms) {
+        this.noOfBedrooms = noOfBedrooms;
+    }
+
+    public int getNoOfACs() {
+        return noOfACs;
+    }
+
+    public void setNoOfACs(int noOfACs) {
+        this.noOfACs = noOfACs;
+    }
+
+    public int getNoOfAttachedBathrooms() {
+        return noOfAttachedBathrooms;
+    }
+
+    public void setNoOfAttachedBathrooms(int noOfAttachedBathrooms) {
+        this.noOfAttachedBathrooms = noOfAttachedBathrooms;
+    }
+
+    public int getNoOfCommonBathrooms() {
+        return noOfCommonBathrooms;
+    }
+
+    public void setNoOfCommonBathrooms(int noOfCommonBathrooms) {
+        this.noOfCommonBathrooms = noOfCommonBathrooms;
+    }
+
+    public int getNoOfOtherRooms() {
+        return noOfOtherRooms;
+    }
+
+    public void setNoOfOtherRooms(int noOfOtherRooms) {
+        this.noOfOtherRooms = noOfOtherRooms;
+    }
+
+    public boolean isPetsAllowed() {
+        return petsAllowed;
+    }
+
+    public void setPetsAllowed(boolean petsAllowed) {
+        this.petsAllowed = petsAllowed;
     }
 
     public int getNoOfCoveredParkings() {
@@ -248,6 +315,30 @@ public class DOHouse extends DOProperty {
 
     public void setElectricity(String electricity) {
         this.electricity = electricity;
+    }
+
+    public boolean isSolar() {
+        return solar;
+    }
+
+    public void setSolar(boolean solar) {
+        this.solar = solar;
+    }
+
+    public String getSolarType() {
+        return solarType;
+    }
+
+    public void setSolarType(String solarType) {
+        this.solarType = solarType;
+    }
+
+    public int getSolarPowerValue() {
+        return solarPowerValue;
+    }
+
+    public void setSolarPowerValue(int solarPowerValue) {
+        this.solarPowerValue = solarPowerValue;
     }
 
     public ArrayList<DOSelect> getIndoorFeatures() {

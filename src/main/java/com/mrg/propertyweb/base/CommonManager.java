@@ -102,6 +102,10 @@ public class CommonManager implements ICommonManager {
                 case "APARTMENT_PROJECT_COMMON_FACILITIES":
                 case "APARTMENT_PROJECT_RECREATIONAL_FACILITIES":
                 case "SELLER_CONTACT_SOURCE":
+                case "HOUSE_INDOOR_FEATURES":
+                case "HOUSE_OTHER_AMENITIES":
+                case "HOUSE_SPORTING_AND_RECREATIONAL":
+                case "HOUSE_ADDRESS_TOWNS":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);

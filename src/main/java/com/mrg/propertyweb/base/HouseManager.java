@@ -119,12 +119,8 @@ public class HouseManager implements IHouseManager {
             house.setPropertyId(propertyId);
             house.setPrefix(prefix);
 
-            String name = InputValidatorUtil.fillDefaultPropertyValues(house.getName());
-            house.setName(name);
-
-            String address = InputValidatorUtil.fillDefaultPropertyValues(house.getAddress());
-            house.setAddress(address);
-
+            //String name = InputValidatorUtil.fillDefaultPropertyValues(house.getName());
+            // house.setName(name);
             String description = InputValidatorUtil.fillDefaultPropertyValues(house.getDescription());
             house.setDescription(description);
 
@@ -322,9 +318,8 @@ public class HouseManager implements IHouseManager {
             String name = InputValidatorUtil.fillDefaultPropertyValues(house.getName());
             house.setName(name);
 
-            String address = InputValidatorUtil.fillDefaultPropertyValues(house.getAddress());
-            house.setAddress(address);
-
+            //String address = InputValidatorUtil.fillDefaultPropertyValues(house.getAddress());
+            //house.setAddress(address);
             String description = InputValidatorUtil.fillDefaultPropertyValues(house.getDescription());
             house.setDescription(description);
 
