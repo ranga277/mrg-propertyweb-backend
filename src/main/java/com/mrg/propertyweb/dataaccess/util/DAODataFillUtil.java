@@ -174,6 +174,7 @@ public class DAODataFillUtil {
         house.setPid(getAsString(vProperty.get("pid")));
         house.setPropertyId(getAsString(vProperty.get("propertyId")));
         house.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
+        house.setKeyIsAvailable(getAsBoolean(vProperty.get("keyIsAvailable")));
         house.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         house.setCategories(getAsArrayList(vProperty.get("categories")));
         house.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -199,14 +200,27 @@ public class DAODataFillUtil {
         house.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         house.setName(getAsString(vHouse.get("name")));
-        house.setAddress(getAsString(vHouse.get("address")));
+
+        house.setAddressAssessmentNo(getAsString(vHouse.get("addressAssessmentNo")));
+        house.setAddressStreetName(getAsString(vHouse.get("addressStreetName")));
+        house.setAddressTown(getAsString(vHouse.get("addressTown")));
+
         house.setDescription(getAsString(vHouse.get("description")));
         house.setLocalAuthorityArea(getAsString(vHouse.get("localAuthorityArea")));
         house.setHouseAreaSqft(getAsDouble(vHouse.get("houseAreaSqft")));
         house.setLandAreaPerch(getAsDouble(vHouse.get("landAreaPerch")));
         house.setHouseDirection(getAsString(vHouse.get("houseDirection")));
         house.setNoOfFloors(getAsInt(vHouse.get("noOfFloors")));
-        house.setNoOfOtherBathrooms(getAsInt(vHouse.get("noOfOtherBathrooms")));
+
+        house.setNoOfBedrooms(getAsInt(vHouse.get("noOfBedrooms")));
+        house.setNoOfACs(getAsInt(vHouse.get("noOfACs")));
+        house.setNoOfAttachedBathrooms(getAsInt(vHouse.get("noOfAttachedBathrooms")));
+        house.setNoOfCommonBathrooms(getAsInt(vHouse.get("noOfCommonBathrooms")));
+        house.setNoOfOtherRooms(getAsInt(vHouse.get("noOfOtherRooms")));
+        house.setPetsAllowed(getAsBoolean(vHouse.get("petsAllowed")));
+        house.setNoOfBedrooms(getAsInt(vHouse.get("noOfBedrooms")));
+        house.setKeyIsAvailable(getAsBoolean(vHouse.get("keyIsAvailable")));
+
         house.setNoOfCoveredParkings(getAsInt(vHouse.get("noOfCoveredParkings")));
         house.setNoOfUnCoveredParkings(getAsInt(vHouse.get("noOfUnCoveredParkings")));
         house.setCondition(getAsString(vHouse.get("condition")));
@@ -262,6 +276,7 @@ public class DAODataFillUtil {
         houseShare.setPid(getAsString(vProperty.get("pid")));
         houseShare.setPropertyId(getAsString(vProperty.get("propertyId")));
         houseShare.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
+        houseShare.setKeyIsAvailable(getAsBoolean(vProperty.get("keyIsAvailable")));
         houseShare.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         houseShare.setCategories(getAsArrayList(vProperty.get("categories")));
         houseShare.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -287,14 +302,23 @@ public class DAODataFillUtil {
         houseShare.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         houseShare.setName(getAsString(vHouse.get("name")));
-        houseShare.setAddress(getAsString(vHouse.get("address")));
+        houseShare.setAddressAssessmentNo(getAsString(vHouse.get("addressAssessmentNo")));
+        houseShare.setAddressStreetName(getAsString(vHouse.get("addressStreetName")));
+        houseShare.setAddressTown(getAsString(vHouse.get("addressTown")));
         houseShare.setDescription(getAsString(vHouse.get("description")));
         houseShare.setLocalAuthorityArea(getAsString(vHouse.get("localAuthorityArea")));
         houseShare.setHouseAreaSqft(getAsDouble(vHouse.get("houseAreaSqft")));
         houseShare.setLandAreaPerch(getAsDouble(vHouse.get("landAreaPerch")));
         houseShare.setHouseDirection(getAsString(vHouse.get("houseDirection")));
         houseShare.setNoOfFloors(getAsInt(vHouse.get("noOfFloors")));
-        houseShare.setNoOfOtherBathrooms(getAsInt(vHouse.get("noOfOtherBathrooms")));
+        houseShare.setNoOfBedrooms(getAsInt(vHouse.get("noOfBedrooms")));
+        houseShare.setNoOfACs(getAsInt(vHouse.get("noOfACs")));
+        houseShare.setNoOfAttachedBathrooms(getAsInt(vHouse.get("noOfAttachedBathrooms")));
+        houseShare.setNoOfCommonBathrooms(getAsInt(vHouse.get("noOfCommonBathrooms")));
+        houseShare.setNoOfOtherRooms(getAsInt(vHouse.get("noOfOtherRooms")));
+        houseShare.setPetsAllowed(getAsBoolean(vHouse.get("petsAllowed")));
+        houseShare.setNoOfBedrooms(getAsInt(vHouse.get("noOfBedrooms")));
+        houseShare.setKeyIsAvailable(getAsBoolean(vHouse.get("keyIsAvailable")));
         houseShare.setNoOfCoveredParkings(getAsInt(vHouse.get("noOfCoveredParkings")));
         houseShare.setNoOfUnCoveredParkings(getAsInt(vHouse.get("noOfUnCoveredParkings")));
         houseShare.setFurniture(getAsString(vHouse.get("furniture")));
