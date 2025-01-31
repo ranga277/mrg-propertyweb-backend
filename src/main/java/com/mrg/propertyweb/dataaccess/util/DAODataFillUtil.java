@@ -1015,6 +1015,7 @@ public class DAODataFillUtil {
         property.setPid(getAsString(vProperty.get("pid")));
         property.setPropertyId(getAsString(vProperty.get("propertyId")));
         property.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
+        property.setKeyIsAvailable(getAsBoolean(vProperty.get("keyIsAvailable")));
         property.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         property.setCategories(getAsArrayList(vProperty.get("categories")));
         property.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
