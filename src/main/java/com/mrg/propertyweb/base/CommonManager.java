@@ -51,6 +51,23 @@ public class CommonManager implements ICommonManager {
                 case "HOUSE_OTHER_AMENITIES":
                 case "HOUSE_SPORTING_AND_RECREATIONAL":
                 case "HOUSE_ADDRESS_TOWNS":
+                case "HOUSE_LIVING_AND_COMMON_AREAS":
+                case "HOUSE_BEDROOMS_AND_BATHROOMS":
+                case "HOUSE_KITCHEN_AND_DINING":
+                case "HOUSE_LAUNDRY_AND_STORAGE":
+                case "HOUSE_STAFF_AND_SERVICE_QUARTERS":
+                case "HOUSE_SECURITY_AND_SAFETY":
+                case "HOUSE_UTILITY_AND_TECHNOLOGY":
+                case "HOUSE_ADDITIONAL_FEATURES":
+                case "PROMOTION_PAPER_NAMES":
+                case "PROMOTION_PAPER_ADSIZES":
+                case "PROMOTION_SITE_NAMES":
+                case "PROMOTION_WEB_ADSIZES":
+                case "PROMOTION_PLATFORM_NAMES":
+                case "PROMOTION_SOCIAL_MEDIA_ADSIZES":
+                case "PROMOTION_ONSITE_BANNER_ADSIZES":
+                case "PROMOTION_ONSITE_HOARDING_ADSIZES":
+                case "PROMOTION_BROCHURE_ADSIZES":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -110,6 +127,23 @@ public class CommonManager implements ICommonManager {
                 case "HOUSE_OTHER_AMENITIES":
                 case "HOUSE_SPORTING_AND_RECREATIONAL":
                 case "HOUSE_ADDRESS_TOWNS":
+                case "HOUSE_LIVING_AND_COMMON_AREAS":
+                case "HOUSE_BEDROOMS_AND_BATHROOMS":
+                case "HOUSE_KITCHEN_AND_DINING":
+                case "HOUSE_LAUNDRY_AND_STORAGE":
+                case "HOUSE_STAFF_AND_SERVICE_QUARTERS":
+                case "HOUSE_SECURITY_AND_SAFETY":
+                case "HOUSE_UTILITY_AND_TECHNOLOGY":
+                case "HOUSE_ADDITIONAL_FEATURES":
+                case "PROMOTION_PAPER_NAMES":
+                case "PROMOTION_PAPER_ADSIZES":
+                case "PROMOTION_SITE_NAMES":
+                case "PROMOTION_WEB_ADSIZES":
+                case "PROMOTION_PLATFORM_NAMES":
+                case "PROMOTION_SOCIAL_MEDIA_ADSIZES":
+                case "PROMOTION_ONSITE_BANNER_ADSIZES":
+                case "PROMOTION_ONSITE_HOARDING_ADSIZES":
+                case "PROMOTION_BROCHURE_ADSIZES":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
