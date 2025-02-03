@@ -6,7 +6,6 @@
 package com.mrg.propertyweb.dataaccess.util;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonArray;
 import com.google.gson.reflect.TypeToken;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOAccount;
@@ -94,7 +93,7 @@ public class DAODataFillUtil {
         return new ArrayList<>(list);
     }
 
-    private static com.google.gson.JsonObject getAsJsonObject(Value value) {
+    public static com.google.gson.JsonObject getAsJsonObject(Value value) {
         if (value.isNull()) {
             return null;
         }
@@ -198,20 +197,16 @@ public class DAODataFillUtil {
         house.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         house.setCreatedBy(getAsString(vProperty.get("createdBy")));
         house.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
-
         house.setName(getAsString(vHouse.get("name")));
-
         house.setAddressAssessmentNo(getAsString(vHouse.get("addressAssessmentNo")));
         house.setAddressStreetName(getAsString(vHouse.get("addressStreetName")));
         house.setAddressTown(getAsString(vHouse.get("addressTown")));
-
         house.setDescription(getAsString(vHouse.get("description")));
         house.setLocalAuthorityArea(getAsString(vHouse.get("localAuthorityArea")));
         house.setHouseAreaSqft(getAsDouble(vHouse.get("houseAreaSqft")));
         house.setLandAreaPerch(getAsDouble(vHouse.get("landAreaPerch")));
         house.setHouseDirection(getAsString(vHouse.get("houseDirection")));
         house.setNoOfFloors(getAsInt(vHouse.get("noOfFloors")));
-
         house.setNoOfBedrooms(getAsInt(vHouse.get("noOfBedrooms")));
         house.setNoOfACs(getAsInt(vHouse.get("noOfACs")));
         house.setNoOfAttachedBathrooms(getAsInt(vHouse.get("noOfAttachedBathrooms")));
@@ -221,47 +216,24 @@ public class DAODataFillUtil {
         house.setSolar(getAsBoolean(vHouse.get("solar")));
         house.setSolarType(getAsString(vHouse.get("solarType")));
         house.setSolarPowerValue(getAsInt(vHouse.get("solarPowerValue")));
-
         house.setNoOfCoveredParkings(getAsInt(vHouse.get("noOfCoveredParkings")));
         house.setNoOfUnCoveredParkings(getAsInt(vHouse.get("noOfUnCoveredParkings")));
         house.setCondition(getAsString(vHouse.get("condition")));
         house.setAccessRoad(getAsString(vHouse.get("accessRoad")));
         house.setRoadWidth(getAsDouble(vHouse.get("roadWidth")));
         house.setApplication(getAsString(vHouse.get("application")));
-
-        List<String> views = getAsListString(vHouse.get("views"));
-        house.setViews(new ArrayList<>(views));
+        house.setViews(getAsArrayList(vHouse.get("views")));
         house.setFurniture(getAsString(vHouse.get("furniture")));
 
-        String indoorFeaturesJson = getAsString(vHouse.get("indoorFeatures"));
-        List<DOSelect> indoorFeatures = (indoorFeaturesJson != null && !indoorFeaturesJson.isEmpty())
-                ? gson.fromJson(indoorFeaturesJson, new TypeToken<ArrayList<DOSelect>>() {
-                }.getType())
-                : new ArrayList<>();
-        house.setIndoorFeatures(new ArrayList<>(indoorFeatures));
-
-        List<String> indoorFeaturesArr = getAsListString(vHouse.get("indoorFeaturesArr"));
-        house.setIndoorFeaturesArr(new ArrayList<>(indoorFeaturesArr));
-
-        String otherAmenitiesJson = getAsString(vHouse.get("otherAmenities"));
-        List<DOSelect> otherAmenities = (otherAmenitiesJson != null && !otherAmenitiesJson.isEmpty())
-                ? gson.fromJson(otherAmenitiesJson, new TypeToken<ArrayList<DOSelect>>() {
-                }.getType())
-                : new ArrayList<>();
-        house.setOtherAmenities(new ArrayList<>(otherAmenities));
-
-        List<String> otherAmenitiesArr = getAsListString(vHouse.get("otherAmenitiesArr"));
-        house.setOtherAmenitiesArr(new ArrayList<>(otherAmenitiesArr));
-
-        String sportingAndRecreationalJson = getAsString(vHouse.get("sportingAndRecreational"));
-        List<DOSelect> sportingAndRecreational = (sportingAndRecreationalJson != null && !sportingAndRecreationalJson.isEmpty())
-                ? gson.fromJson(sportingAndRecreationalJson, new TypeToken<ArrayList<DOSelect>>() {
-                }.getType())
-                : new ArrayList<>();
-        house.setSportingAndRecreational(new ArrayList<>(sportingAndRecreational));
-
-        List<String> sportingAndRecreationalArr = getAsListString(vHouse.get("sportingAndRecreationalArr"));
-        house.setSportingAndRecreationalArr(new ArrayList<>(sportingAndRecreationalArr));
+        house.setLivingAndCommonAreas(getAsJsonArray(vHouse.get("livingAndCommonAreas")));
+        house.setBedroomsAndBathrooms(getAsJsonArray(vHouse.get("bedroomsAndBathrooms")));
+        house.setKitchenAndDining(getAsJsonArray(vHouse.get("kitchenAndDining")));
+        house.setLaundryAndStorage(getAsJsonArray(vHouse.get("laundryAndStorage")));
+        house.setStaffAndServiceQuarters(getAsJsonArray(vHouse.get("staffAndServiceQuarters")));
+        house.setSecurityAndSafety(getAsJsonArray(vHouse.get("securityAndSafety")));
+        house.setUtilityAndTechnology(getAsJsonArray(vHouse.get("utilityAndTechnology")));
+        house.setAdditionalFeatures(getAsJsonArray(vHouse.get("additionalFeatures")));
+        house.setOutdoorAndInfrastructure(getAsJsonArray(vHouse.get("outdoorAndInfrastructure")));
 
         house.setHotWater(getAsString(vHouse.get("hotWater")));
         house.setElectricity(getAsString(vHouse.get("electricity")));
@@ -330,40 +302,16 @@ public class DAODataFillUtil {
         houseShare.setAccessRoad(getAsString(vHouse.get("accessRoad")));
         houseShare.setRoadWidth(getAsDouble(vHouse.get("roadWidth")));
         houseShare.setApplication(getAsString(vHouse.get("application")));
-
-        List<String> views = getAsListString(vHouse.get("views"));
-        houseShare.setViews(new ArrayList<>(views));
-
-        String indoorFeaturesJson = getAsString(vHouse.get("indoorFeatures"));
-        List<DOSelect> indoorFeatures = (indoorFeaturesJson != null && !indoorFeaturesJson.isEmpty())
-                ? gson.fromJson(indoorFeaturesJson, new TypeToken<ArrayList<DOSelect>>() {
-                }.getType())
-                : new ArrayList<>();
-        houseShare.setIndoorFeatures(new ArrayList<>(indoorFeatures));
-
-        List<String> indoorFeaturesArr = getAsListString(vHouse.get("indoorFeaturesArr"));
-        houseShare.setIndoorFeaturesArr(new ArrayList<>(indoorFeaturesArr));
-
-        String otherAmenitiesJson = getAsString(vHouse.get("otherAmenities"));
-        List<DOSelect> otherAmenities = (otherAmenitiesJson != null && !otherAmenitiesJson.isEmpty())
-                ? gson.fromJson(otherAmenitiesJson, new TypeToken<ArrayList<DOSelect>>() {
-                }.getType())
-                : new ArrayList<>();
-        houseShare.setOtherAmenities(new ArrayList<>(otherAmenities));
-
-        List<String> otherAmenitiesArr = getAsListString(vHouse.get("otherAmenitiesArr"));
-        houseShare.setOtherAmenitiesArr(new ArrayList<>(otherAmenitiesArr));
-
-        String sportingAndRecreationalJson = getAsString(vHouse.get("sportingAndRecreational"));
-        List<DOSelect> sportingAndRecreational = (sportingAndRecreationalJson != null && !sportingAndRecreationalJson.isEmpty())
-                ? gson.fromJson(sportingAndRecreationalJson, new TypeToken<ArrayList<DOSelect>>() {
-                }.getType())
-                : new ArrayList<>();
-        houseShare.setSportingAndRecreational(new ArrayList<>(sportingAndRecreational));
-
-        List<String> sportingAndRecreationalArr = getAsListString(vHouse.get("sportingAndRecreationalArr"));
-        houseShare.setSportingAndRecreationalArr(new ArrayList<>(sportingAndRecreationalArr));
-
+        houseShare.setViews(getAsArrayList(vHouse.get("views")));
+        houseShare.setLivingAndCommonAreas(getAsJsonArray(vHouse.get("livingAndCommonAreas")));
+        houseShare.setBedroomsAndBathrooms(getAsJsonArray(vHouse.get("bedroomsAndBathrooms")));
+        houseShare.setKitchenAndDining(getAsJsonArray(vHouse.get("kitchenAndDining")));
+        houseShare.setLaundryAndStorage(getAsJsonArray(vHouse.get("laundryAndStorage")));
+        houseShare.setStaffAndServiceQuarters(getAsJsonArray(vHouse.get("staffAndServiceQuarters")));
+        houseShare.setSecurityAndSafety(getAsJsonArray(vHouse.get("securityAndSafety")));
+        houseShare.setUtilityAndTechnology(getAsJsonArray(vHouse.get("utilityAndTechnology")));
+        houseShare.setAdditionalFeatures(getAsJsonArray(vHouse.get("additionalFeatures")));
+        houseShare.setOutdoorAndInfrastructure(getAsJsonArray(vHouse.get("outdoorAndInfrastructure")));
         houseShare.setHotWater(getAsString(vHouse.get("hotWater")));
         houseShare.setElectricity(getAsString(vHouse.get("electricity")));
         houseShare.setInspectionPersonName(getAsString(vHouse.get("inspectionPersonName")));

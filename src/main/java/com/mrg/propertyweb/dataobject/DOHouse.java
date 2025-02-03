@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataobject;
 
+import com.google.gson.JsonArray;
 import java.util.ArrayList;
 
 /**
@@ -49,12 +50,16 @@ public class DOHouse extends DOProperty {
     private String solarType;
     private int solarPowerValue;
 
-    private ArrayList<DOSelect> indoorFeatures = new ArrayList<>();
-    private ArrayList<String> indoorFeaturesArr = new ArrayList<>();
-    private ArrayList<DOSelect> otherAmenities = new ArrayList<>();
-    private ArrayList<String> otherAmenitiesArr = new ArrayList<>();
-    private ArrayList<DOSelect> sportingAndRecreational = new ArrayList<>();
-    private ArrayList<String> sportingAndRecreationalArr = new ArrayList<>();
+    JsonArray livingAndCommonAreas;
+    JsonArray bedroomsAndBathrooms;
+    JsonArray kitchenAndDining;
+    JsonArray laundryAndStorage;
+    JsonArray staffAndServiceQuarters;
+    JsonArray securityAndSafety;
+    JsonArray utilityAndTechnology;
+    JsonArray additionalFeatures;
+    JsonArray outdoorAndInfrastructure;
+
     private ArrayList<DODocument> attachedPhotos = new ArrayList<>();
     private ArrayList<DODocument> attachedVideos = new ArrayList<>();
     private String inspectionPersonName;
@@ -341,52 +346,76 @@ public class DOHouse extends DOProperty {
         this.solarPowerValue = solarPowerValue;
     }
 
-    public ArrayList<DOSelect> getIndoorFeatures() {
-        return indoorFeatures;
+    public JsonArray getLivingAndCommonAreas() {
+        return livingAndCommonAreas;
     }
 
-    public void setIndoorFeatures(ArrayList<DOSelect> indoorFeatures) {
-        this.indoorFeatures = indoorFeatures;
+    public void setLivingAndCommonAreas(JsonArray livingAndCommonAreas) {
+        this.livingAndCommonAreas = livingAndCommonAreas;
     }
 
-    public ArrayList<String> getIndoorFeaturesArr() {
-        return indoorFeaturesArr;
+    public JsonArray getBedroomsAndBathrooms() {
+        return bedroomsAndBathrooms;
     }
 
-    public void setIndoorFeaturesArr(ArrayList<String> indoorFeaturesArr) {
-        this.indoorFeaturesArr = indoorFeaturesArr;
+    public void setBedroomsAndBathrooms(JsonArray bedroomsAndBathrooms) {
+        this.bedroomsAndBathrooms = bedroomsAndBathrooms;
     }
 
-    public ArrayList<DOSelect> getOtherAmenities() {
-        return otherAmenities;
+    public JsonArray getKitchenAndDining() {
+        return kitchenAndDining;
     }
 
-    public void setOtherAmenities(ArrayList<DOSelect> otherAmenities) {
-        this.otherAmenities = otherAmenities;
+    public void setKitchenAndDining(JsonArray kitchenAndDining) {
+        this.kitchenAndDining = kitchenAndDining;
     }
 
-    public ArrayList<String> getOtherAmenitiesArr() {
-        return otherAmenitiesArr;
+    public JsonArray getLaundryAndStorage() {
+        return laundryAndStorage;
     }
 
-    public void setOtherAmenitiesArr(ArrayList<String> otherAmenitiesArr) {
-        this.otherAmenitiesArr = otherAmenitiesArr;
+    public void setLaundryAndStorage(JsonArray laundryAndStorage) {
+        this.laundryAndStorage = laundryAndStorage;
     }
 
-    public ArrayList<DOSelect> getSportingAndRecreational() {
-        return sportingAndRecreational;
+    public JsonArray getStaffAndServiceQuarters() {
+        return staffAndServiceQuarters;
     }
 
-    public void setSportingAndRecreational(ArrayList<DOSelect> sportingAndRecreational) {
-        this.sportingAndRecreational = sportingAndRecreational;
+    public void setStaffAndServiceQuarters(JsonArray staffAndServiceQuarters) {
+        this.staffAndServiceQuarters = staffAndServiceQuarters;
     }
 
-    public ArrayList<String> getSportingAndRecreationalArr() {
-        return sportingAndRecreationalArr;
+    public JsonArray getSecurityAndSafety() {
+        return securityAndSafety;
     }
 
-    public void setSportingAndRecreationalArr(ArrayList<String> sportingAndRecreationalArr) {
-        this.sportingAndRecreationalArr = sportingAndRecreationalArr;
+    public void setSecurityAndSafety(JsonArray securityAndSafety) {
+        this.securityAndSafety = securityAndSafety;
+    }
+
+    public JsonArray getUtilityAndTechnology() {
+        return utilityAndTechnology;
+    }
+
+    public void setUtilityAndTechnology(JsonArray utilityAndTechnology) {
+        this.utilityAndTechnology = utilityAndTechnology;
+    }
+
+    public JsonArray getAdditionalFeatures() {
+        return additionalFeatures;
+    }
+
+    public void setAdditionalFeatures(JsonArray additionalFeatures) {
+        this.additionalFeatures = additionalFeatures;
+    }
+
+    public JsonArray getOutdoorAndInfrastructure() {
+        return outdoorAndInfrastructure;
+    }
+
+    public void setOutdoorAndInfrastructure(JsonArray outdoorAndInfrastructure) {
+        this.outdoorAndInfrastructure = outdoorAndInfrastructure;
     }
 
     public ArrayList<DODocument> getAttachedPhotos() {

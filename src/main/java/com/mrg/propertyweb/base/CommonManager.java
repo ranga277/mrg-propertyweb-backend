@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.base;
 
+import com.google.gson.JsonObject;
 import com.mrg.propertyweb.exceptions.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -144,6 +145,7 @@ public class CommonManager implements ICommonManager {
                 case "PROMOTION_ONSITE_BANNER_ADSIZES":
                 case "PROMOTION_ONSITE_HOARDING_ADSIZES":
                 case "PROMOTION_BROCHURE_ADSIZES":
+                case "HOUSE_OUTDOOR_AND_INFRASTRUCTURE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -157,6 +159,58 @@ public class CommonManager implements ICommonManager {
                 throw new DoesNotExistException("Does Not Exist. Name : " + name);
             }
             daoCommon.delete(type, name);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public JsonObject objectCreate(String type, JsonObject data) throws CustomException {
+        daoCommon = daoFactory.getCommonDAO();
+        try {
+            type = InputValidatorUtil.validateStringProperty("Type", type);
+
+            switch (type) {
+                case "HOUSE_OUTDOOR_AND_INFRASTRUCTURE":
+                    break;
+                default:
+                    throw new InvalidInputException("Invalid type . type : " + type);
+
+            }
+
+            String name = InputValidatorUtil.validateStringProperty("Name", data.get("name").getAsString());
+            type = type.toLowerCase();
+
+            if (daoCommon.isExists(type, name)) {
+                throw new AlreadyExistException("Already Exist. Name : " + name);
+            }
+            daoCommon.objectCreate(type, name, data);
+
+            return data;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<JsonObject> objectList(String type) throws CustomException {
+        daoCommon = daoFactory.getCommonDAO();
+        try {
+            type = InputValidatorUtil.validateStringProperty("Type", type);
+
+            type = type.toLowerCase();
+
+            return daoCommon.objectList(type);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

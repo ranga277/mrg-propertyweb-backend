@@ -52,6 +52,10 @@ public class CommonHandler {
         subRouter.post(mountPoint + "/").handler(ctx -> authorize(ctx, "common_create")).handler(this::handleCreateCommon);
         subRouter.delete(mountPoint + "/").handler(ctx -> authorize(ctx, "common_delete")).handler(this::handleDeleteCommon);
         subRouter.post(mountPoint + "/list").handler(ctx -> authorize(ctx, "common_list")).handler(this::handleCommonList);
+
+        subRouter.post(mountPoint + "/object/").handler(ctx -> authorize(ctx, "common_object_create")).handler(this::handleObjectCreateCommon);
+        subRouter.post(mountPoint + "/object/list").handler(ctx -> authorize(ctx, "common_object_list")).handler(this::handleObjectCommonList);
+
     }
 
     public Router getSubRouter() {
@@ -78,12 +82,14 @@ public class CommonHandler {
 
         switch (method) {
             case "common_create":
+            case "common_object_create":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
                 break;
             case "common_delete":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
                 break;
             case "common_list":
+            case "common_object_list":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
             default:
@@ -162,4 +168,43 @@ public class CommonHandler {
             }
         });
     }
+
+    private void handleObjectCreateCommon(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        JsonObject msg = EventBusMessageUtil.buildMessage("common.object_create", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleObjectCommonList(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        JsonObject msg = EventBusMessageUtil.buildMessage("common.object_list", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
 }

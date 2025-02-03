@@ -999,7 +999,11 @@ public class PropertyManager implements IPropertyManager {
                 throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
             }
 
+            JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
+
             daoPromotion.deletePromotion(pid, promotionId);
+
+            addToCommunicationTrailByPromotion(pid, promotionId, currentPromotion.getString("promotionType"), "Promo item deleted.", DataUtil.STATUS_PUBLISHED, 0);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
