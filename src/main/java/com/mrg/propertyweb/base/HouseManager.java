@@ -73,7 +73,6 @@ public class HouseManager implements IHouseManager {
 
             //String category = InputValidatorUtil.validateStringProperty("Category", house.getCategory());
             //house.setCategory(category);
-            
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", house.getRentOrSell()).toUpperCase();
             house.setRentOrSell(rentOrSell);
 
@@ -159,29 +158,33 @@ public class HouseManager implements IHouseManager {
             String application = InputValidatorUtil.fillDefaultPropertyValues(house.getApplication());
             house.setApplication(application);
 
-            ArrayList<String> indoorFeaturesArr = new ArrayList<>();
-            for (DOSelect indoorFeature : house.getIndoorFeatures()) {
-                if (indoorFeature.isSelected()) {
-                    indoorFeaturesArr.add(indoorFeature.getName());
-                }
+            if (house.getLivingAndCommonAreas() == null) {
+                house.setLivingAndCommonAreas(new com.google.gson.JsonArray());
             }
-            house.setIndoorFeaturesArr(indoorFeaturesArr);
-
-            ArrayList<String> otherAmenitiesArr = new ArrayList<>();
-            for (DOSelect otherAmenity : house.getOtherAmenities()) {
-                if (otherAmenity.isSelected()) {
-                    otherAmenitiesArr.add(otherAmenity.getName());
-                }
+            if (house.getBedroomsAndBathrooms() == null) {
+                house.setBedroomsAndBathrooms(new com.google.gson.JsonArray());
             }
-            house.setOtherAmenitiesArr(otherAmenitiesArr);
-
-            ArrayList<String> sportingAndRecreationalArr = new ArrayList<>();
-            for (DOSelect sportingAndRecreational : house.getSportingAndRecreational()) {
-                if (sportingAndRecreational.isSelected()) {
-                    sportingAndRecreationalArr.add(sportingAndRecreational.getName());
-                }
+            if (house.getKitchenAndDining() == null) {
+                house.setKitchenAndDining(new com.google.gson.JsonArray());
             }
-            house.setSportingAndRecreationalArr(sportingAndRecreationalArr);
+            if (house.getLaundryAndStorage() == null) {
+                house.setLaundryAndStorage(new com.google.gson.JsonArray());
+            }
+            if (house.getStaffAndServiceQuarters() == null) {
+                house.setStaffAndServiceQuarters(new com.google.gson.JsonArray());
+            }
+            if (house.getSecurityAndSafety() == null) {
+                house.setSecurityAndSafety(new com.google.gson.JsonArray());
+            }
+            if (house.getUtilityAndTechnology() == null) {
+                house.setUtilityAndTechnology(new com.google.gson.JsonArray());
+            }
+            if (house.getAdditionalFeatures() == null) {
+                house.setAdditionalFeatures(new com.google.gson.JsonArray());
+            }
+            if (house.getOutdoorAndInfrastructure() == null) {
+                house.setOutdoorAndInfrastructure(new com.google.gson.JsonArray());
+            }
 
             String previewImageUrl = "";
             ArrayList<DODocument> attachedPhotos = house.getAttachedPhotos();
@@ -358,30 +361,33 @@ public class HouseManager implements IHouseManager {
             String application = InputValidatorUtil.fillDefaultPropertyValues(house.getApplication());
             house.setApplication(application);
 
-            ArrayList<String> indoorFeaturesArr = new ArrayList<>();
-            for (DOSelect indoorFeature : house.getIndoorFeatures()) {
-                if (indoorFeature.isSelected()) {
-                    indoorFeaturesArr.add(indoorFeature.getName());
-                }
+            if (house.getLivingAndCommonAreas() == null) {
+                house.setLivingAndCommonAreas(new com.google.gson.JsonArray());
             }
-            house.setIndoorFeaturesArr(indoorFeaturesArr);
-
-            ArrayList<String> otherAmenitiesArr = new ArrayList<>();
-            for (DOSelect otherAmenity : house.getOtherAmenities()) {
-                if (otherAmenity.isSelected()) {
-                    otherAmenitiesArr.add(otherAmenity.getName());
-                }
+            if (house.getBedroomsAndBathrooms() == null) {
+                house.setBedroomsAndBathrooms(new com.google.gson.JsonArray());
             }
-
-            house.setOtherAmenitiesArr(otherAmenitiesArr);
-
-            ArrayList<String> sportingAndRecreationalArr = new ArrayList<>();
-            for (DOSelect sportingAndRecreational : house.getSportingAndRecreational()) {
-                if (sportingAndRecreational.isSelected()) {
-                    sportingAndRecreationalArr.add(sportingAndRecreational.getName());
-                }
+            if (house.getKitchenAndDining() == null) {
+                house.setKitchenAndDining(new com.google.gson.JsonArray());
             }
-            house.setSportingAndRecreationalArr(sportingAndRecreationalArr);
+            if (house.getLaundryAndStorage() == null) {
+                house.setLaundryAndStorage(new com.google.gson.JsonArray());
+            }
+            if (house.getStaffAndServiceQuarters() == null) {
+                house.setStaffAndServiceQuarters(new com.google.gson.JsonArray());
+            }
+            if (house.getSecurityAndSafety() == null) {
+                house.setSecurityAndSafety(new com.google.gson.JsonArray());
+            }
+            if (house.getUtilityAndTechnology() == null) {
+                house.setUtilityAndTechnology(new com.google.gson.JsonArray());
+            }
+            if (house.getAdditionalFeatures() == null) {
+                house.setAdditionalFeatures(new com.google.gson.JsonArray());
+            }
+            if (house.getOutdoorAndInfrastructure() == null) {
+                house.setOutdoorAndInfrastructure(new com.google.gson.JsonArray());
+            }
 
             String previewImageUrl = "";
             ArrayList<DODocument> attachedPhotos = house.getAttachedPhotos();

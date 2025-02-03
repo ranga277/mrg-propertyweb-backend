@@ -6,6 +6,7 @@
 package com.mrg.propertyweb.dataaccess;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -110,12 +111,17 @@ public class DAOHouse implements IDAOHouse {
             params.put("views", house.getViews());
             params.put("noOfRooms", noOfRooms);
             params.put("noOfBathrooms", noOfBathrooms);
-            params.put("indoorFeatures", gson.toJson(house.getIndoorFeatures()));
-            params.put("indoorFeaturesArr", house.getIndoorFeaturesArr());
-            params.put("otherAmenities", gson.toJson(house.getOtherAmenities()));
-            params.put("otherAmenitiesArr", house.getOtherAmenitiesArr());
-            params.put("sportingAndRecreational", gson.toJson(house.getSportingAndRecreational()));
-            params.put("sportingAndRecreationalArr", house.getSportingAndRecreationalArr());
+
+            params.put("livingAndCommonAreas", gson.toJson(house.getLivingAndCommonAreas()));
+            params.put("bedroomsAndBathrooms", gson.toJson(house.getBedroomsAndBathrooms()));
+            params.put("kitchenAndDining", gson.toJson(house.getKitchenAndDining()));
+            params.put("laundryAndStorage", gson.toJson(house.getLaundryAndStorage()));
+            params.put("staffAndServiceQuarters", gson.toJson(house.getStaffAndServiceQuarters()));
+            params.put("securityAndSafety", gson.toJson(house.getSecurityAndSafety()));
+            params.put("utilityAndTechnology", gson.toJson(house.getUtilityAndTechnology()));
+            params.put("additionalFeatures", gson.toJson(house.getAdditionalFeatures()));
+            params.put("outdoorAndInfrastructure", gson.toJson(house.getOutdoorAndInfrastructure()));
+
             params.put("inspectionPersonContact", house.getInspectionPersonContact());
             params.put("inspectionInstruction", house.getInspectionInstruction());
             params.put("locationLatitude", house.getLocationLatitude());
@@ -141,6 +147,16 @@ public class DAOHouse implements IDAOHouse {
             params.put("isLocationCanShare", house.isIsLocationCanShare());
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
+
+            JsonArray livingAndCommonAreas;
+            JsonArray bedroomsAndBathrooms;
+            JsonArray kitchenAndDining;
+            JsonArray laundryAndStorage;
+            JsonArray staffAndServiceQuarters;
+            JsonArray securityAndSafety;
+            JsonArray utilityAndTechnology;
+            JsonArray additionalFeatures;
+            JsonArray outdoorAndInfrastructure;
 
             String qString = "CREATE (h:House {"
                     + "pid:$pid, "
@@ -176,12 +192,15 @@ public class DAOHouse implements IDAOHouse {
                     + "views:$views, "
                     + "noOfRooms:$noOfRooms, "
                     + "noOfBathrooms:$noOfBathrooms, "
-                    + "indoorFeatures:$indoorFeatures, "
-                    + "indoorFeaturesArr:$indoorFeaturesArr, "
-                    + "otherAmenities:$otherAmenities, "
-                    + "otherAmenitiesArr:$otherAmenitiesArr, "
-                    + "sportingAndRecreational:$sportingAndRecreational, "
-                    + "sportingAndRecreationalArr:$sportingAndRecreationalArr, "
+                    + "livingAndCommonAreas:$livingAndCommonAreas, "
+                    + "bedroomsAndBathrooms:$bedroomsAndBathrooms, "
+                    + "kitchenAndDining:$kitchenAndDining, "
+                    + "laundryAndStorage:$laundryAndStorage, "
+                    + "staffAndServiceQuarters:$staffAndServiceQuarters, "
+                    + "securityAndSafety:$securityAndSafety, "
+                    + "utilityAndTechnology:$utilityAndTechnology, "
+                    + "additionalFeatures:$additionalFeatures, "
+                    + "outdoorAndInfrastructure:$outdoorAndInfrastructure, "
                     + "inspectionPersonContact:$inspectionPersonContact, "
                     + "inspectionInstruction:$inspectionInstruction"
                     + "})"
@@ -400,12 +419,15 @@ public class DAOHouse implements IDAOHouse {
             params.put("views", house.getViews());
             params.put("noOfRooms", noOfRooms);
             params.put("noOfBathrooms", noOfBathrooms);
-            params.put("indoorFeatures", gson.toJson(house.getIndoorFeatures()));
-            params.put("indoorFeaturesArr", house.getIndoorFeaturesArr());
-            params.put("otherAmenities", gson.toJson(house.getOtherAmenities()));
-            params.put("otherAmenitiesArr", house.getOtherAmenitiesArr());
-            params.put("sportingAndRecreational", gson.toJson(house.getSportingAndRecreational()));
-            params.put("sportingAndRecreationalArr", house.getSportingAndRecreationalArr());
+            params.put("livingAndCommonAreas", gson.toJson(house.getLivingAndCommonAreas()));
+            params.put("bedroomsAndBathrooms", gson.toJson(house.getBedroomsAndBathrooms()));
+            params.put("kitchenAndDining", gson.toJson(house.getKitchenAndDining()));
+            params.put("laundryAndStorage", gson.toJson(house.getLaundryAndStorage()));
+            params.put("staffAndServiceQuarters", gson.toJson(house.getStaffAndServiceQuarters()));
+            params.put("securityAndSafety", gson.toJson(house.getSecurityAndSafety()));
+            params.put("utilityAndTechnology", gson.toJson(house.getUtilityAndTechnology()));
+            params.put("additionalFeatures", gson.toJson(house.getAdditionalFeatures()));
+            params.put("outdoorAndInfrastructure", gson.toJson(house.getOutdoorAndInfrastructure()));
             params.put("inspectionPersonName", house.getInspectionPersonName());
             params.put("inspectionInstruction", house.getInspectionInstruction());
             params.put("inspectionPersonContact", house.getInspectionPersonContact());
@@ -478,12 +500,15 @@ public class DAOHouse implements IDAOHouse {
                     + "h.solar = $solar, "
                     + "h.solarType = $solarType, "
                     + "h.solarPowerValue = $solarPowerValue, "
-                    + "h.indoorFeatures = $indoorFeatures, "
-                    + "h.indoorFeaturesArr = $indoorFeaturesArr, "
-                    + "h.otherAmenities = $otherAmenities, "
-                    + "h.otherAmenitiesArr = $otherAmenitiesArr, "
-                    + "h.sportingAndRecreational = $sportingAndRecreational, "
-                    + "h.sportingAndRecreationalArr = $sportingAndRecreationalArr, "
+                    + "h.livingAndCommonAreas = $livingAndCommonAreas, "
+                    + "h.bedroomsAndBathrooms = $bedroomsAndBathrooms, "
+                    + "h.kitchenAndDining = $kitchenAndDining, "
+                    + "h.laundryAndStorage = $laundryAndStorage, "
+                    + "h.staffAndServiceQuarters = $staffAndServiceQuarters, "
+                    + "h.securityAndSafety = $securityAndSafety, "
+                    + "h.utilityAndTechnology = $utilityAndTechnology, "
+                    + "h.additionalFeatures = $additionalFeatures, "
+                    + "h.outdoorAndInfrastructure = $outdoorAndInfrastructure, "
                     + "h.inspectionPersonName = $inspectionPersonName, "
                     + "h.inspectionInstruction = $inspectionInstruction, "
                     + "h.inspectionPersonContact = $inspectionPersonContact, "

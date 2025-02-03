@@ -6,6 +6,8 @@
 package com.mrg.propertyweb.dataaccess;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
@@ -136,6 +138,67 @@ public class DAOCommon implements IDAOCommon {
                     return false;
                 });
             }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void objectCreate(String type, String name, JsonObject data) throws CustomException {
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("name", name);
+            params.put("data", data.toString());
+            params.put("createdAt", currentTime);
+
+            String queryString = "CREATE (n:" + type + "{"
+                    + "name:$name,"
+                    + "data:$data,"
+                    + "createdAt : $createdAt"
+                    + "} )";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<JsonObject> objectList(String type) throws CustomException {
+        try {
+
+            String queryString = "MATCH (n:" + type + ") RETURN n ORDER BY toLower(n.name)";
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<JsonObject> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        list.add(DAODataFillUtil.getAsJsonObject(vData.get("data")));
+                    }
+                    return list;
+                });
+            }
+
         } catch (CustomException ex) {
             throw ex;
         } catch (Exception ex) {

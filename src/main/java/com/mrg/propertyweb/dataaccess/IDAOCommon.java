@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.google.gson.JsonObject;
 import com.mrg.propertyweb.exceptions.CustomException;
 import java.util.ArrayList;
 
@@ -21,5 +22,9 @@ public interface IDAOCommon {
     public ArrayList<String> list(String type) throws CustomException;
 
     public boolean isExists(String type, String name) throws CustomException;
+
+    public void objectCreate(String type, String name, JsonObject data) throws CustomException;
+
+    public ArrayList<JsonObject> objectList(String type) throws CustomException;
 
 }

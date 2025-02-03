@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.service;
 
+import com.google.gson.JsonObject;
 import com.mrg.propertyweb.exceptions.CustomException;
 import java.util.ArrayList;
 
@@ -38,5 +39,22 @@ public interface ICommonManager {
      * @throws CustomException
      */
     public ArrayList<String> list(String type) throws CustomException;
+
+    /**
+     *
+     * @param type
+     * @param data
+     * @return
+     * @throws CustomException
+     */
+    public JsonObject objectCreate(String type, JsonObject data) throws CustomException;
+
+    /**
+     *
+     * @param type
+     * @return
+     * @throws CustomException
+     */
+    public ArrayList<JsonObject> objectList(String type) throws CustomException;
 
 }
