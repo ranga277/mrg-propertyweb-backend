@@ -14,7 +14,9 @@ import java.util.ArrayList;
 public class DOLand extends DOProperty {
 
     private String name;
-    private String address;
+    private String addressAssessmentNo;
+    private String addressStreetName;
+    private String addressTown;
     private String description;
     private String localAuthorityArea;
     private ArrayList<DODistance> landmarks = new ArrayList<>();
@@ -55,12 +57,28 @@ public class DOLand extends DOProperty {
         this.name = name;
     }
 
-    public String getAddress() {
-        return address;
+    public String getAddressAssessmentNo() {
+        return addressAssessmentNo;
     }
 
-    public void setAddress(String address) {
-        this.address = address;
+    public void setAddressAssessmentNo(String addressAssessmentNo) {
+        this.addressAssessmentNo = addressAssessmentNo;
+    }
+
+    public String getAddressStreetName() {
+        return addressStreetName;
+    }
+
+    public void setAddressStreetName(String addressStreetName) {
+        this.addressStreetName = addressStreetName;
+    }
+
+    public String getAddressTown() {
+        return addressTown;
+    }
+
+    public void setAddressTown(String addressTown) {
+        this.addressTown = addressTown;
     }
 
     public String getDescription() {

@@ -120,9 +120,6 @@ public class LandManager implements ILandManager {
             String name = InputValidatorUtil.fillDefaultPropertyValues(land.getName());
             land.setName(name);
 
-            String address = InputValidatorUtil.fillDefaultPropertyValues(land.getAddress());
-            land.setAddress(address);
-
             String description = InputValidatorUtil.fillDefaultPropertyValues(land.getDescription());
             land.setDescription(description);
 
@@ -276,9 +273,6 @@ public class LandManager implements ILandManager {
 
             String name = InputValidatorUtil.fillDefaultPropertyValues(land.getName());
             land.setName(name);
-
-            String address = InputValidatorUtil.fillDefaultPropertyValues(land.getAddress());
-            land.setAddress(address);
 
             String description = InputValidatorUtil.fillDefaultPropertyValues(land.getDescription());
             land.setDescription(description);
