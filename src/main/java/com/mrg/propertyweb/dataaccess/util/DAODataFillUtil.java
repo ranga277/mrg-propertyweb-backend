@@ -213,6 +213,7 @@ public class DAODataFillUtil {
         house.setNoOfCommonBathrooms(getAsInt(vHouse.get("noOfCommonBathrooms")));
         house.setNoOfOtherRooms(getAsInt(vHouse.get("noOfOtherRooms")));
         house.setPetsAllowed(getAsBoolean(vHouse.get("petsAllowed")));
+        house.setPetsAllowedCondition(getAsString(vHouse.get("petsAllowedCondition")));
         house.setSolar(getAsBoolean(vHouse.get("solar")));
         house.setSolarType(getAsString(vHouse.get("solarType")));
         house.setSolarPowerValue(getAsInt(vHouse.get("solarPowerValue")));
@@ -235,7 +236,7 @@ public class DAODataFillUtil {
         house.setAdditionalFeatures(getAsJsonArray(vHouse.get("additionalFeatures")));
         house.setOutdoorAndInfrastructure(getAsJsonArray(vHouse.get("outdoorAndInfrastructure")));
 
-        house.setHotWater(getAsString(vHouse.get("hotWater")));
+        house.setHotWater(getAsArrayList(vHouse.get("hotWater")));
         house.setElectricity(getAsString(vHouse.get("electricity")));
         house.setInspectionPersonName(getAsString(vHouse.get("inspectionPersonName")));
         house.setInspectionPersonContact(getAsString(vHouse.get("inspectionPersonContact")));
@@ -291,6 +292,7 @@ public class DAODataFillUtil {
         houseShare.setNoOfCommonBathrooms(getAsInt(vHouse.get("noOfCommonBathrooms")));
         houseShare.setNoOfOtherRooms(getAsInt(vHouse.get("noOfOtherRooms")));
         houseShare.setPetsAllowed(getAsBoolean(vHouse.get("petsAllowed")));
+        houseShare.setPetsAllowedCondition(getAsString(vHouse.get("petsAllowedCondition")));
         houseShare.setSolar(getAsBoolean(vHouse.get("solar")));
         houseShare.setSolarType(getAsString(vHouse.get("solarType")));
         houseShare.setSolarPowerValue(getAsInt(vHouse.get("solarPowerValue")));
@@ -312,7 +314,7 @@ public class DAODataFillUtil {
         houseShare.setUtilityAndTechnology(getAsJsonArray(vHouse.get("utilityAndTechnology")));
         houseShare.setAdditionalFeatures(getAsJsonArray(vHouse.get("additionalFeatures")));
         houseShare.setOutdoorAndInfrastructure(getAsJsonArray(vHouse.get("outdoorAndInfrastructure")));
-        houseShare.setHotWater(getAsString(vHouse.get("hotWater")));
+        houseShare.setHotWater(getAsArrayList(vHouse.get("hotWater")));
         houseShare.setElectricity(getAsString(vHouse.get("electricity")));
         houseShare.setInspectionPersonName(getAsString(vHouse.get("inspectionPersonName")));
         houseShare.setInspectionPersonContact(getAsString(vHouse.get("inspectionPersonContact")));

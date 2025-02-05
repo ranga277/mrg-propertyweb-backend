@@ -101,6 +101,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("electricity", house.getElectricity());
             params.put("condition", house.getCondition());
             params.put("petsAllowed", house.isPetsAllowed());
+            params.put("petsAllowedCondition", house.getPetsAllowedCondition());
             params.put("solar", house.isSolar());
             params.put("solarType", house.getSolarType());
             params.put("solarPowerValue", house.getSolarPowerValue());
@@ -176,6 +177,7 @@ public class DAOHouse implements IDAOHouse {
                     + "noOfCommonBathrooms:$noOfCommonBathrooms,"
                     + "noOfOtherRooms:$noOfOtherRooms,"
                     + "petsAllowed:$petsAllowed,"
+                    + "petsAllowedCondition:$petsAllowedCondition,"
                     + "solar:$solar,"
                     + "solarType:$solarType,"
                     + "solarPowerValue:$solarPowerValue,"
@@ -409,6 +411,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("electricity", house.getElectricity());
             params.put("condition", house.getCondition());
             params.put("petsAllowed", house.isPetsAllowed());
+            params.put("petsAllowedCondition", house.getPetsAllowedCondition());
             params.put("solar", house.isSolar());
             params.put("solarType", house.getSolarType());
             params.put("solarPowerValue", house.getSolarPowerValue());
@@ -497,6 +500,7 @@ public class DAOHouse implements IDAOHouse {
                     + "h.noOfCommonBathrooms = $noOfCommonBathrooms, "
                     + "h.noOfOtherRooms = $noOfOtherRooms, "
                     + "h.petsAllowed = $petsAllowed, "
+                    + "h.petsAllowedCondition = $petsAllowedCondition, "
                     + "h.solar = $solar, "
                     + "h.solarType = $solarType, "
                     + "h.solarPowerValue = $solarPowerValue, "
