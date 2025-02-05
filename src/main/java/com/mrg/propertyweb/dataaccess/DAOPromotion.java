@@ -607,4 +607,33 @@ public class DAOPromotion implements IDAOPromotion {
             throw new DatabaseException(ex.getMessage());
         }
     }
+
+    @Override
+    public double getPromotionTotalCost(String pid) throws CustomException {
+        try {
+
+            String queryString = "MATCH (p:Promotion) WHERE p.deleted = false and p.pid ='" + pid + "' OPTIONAL MATCH (rp:RepublishPromotion {pid:'" + pid + "'}) RETURN SUM(p.publisingCost) + SUM(p.designCost) +SUM(rp.publisingCost) as totalCost";
+
+            try (Session session = dbFactory.getSession()) {
+
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    double count = 0;
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        count = vData.asDouble();
+                        break;
+                    }
+                    return count;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
 }

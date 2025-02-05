@@ -68,8 +68,8 @@ public class DAOLand implements IDAOLand {
 
             if (propertyId.isEmpty()) {
                 propertyId = DAOIDGenerator.getId("land", land.getPrefix(), DataUtil.FORMAT_5);
-                String name = propertyId + "-" + land.getName();
-                land.setName(name);
+                //String name = propertyId + "-" + land.getName();
+                //land.setName(name);
             }
 
             Map<String, Object> params = new HashMap<>();
