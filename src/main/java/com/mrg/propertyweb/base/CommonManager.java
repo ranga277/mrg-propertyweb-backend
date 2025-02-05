@@ -69,6 +69,9 @@ public class CommonManager implements ICommonManager {
                 case "PROMOTION_ONSITE_BANNER_ADSIZES":
                 case "PROMOTION_ONSITE_HOARDING_ADSIZES":
                 case "PROMOTION_BROCHURE_ADSIZES":
+                case "LAND_BOUNDARIES":
+                case "LAND_UTILITIES_AND_INFRASTRUCTURE":
+
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -146,6 +149,8 @@ public class CommonManager implements ICommonManager {
                 case "PROMOTION_ONSITE_HOARDING_ADSIZES":
                 case "PROMOTION_BROCHURE_ADSIZES":
                 case "HOUSE_OUTDOOR_AND_INFRASTRUCTURE":
+                case "LAND_BOUNDARIES":
+                case "LAND_UTILITIES_AND_INFRASTRUCTURE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);

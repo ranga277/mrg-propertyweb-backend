@@ -26,7 +26,6 @@ import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOHouseFloor;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
-import com.mrg.propertyweb.dataobject.DOSelect;
 import com.mrg.propertyweb.util.DataUtil;
 
 /**

@@ -41,10 +41,12 @@ public class DOHouse extends DOProperty {
     private int noOfCommonBathrooms;
     private int noOfOtherRooms;
     private boolean petsAllowed;
+    private String petsAllowedCondition;
     private int noOfCoveredParkings;
     private int noOfUnCoveredParkings;
     private String furniture;
-    private String hotWater;
+    private ArrayList<String> hotWater = new ArrayList<>();
+    ;
     private String electricity;
     private boolean solar;
     private String solarType;
@@ -282,6 +284,14 @@ public class DOHouse extends DOProperty {
         this.petsAllowed = petsAllowed;
     }
 
+    public String getPetsAllowedCondition() {
+        return petsAllowedCondition;
+    }
+
+    public void setPetsAllowedCondition(String petsAllowedCondition) {
+        this.petsAllowedCondition = petsAllowedCondition;
+    }
+
     public int getNoOfCoveredParkings() {
         return noOfCoveredParkings;
     }
@@ -306,11 +316,11 @@ public class DOHouse extends DOProperty {
         this.furniture = furniture;
     }
 
-    public String getHotWater() {
+    public ArrayList<String> getHotWater() {
         return hotWater;
     }
 
-    public void setHotWater(String hotWater) {
+    public void setHotWater(ArrayList<String> hotWater) {
         this.hotWater = hotWater;
     }
 

@@ -500,7 +500,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             }
 
             if (houseBuyerRequirement.isHotWater()) {
-                queryString += " and h.hotWater is not null and h.hotWater <> '' ";
+                queryString += " and h.hotWater is not null and size(h.hotWater) > 0 ";
             }
 
             if (houseBuyerRequirement.isMaidsRoom()) {
