@@ -35,4 +35,6 @@ public interface IDAOPromotion {
 
     public void republishPromotion(String pid, String promotionId) throws CustomException;
 
+    public double getPromotionTotalCost(String pid) throws CustomException;
+
 }

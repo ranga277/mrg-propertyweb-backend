@@ -367,7 +367,9 @@ public class DAODataFillUtil {
         land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         land.setName(getAsString(vLand.get("name")));
-        land.setAddress(getAsString(vLand.get("address")));
+        land.setAddressAssessmentNo(getAsString(vLand.get("addressAssessmentNo")));
+        land.setAddressStreetName(getAsString(vLand.get("addressStreetName")));
+        land.setAddressTown(getAsString(vLand.get("addressTown")));
         land.setDescription(getAsString(vLand.get("description")));
         land.setLocalAuthorityArea(getAsString(vLand.get("localAuthorityArea")));
         land.setApprovedSurveyPlan(getAsBoolean(vLand.get("approvedSurveyPlan")));
@@ -1203,7 +1205,9 @@ public class DAODataFillUtil {
         land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         land.setName(getAsString(vLand.get("name")));
-        land.setAddress(getAsString(vLand.get("address")));
+        land.setAddressAssessmentNo(getAsString(vLand.get("addressAssessmentNo")));
+        land.setAddressStreetName(getAsString(vLand.get("addressStreetName")));
+        land.setAddressTown(getAsString(vLand.get("addressTown")));
         land.setDescription(getAsString(vLand.get("description")));
         land.setLocalAuthorityArea(getAsString(vLand.get("localAuthorityArea")));
         land.setApprovedSurveyPlan(getAsBoolean(vLand.get("approvedSurveyPlan")));

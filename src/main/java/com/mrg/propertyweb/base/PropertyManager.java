@@ -1226,9 +1226,11 @@ public class PropertyManager implements IPropertyManager {
             }
 
             double publisingCost = currentPromotion.getDouble("publisingCost", 0.0);
-            double designCost = currentPromotion.getDouble("designCost", 0.0);
-            double totalCost = publisingCost + designCost;
+            //double designCost = currentPromotion.getDouble("designCost", 0.0);
+            //double totalCost = publisingCost + designCost;
             long actionAt = currentPromotion.getLong("publishDate");
+            
+             double totalCost = daoPromotion.getPromotionTotalCost(pid);
 
             String comment = "Advertiesment published. Cost: " + publisingCost + " Total Cost: " + totalCost;
 
@@ -1268,16 +1270,8 @@ public class PropertyManager implements IPropertyManager {
             if (currentPromotion.getString("status").equals(DataUtil.STATUS_PLANNING) || currentPromotion.getString("status").equals(DataUtil.STATUS_REPUBLISH_IN_PROGRESS)) {
                 throw new InvalidInputException("Action not allowed in current status.");
             }
-
-            //double publisingCost = promotion.getDouble("publisingCost", 0.0);
-            //double currentPublisingCost = currentPromotion.getDouble("publisingCost", 0.0);
-            //double currentDesignCost = currentPromotion.getDouble("designCost", 0.0);
-            //double currentRepublishCost = currentPromotion.getDouble("republishCost", 0.0);
-            //double totalCost = publisingCost + currentPublisingCost + currentDesignCost + currentRepublishCost;
-            //String comment = "Advertisement  Re-published. Cost: " + publisingCost + " Total Cost: " + totalCost;
             daoPromotion.republishPromotionData(promotion);
 
-            //addToCommunicationTrailByPromotion(pid, promotionId, currentPromotion.getString("promotionType"), comment, DataUtil.STATUS_REPUBLISHED);
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
             throw ex;
@@ -1321,14 +1315,15 @@ public class PropertyManager implements IPropertyManager {
                 actionAt = promotion.getLong("republishDate");
             }
 
-            double currentPublisingCost = currentPromotion.getDouble("publisingCost", 0.0);
-            double currentDesignCost = currentPromotion.getDouble("designCost", 0.0);
-            double currentRepublishCost = currentPromotion.getDouble("republishCost", 0.0);
-            double totalCost = publisingCost + currentPublisingCost + currentDesignCost + currentRepublishCost;
+            //double currentPublisingCost = currentPromotion.getDouble("publisingCost", 0.0);
+            //double currentDesignCost = currentPromotion.getDouble("designCost", 0.0);
+            //double currentRepublishCost = currentPromotion.getDouble("republishCost", 0.0);
 
-            String comment = "Advertisement  Re-published. Cost: " + publisingCost + " Total Cost: " + totalCost;
-
+            // double totalCost = publisingCost + currentPublisingCost + currentDesignCost + currentRepublishCost;
             daoPromotion.republishPromotion(pid, promotionId);
+
+            double totalCost = daoPromotion.getPromotionTotalCost(pid);
+            String comment = "Advertisement  Re-published. Cost: " + publisingCost + " Total Cost: " + totalCost;
 
             addToCommunicationTrailByPromotion(pid, promotionId, currentPromotion.getString("promotionType"), comment, DataUtil.STATUS_REPUBLISHED, actionAt);
 

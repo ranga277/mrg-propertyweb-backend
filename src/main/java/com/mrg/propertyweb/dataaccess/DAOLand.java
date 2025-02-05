@@ -68,15 +68,17 @@ public class DAOLand implements IDAOLand {
 
             if (propertyId.isEmpty()) {
                 propertyId = DAOIDGenerator.getId("land", land.getPrefix(), DataUtil.FORMAT_5);
-                String name = propertyId + "-" + land.getName();
-                land.setName(name);
+                //String name = propertyId + "-" + land.getName();
+                //land.setName(name);
             }
 
             Map<String, Object> params = new HashMap<>();
             params.put("pid", id);
             params.put("propertyId", propertyId);
             params.put("name", land.getName());
-            params.put("address", land.getAddress());
+            params.put("addressAssessmentNo", land.getAddressAssessmentNo());
+            params.put("addressStreetName", land.getAddressStreetName());
+            params.put("addressTown", land.getAddressTown());
             params.put("description", land.getDescription());
             params.put("localAuthorityArea", land.getLocalAuthorityArea());
             params.put("approvedSurveyPlan", land.isApprovedSurveyPlan());
@@ -128,7 +130,9 @@ public class DAOLand implements IDAOLand {
             String qString = "CREATE (l:Land {"
                     + "pid:$pid, "
                     + "name:$name, "
-                    + "address:$address, "
+                    + "addressAssessmentNo:$addressAssessmentNo,"
+                    + "addressStreetName:$addressStreetName,"
+                    + "addressTown:$addressTown,"
                     + "description:$description, "
                     + "localAuthorityArea:$localAuthorityArea, "
                     + "approvedSurveyPlan:$approvedSurveyPlan, "
@@ -328,7 +332,9 @@ public class DAOLand implements IDAOLand {
             params.put("pid", land.getPid());
             params.put("propertyId", land.getPropertyId());
             params.put("name", land.getName());
-            params.put("address", land.getAddress());
+            params.put("addressAssessmentNo", land.getAddressAssessmentNo());
+            params.put("addressStreetName", land.getAddressStreetName());
+            params.put("addressTown", land.getAddressTown());
             params.put("description", land.getDescription());
             params.put("localAuthorityArea", land.getLocalAuthorityArea());
 
@@ -400,7 +406,9 @@ public class DAOLand implements IDAOLand {
 
             String qString = "MATCH (l:Land {pid:$pid}), (p:Property {pid:$pid}) "
                     + "SET l.name = $name, "
-                    + "l.address = $address, "
+                    + "l.addressAssessmentNo = $addressAssessmentNo, "
+                    + "l.addressStreetName = $addressStreetName, "
+                    + "l.addressTown = $addressTown, "
                     + "l.description = $description, "
                     + "l.localAuthorityArea = $localAuthorityArea, "
                     + "l.approvedSurveyPlan = $approvedSurveyPlan, "
