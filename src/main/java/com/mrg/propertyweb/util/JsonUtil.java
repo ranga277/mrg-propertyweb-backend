@@ -53,10 +53,10 @@ public class JsonUtil {
         DOLand land = new DOLand();
 
         if (house != null) {
-   
+
             land.setSellerId(house.getSellerId());
-            land.setRentAgentId(house.getRentAgentId());
-            land.setSellAgentId(house.getSellAgentId());
+            //land.setRentAgentId(house.getRentAgentId());
+            //land.setSellAgentId(house.getSellAgentId());
             land.setOwnership(house.getOwnership());
             land.setOwners(house.getOwners());
             land.setNote(house.getNote());
@@ -85,6 +85,11 @@ public class JsonUtil {
             land.setInspectionInstruction(house.getInspectionInstruction());
             land.setRentInformation(house.getRentInformation());
             land.setSellInformation(house.getSellInformation());
+            land.setProvince(house.getProvince());
+            land.setDistrict(house.getDistrict());
+            land.setDsDivision(house.getDsDivision());
+            land.setIsLocationCanShare(house.isIsLocationCanShare());
+
         }
 
         return land;
