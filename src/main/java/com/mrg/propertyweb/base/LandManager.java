@@ -182,6 +182,7 @@ public class LandManager implements ILandManager {
 
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, land.getRentOrSell());
 
+            land.setStatus(DataUtil.STATUS_REGISTERED);
             String pid = daoLand.create(userId, land, predefinedDocuments);
 
             DOLand propertyData = daoLand.get(pid);
@@ -334,6 +335,10 @@ public class LandManager implements ILandManager {
                 }
             }
             daoLand.update(land);
+
+            if (land.getStatus().equals(DataUtil.STATUS_INCOMPLETED)) {
+                daoProperty.setStatus(pid, DataUtil.STATUS_REGISTERED);
+            }
 
             return daoLand.get(pid);
 

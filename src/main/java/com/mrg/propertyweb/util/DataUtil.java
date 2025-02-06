@@ -36,6 +36,7 @@ public class DataUtil {
     public final static String STATUS_ACTIVE = "ACTIVE";
     public final static String STATUS_INACTIVE = "INACTIVE";
     public final static String STATUS_DELETED = "DELETED";
+    public final static String STATUS_INCOMPLETED = "INCOMPLETED";
 
     //Promotion - Planning, In progress, Published
     public final static String STATUS_PLANNING = "Planning";
@@ -115,5 +116,7 @@ public class DataUtil {
 
     public final static String PREFIX_LAND_SELL = "SL";
     public final static String PREFIX_LAND_RENT = "RL";
+
+    public final static String APPLICATION_HOUSE_LAND = "House @ Land Value";
 
 }

@@ -20,13 +20,16 @@ import com.mrg.propertyweb.dataobject.DOListCountResult;
 import java.util.ArrayList;
 import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOHouse;
+import com.mrg.propertyweb.dataaccess.IDAOLand;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
 import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOHouseFloor;
+import com.mrg.propertyweb.dataobject.DOLand;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.util.DataUtil;
+import com.mrg.propertyweb.util.JsonUtil;
 
 /**
  *
@@ -227,6 +230,14 @@ public class HouseManager implements IHouseManager {
             }
 
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, house.getRentOrSell());
+
+            if (application.equals(DataUtil.APPLICATION_HOUSE_LAND)) {
+                IDAOLand daoLand = daoFactory.getLandDAO();
+                DOLand land = JsonUtil.convertHouseToLand(house);
+                land.setStatus(DataUtil.STATUS_INCOMPLETED);
+                String referenceId = daoLand.create(userId, land, new ArrayList<DOPredefinedDocument>());
+                house.setReferenceId(referenceId);
+            }
 
             String pid = daoHouse.create(userId, house, predefinedDocuments, noOfRooms, noOfBathrooms);
 
@@ -430,6 +441,7 @@ public class HouseManager implements IHouseManager {
             }
 
             daoHouse.update(house, noOfRooms, noOfBathrooms);
+
             DOHouse propertyData = daoHouse.get(pid);
 
             return propertyData;

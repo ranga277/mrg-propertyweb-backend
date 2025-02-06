@@ -15,6 +15,7 @@ public class DOProperty {
 
     private String pid;
     private String propertyId;
+    private String referenceId;
     private String prefix;
     private String sellerId;
     private String sellerName;
@@ -68,6 +69,14 @@ public class DOProperty {
 
     public void setPropertyId(String propertyId) {
         this.propertyId = propertyId;
+    }
+
+    public String getReferenceId() {
+        return referenceId;
+    }
+
+    public void setReferenceId(String referenceId) {
+        this.referenceId = referenceId;
     }
 
     public String getPrefix() {
