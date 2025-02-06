@@ -1229,12 +1229,12 @@ public class PropertyManager implements IPropertyManager {
             //double designCost = currentPromotion.getDouble("designCost", 0.0);
             //double totalCost = publisingCost + designCost;
             long actionAt = currentPromotion.getLong("publishDate");
-            
-             double totalCost = daoPromotion.getPromotionTotalCost(pid);
-
-            String comment = "Advertiesment published. Cost: " + publisingCost + " Total Cost: " + totalCost;
 
             daoPromotion.publishPromotion(pid, promotionId);
+
+            double totalCost = daoPromotion.getPromotionTotalCost(pid);
+
+            String comment = "Advertiesment published. Cost: " + publisingCost + " Total Cost: " + totalCost;
 
             addToCommunicationTrailByPromotion(pid, promotionId, currentPromotion.getString("promotionType"), comment, DataUtil.STATUS_PUBLISHED, actionAt);
 
@@ -1318,7 +1318,6 @@ public class PropertyManager implements IPropertyManager {
             //double currentPublisingCost = currentPromotion.getDouble("publisingCost", 0.0);
             //double currentDesignCost = currentPromotion.getDouble("designCost", 0.0);
             //double currentRepublishCost = currentPromotion.getDouble("republishCost", 0.0);
-
             // double totalCost = publisingCost + currentPublisingCost + currentDesignCost + currentRepublishCost;
             daoPromotion.republishPromotion(pid, promotionId);
 

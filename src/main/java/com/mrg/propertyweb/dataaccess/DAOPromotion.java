@@ -621,7 +621,7 @@ public class DAOPromotion implements IDAOPromotion {
                     double count = 0;
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
-                        Value vData = result.next().fields().get(0).value();
+                        Value vData = result.next().fields().get(2).value();
                         count = vData.asDouble();
                         break;
                     }

@@ -11,7 +11,6 @@ import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
-import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DODistance;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOLand;
@@ -64,17 +63,11 @@ public class DAOLand implements IDAOLand {
             long currentTime = Instant.now().getEpochSecond();
             String id = UUID.randomUUID().toString();
 
-            String propertyId = land.getPropertyId();
-
-            if (propertyId.isEmpty()) {
-                propertyId = DAOIDGenerator.getId("land", land.getPrefix(), DataUtil.FORMAT_5);
-
-            }
-
             Map<String, Object> params = new HashMap<>();
             params.put("pid", id);
-            params.put("propertyId", propertyId);
-            params.put("referenceId", land.getReferenceId());
+            params.put("propertyId", land.getPropertyId());
+            params.put("referencePid", land.getReferencePid());
+            params.put("referencePropertyId", land.getReferencePropertyId());
             params.put("name", land.getName());
             params.put("addressAssessmentNo", land.getAddressAssessmentNo());
             params.put("addressStreetName", land.getAddressStreetName());
@@ -161,7 +154,8 @@ public class DAOLand implements IDAOLand {
                     + " -[:HAS_PROPERTY]->(p:Property  {"
                     + "pid:$pid, "
                     + "propertyId:$propertyId,"
-                    + "referenceId:$referenceId,"
+                    + "referencePid:$referencePid,"
+                    + "referencePropertyId:$referencePropertyId,"
                     + "locationLatitude:$locationLatitude, "
                     + "locationLongitude:$locationLongitude, "
                     + "locationCity:$locationCity, "

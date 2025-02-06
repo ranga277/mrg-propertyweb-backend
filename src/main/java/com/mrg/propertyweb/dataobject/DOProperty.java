@@ -15,7 +15,8 @@ public class DOProperty {
 
     private String pid;
     private String propertyId;
-    private String referenceId;
+    private String referencePid;
+    private String referencePropertyId;
     private String prefix;
     private String sellerId;
     private String sellerName;
@@ -71,12 +72,20 @@ public class DOProperty {
         this.propertyId = propertyId;
     }
 
-    public String getReferenceId() {
-        return referenceId;
+    public String getReferencePid() {
+        return referencePid;
     }
 
-    public void setReferenceId(String referenceId) {
-        this.referenceId = referenceId;
+    public void setReferencePid(String referencePid) {
+        this.referencePid = referencePid;
+    }
+
+    public String getReferencePropertyId() {
+        return referencePropertyId;
+    }
+
+    public void setReferencePropertyId(String referencePropertyId) {
+        this.referencePropertyId = referencePropertyId;
     }
 
     public String getPrefix() {
@@ -101,6 +110,14 @@ public class DOProperty {
 
     public void setSellerName(String sellerName) {
         this.sellerName = sellerName;
+    }
+
+    public String getSellerMobile() {
+        return sellerMobile;
+    }
+
+    public void setSellerMobile(String sellerMobile) {
+        this.sellerMobile = sellerMobile;
     }
 
     public String getSellerSalutation() {
@@ -373,14 +390,6 @@ public class DOProperty {
 
     public void setUpdatedAt(long updatedAt) {
         this.updatedAt = updatedAt;
-    }
-
-    public String getSellerMobile() {
-        return sellerMobile;
-    }
-
-    public void setSellerMobile(String sellerMobile) {
-        this.sellerMobile = sellerMobile;
     }
 
 }
