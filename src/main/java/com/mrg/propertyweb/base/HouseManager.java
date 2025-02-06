@@ -70,6 +70,7 @@ public class HouseManager implements IHouseManager {
                 throw new InvalidInputException("Invalid input data");
             }
             String prefix = "";
+            String landPrefix = "";
             String propertyClass = DataUtil.PROPERTY_CLASS_HOUSE;
             house.setPropertyClass(propertyClass);
 
@@ -84,12 +85,14 @@ public class HouseManager implements IHouseManager {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
                     prefix = DataUtil.PREFIX_HOUSE_SELL;
+                    landPrefix = DataUtil.PREFIX_LAND_SELL;
                     break;
                 case DataUtil.TRANSACTION_TYPE_RENT:
                     if (house.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
                     prefix = DataUtil.PREFIX_HOUSE_RENT;
+                    landPrefix = DataUtil.PREFIX_LAND_RENT;
                     break;
                 /*case DataUtil.TRANSACTION_TYPE_BOTH:
                     if (house.getRentInformation() == null) {
@@ -235,8 +238,13 @@ public class HouseManager implements IHouseManager {
                 IDAOLand daoLand = daoFactory.getLandDAO();
                 DOLand land = JsonUtil.convertHouseToLand(house);
                 land.setStatus(DataUtil.STATUS_INCOMPLETED);
-                String referenceId = daoLand.create(userId, land, new ArrayList<DOPredefinedDocument>());
-                house.setReferenceId(referenceId);
+                land.setPropertyClass(DataUtil.PROPERTY_CLASS_LAND);
+                land.setPrefix(landPrefix);
+                String landPropertyId = DAOIDGenerator.getId("land", land.getPrefix(), DataUtil.FORMAT_5);
+                land.setPropertyId(landPropertyId);
+                String referencePid = daoLand.create(userId, land, new ArrayList<DOPredefinedDocument>());
+                house.setReferencePid(referencePid);
+                house.setReferencePropertyId(landPropertyId);
             }
 
             String pid = daoHouse.create(userId, house, predefinedDocuments, noOfRooms, noOfBathrooms);

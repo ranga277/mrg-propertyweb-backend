@@ -113,7 +113,10 @@ public class LandManager implements ILandManager {
                         throw new InvalidInputException("Invalid Property Id. Property Id : " + propertyId);
                     }
                 }
+            } else {
+                propertyId = DAOIDGenerator.getId("land", land.getPrefix(), DataUtil.FORMAT_5);
             }
+
             land.setPropertyId(propertyId);
             land.setPrefix(prefix);
 

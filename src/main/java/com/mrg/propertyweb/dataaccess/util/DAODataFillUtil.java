@@ -172,7 +172,8 @@ public class DAODataFillUtil {
         DOHouse house = new DOHouse();
         house.setPid(getAsString(vProperty.get("pid")));
         house.setPropertyId(getAsString(vProperty.get("propertyId")));
-        house.setReferenceId(getAsString(vProperty.get("referenceId")));
+        house.setReferencePid(getAsString(vProperty.get("referencePid")));
+        house.setReferencePropertyId(getAsString(vProperty.get("referencePropertyId")));
         house.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         house.setKeyIsAvailable(getAsBoolean(vProperty.get("keyIsAvailable")));
         house.setPropertyClass(getAsString(vProperty.get("propertyClass")));
@@ -250,7 +251,8 @@ public class DAODataFillUtil {
         DOHouseShare houseShare = new DOHouseShare();
         houseShare.setPid(getAsString(vProperty.get("pid")));
         houseShare.setPropertyId(getAsString(vProperty.get("propertyId")));
-        houseShare.setReferenceId(getAsString(vProperty.get("referenceId")));
+        houseShare.setReferencePid(getAsString(vProperty.get("referencePid")));
+        houseShare.setReferencePropertyId(getAsString(vProperty.get("referencePropertyId")));
         houseShare.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         houseShare.setKeyIsAvailable(getAsBoolean(vProperty.get("keyIsAvailable")));
         houseShare.setPropertyClass(getAsString(vProperty.get("propertyClass")));
@@ -343,7 +345,8 @@ public class DAODataFillUtil {
         DOLand land = new DOLand();
         land.setPid(getAsString(vProperty.get("pid")));
         land.setPropertyId(getAsString(vProperty.get("propertyId")));
-        land.setReferenceId(getAsString(vProperty.get("referenceId")));
+        land.setReferencePid(getAsString(vProperty.get("referencePid")));
+        land.setReferencePropertyId(getAsString(vProperty.get("referencePropertyId")));
         land.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         land.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         land.setCategories(getAsArrayList(vProperty.get("categories")));
@@ -421,7 +424,8 @@ public class DAODataFillUtil {
 
         apartmentUnit.setPid(getAsString(vProperty.get("pid")));
         apartmentUnit.setPropertyId(getAsString(vProperty.get("propertyId")));
-        apartmentUnit.setReferenceId(getAsString(vProperty.get("referenceId")));
+        apartmentUnit.setReferencePid(getAsString(vProperty.get("referencePid")));
+        apartmentUnit.setReferencePropertyId(getAsString(vProperty.get("referencePropertyId")));
         apartmentUnit.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         apartmentUnit.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         apartmentUnit.setCategories(getAsArrayList(vProperty.get("categories")));
@@ -477,7 +481,8 @@ public class DAODataFillUtil {
 
         apartmentUnit.setPid(getAsString(vProperty.get("pid")));
         apartmentUnit.setPropertyId(getAsString(vProperty.get("propertyId")));
-        apartmentUnit.setReferenceId(getAsString(vProperty.get("referenceId")));
+        apartmentUnit.setReferencePid(getAsString(vProperty.get("referencePid")));
+        apartmentUnit.setReferencePropertyId(getAsString(vProperty.get("referencePropertyId")));
         apartmentUnit.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         apartmentUnit.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         apartmentUnit.setCategories(getAsArrayList(vProperty.get("categories")));
@@ -971,7 +976,8 @@ public class DAODataFillUtil {
         DOProperty property = new DOProperty();
         property.setPid(getAsString(vProperty.get("pid")));
         property.setPropertyId(getAsString(vProperty.get("propertyId")));
-        property.setReferenceId(getAsString(vProperty.get("referenceId")));
+        property.setReferencePid(getAsString(vProperty.get("referencePid")));
+        property.setReferencePropertyId(getAsString(vProperty.get("referencePropertyId")));
         property.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         property.setKeyIsAvailable(getAsBoolean(vProperty.get("keyIsAvailable")));
         property.setPropertyClass(getAsString(vProperty.get("propertyClass")));
@@ -1185,7 +1191,8 @@ public class DAODataFillUtil {
         DOLandShare land = new DOLandShare();
         land.setPid(getAsString(vProperty.get("pid")));
         land.setPropertyId(getAsString(vProperty.get("propertyId")));
-        land.setReferenceId(getAsString(vProperty.get("referenceId")));
+        land.setReferencePid(getAsString(vProperty.get("referencePid")));
+        land.setReferencePropertyId(getAsString(vProperty.get("referencePropertyId")));
         land.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
         land.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         land.setCategories(getAsArrayList(vProperty.get("categories")));

@@ -53,8 +53,7 @@ public class JsonUtil {
         DOLand land = new DOLand();
 
         if (house != null) {
-            land.setPropertyId("");
-            land.setPrefix("");
+   
             land.setSellerId(house.getSellerId());
             land.setRentAgentId(house.getRentAgentId());
             land.setSellAgentId(house.getSellAgentId());

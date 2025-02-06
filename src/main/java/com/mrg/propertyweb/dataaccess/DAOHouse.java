@@ -78,7 +78,8 @@ public class DAOHouse implements IDAOHouse {
             Map<String, Object> params = new HashMap<>();
             params.put("pid", id);
             params.put("propertyId", propertyId);
-            params.put("referenceId", house.getReferenceId());
+            params.put("referencePid", house.getReferencePid());
+            params.put("referencePropertyId", house.getReferencePropertyId());
             params.put("name", house.getName());
             params.put("addressAssessmentNo", house.getAddressAssessmentNo());
             params.put("addressStreetName", house.getAddressStreetName());
@@ -210,7 +211,8 @@ public class DAOHouse implements IDAOHouse {
                     + " -[:HAS_PROPERTY]->(p:Property  {"
                     + "pid:$pid, "
                     + "propertyId:$propertyId,"
-                    + "referenceId:$referenceId,"
+                    + "referencePid:$referencePid,"
+                    + "referencePropertyId:$referencePropertyId,"
                     + "locationLatitude:$locationLatitude, "
                     + "locationLongitude:$locationLongitude, "
                     + "locationCity:$locationCity, "
