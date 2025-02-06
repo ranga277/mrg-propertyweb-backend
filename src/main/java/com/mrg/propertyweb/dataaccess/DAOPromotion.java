@@ -613,7 +613,7 @@ public class DAOPromotion implements IDAOPromotion {
         try {
 
             //String queryString = "MATCH (p:Promotion) WHERE p.deleted = false and p.pid ='" + pid + "' OPTIONAL MATCH (rp:RepublishPromotion {pid:'" + pid + "'}) RETURN SUM(p.publisingCost) + SUM(p.designCost) +SUM(rp.publisingCost) as totalCost";
-            String queryString = "MATCH (p:Promotion) WHERE p.deleted = false AND p.pid = '" + pid + "' WITH SUM(p.publisingCost) + SUM(p.designCost) AS totalCost1 MATCH (rp:RepublishPromotion) WHERE rp.pid = '" + pid + "' RETURN totalCost1, SUM(rp.publisingCost) AS totalCost2, (totalCost1 + SUM(rp.publisingCost)) AS grandTotal";
+            String queryString = "MATCH (p:Promotion) WHERE p.deleted = false AND p.pid = '" + pid + "' WITH SUM(p.publisingCost) + SUM(p.designCost) AS totalCost1 OPTIONAL MATCH (rp:RepublishPromotion) WHERE rp.pid = '" + pid + "' RETURN totalCost1, SUM(rp.publisingCost) AS totalCost2, (totalCost1 + SUM(rp.publisingCost)) AS grandTotal";
             try (Session session = dbFactory.getSession()) {
 
                 final String sql = queryString;
