@@ -5,6 +5,8 @@
  */
 package com.mrg.propertyweb.util;
 
+import com.mrg.propertyweb.dataobject.DOHouse;
+import com.mrg.propertyweb.dataobject.DOLand;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 
@@ -45,6 +47,48 @@ public class JsonUtil {
 
         return allocateAreasSearch.encode();
 
+    }
+
+    public static DOLand convertHouseToLand(DOHouse house) {
+        DOLand land = new DOLand();
+
+        if (house != null) {
+            land.setPropertyId("");
+            land.setPrefix("");
+            land.setSellerId(house.getSellerId());
+            land.setRentAgentId(house.getRentAgentId());
+            land.setSellAgentId(house.getSellAgentId());
+            land.setOwnership(house.getOwnership());
+            land.setOwners(house.getOwners());
+            land.setNote(house.getNote());
+            land.setRentOrSell(house.getRentOrSell());
+            land.setExclusive(house.isExclusive());
+            land.setSameAsOwner(house.isSameAsOwner());
+            land.setLocationLatitude(house.getLocationLatitude());
+            land.setLocationLongitude(house.getLocationLongitude());
+            land.setLocationCity(house.getLocationCity());
+            land.setAddressAssessmentNo(house.getAddressAssessmentNo());
+            land.setAddressStreetName(house.getAddressStreetName());
+            land.setAddressTown(house.getAddressTown());
+            land.setDescription(house.getDescription());
+            land.setLocalAuthorityArea(house.getLocalAuthorityArea());
+            land.setLandmarks(house.getLandmarks());
+            land.setTowns(house.getTowns());
+            land.setBusStops(house.getBusStops());
+            land.setRailwayStations(house.getRailwayStations());
+            land.setMetroStations(house.getMetroStations());
+            land.setLandAreaPerch(house.getLandAreaPerch());
+            land.setAccessRoad(house.getAccessRoad());
+            land.setRoadWidth(house.getRoadWidth());
+            land.setViews(house.getViews());
+            land.setInspectionPersonName(house.getInspectionPersonName());
+            land.setInspectionPersonContact(house.getInspectionPersonContact());
+            land.setInspectionInstruction(house.getInspectionInstruction());
+            land.setRentInformation(house.getRentInformation());
+            land.setSellInformation(house.getSellInformation());
+        }
+
+        return land;
     }
 
 }

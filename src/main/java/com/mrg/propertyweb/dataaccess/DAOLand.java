@@ -68,13 +68,13 @@ public class DAOLand implements IDAOLand {
 
             if (propertyId.isEmpty()) {
                 propertyId = DAOIDGenerator.getId("land", land.getPrefix(), DataUtil.FORMAT_5);
-                //String name = propertyId + "-" + land.getName();
-                //land.setName(name);
+
             }
 
             Map<String, Object> params = new HashMap<>();
             params.put("pid", id);
             params.put("propertyId", propertyId);
+            params.put("referenceId", land.getReferenceId());
             params.put("name", land.getName());
             params.put("addressAssessmentNo", land.getAddressAssessmentNo());
             params.put("addressStreetName", land.getAddressStreetName());
@@ -109,7 +109,7 @@ public class DAOLand implements IDAOLand {
             params.put("dsDivision", land.getDsDivision());
             params.put("province", land.getProvince());
             params.put("district", land.getDistrict());
-            params.put("status", DataUtil.STATUS_REGISTERED);
+            params.put("status", land.getStatus());
             params.put("propertyClass", land.getPropertyClass());
             params.put("categories", land.getCategories());
             params.put("sellerId", land.getSellerId());
@@ -161,6 +161,7 @@ public class DAOLand implements IDAOLand {
                     + " -[:HAS_PROPERTY]->(p:Property  {"
                     + "pid:$pid, "
                     + "propertyId:$propertyId,"
+                    + "referenceId:$referenceId,"
                     + "locationLatitude:$locationLatitude, "
                     + "locationLongitude:$locationLongitude, "
                     + "locationCity:$locationCity, "
