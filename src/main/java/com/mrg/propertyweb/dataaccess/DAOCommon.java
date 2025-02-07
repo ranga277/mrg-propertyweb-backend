@@ -209,6 +209,33 @@ public class DAOCommon implements IDAOCommon {
 
     @Override
     public JsonObject objectDetail(String type, String name) throws CustomException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+
+            String queryString = "MATCH (n:" + type + ") WHERE n.name = $name  RETURN n";
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("name", name);
+
+            try (Session session = dbFactory.getSession()) {
+
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    JsonObject jsonObject = null;
+                    Result result = (Result) tx.run(sql, params);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        jsonObject = DAODataFillUtil.getAsJsonObject(vData.get("data"));
+                        break;
+                    }
+                    return jsonObject;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
     }
 }
