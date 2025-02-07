@@ -206,4 +206,9 @@ public class DAOCommon implements IDAOCommon {
             throw new DatabaseException(ex.getMessage());
         }
     }
+
+    @Override
+    public JsonObject objectDetail(String type, String name) throws CustomException {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }

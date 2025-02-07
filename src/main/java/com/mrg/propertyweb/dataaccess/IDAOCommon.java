@@ -27,4 +27,6 @@ public interface IDAOCommon {
 
     public ArrayList<JsonObject> objectList(String type) throws CustomException;
 
+    public JsonObject objectDetail(String type, String name) throws CustomException;
+
 }

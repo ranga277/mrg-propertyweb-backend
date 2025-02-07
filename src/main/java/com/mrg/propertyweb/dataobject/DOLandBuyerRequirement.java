@@ -21,6 +21,7 @@ public class DOLandBuyerRequirement extends DOBuyerRequirement {
     private double budgetMin;
     private double budgetMax;
     private boolean approvedSurveyPlan;
+    private boolean foreignersOnly;
     private ArrayList<String> landShapes = new ArrayList<>();
     private boolean floodRisk;
     private ArrayList<String> application = new ArrayList<>();
@@ -96,6 +97,14 @@ public class DOLandBuyerRequirement extends DOBuyerRequirement {
 
     public void setApprovedSurveyPlan(boolean approvedSurveyPlan) {
         this.approvedSurveyPlan = approvedSurveyPlan;
+    }
+
+    public boolean isForeignersOnly() {
+        return foreignersOnly;
+    }
+
+    public void setForeignersOnly(boolean foreignersOnly) {
+        this.foreignersOnly = foreignersOnly;
     }
 
     public ArrayList<String> getLandShapes() {
