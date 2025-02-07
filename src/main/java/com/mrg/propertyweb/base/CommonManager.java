@@ -69,6 +69,7 @@ public class CommonManager implements ICommonManager {
                 case "PROMOTION_ONSITE_BANNER_ADSIZES":
                 case "PROMOTION_ONSITE_HOARDING_ADSIZES":
                 case "PROMOTION_BROCHURE_ADSIZES":
+                case "PROMOTION_ONSITE_SIGN_BOARD_ADSIZES":
                 case "LAND_BOUNDARIES":
                 case "LAND_UTILITIES_AND_INFRASTRUCTURE":
 
@@ -148,6 +149,7 @@ public class CommonManager implements ICommonManager {
                 case "PROMOTION_ONSITE_BANNER_ADSIZES":
                 case "PROMOTION_ONSITE_HOARDING_ADSIZES":
                 case "PROMOTION_BROCHURE_ADSIZES":
+                case "PROMOTION_ONSITE_SIGN_BOARD_ADSIZES":
                 case "HOUSE_OUTDOOR_AND_INFRASTRUCTURE":
                 case "LAND_BOUNDARIES":
                 case "LAND_UTILITIES_AND_INFRASTRUCTURE":

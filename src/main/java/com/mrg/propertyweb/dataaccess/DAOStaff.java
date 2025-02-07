@@ -11,6 +11,7 @@ import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOStaff;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
@@ -292,15 +293,20 @@ public class DAOStaff implements IDAOStaff {
     @Override
     public DOStaff get(String staffId) throws CustomException {
         try {
-            String queryString = "MATCH (a:Staff) WHERE a.staffId = '" + staffId + "' RETURN a";
+            String queryString = "MATCH (a:Staff) WHERE a.staffId = '" + staffId + "' OPTIONAL MATCH (c:Account) WHERE c.accountId = a.staffId RETURN a,c";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
                     DOStaff staff = null;
                     Result result = (Result) tx.run(queryString);
                     while (result.hasNext()) {
-                        Value vData = result.next().fields().get(0).value();
+                        org.neo4j.driver.Record record = result.next();
+                        Value vData = record.get("a");
+                        Value vAccount = record.get("c");
                         staff = DAODataFillUtil.getStaff(vData, false);
+                        if (!vAccount.isNull()) {
+                            staff.setHasAccount(true);
+                        }
                         break;
                     }
 
@@ -574,7 +580,7 @@ public class DAOStaff implements IDAOStaff {
             if (!whereClause.isEmpty()) {
                 queryString = queryString + " WHERE " + whereClause;
             }
-            queryString = queryString + " RETURN a ";
+            queryString = queryString + " OPTIONAL MATCH (c:Account) WHERE c.accountId = a.staffId RETURN a,c ";
 
             if (orderFields != null && !orderFields.isEmpty()) {
                 String orderStr = String.join(",a.", orderFields);
@@ -595,11 +601,17 @@ public class DAOStaff implements IDAOStaff {
                 ArrayList<DOStaff> list = new ArrayList<>();
                 final String sql = queryString;
                 return session.executeRead(tx -> {
-
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
-                        Value vData = result.next().fields().get(0).value();
-                        list.add(DAODataFillUtil.getStaff(vData, true));
+                        org.neo4j.driver.Record record = result.next();
+                        Value vData = record.get("a");
+                        Value vAccount = record.get("c");
+                        DOStaff staff = DAODataFillUtil.getStaff(vData, true);
+                        if (!vAccount.isNull()) {
+                            staff.setHasAccount(true);
+                        }
+                        list.add(staff);
+
                     }
                     return list;
                 });
