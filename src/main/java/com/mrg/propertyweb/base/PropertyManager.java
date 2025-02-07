@@ -856,6 +856,7 @@ public class PropertyManager implements IPropertyManager {
                         throw new DoesNotExistException("publisingCost does not exist.");
                     }
                 }
+                break;
                 default:
                     throw new InvalidInputException("Invalid Promotion Type. Promotion Type : " + promotionType);
             }

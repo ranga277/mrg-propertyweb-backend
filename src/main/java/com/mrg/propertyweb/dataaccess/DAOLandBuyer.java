@@ -60,13 +60,13 @@ public class DAOLandBuyer implements IDAOLandBuyer {
             params.put("createdAt", currentTime);
             params.put("updatedAt", 0);
             params.put("deleted", false);
-
             params.put("landAreaPerchFilter", buyerRequirement.isLandAreaPerchFilter());
             params.put("landAreaPerchMin", buyerRequirement.getLandAreaPerchMin());
             params.put("landAreaPerchMax", buyerRequirement.getLandAreaPerchMax());
             params.put("budgetFilter", buyerRequirement.isBudgetFilter());
             params.put("budgetMin", buyerRequirement.getBudgetMin());
             params.put("budgetMax", buyerRequirement.getBudgetMax());
+            params.put("foreignersOnly", buyerRequirement.isForeignersOnly());
             params.put("approvedSurveyPlan", buyerRequirement.isApprovedSurveyPlan());
             params.put("landShapes", buyerRequirement.getLandShapes());
             params.put("floodRisk", buyerRequirement.isFloodRisk());
@@ -100,6 +100,7 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                     + "budgetFilter:$budgetFilter,"
                     + "budgetMin:$budgetMin,"
                     + "budgetMax:$budgetMax,"
+                    + "foreignersOnly:$foreignersOnly,"
                     + "approvedSurveyPlan:$approvedSurveyPlan,"
                     + "landShapes:$landShapes,"
                     + "floodRisk:$floodRisk,"
@@ -158,17 +159,22 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                     + " DETACH DELETE abr,l";
 
             Map<String, Object> params = new HashMap<>();
-            params.put("categories", buyerRequirement.getCategories());
+            params.put("buyerId", buyerRequirement.getBuyerId());
             params.put("buyerRequirementId", buyerRequirement.getBuyerRequirementId());
             params.put("name", buyerRequirement.getName());
+            params.put("propertyClass", buyerRequirement.getPropertyClass());
+            params.put("categories", buyerRequirement.getCategories());
             params.put("transactionType", buyerRequirement.getTransactionType());
-            params.put("updatedAt", currentTime);
+            params.put("createdAt", currentTime);
+            params.put("updatedAt", 0);
+            params.put("deleted", false);
             params.put("landAreaPerchFilter", buyerRequirement.isLandAreaPerchFilter());
             params.put("landAreaPerchMin", buyerRequirement.getLandAreaPerchMin());
             params.put("landAreaPerchMax", buyerRequirement.getLandAreaPerchMax());
             params.put("budgetFilter", buyerRequirement.isBudgetFilter());
             params.put("budgetMin", buyerRequirement.getBudgetMin());
             params.put("budgetMax", buyerRequirement.getBudgetMax());
+            params.put("foreignersOnly", buyerRequirement.isForeignersOnly());
             params.put("approvedSurveyPlan", buyerRequirement.isApprovedSurveyPlan());
             params.put("landShapes", buyerRequirement.getLandShapes());
             params.put("floodRisk", buyerRequirement.isFloodRisk());
@@ -198,10 +204,14 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                     + "budgetMin:$budgetMin,"
                     + "budgetMax:$budgetMax,"
                     + "foreignersOnly:$foreignersOnly,"
-                    + "electricity:$electricity,"
-                    + "condition:$condition,"
+                    + "approvedSurveyPlan:$approvedSurveyPlan,"
+                    + "landShapes:$landShapes,"
+                    + "floodRisk:$floodRisk,"
                     + "application:$application,"
-                    + "landDirection:$landDirection,"
+                    + "neighbourhood:$neighbourhood,"
+                    + "direction:$direction,"
+                    + "noiseAndPopulation:$noiseAndPopulation,"
+                    + "level:$level,"
                     + "views:$views,"
                     + "accessRoad:$accessRoad,"
                     + "utilitiesAndInfrastructure:$utilitiesAndInfrastructure,"

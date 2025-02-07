@@ -57,4 +57,13 @@ public interface ICommonManager {
      */
     public ArrayList<JsonObject> objectList(String type) throws CustomException;
 
+    /**
+     *
+     * @param type
+     * @param name
+     * @return
+     * @throws CustomException
+     */
+    public JsonObject objectDetail(String type, String name) throws CustomException;
+
 }
