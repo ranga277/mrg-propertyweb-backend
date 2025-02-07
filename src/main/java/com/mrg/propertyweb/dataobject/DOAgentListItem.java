@@ -33,6 +33,7 @@ public class DOAgentListItem {
     private String transactionType;
     private String status;
     private boolean staff;
+    private boolean hasAccount;
     private long createdAt;
     private long updatedAt;
 
@@ -186,6 +187,14 @@ public class DOAgentListItem {
 
     public void setStaff(boolean staff) {
         this.staff = staff;
+    }
+
+    public boolean isHasAccount() {
+        return hasAccount;
+    }
+
+    public void setHasAccount(boolean hasAccount) {
+        this.hasAccount = hasAccount;
     }
 
     public long getCreatedAt() {

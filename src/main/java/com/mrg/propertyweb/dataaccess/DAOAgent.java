@@ -254,15 +254,20 @@ public class DAOAgent implements IDAOAgent {
     @Override
     public DOAgent get(String agentId) throws CustomException {
         try {
-            String queryString = "MATCH (a:Agent) WHERE a.agentId = '" + agentId + "' RETURN a";
+            String queryString = "MATCH (a:Agent) WHERE a.agentId = '" + agentId + "' OPTIONAL MATCH (c:Account) WHERE c.accountId = a.agentId RETURN a,c";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
                     DOAgent agent = null;
                     Result result = (Result) tx.run(queryString);
                     while (result.hasNext()) {
-                        Value vData = result.next().fields().get(0).value();
+                        org.neo4j.driver.Record record = result.next();
+                        Value vData = record.get("a");
+                        Value vAccount = record.get("c");
                         agent = DAODataFillUtil.getAgent(vData);
+                        if (!vAccount.isNull()) {
+                            agent.setHasAccount(true);
+                        }
                         break;
                     }
                     if (agent != null) {
@@ -536,7 +541,7 @@ public class DAOAgent implements IDAOAgent {
             if (!whereClause.isEmpty()) {
                 queryString = queryString + " WHERE " + whereClause;
             }
-            queryString = queryString + " RETURN a ";
+            queryString = queryString + "  OPTIONAL MATCH (c:Account) WHERE c.accountId = a.agentId RETURN a,c ";
 
             if (orderFields != null && !orderFields.isEmpty()) {
                 String orderStr = String.join(",a.", orderFields);
@@ -560,8 +565,14 @@ public class DAOAgent implements IDAOAgent {
 
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
-                        Value vData = result.next().fields().get(0).value();
-                        list.add(DAODataFillUtil.getAgentListItem(vData));
+                        org.neo4j.driver.Record record = result.next();
+                        Value vData = record.get("a");
+                        Value vAccount = record.get("c");
+                        DOAgentListItem agent = DAODataFillUtil.getAgentListItem(vData);
+                        if (!vAccount.isNull()) {
+                            agent.setHasAccount(true);
+                        }
+                        list.add(agent);
                     }
                     return list;
                 });

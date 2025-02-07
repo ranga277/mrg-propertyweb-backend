@@ -35,6 +35,7 @@ public class DOStaff {
     JsonArray allocateAreas;
     ArrayList<DODocument> documents = new ArrayList<>();
     private String status;
+    private boolean hasAccount;
     private long createdAt;
     private long updatedAt;
 
@@ -204,6 +205,14 @@ public class DOStaff {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public boolean isHasAccount() {
+        return hasAccount;
+    }
+
+    public void setHasAccount(boolean hasAccount) {
+        this.hasAccount = hasAccount;
     }
 
     public long getCreatedAt() {
