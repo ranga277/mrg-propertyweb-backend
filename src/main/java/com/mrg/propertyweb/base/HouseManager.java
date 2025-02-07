@@ -240,7 +240,7 @@ public class HouseManager implements IHouseManager {
                 land.setStatus(DataUtil.STATUS_INCOMPLETED);
                 land.setPropertyClass(DataUtil.PROPERTY_CLASS_LAND);
                 land.setPrefix(landPrefix);
-                String landPropertyId = DAOIDGenerator.getId("land", land.getPrefix(), DataUtil.FORMAT_5);
+                String landPropertyId = DAOIDGenerator.getId("land", landPrefix, DataUtil.FORMAT_5);
                 land.setPropertyId(landPropertyId);
                 String referencePid = daoLand.create(userId, land, new ArrayList<DOPredefinedDocument>());
                 house.setReferencePid(referencePid);

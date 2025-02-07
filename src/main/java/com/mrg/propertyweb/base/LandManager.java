@@ -114,7 +114,7 @@ public class LandManager implements ILandManager {
                     }
                 }
             } else {
-                propertyId = DAOIDGenerator.getId("land", land.getPrefix(), DataUtil.FORMAT_5);
+                propertyId = DAOIDGenerator.getId("land", prefix, DataUtil.FORMAT_5);
             }
 
             land.setPropertyId(propertyId);
