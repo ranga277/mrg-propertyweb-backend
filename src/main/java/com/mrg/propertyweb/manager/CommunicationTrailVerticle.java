@@ -11,6 +11,7 @@ import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.exceptions.UnknownException;
 import com.mrg.propertyweb.base.CommunicationTrailManager;
+import com.mrg.propertyweb.dataobject.DOAgentCallRecording;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
@@ -93,6 +94,12 @@ public class CommunicationTrailVerticle extends AbstractVerticle {
                 case "communication_trail.property":
                     result = communicationTrailPropertyList(req.getJsonObject("data"));
                     break;
+                case "communication_trail.recording_upload":
+                    result = communicationTrailRecordingUpload(req.getJsonObject("data"));
+                    break;
+                case "communication_trail.recording_list":
+                    result = communicationTrailRecordingList(req.getJsonObject("data"));
+                    break;
                 default:
                     throw new InvalidInputException("Invalid result");
             }
@@ -143,6 +150,18 @@ public class CommunicationTrailVerticle extends AbstractVerticle {
     private JsonArray communicationTrailPropertyList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOCommunicationTrail> result = communicationTrailManager.listByProperty(request.getString("propertyId", ""), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
+        return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject communicationTrailRecordingUpload(JsonObject request) throws CustomException {
+        DOAgentCallRecording agentCallRecording = gson.fromJson(request.encode(), DOAgentCallRecording.class);
+        DOAgentCallRecording result = communicationTrailManager.agentRecordingUpload(agentCallRecording, request.getString("uploadedFileName"), request.getString("contentType"));
+        return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonArray communicationTrailRecordingList(JsonObject request) throws CustomException {
+        DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
+        ArrayList<DOAgentCallRecording> result = communicationTrailManager.agentRecordingList(request.getString("agentId", ""), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
     }
 

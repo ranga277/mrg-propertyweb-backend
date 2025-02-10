@@ -60,6 +60,7 @@ public class RestVerticle extends AbstractVerticle {
         router.route("/*").handler(StaticHandler.create());
         router.get("/health").handler(this::handleHealth);
         router.get("/media").handler(this::getMedia);
+        router.get("/recording").handler(this::getRecording);
 
         AccountHandler accountHandler = new AccountHandler(vertx, router);
         router.route().subRouter(accountHandler.getSubRouter());
@@ -237,6 +238,35 @@ public class RestVerticle extends AbstractVerticle {
                             .putHeader("content-type", "application/json")
                             .end(ResponseBuilderUtil.getFaultResponseContent(ex).encode());
                 }
+            } else {
+                ServerFailedException ex = new ServerFailedException("file not found");
+                ctx.response().setStatusCode(400)
+                        .putHeader("content-type", "application/json")
+                        .end(ResponseBuilderUtil.getFaultResponseContent(ex).encode());
+            }
+
+        } catch (Exception e) {
+            ServerFailedException ex = new ServerFailedException(e.getMessage());
+            ctx.response().setStatusCode(400)
+                    .putHeader("content-type", "application/json")
+                    .end(ResponseBuilderUtil.getFaultResponseContent(ex).encode());
+        }
+    }
+
+    private void getRecording(RoutingContext ctx) {
+        try {
+            String recording = ctx.request().getParam("recording");
+
+            if (recording == null) {
+                throw new InvalidInputException("Invalid recording");
+            }
+
+            String mediaPath = DataUtil.MEDIA_BASE_PATH + "/" + recording;
+            File file = new File(mediaPath);
+            if (file.isFile()) {
+                HttpServerResponse response = ctx.response();
+                response.sendFile(file.getAbsolutePath());
+
             } else {
                 ServerFailedException ex = new ServerFailedException("file not found");
                 ctx.response().setStatusCode(400)

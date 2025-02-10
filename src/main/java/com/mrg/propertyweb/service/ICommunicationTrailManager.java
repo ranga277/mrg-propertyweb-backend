@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.service;
 
+import com.mrg.propertyweb.dataobject.DOAgentCallRecording;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
@@ -75,17 +76,40 @@ public interface ICommunicationTrailManager {
      * @throws CustomException
      */
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
-    
+
     /**
-     *  get CommunicationTrail list by Project Id
-     * 
+     * get CommunicationTrail list by Project Id
+     *
      * @param propertyId
      * @param filterData
      * @param orderFields
      * @param isDescending
      * @return
-     * @throws CustomException 
+     * @throws CustomException
      */
     public ArrayList<DOCommunicationTrail> listByProperty(String propertyId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+
+    /**
+     * Agent Recording Upload
+     *
+     * @param callRecording
+     * @param uploadedFileName
+     * @param contentType
+     * @return AgentCallRecording
+     * @throws CustomException
+     */
+    public DOAgentCallRecording agentRecordingUpload(DOAgentCallRecording callRecording, String uploadedFileName, String contentType) throws CustomException;
+
+    /**
+     * Agent Recording List
+     *
+     * @param agentId
+     * @param filterData
+     * @param orderFields
+     * @param isDescending
+     * @return Agent Recording List
+     * @throws CustomException
+     */
+    public ArrayList<DOAgentCallRecording> agentRecordingList(String agentId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
 }

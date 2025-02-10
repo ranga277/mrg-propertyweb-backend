@@ -6,6 +6,8 @@
 package com.mrg.propertyweb.manager;
 
 import com.mrg.propertyweb.exceptions.AuthorizationFailedException;
+import com.mrg.propertyweb.exceptions.CustomException;
+import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.EventBusMessageUtil;
 import com.mrg.propertyweb.util.JwtTokenUtil;
@@ -15,10 +17,14 @@ import io.vertx.core.eventbus.DeliveryOptions;
 import io.vertx.core.http.HttpServerResponse;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
+import io.vertx.ext.web.FileUpload;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
 import io.vertx.ext.web.handler.BodyHandler;
 import io.vertx.ext.web.handler.JWTAuthHandler;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -56,6 +62,9 @@ public class CommunicationTrailHandler {
         subRouter.post(mountPoint + "/list").handler(ctx -> authorize(ctx, "list")).handler(this::handleCommunicationTrailList);
         subRouter.post(mountPoint + "/count").handler(ctx -> authorize(ctx, "count")).handler(this::handleCommunicationTrailCount);
         subRouter.post(mountPoint + "/property/:propertyId/list").handler(ctx -> authorize(ctx, "property_list")).handler(this::handlePropertyCommunicationTrail);
+
+        subRouter.post(mountPoint + "/recording/:agentId/").handler(ctx -> authorize(ctx, "recording_upload")).handler(this::handleCommunicationTrailRecordingUpload);
+        subRouter.post(mountPoint + "/recording/:agentId/list").handler(ctx -> authorize(ctx, "recording_list")).handler(this::handleCommunicationTrailRecordingList);
     }
 
     public Router getSubRouter() {
@@ -99,6 +108,12 @@ public class CommunicationTrailHandler {
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
             case "property_list":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "recording_upload":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "recording_list":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
 
@@ -259,6 +274,143 @@ public class CommunicationTrailHandler {
                 ErrorResponse.internalError(ctx, res.cause());
             }
         });
+    }
+
+    private void handleCommunicationTrailRecordingUpload(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String uploadedFileName = null;
+        String contentType = null;
+        JsonObject reqObj = new JsonObject();
+        String agentId = ctx.request().getParam("agentId");
+        reqObj.put("agentId", agentId);
+        String mobileNumber = ctx.request().getParam("mobileNumber");
+        reqObj.put("mobileNumber", mobileNumber);
+        String contactName = ctx.request().getParam("contactName");
+        reqObj.put("contactName", contactName);
+        String note = ctx.request().getParam("note");
+        reqObj.put("note", note);
+
+        String ignored = ctx.request().getParam("ignored");
+        if (ignored == null || ignored.isEmpty()) {
+            ignored = "false";
+        }
+        reqObj.put("ignored", Boolean.valueOf(ignored));
+        String callDuration = ctx.request().getParam("callDuration");
+        if (callDuration == null || callDuration.isEmpty()) {
+            callDuration = "0";
+        }
+        reqObj.put("callDuration", Integer.valueOf(callDuration));
+        String callEndedAt = ctx.request().getParam("callEndedAt");
+        if (callEndedAt == null || callEndedAt.isEmpty()) {
+            callEndedAt = "0";
+        }
+        reqObj.put("callEndedAt", Long.valueOf(callEndedAt));
+        try {
+            if (!ctx.fileUploads().isEmpty()) {
+                //file uploaded
+                List<String> allowedTypes = new ArrayList<>();
+                String allowedTypesStr = DataUtil.ALLOWED_TYPES_STR;
+                logger.debug("Allowed Media Types: " + allowedTypesStr);
+                if (allowedTypesStr != null) {
+                    allowedTypesStr = allowedTypesStr.trim();
+                    if (!allowedTypesStr.isEmpty()) {
+                        try {
+                            allowedTypes = Arrays.asList(allowedTypesStr.split(","));
+                        } catch (Exception e) {
+                            logger.error("Invalid allwed type configuration");
+                            throw new InvalidInputException("Invalid allwed type configuration");
+                        }
+                    }
+                }
+                for (FileUpload f : ctx.fileUploads()) {
+                    logger.debug("File uploaded to tmp directory");
+                    uploadedFileName = f.uploadedFileName();
+                    contentType = f.contentType();
+                    String[] contentTypeData = contentType.split("/");
+                    logger.debug("Filename:" + f.fileName() + "  Size:" + f.size() + "  type:" + f.contentType());
+                    //check allowed file type                 
+                    if (!allowedTypes.contains(contentTypeData[1])) {
+                        logger.error("Invalid File type");
+                        throw new InvalidInputException("Invalid File type");
+                    }
+                }
+
+                if (uploadedFileName == null) {
+                    throw new InvalidInputException("Invalid Not Found");
+                }
+
+                reqObj.put("uploadedFileName", uploadedFileName);
+                reqObj.put("contentType", contentType);
+
+            }
+            JsonObject msg = EventBusMessageUtil.buildMessage("communication_trail.recording_upload", reqObj);
+            final String fileName = uploadedFileName;
+            vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+                if (res.succeeded()) {
+                    JsonObject msgResult = (JsonObject) res.result().body();
+                    if (msgResult.getBoolean("success")) {
+                        if (fileName != null) {
+                            cleanFile(ctx, fileName);
+                        }
+                        response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                    } else {
+                        if (fileName != null) {
+                            cleanFile(ctx, fileName);
+                        }
+                        ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                    }
+                } else {
+                    if (fileName != null) {
+                        cleanFile(ctx, fileName);
+                    }
+                    logger.error(res.cause().getMessage());
+                    ErrorResponse.internalError(ctx, res.cause());
+                }
+            });
+        } catch (CustomException ex) {
+            if (uploadedFileName != null) {
+                cleanFile(ctx, uploadedFileName);
+            }
+            logger.error("Exception. Create->" + ex.getMessage());
+            ErrorResponse.errorResponse(ctx, ex);
+        } catch (Exception ex) {
+            logger.error("Exception. Create->" + ex.getMessage());
+            ErrorResponse.errorResponse(ctx, new InvalidInputException(ex.getMessage()));
+        }
+    }
+
+    private void handleCommunicationTrailRecordingList(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        String agentId = ctx.request().getParam("agentId");
+        reqObj.put("agentId", agentId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("communication_trail.recording_list", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void cleanFile(RoutingContext ctx, String uploadedFileNameValue) {
+        if (uploadedFileNameValue != null) {
+            ctx.vertx().fileSystem().delete(uploadedFileNameValue, handleResult -> {
+                if (handleResult.succeeded()) {
+                    System.out.println("clean file......");
+                } else {
+                    System.out.println(handleResult.cause().getMessage());
+                    System.out.println("clean error......");
+                }
+            });
+        }
     }
 
 }

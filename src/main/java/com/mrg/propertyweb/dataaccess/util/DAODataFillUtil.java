@@ -11,6 +11,7 @@ import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOAccount;
 import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dataobject.DOAgentCallRecording;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DOAllocateArea;
 import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
@@ -1374,4 +1375,18 @@ public class DAODataFillUtil {
         return commercial;
     }
 
+    public static DOAgentCallRecording getAgentCallRecording(Value vData) {
+        DOAgentCallRecording callRecording = new DOAgentCallRecording();
+        callRecording.setRecordingId(getAsString(vData.get("recordingId")));
+        callRecording.setAgentId(getAsString(vData.get("agentId")));
+        callRecording.setContactName(getAsString(vData.get("contactName")));
+        callRecording.setMobileNumber(getAsString(vData.get("mobileNumber")));
+        callRecording.setNote(getAsString(vData.get("note")));
+        callRecording.setRecording(getAsString(vData.get("recording")));
+        callRecording.setIgnored(getAsBoolean(vData.get("ignored")));
+        callRecording.setCallDuration(getAsInt(vData.get("callDuration")));
+        callRecording.setCreatedAt(getAsLong(vData.get("createdAt")));
+        callRecording.setCallEndedAt(getAsLong(vData.get("callEndedAt")));
+        return callRecording;
+    }
 }
