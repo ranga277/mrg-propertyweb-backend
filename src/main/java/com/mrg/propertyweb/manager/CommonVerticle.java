@@ -135,7 +135,6 @@ public class CommonVerticle extends AbstractVerticle {
             type = request.getString("type");
             request.remove("type");
         }
-        com.google.gson.JsonObject data = gson.fromJson(request.encode(), com.google.gson.JsonObject.class);
         com.google.gson.JsonObject result = commonManager.objectDetail(type, request.getString("name"));
         return new JsonObject(gson.toJson(result));
     }

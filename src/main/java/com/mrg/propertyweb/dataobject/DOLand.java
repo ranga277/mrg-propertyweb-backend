@@ -48,6 +48,11 @@ public class DOLand extends DOProperty {
     private String inspectionPersonName;
     private String inspectionPersonContact;
     private String inspectionInstruction;
+    private String permittedUse;
+    private String roadFrontage;
+    private double pricePerPerch;
+    private double totalValue;
+    private boolean houseAtLandValue;
 
     public String getName() {
         return name;
@@ -327,6 +332,46 @@ public class DOLand extends DOProperty {
 
     public void setInspectionInstruction(String inspectionInstruction) {
         this.inspectionInstruction = inspectionInstruction;
+    }
+
+    public String getPermittedUse() {
+        return permittedUse;
+    }
+
+    public void setPermittedUse(String permittedUse) {
+        this.permittedUse = permittedUse;
+    }
+
+    public String getRoadFrontage() {
+        return roadFrontage;
+    }
+
+    public void setRoadFrontage(String roadFrontage) {
+        this.roadFrontage = roadFrontage;
+    }
+
+    public double getPricePerPerch() {
+        return pricePerPerch;
+    }
+
+    public void setPricePerPerch(double pricePerPerch) {
+        this.pricePerPerch = pricePerPerch;
+    }
+
+    public double getTotalValue() {
+        return totalValue;
+    }
+
+    public void setTotalValue(double totalValue) {
+        this.totalValue = totalValue;
+    }
+
+    public boolean isHouseAtLandValue() {
+        return houseAtLandValue;
+    }
+
+    public void setHouseAtLandValue(boolean houseAtLandValue) {
+        this.houseAtLandValue = houseAtLandValue;
     }
 
 }

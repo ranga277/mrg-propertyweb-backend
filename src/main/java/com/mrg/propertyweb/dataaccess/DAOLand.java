@@ -119,6 +119,11 @@ public class DAOLand implements IDAOLand {
             params.put("isLocationCanShare", land.isIsLocationCanShare());
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
+            params.put("permittedUse", land.getPermittedUse());
+            params.put("roadFrontage", land.getRoadFrontage());
+            params.put("pricePerPerch", land.getPricePerPerch());
+            params.put("totalValue", land.getTotalValue());
+            params.put("houseAtLandValue", land.isHouseAtLandValue());
 
             String qString = "CREATE (l:Land {"
                     + "pid:$pid, "
@@ -146,6 +151,11 @@ public class DAOLand implements IDAOLand {
                     + "views:$views, "
                     + "boundaries:$boundaries, "
                     + "comment:$comment, "
+                    + "permittedUse:$permittedUse, "
+                    + "roadFrontage:$roadFrontage, "
+                    + "pricePerPerch:$pricePerPerch, "
+                    + "totalValue:$totalValue, "
+                    + "houseAtLandValue:$houseAtLandValue, "
                     + "utilitiesAndInfrastructure:$utilitiesAndInfrastructure, "
                     + "inspectionPersonName:$inspectionPersonName, "
                     + "inspectionPersonContact:$inspectionPersonContact, "
@@ -383,6 +393,11 @@ public class DAOLand implements IDAOLand {
             params.put("sameAsOwner", land.isSameAsOwner());
             params.put("isLocationCanShare", land.isIsLocationCanShare());
             params.put("updatedAt", currentTime);
+            params.put("permittedUse", land.getPermittedUse());
+            params.put("roadFrontage", land.getRoadFrontage());
+            params.put("pricePerPerch", land.getPricePerPerch());
+            params.put("totalValue", land.getTotalValue());
+            params.put("houseAtLandValue", land.isHouseAtLandValue());
 
             String deleteQString = "MATCH (l:Land {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
@@ -424,6 +439,11 @@ public class DAOLand implements IDAOLand {
                     + "l.views = $views, "
                     + "l.boundaries = $boundaries, "
                     + "l.comment = $comment, "
+                    + "l.permittedUse = $permittedUse, "
+                    + "l.roadFrontage = $roadFrontage, "
+                    + "l.pricePerPerch = $pricePerPerch, "
+                    + "l.totalValue = $totalValue, "
+                    + "l.houseAtLandValue = $houseAtLandValue, "
                     + "l.utilitiesAndInfrastructure = $utilitiesAndInfrastructure, "
                     + "l.inspectionPersonName = $inspectionPersonName, "
                     + "l.inspectionPersonContact = $inspectionPersonContact, "
