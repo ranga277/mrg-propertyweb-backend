@@ -1229,7 +1229,12 @@ public class PropertyManager implements IPropertyManager {
             double publisingCost = currentPromotion.getDouble("publisingCost", 0.0);
             //double designCost = currentPromotion.getDouble("designCost", 0.0);
             //double totalCost = publisingCost + designCost;
-            long actionAt = currentPromotion.getLong("publishDate");
+            long actionAt = 0;
+            if (currentPromotion.containsKey("publishDate")) {
+                actionAt = currentPromotion.getLong("publishDate");
+            } else {
+                actionAt = Instant.now().getEpochSecond();
+            }
 
             daoPromotion.publishPromotion(pid, promotionId);
 
@@ -1313,7 +1318,12 @@ public class PropertyManager implements IPropertyManager {
                 int size = republish.size();
                 JsonObject promotion = republish.getJsonObject(size - 1);
                 publisingCost = promotion.getDouble("publisingCost", 0.0);
-                actionAt = promotion.getLong("republishDate");
+                //actionAt = promotion.getLong("republishDate");
+                if (promotion.containsKey("publishDate")) {
+                    actionAt = promotion.getLong("publishDate");
+                } else {
+                    actionAt = Instant.now().getEpochSecond();
+                }
             }
 
             //double currentPublisingCost = currentPromotion.getDouble("publisingCost", 0.0);
