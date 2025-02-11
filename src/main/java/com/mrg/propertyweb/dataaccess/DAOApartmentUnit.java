@@ -117,6 +117,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
+            params.put("yearOfConstruction", apartmentUnit.getYearOfConstruction());
 
             String qString = "CREATE (au:ApartmentUnit {"
                     + "pid:$pid,"
@@ -134,6 +135,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "furniture:$furniture,"
                     + "noOfParkings:$noOfParkings,"
                     + "views:$views,"
+                    + "yearOfConstruction:$yearOfConstruction, "
                     + "unitDirection:$unitDirection,"
                     + "condition:$condition,"
                     + "maidRoom:$maidRoom,"
@@ -348,6 +350,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("sameAsOwner", apartmentUnit.isSameAsOwner());
             params.put("isLocationCanShare", apartmentUnit.isIsLocationCanShare());
             params.put("updatedAt", currentTime);
+            params.put("yearOfConstruction", apartmentUnit.getYearOfConstruction());
 
             String deleteQString = "MATCH (au:ApartmentUnit {pid:$pid})-[HAS_PROPERTY]-> (pr:Property) "
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_PARKING + "]-(p:ApartmentUnitParking)"
@@ -375,8 +378,9 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "au.unitAreaSqft = $unitAreaSqft,"
                     + "au.noOfBalconies = $noOfBalconies,"
                     + "au.furniture = $furniture,"
-                    + "au.views =$views,"
-                    + "au.unitDirection =$unitDirection,"
+                    + "au.views = $views,"
+                    + "au.yearOfConstruction = $yearOfConstruction, "
+                    + "au.unitDirection = $unitDirection,"
                     + "au.condition = $condition,"
                     + "au.maidRoom = $maidRoom,"
                     + "au.maidToiletAndBathroom = $maidToiletAndBathroom,"

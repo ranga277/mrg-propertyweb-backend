@@ -46,7 +46,7 @@ public class DOHouse extends DOProperty {
     private int noOfUnCoveredParkings;
     private String furniture;
     private ArrayList<String> hotWater = new ArrayList<>();
-    ;
+    private long yearOfConstruction;
     private String electricity;
     private boolean solar;
     private String solarType;
@@ -330,6 +330,14 @@ public class DOHouse extends DOProperty {
 
     public void setElectricity(String electricity) {
         this.electricity = electricity;
+    }
+
+    public long getYearOfConstruction() {
+        return yearOfConstruction;
+    }
+
+    public void setYearOfConstruction(long yearOfConstruction) {
+        this.yearOfConstruction = yearOfConstruction;
     }
 
     public boolean isSolar() {

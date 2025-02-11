@@ -244,6 +244,7 @@ public class DAODataFillUtil {
         house.setInspectionPersonName(getAsString(vHouse.get("inspectionPersonName")));
         house.setInspectionPersonContact(getAsString(vHouse.get("inspectionPersonContact")));
         house.setInspectionInstruction(getAsString(vHouse.get("inspectionInstruction")));
+        house.setYearOfConstruction(getAsLong(vHouse.get("yearOfConstruction")));
 
         return house;
     }
@@ -324,6 +325,7 @@ public class DAODataFillUtil {
         houseShare.setInspectionPersonName(getAsString(vHouse.get("inspectionPersonName")));
         houseShare.setInspectionPersonContact(getAsString(vHouse.get("inspectionPersonContact")));
         houseShare.setInspectionInstruction(getAsString(vHouse.get("inspectionInstruction")));
+        houseShare.setYearOfConstruction(getAsLong(vHouse.get("yearOfConstruction")));
         if (!shareData.isNull()) {
             houseShare.setShare(true);
             houseShare.setShareInterestStatus(getAsString(shareData.get("state")));
@@ -396,6 +398,8 @@ public class DAODataFillUtil {
         apartmentUnit.setInspectionPersonName(getAsString(vApartmentUnit.get("inspectionPersonName")));
         apartmentUnit.setInspectionPersonContact(getAsString(vApartmentUnit.get("inspectionPersonContact")));
         apartmentUnit.setOccupation(getAsString(vApartmentUnit.get("occupation")));
+        apartmentUnit.setYearOfConstruction(getAsLong(vApartmentUnit.get("yearOfConstruction")));
+
         return apartmentUnit;
     }
 
@@ -450,7 +454,7 @@ public class DAODataFillUtil {
         apartmentUnit.setInspectionPersonName(getAsString(vApartmentUnit.get("inspectionPersonName")));
         apartmentUnit.setInspectionPersonContact(getAsString(vApartmentUnit.get("inspectionPersonContact")));
         apartmentUnit.setOccupation(getAsString(vApartmentUnit.get("occupation")));
-
+        apartmentUnit.setYearOfConstruction(getAsLong(vApartmentUnit.get("yearOfConstruction")));
         if (!shareData.isNull()) {
             apartmentUnit.setShare(true);
             apartmentUnit.setShareInterestStatus(getAsString(shareData.get("state")));
@@ -1109,12 +1113,6 @@ public class DAODataFillUtil {
 
         return houseBuyerRequirement;
     }
-
-    private String permittedUse;
-    private String roadFrontage;
-    private double pricePerPerch;
-    private double totalValue;
-    private boolean houseAtLandValue;
 
     public static DOLand getLand(Value vLand, Value vProperty) {
         DOLand land = new DOLand();

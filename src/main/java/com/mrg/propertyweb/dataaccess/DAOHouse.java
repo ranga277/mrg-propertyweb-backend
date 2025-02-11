@@ -150,16 +150,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("isLocationCanShare", house.isIsLocationCanShare());
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
-
-            JsonArray livingAndCommonAreas;
-            JsonArray bedroomsAndBathrooms;
-            JsonArray kitchenAndDining;
-            JsonArray laundryAndStorage;
-            JsonArray staffAndServiceQuarters;
-            JsonArray securityAndSafety;
-            JsonArray utilityAndTechnology;
-            JsonArray additionalFeatures;
-            JsonArray outdoorAndInfrastructure;
+            params.put("yearOfConstruction", house.getYearOfConstruction());
 
             String qString = "CREATE (h:House {"
                     + "pid:$pid, "
@@ -194,6 +185,7 @@ public class DAOHouse implements IDAOHouse {
                     + "roadWidth:$roadWidth, "
                     + "application:$application, "
                     + "views:$views, "
+                    + "yearOfConstruction:$yearOfConstruction, "
                     + "noOfRooms:$noOfRooms, "
                     + "noOfBathrooms:$noOfBathrooms, "
                     + "livingAndCommonAreas:$livingAndCommonAreas, "
@@ -459,6 +451,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("sameAsOwner", house.isSameAsOwner());
             params.put("isLocationCanShare", house.isIsLocationCanShare());
             params.put("updatedAt", currentTime);
+            params.put("yearOfConstruction", house.getYearOfConstruction());
 
             String deleteQString = "MATCH (h:House {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
@@ -497,6 +490,7 @@ public class DAOHouse implements IDAOHouse {
                     + "h.roadWidth = $roadWidth, "
                     + "h.application = $application, "
                     + "h.views = $views, "
+                    + "h.yearOfConstruction = $yearOfConstruction, "
                     + "h.noOfRooms = $noOfRooms, "
                     + "h.noOfBathrooms = $noOfBathrooms, "
                     + "h.noOfACs = $noOfACs, "
