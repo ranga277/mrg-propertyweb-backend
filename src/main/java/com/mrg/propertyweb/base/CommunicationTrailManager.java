@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.base;
 
+import com.mrg.propertyweb.dataaccess.IDAOAgent;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.*;
 import org.apache.logging.log4j.LogManager;
@@ -17,11 +18,16 @@ import com.mrg.propertyweb.service.ICommunicationTrailManager;
 import com.mrg.propertyweb.dataaccess.IDAOCommunicationTrail;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
+import com.mrg.propertyweb.dataobject.DOAgentCallRecording;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
+import com.mrg.propertyweb.util.DataUtil;
+import com.mrg.propertyweb.util.FileUtil;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 /**
  *
@@ -304,7 +310,7 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
             throw new UnknownException(ex.getMessage());
         }
     }
-    
+
     @Override
     public ArrayList<DOCommunicationTrail> listByProperty(String propertyId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
@@ -313,10 +319,98 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
         try {
 
             propertyId = InputValidatorUtil.validateStringProperty("Property Id", propertyId);
-            if(!daoProperty.isExistsById(propertyId)){
+            if (!daoProperty.isExistsById(propertyId)) {
                 throw new DoesNotExistException("Property Id does not exist. Property Id : " + propertyId);
             }
             return daoCommunicationTrail.listByProperty(propertyId, filterData, orderFields, isDescending);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Agent Recording Upload
+     *
+     * @param callRecording
+     * @param uploadedFileName
+     * @param contentType
+     * @return AgentCallRecording
+     * @throws CustomException
+     */
+    @Override
+    public DOAgentCallRecording agentRecordingUpload(DOAgentCallRecording callRecording, String uploadedFileName, String contentType) throws CustomException {
+        daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
+        try {
+            if (callRecording == null) {
+                throw new InvalidInputException("Invalid input data");
+            }
+
+            String agentId = InputValidatorUtil.validateStringProperty("Agent Id", callRecording.getAgentId());
+            callRecording.setAgentId(agentId);
+
+            String mobileNumber = InputValidatorUtil.validateStringProperty("Mobile Number", callRecording.getMobileNumber());
+            callRecording.setMobileNumber(mobileNumber);
+
+            String contactName = InputValidatorUtil.fillDefaultPropertyValues(callRecording.getContactName());
+            callRecording.setContactName(contactName);
+
+            String note = InputValidatorUtil.fillDefaultPropertyValues(callRecording.getNote());
+            callRecording.setNote(note);
+
+            String callRecordingId = UUID.randomUUID().toString();
+            callRecording.setRecordingId(callRecordingId);
+
+            if (uploadedFileName != null) {
+                uploadedFileName = InputValidatorUtil.validateStringProperty("Uploaded File Name", uploadedFileName);
+
+                contentType = InputValidatorUtil.validateStringProperty("Content Type", contentType);
+
+                File file = new File(uploadedFileName);
+                String[] contentTypeData = contentType.split("/");
+                String callRecordingSource = "/recordings/" + agentId + "/" + callRecordingId + "." + contentTypeData[1];
+                FileUtil.copyFile(file, DataUtil.MEDIA_BASE_PATH + callRecordingSource);
+                callRecording.setRecording(callRecordingSource);
+            }
+
+            daoCommunicationTrail.agentRecordingUpload(callRecording);
+            return daoCommunicationTrail.getAgentCallRecording(callRecordingId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Agent Recording List
+     *
+     * @param agentId
+     * @param filterData
+     * @param orderFields
+     * @param isDescending
+     * @return Agent Recording List
+     * @throws CustomException
+     */
+    @Override
+    public ArrayList<DOAgentCallRecording> agentRecordingList(String agentId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+
+        daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
+        IDAOAgent daoAgent = daoFactory.getAgentDAO();
+        try {
+
+            agentId = InputValidatorUtil.validateStringProperty("Agent Id", agentId);
+            if (!daoAgent.isExistsById(agentId)) {
+                throw new DoesNotExistException("Agent Id does not exist. Agent Id : " + agentId);
+            }
+            return daoCommunicationTrail.agentCallRecordingList(agentId, filterData, orderFields, isDescending);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

@@ -11,6 +11,7 @@ import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOAccount;
 import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dataobject.DOAgentCallRecording;
 import com.mrg.propertyweb.dataobject.DOAgentListItem;
 import com.mrg.propertyweb.dataobject.DOAllocateArea;
 import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
@@ -339,84 +340,6 @@ public class DAODataFillUtil {
         houseFloor.setNoOfAttachedBathrooms(getAsInt(vData.get("noOfAttachedBathrooms")));
         houseFloor.setNoOfACs(getAsInt(vData.get("noOfACs")));
         return houseFloor;
-    }
-
-    public static DOLand getLand(Value vLand, Value vProperty) {
-        DOLand land = new DOLand();
-        land.setPid(getAsString(vProperty.get("pid")));
-        land.setPropertyId(getAsString(vProperty.get("propertyId")));
-        land.setReferencePid(getAsString(vProperty.get("referencePid")));
-        land.setReferencePropertyId(getAsString(vProperty.get("referencePropertyId")));
-        land.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
-        land.setPropertyClass(getAsString(vProperty.get("propertyClass")));
-        land.setCategories(getAsArrayList(vProperty.get("categories")));
-        land.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
-        land.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
-        land.setLocationCity(getAsString(vProperty.get("locationCity")));
-        land.setDsDivision(getAsString(vProperty.get("dsDivision")));
-        land.setProvince(getAsString(vProperty.get("province")));
-        land.setDistrict(getAsString(vProperty.get("district")));
-        land.setSellerId(getAsString(vProperty.get("sellerId")));
-        land.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
-        land.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
-        land.setOwnership(getAsString(vProperty.get("ownership")));
-        land.setOwners(getAsString(vProperty.get("owners")));
-        land.setNote(getAsString(vProperty.get("note")));
-        land.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
-        land.setManagementFee(getAsInt(vProperty.get("managementFee")));
-        land.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
-        land.setExclusive(getAsBoolean(vProperty.get("exclusive")));
-        land.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
-        land.setStatus(getAsString(vProperty.get("status")));
-        land.setCreatedAt(getAsLong(vProperty.get("createdAt")));
-        land.setCreatedBy(getAsString(vProperty.get("createdBy")));
-        land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
-
-        land.setName(getAsString(vLand.get("name")));
-        land.setAddressAssessmentNo(getAsString(vLand.get("addressAssessmentNo")));
-        land.setAddressStreetName(getAsString(vLand.get("addressStreetName")));
-        land.setAddressTown(getAsString(vLand.get("addressTown")));
-        land.setDescription(getAsString(vLand.get("description")));
-        land.setLocalAuthorityArea(getAsString(vLand.get("localAuthorityArea")));
-        land.setApprovedSurveyPlan(getAsBoolean(vLand.get("approvedSurveyPlan")));
-        land.setApprovedDate(getAsLong(vLand.get("approvedDate")));
-        land.setLandAreaPerch(getAsDouble(vLand.get("landAreaPerch")));
-        land.setDirection(getAsString(vLand.get("direction")));
-        land.setLandShape(getAsString(vLand.get("landShape")));
-        land.setSoilCondition(getAsString(vLand.get("soilCondition")));
-        land.setAccessRoad(getAsString(vLand.get("accessRoad")));
-        land.setRoadWidth(getAsDouble(vLand.get("roadWidth")));
-        land.setApplication(getAsString(vLand.get("application")));
-        land.setMainRoadFacing(getAsBoolean(vLand.get("mainRoadFacing")));
-        land.setNeighbourhood(getAsString(vLand.get("neighbourhood")));
-        land.setNoiseAndPopulation(getAsString(vLand.get("noiseAndPopulation")));
-        land.setLevel(getAsString(vLand.get("level")));
-        land.setLevelDifference(getAsInt(vLand.get("levelDifference")));
-
-        land.setFloodRisk(getAsBoolean(vLand.get("floodRisk")));
-        List<String> views = getAsListString(vLand.get("views"));
-        land.setViews(new ArrayList<>(views));
-
-        String boundariesJson = getAsString(vLand.get("boundaries"));
-        List<DOSelect> boundaries = (boundariesJson != null && !boundariesJson.isEmpty())
-                ? gson.fromJson(boundariesJson, new TypeToken<ArrayList<DOSelect>>() {
-                }.getType())
-                : new ArrayList<>();
-        land.setBoundaries(new ArrayList<>(boundaries));
-        land.setComment(getAsString(vLand.get("comment")));
-
-        String utilitiesAndInfrastructureJson = getAsString(vLand.get("utilitiesAndInfrastructure"));
-        List<DOSelect> utilitiesAndInfrastructure = (utilitiesAndInfrastructureJson != null && !utilitiesAndInfrastructureJson.isEmpty())
-                ? gson.fromJson(utilitiesAndInfrastructureJson, new TypeToken<ArrayList<DOSelect>>() {
-                }.getType())
-                : new ArrayList<>();
-        land.setUtilitiesAndInfrastructure(new ArrayList<>(utilitiesAndInfrastructure));
-
-        land.setInspectionPersonName(getAsString(vLand.get("inspectionPersonName")));
-        land.setInspectionPersonContact(getAsString(vLand.get("inspectionPersonContact")));
-        land.setInspectionInstruction(getAsString(vLand.get("inspectionInstruction")));
-
-        return land;
     }
 
     public static DOApartmentUnit getApartmentUnit(Value vApartmentUnit, Value vProperty) {
@@ -1187,6 +1110,96 @@ public class DAODataFillUtil {
         return houseBuyerRequirement;
     }
 
+    private String permittedUse;
+    private String roadFrontage;
+    private double pricePerPerch;
+    private double totalValue;
+    private boolean houseAtLandValue;
+
+    public static DOLand getLand(Value vLand, Value vProperty) {
+        DOLand land = new DOLand();
+        land.setPid(getAsString(vProperty.get("pid")));
+        land.setPropertyId(getAsString(vProperty.get("propertyId")));
+        land.setReferencePid(getAsString(vProperty.get("referencePid")));
+        land.setReferencePropertyId(getAsString(vProperty.get("referencePropertyId")));
+        land.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
+        land.setPropertyClass(getAsString(vProperty.get("propertyClass")));
+        land.setCategories(getAsArrayList(vProperty.get("categories")));
+        land.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
+        land.setLocationLongitude(getAsDouble(vProperty.get("locationLongitude")));
+        land.setLocationCity(getAsString(vProperty.get("locationCity")));
+        land.setDsDivision(getAsString(vProperty.get("dsDivision")));
+        land.setProvince(getAsString(vProperty.get("province")));
+        land.setDistrict(getAsString(vProperty.get("district")));
+        land.setSellerId(getAsString(vProperty.get("sellerId")));
+        land.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
+        land.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
+        land.setOwnership(getAsString(vProperty.get("ownership")));
+        land.setOwners(getAsString(vProperty.get("owners")));
+        land.setNote(getAsString(vProperty.get("note")));
+        land.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
+        land.setManagementFee(getAsInt(vProperty.get("managementFee")));
+        land.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
+        land.setExclusive(getAsBoolean(vProperty.get("exclusive")));
+        land.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
+        land.setStatus(getAsString(vProperty.get("status")));
+        land.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        land.setCreatedBy(getAsString(vProperty.get("createdBy")));
+        land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
+
+        land.setName(getAsString(vLand.get("name")));
+        land.setAddressAssessmentNo(getAsString(vLand.get("addressAssessmentNo")));
+        land.setAddressStreetName(getAsString(vLand.get("addressStreetName")));
+        land.setAddressTown(getAsString(vLand.get("addressTown")));
+        land.setDescription(getAsString(vLand.get("description")));
+        land.setLocalAuthorityArea(getAsString(vLand.get("localAuthorityArea")));
+        land.setApprovedSurveyPlan(getAsBoolean(vLand.get("approvedSurveyPlan")));
+        land.setApprovedDate(getAsLong(vLand.get("approvedDate")));
+        land.setLandAreaPerch(getAsDouble(vLand.get("landAreaPerch")));
+        land.setDirection(getAsString(vLand.get("direction")));
+        land.setLandShape(getAsString(vLand.get("landShape")));
+        land.setSoilCondition(getAsString(vLand.get("soilCondition")));
+        land.setAccessRoad(getAsString(vLand.get("accessRoad")));
+        land.setRoadWidth(getAsDouble(vLand.get("roadWidth")));
+        land.setApplication(getAsString(vLand.get("application")));
+        land.setMainRoadFacing(getAsBoolean(vLand.get("mainRoadFacing")));
+        land.setNeighbourhood(getAsString(vLand.get("neighbourhood")));
+        land.setNoiseAndPopulation(getAsString(vLand.get("noiseAndPopulation")));
+        land.setLevel(getAsString(vLand.get("level")));
+        land.setLevelDifference(getAsInt(vLand.get("levelDifference")));
+
+        land.setFloodRisk(getAsBoolean(vLand.get("floodRisk")));
+        List<String> views = getAsListString(vLand.get("views"));
+        land.setViews(new ArrayList<>(views));
+
+        String boundariesJson = getAsString(vLand.get("boundaries"));
+        List<DOSelect> boundaries = (boundariesJson != null && !boundariesJson.isEmpty())
+                ? gson.fromJson(boundariesJson, new TypeToken<ArrayList<DOSelect>>() {
+                }.getType())
+                : new ArrayList<>();
+        land.setBoundaries(new ArrayList<>(boundaries));
+        land.setComment(getAsString(vLand.get("comment")));
+
+        String utilitiesAndInfrastructureJson = getAsString(vLand.get("utilitiesAndInfrastructure"));
+        List<DOSelect> utilitiesAndInfrastructure = (utilitiesAndInfrastructureJson != null && !utilitiesAndInfrastructureJson.isEmpty())
+                ? gson.fromJson(utilitiesAndInfrastructureJson, new TypeToken<ArrayList<DOSelect>>() {
+                }.getType())
+                : new ArrayList<>();
+        land.setUtilitiesAndInfrastructure(new ArrayList<>(utilitiesAndInfrastructure));
+
+        land.setInspectionPersonName(getAsString(vLand.get("inspectionPersonName")));
+        land.setInspectionPersonContact(getAsString(vLand.get("inspectionPersonContact")));
+        land.setInspectionInstruction(getAsString(vLand.get("inspectionInstruction")));
+
+        land.setPermittedUse(getAsString(vLand.get("permittedUse")));
+        land.setRoadFrontage(getAsString(vLand.get("roadFrontage")));
+        land.setPricePerPerch(getAsDouble(vLand.get("pricePerPerch")));
+        land.setTotalValue(getAsDouble(vLand.get("totalValue")));
+        land.setHouseAtLandValue(getAsBoolean(vLand.get("houseAtLandValue")));
+
+        return land;
+    }
+
     public static DOLandShare getLandShare(Value vLand, Value vProperty, Value shareData) {
         DOLandShare land = new DOLandShare();
         land.setPid(getAsString(vProperty.get("pid")));
@@ -1261,6 +1274,13 @@ public class DAODataFillUtil {
         land.setInspectionPersonName(getAsString(vLand.get("inspectionPersonName")));
         land.setInspectionPersonContact(getAsString(vLand.get("inspectionPersonContact")));
         land.setInspectionInstruction(getAsString(vLand.get("inspectionInstruction")));
+
+        land.setPermittedUse(getAsString(vLand.get("permittedUse")));
+        land.setRoadFrontage(getAsString(vLand.get("roadFrontage")));
+        land.setPricePerPerch(getAsDouble(vLand.get("pricePerPerch")));
+        land.setTotalValue(getAsDouble(vLand.get("totalValue")));
+        land.setHouseAtLandValue(getAsBoolean(vLand.get("houseAtLandValue")));
+
         if (!shareData.isNull()) {
             land.setShare(true);
             land.setShareInterestStatus(getAsString(shareData.get("state")));
@@ -1374,4 +1394,18 @@ public class DAODataFillUtil {
         return commercial;
     }
 
+    public static DOAgentCallRecording getAgentCallRecording(Value vData) {
+        DOAgentCallRecording callRecording = new DOAgentCallRecording();
+        callRecording.setRecordingId(getAsString(vData.get("recordingId")));
+        callRecording.setAgentId(getAsString(vData.get("agentId")));
+        callRecording.setContactName(getAsString(vData.get("contactName")));
+        callRecording.setMobileNumber(getAsString(vData.get("mobileNumber")));
+        callRecording.setNote(getAsString(vData.get("note")));
+        callRecording.setRecording(getAsString(vData.get("recording")));
+        callRecording.setIgnored(getAsBoolean(vData.get("ignored")));
+        callRecording.setCallDuration(getAsInt(vData.get("callDuration")));
+        callRecording.setCreatedAt(getAsLong(vData.get("createdAt")));
+        callRecording.setCallEndedAt(getAsLong(vData.get("callEndedAt")));
+        return callRecording;
+    }
 }

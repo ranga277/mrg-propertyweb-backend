@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.mrg.propertyweb.dataobject.DOAgentCallRecording;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
@@ -34,5 +35,11 @@ public interface IDAOCommunicationTrail {
     public boolean isPropertyExistsById(String pid) throws CustomException;
 
     public ArrayList<DOCommunicationTrail> listByProperty(String propertyId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+
+    public String agentRecordingUpload(DOAgentCallRecording agentCallRecording) throws CustomException;
+
+    public DOAgentCallRecording getAgentCallRecording(String agentCallRecordingId) throws CustomException;
+
+    public ArrayList<DOAgentCallRecording> agentCallRecordingList(String agentId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
 }

@@ -10,6 +10,7 @@ import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.dataobject.DOAgentCallRecording;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
@@ -483,6 +484,168 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
                         }
 
                         list.add(communicationTrail);
+                    }
+                    return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Agent Recording Upload
+     *
+     * @param agentCallRecording
+     * @return Agent CallRecording Id
+     * @throws CustomException
+     */
+    @Override
+    public String agentRecordingUpload(DOAgentCallRecording agentCallRecording) throws CustomException {
+
+        try {
+
+            long currentTime = Instant.now().getEpochSecond();
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("recordingId", agentCallRecording.getRecordingId());
+            params.put("agentId", agentCallRecording.getAgentId());
+            params.put("mobileNumber", agentCallRecording.getMobileNumber());
+            params.put("contactName", agentCallRecording.getContactName());
+            params.put("note", agentCallRecording.getNote());
+            params.put("recording", agentCallRecording.getRecording());
+            params.put("ignored", agentCallRecording.isIgnored());
+            params.put("callDuration", agentCallRecording.getCallDuration());
+            params.put("callEndedAt", agentCallRecording.getCallEndedAt());
+            params.put("createdAt", currentTime);
+            params.put("deleted", false);
+
+            String queryString = "CREATE (cr:AgentCallRecording {"
+                    + "recordingId:$recordingId, "
+                    + "agentId:$agentId, "
+                    + "mobileNumber:$mobileNumber, "
+                    + "contactName:$contactName, "
+                    + "note:$note, "
+                    + "recording:$recording, "
+                    + "ignored:$ignored, "
+                    + "callDuration:$callDuration, "
+                    + "callEndedAt:$callEndedAt, "
+                    + "createdAt:$createdAt, "
+                    + "deleted:$deleted"
+                    + "})";
+
+            String qString = queryString;
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(qString, params);
+                    return null;
+                });
+
+            }
+
+            return agentCallRecording.getRecordingId();
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Get Agent Call Recording
+     *
+     * @param agentCallRecordingId
+     * @return AgentCallRecording
+     * @throws CustomException
+     */
+    @Override
+    public DOAgentCallRecording getAgentCallRecording(String agentCallRecordingId) throws CustomException {
+        try {
+            String queryString = "MATCH (cr:AgentCallRecording) WHERE cr.recordingId = '" + agentCallRecordingId + "' RETURN cr";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    DOAgentCallRecording agentCallRecording = null;
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        agentCallRecording = DAODataFillUtil.getAgentCallRecording(vData);
+                        break;
+                    }
+
+                    return agentCallRecording;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Agent Call Recording List
+     *
+     * @param agentId
+     * @param skip
+     * @param limit
+     * @param filterData
+     * @param orderFields
+     * @param isDescending
+     * @return Agent Call Recording List
+     * @throws CustomException
+     */
+    @Override
+    public ArrayList<DOAgentCallRecording> agentCallRecordingList(String agentId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+
+        try {
+
+            String label = "AgentCallRecording";
+            String queryString = "MATCH (cr:" + label + ") WHERE cr.deleted = false and cr.agentId = '" + agentId + "' ";
+
+            String whereClause = "";
+            if (filterData != null && !filterData.isEmpty()) {
+                whereClause = FilterUtil.generateWhereClause("cr", (ArrayList<DOPropertyFilter>) filterData);
+            }
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " AND " + whereClause;
+            }
+            queryString = queryString + " RETURN cr ";
+
+            if (orderFields != null && !orderFields.isEmpty()) {
+                String orderStr = String.join(",cr.", orderFields);
+                queryString = queryString + "ORDER BY cr." + orderStr;
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            } else {
+                queryString = queryString + "ORDER BY cr.recordingId";
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            }
+//            queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<DOAgentCallRecording> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        DOAgentCallRecording agentCallRecording;
+                        Value vData = result.next().fields().get(0).value();
+                        agentCallRecording = DAODataFillUtil.getAgentCallRecording(vData);
+                        list.add(agentCallRecording);
                     }
                     return list;
                 });
