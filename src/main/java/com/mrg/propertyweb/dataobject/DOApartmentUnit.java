@@ -39,6 +39,7 @@ public class DOApartmentUnit extends DOProperty {
     private String inspectionPersonName;
     private String inspectionPersonContact;
     private ArrayList<String> views = new ArrayList<>();
+    private long yearOfConstruction;
 
     public String getProjectId() {
         return projectId;
@@ -246,6 +247,14 @@ public class DOApartmentUnit extends DOProperty {
 
     public void setViews(ArrayList<String> views) {
         this.views = views;
+    }
+
+    public long getYearOfConstruction() {
+        return yearOfConstruction;
+    }
+
+    public void setYearOfConstruction(long yearOfConstruction) {
+        this.yearOfConstruction = yearOfConstruction;
     }
 
 }
