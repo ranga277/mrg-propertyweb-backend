@@ -13,6 +13,7 @@ import org.apache.logging.log4j.Logger;
 import com.mrg.propertyweb.dataaccess.Neo4jDbDAOFactory;
 import com.mrg.propertyweb.util.InputValidatorUtil;
 import com.mrg.propertyweb.dataaccess.IDAOFactory;
+import com.mrg.propertyweb.dataaccess.IDAOHouse;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.service.ILandManager;
 import com.mrg.propertyweb.dataobject.DOLand;
@@ -24,8 +25,10 @@ import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
 import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DODocument;
+import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.util.DataUtil;
+import com.mrg.propertyweb.util.JsonUtil;
 
 /**
  *
@@ -66,6 +69,7 @@ public class LandManager implements ILandManager {
                 throw new InvalidInputException("Invalid input data");
             }
             String prefix = "";
+            String housePrefix = "";
             String propertyClass = DataUtil.PROPERTY_CLASS_LAND;
             land.setPropertyClass(propertyClass);
 
@@ -80,12 +84,14 @@ public class LandManager implements ILandManager {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
                     prefix = DataUtil.PREFIX_LAND_SELL;
+                    housePrefix = DataUtil.PREFIX_HOUSE_SELL;
                     break;
                 case DataUtil.TRANSACTION_TYPE_RENT:
                     if (land.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
                     prefix = DataUtil.PREFIX_LAND_RENT;
+                    housePrefix = DataUtil.PREFIX_HOUSE_RENT;
                     break;
                 /*case DataUtil.TRANSACTION_TYPE_BOTH:
                     if (land.getRentInformation() == null) {
@@ -184,8 +190,21 @@ public class LandManager implements ILandManager {
             }
 
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, land.getRentOrSell());
-
             land.setStatus(DataUtil.STATUS_REGISTERED);
+
+            if (land.isHouseAtLandValue()) {
+                IDAOHouse daoHouse = daoFactory.getHouseDAO();
+                DOHouse house = JsonUtil.convertLandToHouse(land);
+                house.setStatus(DataUtil.STATUS_INCOMPLETED);
+                house.setPropertyClass(DataUtil.PROPERTY_CLASS_HOUSE);
+                house.setPrefix(housePrefix);
+                String housePropertyId = DAOIDGenerator.getId("house", housePrefix, DataUtil.FORMAT_5);
+                house.setPropertyId(housePropertyId);
+                String referencePid = daoHouse.create(userId, house, new ArrayList<DOPredefinedDocument>(), 0, 0);
+                land.setReferencePid(referencePid);
+                land.setReferencePropertyId(housePropertyId);
+            }
+
             String pid = daoLand.create(userId, land, predefinedDocuments);
 
             DOLand propertyData = daoLand.get(pid);

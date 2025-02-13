@@ -32,7 +32,7 @@ public class DOLand extends DOProperty {
     private String soilCondition;
     private String accessRoad;
     private double roadWidth;
-    private String application;
+    private ArrayList<String> application = new ArrayList<>();
     private boolean mainRoadFacing;
     private String neighbourhood;
     private String noiseAndPopulation;
@@ -206,11 +206,11 @@ public class DOLand extends DOProperty {
         this.roadWidth = roadWidth;
     }
 
-    public String getApplication() {
+    public ArrayList<String> getApplication() {
         return application;
     }
 
-    public void setApplication(String application) {
+    public void setApplication(ArrayList<String> application) {
         this.application = application;
     }
 

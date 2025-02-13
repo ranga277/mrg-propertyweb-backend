@@ -95,4 +95,48 @@ public class JsonUtil {
         return land;
     }
 
+    public static DOHouse convertLandToHouse(DOLand land) {
+        DOHouse house = new DOHouse();
+
+        if (land != null) {
+
+            house.setSellerId(land.getSellerId());
+            house.setOwnership(land.getOwnership());
+            house.setOwners(land.getOwners());
+            house.setNote(land.getNote());
+            house.setRentOrSell(land.getRentOrSell());
+            house.setExclusive(land.isExclusive());
+            house.setSameAsOwner(land.isSameAsOwner());
+            house.setLocationLatitude(land.getLocationLatitude());
+            house.setLocationLongitude(land.getLocationLongitude());
+            house.setLocationCity(land.getLocationCity());
+            house.setAddressAssessmentNo(land.getAddressAssessmentNo());
+            house.setAddressStreetName(land.getAddressStreetName());
+            house.setAddressTown(land.getAddressTown());
+            house.setDescription(land.getDescription());
+            house.setLocalAuthorityArea(land.getLocalAuthorityArea());
+            house.setLandmarks(land.getLandmarks());
+            house.setTowns(land.getTowns());
+            house.setBusStops(land.getBusStops());
+            house.setRailwayStations(land.getRailwayStations());
+            house.setMetroStations(land.getMetroStations());
+            house.setLandAreaPerch(land.getLandAreaPerch());
+            house.setAccessRoad(land.getAccessRoad());
+            house.setRoadWidth(land.getRoadWidth());
+            house.setViews(land.getViews());
+            house.setInspectionPersonName(land.getInspectionPersonName());
+            house.setInspectionPersonContact(land.getInspectionPersonContact());
+            house.setInspectionInstruction(land.getInspectionInstruction());
+            house.setRentInformation(land.getRentInformation());
+            house.setSellInformation(land.getSellInformation());
+            house.setProvince(land.getProvince());
+            house.setDistrict(land.getDistrict());
+            house.setDsDivision(land.getDsDivision());
+            house.setIsLocationCanShare(land.isIsLocationCanShare());
+
+        }
+
+        return house;
+    }
+
 }

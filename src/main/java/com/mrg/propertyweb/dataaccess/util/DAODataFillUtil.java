@@ -225,9 +225,10 @@ public class DAODataFillUtil {
         house.setCondition(getAsString(vHouse.get("condition")));
         house.setAccessRoad(getAsString(vHouse.get("accessRoad")));
         house.setRoadWidth(getAsDouble(vHouse.get("roadWidth")));
-        house.setApplication(getAsString(vHouse.get("application")));
+        house.setApplication(getAsArrayList(vHouse.get("application")));
         house.setViews(getAsArrayList(vHouse.get("views")));
         house.setFurniture(getAsString(vHouse.get("furniture")));
+        house.setHouseAtLandValue(getAsBoolean(vHouse.get("houseAtLandValue")));
 
         house.setLivingAndCommonAreas(getAsJsonArray(vHouse.get("livingAndCommonAreas")));
         house.setBedroomsAndBathrooms(getAsJsonArray(vHouse.get("bedroomsAndBathrooms")));
@@ -291,6 +292,7 @@ public class DAODataFillUtil {
         houseShare.setLandAreaPerch(getAsDouble(vHouse.get("landAreaPerch")));
         houseShare.setHouseDirection(getAsString(vHouse.get("houseDirection")));
         houseShare.setNoOfFloors(getAsInt(vHouse.get("noOfFloors")));
+        houseShare.setHouseAtLandValue(getAsBoolean(vHouse.get("houseAtLandValue")));
 
         houseShare.setNoOfBedrooms(getAsInt(vHouse.get("noOfBedrooms")));
         houseShare.setNoOfACs(getAsInt(vHouse.get("noOfACs")));
@@ -309,7 +311,7 @@ public class DAODataFillUtil {
         houseShare.setCondition(getAsString(vHouse.get("condition")));
         houseShare.setAccessRoad(getAsString(vHouse.get("accessRoad")));
         houseShare.setRoadWidth(getAsDouble(vHouse.get("roadWidth")));
-        houseShare.setApplication(getAsString(vHouse.get("application")));
+        houseShare.setApplication(getAsArrayList(vHouse.get("application")));
         houseShare.setViews(getAsArrayList(vHouse.get("views")));
         houseShare.setLivingAndCommonAreas(getAsJsonArray(vHouse.get("livingAndCommonAreas")));
         houseShare.setBedroomsAndBathrooms(getAsJsonArray(vHouse.get("bedroomsAndBathrooms")));
@@ -1159,7 +1161,7 @@ public class DAODataFillUtil {
         land.setSoilCondition(getAsString(vLand.get("soilCondition")));
         land.setAccessRoad(getAsString(vLand.get("accessRoad")));
         land.setRoadWidth(getAsDouble(vLand.get("roadWidth")));
-        land.setApplication(getAsString(vLand.get("application")));
+        land.setApplication(getAsArrayList(vLand.get("application")));
         land.setMainRoadFacing(getAsBoolean(vLand.get("mainRoadFacing")));
         land.setNeighbourhood(getAsString(vLand.get("neighbourhood")));
         land.setNoiseAndPopulation(getAsString(vLand.get("noiseAndPopulation")));
@@ -1243,7 +1245,7 @@ public class DAODataFillUtil {
         land.setSoilCondition(getAsString(vLand.get("soilCondition")));
         land.setAccessRoad(getAsString(vLand.get("accessRoad")));
         land.setRoadWidth(getAsDouble(vLand.get("roadWidth")));
-        land.setApplication(getAsString(vLand.get("application")));
+        land.setApplication(getAsArrayList(vLand.get("application")));
         land.setMainRoadFacing(getAsBoolean(vLand.get("mainRoadFacing")));
         land.setNeighbourhood(getAsString(vLand.get("neighbourhood")));
         land.setNoiseAndPopulation(getAsString(vLand.get("noiseAndPopulation")));

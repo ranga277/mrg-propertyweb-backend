@@ -31,7 +31,7 @@ public class DOHouse extends DOProperty {
     private String condition;
     private String accessRoad;
     private double roadWidth;
-    private String application;
+    private ArrayList<String> application = new ArrayList<>();
     private ArrayList<String> views = new ArrayList<>();
     private int noOfFloors;
     private ArrayList<DOHouseFloor> floors = new ArrayList<>();
@@ -67,6 +67,7 @@ public class DOHouse extends DOProperty {
     private String inspectionPersonName;
     private String inspectionPersonContact;
     private String inspectionInstruction;
+    private boolean houseAtLandValue;
 
     public String getName() {
         return name;
@@ -204,11 +205,11 @@ public class DOHouse extends DOProperty {
         this.roadWidth = roadWidth;
     }
 
-    public String getApplication() {
+    public ArrayList<String> getApplication() {
         return application;
     }
 
-    public void setApplication(String application) {
+    public void setApplication(ArrayList<String> application) {
         this.application = application;
     }
 
@@ -324,20 +325,20 @@ public class DOHouse extends DOProperty {
         this.hotWater = hotWater;
     }
 
-    public String getElectricity() {
-        return electricity;
-    }
-
-    public void setElectricity(String electricity) {
-        this.electricity = electricity;
-    }
-
     public long getYearOfConstruction() {
         return yearOfConstruction;
     }
 
     public void setYearOfConstruction(long yearOfConstruction) {
         this.yearOfConstruction = yearOfConstruction;
+    }
+
+    public String getElectricity() {
+        return electricity;
+    }
+
+    public void setElectricity(String electricity) {
+        this.electricity = electricity;
     }
 
     public boolean isSolar() {
@@ -474,6 +475,14 @@ public class DOHouse extends DOProperty {
 
     public void setInspectionInstruction(String inspectionInstruction) {
         this.inspectionInstruction = inspectionInstruction;
+    }
+
+    public boolean isHouseAtLandValue() {
+        return houseAtLandValue;
+    }
+
+    public void setHouseAtLandValue(boolean houseAtLandValue) {
+        this.houseAtLandValue = houseAtLandValue;
     }
 
 }
