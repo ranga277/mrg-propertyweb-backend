@@ -69,15 +69,9 @@ public class DAOHouse implements IDAOHouse {
 
             String id = UUID.randomUUID().toString();
 
-            String propertyId = house.getPropertyId();
-
-            if (propertyId.isEmpty()) {
-                propertyId = DAOIDGenerator.getId("house", house.getPrefix(), DataUtil.FORMAT_5);
-            }
-
             Map<String, Object> params = new HashMap<>();
             params.put("pid", id);
-            params.put("propertyId", propertyId);
+            params.put("propertyId", house.getPropertyId());
             params.put("referencePid", house.getReferencePid());
             params.put("referencePropertyId", house.getReferencePropertyId());
             params.put("name", house.getName());
@@ -114,6 +108,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("views", house.getViews());
             params.put("noOfRooms", noOfRooms);
             params.put("noOfBathrooms", noOfBathrooms);
+            params.put("houseAtLandValue", house.isHouseAtLandValue());
 
             params.put("livingAndCommonAreas", gson.toJson(house.getLivingAndCommonAreas()));
             params.put("bedroomsAndBathrooms", gson.toJson(house.getBedroomsAndBathrooms()));
@@ -184,6 +179,7 @@ public class DAOHouse implements IDAOHouse {
                     + "accessRoad:$accessRoad, "
                     + "roadWidth:$roadWidth, "
                     + "application:$application, "
+                    + "houseAtLandValue:$houseAtLandValue, "
                     + "views:$views, "
                     + "yearOfConstruction:$yearOfConstruction, "
                     + "noOfRooms:$noOfRooms, "
@@ -452,6 +448,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("isLocationCanShare", house.isIsLocationCanShare());
             params.put("updatedAt", currentTime);
             params.put("yearOfConstruction", house.getYearOfConstruction());
+            params.put("houseAtLandValue", house.isHouseAtLandValue());
 
             String deleteQString = "MATCH (h:House {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
@@ -489,6 +486,7 @@ public class DAOHouse implements IDAOHouse {
                     + "h.accessRoad = $accessRoad, "
                     + "h.roadWidth = $roadWidth, "
                     + "h.application = $application, "
+                    + "h.houseAtLandValue = $houseAtLandValue, "
                     + "h.views = $views, "
                     + "h.yearOfConstruction = $yearOfConstruction, "
                     + "h.noOfRooms = $noOfRooms, "

@@ -120,6 +120,8 @@ public class HouseManager implements IHouseManager {
                         throw new InvalidInputException("Invalid Property Id. Property Id : " + propertyId);
                     }
                 }
+            } else {
+                propertyId = DAOIDGenerator.getId("house", prefix, DataUtil.FORMAT_5);
             }
             house.setPropertyId(propertyId);
             house.setPrefix(prefix);
@@ -160,9 +162,8 @@ public class HouseManager implements IHouseManager {
             String accessRoad = InputValidatorUtil.fillDefaultPropertyValues(house.getAccessRoad());
             house.setAccessRoad(accessRoad);
 
-            String application = InputValidatorUtil.fillDefaultPropertyValues(house.getApplication());
-            house.setApplication(application);
-
+            //String application = InputValidatorUtil.fillDefaultPropertyValues(house.getApplication());
+            //house.setApplication(application);
             if (house.getLivingAndCommonAreas() == null) {
                 house.setLivingAndCommonAreas(new com.google.gson.JsonArray());
             }
@@ -234,7 +235,7 @@ public class HouseManager implements IHouseManager {
 
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, house.getRentOrSell());
 
-            if (application.equals(DataUtil.APPLICATION_HOUSE_LAND)) {
+            if (house.isHouseAtLandValue()) {
                 IDAOLand daoLand = daoFactory.getLandDAO();
                 DOLand land = JsonUtil.convertHouseToLand(house);
                 land.setStatus(DataUtil.STATUS_INCOMPLETED);
@@ -376,9 +377,8 @@ public class HouseManager implements IHouseManager {
             String accessRoad = InputValidatorUtil.fillDefaultPropertyValues(house.getAccessRoad());
             house.setAccessRoad(accessRoad);
 
-            String application = InputValidatorUtil.fillDefaultPropertyValues(house.getApplication());
-            house.setApplication(application);
-
+            //String application = InputValidatorUtil.fillDefaultPropertyValues(house.getApplication());
+            //house.setApplication(application);
             if (house.getLivingAndCommonAreas() == null) {
                 house.setLivingAndCommonAreas(new com.google.gson.JsonArray());
             }
