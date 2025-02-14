@@ -19,6 +19,7 @@ public class DOTower {
     private int unitsPerFloor;
     private int noOfElevators;
     private JsonArray features;
+    private long yearOfConstruction;
 
     public String getName() {
         return name;
@@ -66,6 +67,14 @@ public class DOTower {
 
     public void setFeatures(JsonArray features) {
         this.features = features;
+    }
+
+    public long getYearOfConstruction() {
+        return yearOfConstruction;
+    }
+
+    public void setYearOfConstruction(long yearOfConstruction) {
+        this.yearOfConstruction = yearOfConstruction;
     }
 
 }
