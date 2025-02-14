@@ -134,6 +134,16 @@ public class JsonUtil {
             house.setDsDivision(land.getDsDivision());
             house.setIsLocationCanShare(land.isIsLocationCanShare());
 
+            house.setLivingAndCommonAreas(new com.google.gson.JsonArray());
+            house.setBedroomsAndBathrooms(new com.google.gson.JsonArray());
+            house.setKitchenAndDining(new com.google.gson.JsonArray());
+            house.setLaundryAndStorage(new com.google.gson.JsonArray());
+            house.setStaffAndServiceQuarters(new com.google.gson.JsonArray());
+            house.setSecurityAndSafety(new com.google.gson.JsonArray());
+            house.setUtilityAndTechnology(new com.google.gson.JsonArray());
+            house.setAdditionalFeatures(new com.google.gson.JsonArray());
+            house.setOutdoorAndInfrastructure(new com.google.gson.JsonArray());
+
         }
 
         return house;
