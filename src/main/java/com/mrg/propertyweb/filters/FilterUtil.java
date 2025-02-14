@@ -158,11 +158,14 @@ public class FilterUtil {
                     if (f.getGroupingOperator() != null) {
                         switch (f.getGroupingOperator()) {
                             case AND:
-                                buff.append(" AND ");
+                                if (!buff.isEmpty()) {
+                                    buff.append(" AND ");
+                                }
                                 break;
-
                             case OR:
-                                buff.append(" OR ");
+                                if (!buff.isEmpty()) {
+                                    buff.append(" OR ");
+                                }
                                 break;
                         }
 
