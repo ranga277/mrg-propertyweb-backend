@@ -70,6 +70,8 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             params.put("budgetFilter", buyerRequirement.isBudgetFilter());
             params.put("budgetMin", buyerRequirement.getBudgetMin());
             params.put("budgetMax", buyerRequirement.getBudgetMax());
+            params.put("expectedBudget", buyerRequirement.getExpectedBudget());
+            params.put("age", buyerRequirement.getAge());
             params.put("foreignersOnly", buyerRequirement.isForeignersOnly());
             params.put("electricity", buyerRequirement.getElectricity());
             params.put("condition", buyerRequirement.getCondition());
@@ -113,6 +115,8 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     + "budgetFilter:$budgetFilter,"
                     + "budgetMin:$budgetMin,"
                     + "budgetMax:$budgetMax,"
+                    + "expectedBudget:$expectedBudget,"
+                    + "age:$age,"
                     + "foreignersOnly:$foreignersOnly,"
                     + "electricity:$electricity,"
                     + "condition:$condition,"
@@ -192,6 +196,8 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             params.put("budgetFilter", buyerRequirement.isBudgetFilter());
             params.put("budgetMin", buyerRequirement.getBudgetMin());
             params.put("budgetMax", buyerRequirement.getBudgetMax());
+            params.put("expectedBudget", buyerRequirement.getExpectedBudget());
+            params.put("age", buyerRequirement.getAge());
             params.put("foreignersOnly", buyerRequirement.isForeignersOnly());
             params.put("electricity", buyerRequirement.getElectricity());
             params.put("condition", buyerRequirement.getCondition());
@@ -230,6 +236,8 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     + "budgetFilter:$budgetFilter,"
                     + "budgetMin:$budgetMin,"
                     + "budgetMax:$budgetMax,"
+                    + "expectedBudget:$expectedBudget,"
+                    + "age:$age,"
                     + "foreignersOnly:$foreignersOnly,"
                     + "electricity:$electricity,"
                     + "condition:$condition,"
@@ -488,11 +496,12 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             }
 
             if (!houseBuyerRequirement.getApplication().isEmpty()) {
-                queryString += " and h.application in " + gson.toJson(houseBuyerRequirement.getApplication());
+                //queryString += " and h.application in " + gson.toJson(houseBuyerRequirement.getApplication());
+                queryString += " and any(app in " + gson.toJson(houseBuyerRequirement.getApplication()) + " where app in h.application) ";
             }
 
             if (!houseBuyerRequirement.getViews().isEmpty()) {
-                queryString += "and any(view in " + gson.toJson(houseBuyerRequirement.getViews()) + " where view in h.views) ";
+                queryString += " and any(view in " + gson.toJson(houseBuyerRequirement.getViews()) + " where view in h.views) ";
             }
 
             if (!houseBuyerRequirement.getAccessRoad().isEmpty()) {

@@ -22,6 +22,8 @@ public class DOApartmentBuyerRequirement extends DOBuyerRequirement {
     private boolean budgetFilter;
     private double budgetMin;
     private double budgetMax;
+    private double expectedBudget;
+    private String age;
     private boolean foreignersOnly;
     private ArrayList<String> condition = new ArrayList<>();
     private ArrayList<String> unitDirection = new ArrayList<>();
@@ -107,6 +109,22 @@ public class DOApartmentBuyerRequirement extends DOBuyerRequirement {
 
     public void setBudgetMax(double budgetMax) {
         this.budgetMax = budgetMax;
+    }
+
+    public double getExpectedBudget() {
+        return expectedBudget;
+    }
+
+    public void setExpectedBudget(double expectedBudget) {
+        this.expectedBudget = expectedBudget;
+    }
+
+    public String getAge() {
+        return age;
+    }
+
+    public void setAge(String age) {
+        this.age = age;
     }
 
     public boolean isForeignersOnly() {

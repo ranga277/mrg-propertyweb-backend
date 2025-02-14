@@ -61,6 +61,8 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             params.put("budgetFilter", buyerRequirement.isBudgetFilter());
             params.put("budgetMin", buyerRequirement.getBudgetMin());
             params.put("budgetMax", buyerRequirement.getBudgetMax());
+            params.put("expectedBudget", buyerRequirement.getExpectedBudget());
+            params.put("age", buyerRequirement.getAge());
             params.put("sqftAreaFilter", buyerRequirement.isSqftAreaFilter());
             params.put("sqftAreaMin", buyerRequirement.getSqftAreaMin());
             params.put("sqftAreaMax", buyerRequirement.getSqftAreaMax());
@@ -100,6 +102,8 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + "budgetFilter:$budgetFilter,"
                     + "budgetMin:$budgetMin,"
                     + "budgetMax:$budgetMax,"
+                    + "expectedBudget:$expectedBudget,"
+                    + "age:$age,"
                     + "sqftAreaFilter:$sqftAreaFilter,"
                     + "sqftAreaMin:$sqftAreaMin,"
                     + "sqftAreaMax:$sqftAreaMax,"
@@ -168,6 +172,8 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             params.put("budgetFilter", buyerRequirement.isBudgetFilter());
             params.put("budgetMin", buyerRequirement.getBudgetMin());
             params.put("budgetMax", buyerRequirement.getBudgetMax());
+            params.put("expectedBudget", buyerRequirement.getExpectedBudget());
+            params.put("age", buyerRequirement.getAge());
             params.put("sqftAreaFilter", buyerRequirement.isSqftAreaFilter());
             params.put("sqftAreaMin", buyerRequirement.getSqftAreaMin());
             params.put("sqftAreaMax", buyerRequirement.getSqftAreaMax());
@@ -205,6 +211,8 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + "budgetFilter:$budgetFilter,"
                     + "budgetMin:$budgetMin,"
                     + "budgetMax:$budgetMax,"
+                    + "expectedBudget:$expectedBudget,"
+                    + "age:$age,"
                     + "sqftAreaFilter:$sqftAreaFilter,"
                     + "sqftAreaMin:$sqftAreaMin,"
                     + "sqftAreaMax:$sqftAreaMax,"

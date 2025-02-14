@@ -853,6 +853,8 @@ public class DAODataFillUtil {
         apartmentBuyerRequirement.setBudgetFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("budgetFilter")));
         apartmentBuyerRequirement.setBudgetMin(getAsDouble(vDataApartmentBuyerRequirement.get("budgetMin")));
         apartmentBuyerRequirement.setBudgetMax(getAsDouble(vDataApartmentBuyerRequirement.get("budgetMax")));
+        apartmentBuyerRequirement.setExpectedBudget(getAsDouble(vDataApartmentBuyerRequirement.get("expectedBudget")));
+        apartmentBuyerRequirement.setAge(getAsString(vDataApartmentBuyerRequirement.get("age")));
         apartmentBuyerRequirement.setSqftAreaFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("sqftAreaFilter")));
         apartmentBuyerRequirement.setSqftAreaMin(getAsDouble(vDataApartmentBuyerRequirement.get("sqftAreaMin")));
         apartmentBuyerRequirement.setSqftAreaMax(getAsDouble(vDataApartmentBuyerRequirement.get("sqftAreaMax")));
@@ -1084,6 +1086,8 @@ public class DAODataFillUtil {
         houseBuyerRequirement.setBudgetFilter(getAsBoolean(vDataHouseBuyerRequirement.get("budgetFilter")));
         houseBuyerRequirement.setBudgetMax(getAsDouble(vDataHouseBuyerRequirement.get("budgetMax")));
         houseBuyerRequirement.setBudgetMin(getAsDouble(vDataHouseBuyerRequirement.get("budgetMin")));
+        houseBuyerRequirement.setExpectedBudget(getAsDouble(vDataHouseBuyerRequirement.get("expectedBudget")));
+        houseBuyerRequirement.setAge(getAsString(vDataHouseBuyerRequirement.get("age")));
         houseBuyerRequirement.setForeignersOnly(getAsBoolean(vDataHouseBuyerRequirement.get("foreignersOnly")));
         List<String> electricity = vDataHouseBuyerRequirement.get("electricity").asList(val -> val.asString());
         houseBuyerRequirement.setElectricity(new ArrayList<>(electricity));
@@ -1306,6 +1310,8 @@ public class DAODataFillUtil {
         landBuyerRequirement.setBudgetFilter(getAsBoolean(vDataLandBuyerRequirement.get("budgetFilter")));
         landBuyerRequirement.setBudgetMax(getAsDouble(vDataLandBuyerRequirement.get("budgetMax")));
         landBuyerRequirement.setBudgetMin(getAsDouble(vDataLandBuyerRequirement.get("budgetMin")));
+        landBuyerRequirement.setExpectedBudget(getAsDouble(vDataLandBuyerRequirement.get("expectedBudget")));
+
         landBuyerRequirement.setApprovedSurveyPlan(getAsBoolean(vDataLandBuyerRequirement.get("approvedSurveyPlan")));
         List<String> landShapes = vDataLandBuyerRequirement.get("landShapes").asList(val -> val.asString());
         landBuyerRequirement.setLandShapes(new ArrayList<>(landShapes));
