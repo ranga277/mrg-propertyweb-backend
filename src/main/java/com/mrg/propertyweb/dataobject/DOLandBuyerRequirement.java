@@ -20,6 +20,7 @@ public class DOLandBuyerRequirement extends DOBuyerRequirement {
     private boolean budgetFilter;
     private double budgetMin;
     private double budgetMax;
+    private double expectedBudget;
     private boolean approvedSurveyPlan;
     private boolean foreignersOnly;
     private ArrayList<String> landShapes = new ArrayList<>();
@@ -201,6 +202,14 @@ public class DOLandBuyerRequirement extends DOBuyerRequirement {
 
     public void setSoilCondition(ArrayList<String> soilCondition) {
         this.soilCondition = soilCondition;
+    }
+
+    public double getExpectedBudget() {
+        return expectedBudget;
+    }
+
+    public void setExpectedBudget(double expectedBudget) {
+        this.expectedBudget = expectedBudget;
     }
 
 }

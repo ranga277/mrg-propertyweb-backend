@@ -23,6 +23,8 @@ public class DOHouseBuyerRequirement extends DOBuyerRequirement {
     private boolean budgetFilter;
     private double budgetMin;
     private double budgetMax;
+    private double expectedBudget;
+    private String age;
     private boolean foreignersOnly;
     private ArrayList<String> electricity = new ArrayList<>();
     private ArrayList<String> condition = new ArrayList<>();
@@ -122,6 +124,22 @@ public class DOHouseBuyerRequirement extends DOBuyerRequirement {
 
     public void setBudgetMax(double budgetMax) {
         this.budgetMax = budgetMax;
+    }
+
+    public double getExpectedBudget() {
+        return expectedBudget;
+    }
+
+    public void setExpectedBudget(double expectedBudget) {
+        this.expectedBudget = expectedBudget;
+    }
+
+    public String getAge() {
+        return age;
+    }
+
+    public void setAge(String age) {
+        this.age = age;
     }
 
     public boolean isForeignersOnly() {
@@ -283,5 +301,6 @@ public class DOHouseBuyerRequirement extends DOBuyerRequirement {
     public void setNoOfUnCoveredParkings(int noOfUnCoveredParkings) {
         this.noOfUnCoveredParkings = noOfUnCoveredParkings;
     }
+
 
 }

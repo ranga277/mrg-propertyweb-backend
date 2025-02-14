@@ -66,6 +66,7 @@ public class DAOLandBuyer implements IDAOLandBuyer {
             params.put("budgetFilter", buyerRequirement.isBudgetFilter());
             params.put("budgetMin", buyerRequirement.getBudgetMin());
             params.put("budgetMax", buyerRequirement.getBudgetMax());
+            params.put("expectedBudget", buyerRequirement.getExpectedBudget());
             params.put("foreignersOnly", buyerRequirement.isForeignersOnly());
             params.put("approvedSurveyPlan", buyerRequirement.isApprovedSurveyPlan());
             params.put("landShapes", buyerRequirement.getLandShapes());
@@ -100,6 +101,7 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                     + "budgetFilter:$budgetFilter,"
                     + "budgetMin:$budgetMin,"
                     + "budgetMax:$budgetMax,"
+                    + "expectedBudget:$expectedBudget,"
                     + "foreignersOnly:$foreignersOnly,"
                     + "approvedSurveyPlan:$approvedSurveyPlan,"
                     + "landShapes:$landShapes,"
@@ -174,6 +176,7 @@ public class DAOLandBuyer implements IDAOLandBuyer {
             params.put("budgetFilter", buyerRequirement.isBudgetFilter());
             params.put("budgetMin", buyerRequirement.getBudgetMin());
             params.put("budgetMax", buyerRequirement.getBudgetMax());
+            params.put("expectedBudget", buyerRequirement.getExpectedBudget());
             params.put("foreignersOnly", buyerRequirement.isForeignersOnly());
             params.put("approvedSurveyPlan", buyerRequirement.isApprovedSurveyPlan());
             params.put("landShapes", buyerRequirement.getLandShapes());
@@ -203,6 +206,7 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                     + "budgetFilter:$budgetFilter,"
                     + "budgetMin:$budgetMin,"
                     + "budgetMax:$budgetMax,"
+                    + "expectedBudget:$expectedBudget,"
                     + "foreignersOnly:$foreignersOnly,"
                     + "approvedSurveyPlan:$approvedSurveyPlan,"
                     + "landShapes:$landShapes,"
@@ -405,7 +409,8 @@ public class DAOLandBuyer implements IDAOLandBuyer {
             }
 
             if (!landBuyerRequirement.getApplication().isEmpty()) {
-                queryString += " and l.application in " + gson.toJson(landBuyerRequirement.getApplication());
+                //queryString += " and l.application in " + gson.toJson(landBuyerRequirement.getApplication());
+                queryString += " and any(app in " + gson.toJson(landBuyerRequirement.getApplication()) + " where app in l.application) ";
             }
             if (!landBuyerRequirement.getNeighbourhood().isEmpty()) {
                 queryString += " and l.neighbourhood in " + gson.toJson(landBuyerRequirement.getNeighbourhood());
