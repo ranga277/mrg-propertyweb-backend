@@ -419,7 +419,8 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             }
 
             if (!apartmentBuyerRequirement.getAge().isEmpty()) {
-                int year = Year.now().getValue() - 2;
+                int age = getIntValue(apartmentBuyerRequirement.getAge());
+                int year = Year.now().getValue() - (age + 2);
                 queryString += " and au.yearOfConstruction >= " + year;
             }
 
@@ -611,4 +612,13 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
         }
     }
 
+    private int getIntValue(String value) {
+        int v = 0;
+        value = value.trim();
+        try {
+            v = Integer.parseInt(value);
+        } catch (Exception e) {
+        }
+        return v;
+    }
 }

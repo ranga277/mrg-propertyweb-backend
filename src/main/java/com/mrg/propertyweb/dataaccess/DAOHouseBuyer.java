@@ -485,7 +485,8 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             }
 
             if (!houseBuyerRequirement.getAge().isEmpty()) {
-                int year = Year.now().getValue() - 2;
+                int age = getIntValue(houseBuyerRequirement.getAge());
+                int year = Year.now().getValue() - (age + 2);
                 queryString += " and h.yearOfConstruction >= " + year;
             }
 
@@ -665,6 +666,16 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             logger.error(ex.getMessage());
             throw new DatabaseException(ex.getMessage());
         }
+    }
+
+    private int getIntValue(String value) {
+        int v = 0;
+        value = value.trim();
+        try {
+            v = Integer.parseInt(value);
+        } catch (Exception e) {
+        }
+        return v;
     }
 
 }
