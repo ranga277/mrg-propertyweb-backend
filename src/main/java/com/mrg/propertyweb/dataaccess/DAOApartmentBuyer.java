@@ -17,6 +17,7 @@ import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
+import java.time.Year;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -417,6 +418,12 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                 }
             }
 
+            if (!apartmentBuyerRequirement.getAge().isEmpty()) {
+                int age = getIntValue(apartmentBuyerRequirement.getAge());
+                int year = Year.now().getValue() - (age + 2);
+                queryString += " and au.yearOfConstruction >= " + year;
+            }
+
             if (apartmentBuyerRequirement.isNoOfRoomsFilter()) {
                 queryString += " and au.noOfRooms =" + apartmentBuyerRequirement.getNoOfRooms();
             }
@@ -605,4 +612,13 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
         }
     }
 
+    private int getIntValue(String value) {
+        int v = 0;
+        value = value.trim();
+        try {
+            v = Integer.parseInt(value);
+        } catch (Exception e) {
+        }
+        return v;
+    }
 }
