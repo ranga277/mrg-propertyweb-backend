@@ -128,7 +128,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("dsDivision", house.getDsDivision());
             params.put("province", house.getProvince());
             params.put("district", house.getDistrict());
-            params.put("status", DataUtil.STATUS_REGISTERED);
+            params.put("status", house.getStatus());
             params.put("propertyClass", house.getPropertyClass());
             params.put("categories", house.getCategories());
             params.put("sellerId", house.getSellerId());
