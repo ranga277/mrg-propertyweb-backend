@@ -17,6 +17,7 @@ import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
+import java.time.Year;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -481,6 +482,11 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
 
             if (houseBuyerRequirement.isNoOfFloorsFilter()) {
                 queryString += " and h.noOfFloors = " + houseBuyerRequirement.getNoOfFloors();
+            }
+
+            if (!houseBuyerRequirement.getAge().isEmpty()) {
+                int year = Year.now().getValue() - 2;
+                queryString += " and h.yearOfConstruction >= " + year;
             }
 
             if (!houseBuyerRequirement.getHouseDirection().isEmpty()) {

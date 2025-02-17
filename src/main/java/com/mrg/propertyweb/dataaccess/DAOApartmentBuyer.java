@@ -17,6 +17,7 @@ import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
+import java.time.Year;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -415,6 +416,11 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                 if (apartmentBuyerRequirement.getSqftAreaMax() > 0) {
                     queryString += " and au.unitAreaSqft <=" + apartmentBuyerRequirement.getSqftAreaMax();
                 }
+            }
+
+            if (!apartmentBuyerRequirement.getAge().isEmpty()) {
+                int year = Year.now().getValue() - 2;
+                queryString += " and au.yearOfConstruction >= " + year;
             }
 
             if (apartmentBuyerRequirement.isNoOfRoomsFilter()) {
