@@ -421,7 +421,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             if (!apartmentBuyerRequirement.getAge().isEmpty()) {
                 int age = getIntValue(apartmentBuyerRequirement.getAge());
                 int year = Year.now().getValue() - (age + 2);
-                queryString += " and au.yearOfConstruction >= " + year;
+                queryString += " and au.yearOfConstruction > " + year;
             }
 
             if (apartmentBuyerRequirement.isNoOfRoomsFilter()) {
