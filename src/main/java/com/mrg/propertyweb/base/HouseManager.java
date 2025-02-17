@@ -234,6 +234,7 @@ public class HouseManager implements IHouseManager {
             }
 
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, house.getRentOrSell());
+            house.setStatus(DataUtil.STATUS_REGISTERED);
 
             if (house.isHouseAtLandValue()) {
                 IDAOLand daoLand = daoFactory.getLandDAO();

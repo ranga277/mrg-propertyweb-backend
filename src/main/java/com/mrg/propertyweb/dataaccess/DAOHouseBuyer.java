@@ -487,7 +487,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             if (!houseBuyerRequirement.getAge().isEmpty()) {
                 int age = getIntValue(houseBuyerRequirement.getAge());
                 int year = Year.now().getValue() - (age + 2);
-                queryString += " and h.yearOfConstruction >= " + year;
+                queryString += " and h.yearOfConstruction > " + year;
             }
 
             if (!houseBuyerRequirement.getHouseDirection().isEmpty()) {
