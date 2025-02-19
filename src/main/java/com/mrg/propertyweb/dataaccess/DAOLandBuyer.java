@@ -364,11 +364,11 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                     if (landBuyerRequirement.isBudgetFilter()) {
 
                         if (landBuyerRequirement.getBudgetMin() > 0) {
-                            queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) >=" + landBuyerRequirement.getBudgetMin();
+                            queryString += " and coalesce(si.price,0) >=" + landBuyerRequirement.getBudgetMin();
                         }
 
                         if (landBuyerRequirement.getBudgetMax() > 0) {
-                            queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) <=" + landBuyerRequirement.getBudgetMax();
+                            queryString += " and coalesce(si.price,0) <=" + landBuyerRequirement.getBudgetMax();
                         }
                     }
 
@@ -380,11 +380,11 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                     if (landBuyerRequirement.isBudgetFilter()) {
 
                         if (landBuyerRequirement.getBudgetMin() > 0) {
-                            queryString += " and coalesce(ri.rentFee,0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) >=" + landBuyerRequirement.getBudgetMin();
+                            queryString += " and coalesce(ri.rentFee,0) >=" + landBuyerRequirement.getBudgetMin();
                         }
 
                         if (landBuyerRequirement.getBudgetMax() > 0) {
-                            queryString += " and coalesce(ri.rentFee, 0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) <=" + landBuyerRequirement.getBudgetMax();
+                            queryString += " and coalesce(ri.rentFee, 0) <=" + landBuyerRequirement.getBudgetMax();
                         }
                     }
                     break;

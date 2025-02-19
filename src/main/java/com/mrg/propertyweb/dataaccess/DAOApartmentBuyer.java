@@ -374,11 +374,11 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     if (apartmentBuyerRequirement.isBudgetFilter()) {
 
                         if (apartmentBuyerRequirement.getBudgetMin() > 0) {
-                            queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) >=" + apartmentBuyerRequirement.getBudgetMin();
+                            queryString += " and coalesce(si.price,0)  >=" + apartmentBuyerRequirement.getBudgetMin();
                         }
 
                         if (apartmentBuyerRequirement.getBudgetMax() > 0) {
-                            queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) <=" + apartmentBuyerRequirement.getBudgetMax();
+                            queryString += " and coalesce(si.price,0) <=" + apartmentBuyerRequirement.getBudgetMax();
                         }
                     }
 
@@ -390,11 +390,11 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     if (apartmentBuyerRequirement.isBudgetFilter()) {
 
                         if (apartmentBuyerRequirement.getBudgetMin() > 0) {
-                            queryString += " and coalesce(ri.rentFee,0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) >=" + apartmentBuyerRequirement.getBudgetMin();
+                            queryString += " and coalesce(ri.rentFee,0) >=" + apartmentBuyerRequirement.getBudgetMin();
                         }
 
                         if (apartmentBuyerRequirement.getBudgetMax() > 0) {
-                            queryString += " and coalesce(ri.rentFee, 0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) <=" + apartmentBuyerRequirement.getBudgetMax();
+                            queryString += " and coalesce(ri.rentFee, 0) <=" + apartmentBuyerRequirement.getBudgetMax();
                         }
                     }
 

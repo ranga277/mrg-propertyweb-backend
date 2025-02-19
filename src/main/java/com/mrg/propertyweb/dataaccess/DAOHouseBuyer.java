@@ -402,11 +402,11 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     if (houseBuyerRequirement.isBudgetFilter()) {
 
                         if (houseBuyerRequirement.getBudgetMin() > 0) {
-                            queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) >=" + houseBuyerRequirement.getBudgetMin();
+                            queryString += " and coalesce(si.price,0) >=" + houseBuyerRequirement.getBudgetMin();
                         }
 
                         if (houseBuyerRequirement.getBudgetMax() > 0) {
-                            queryString += " and coalesce(si.price,0) + coalesce(si.managementFee,0) + coalesce(si.sinkingFund,0) <=" + houseBuyerRequirement.getBudgetMax();
+                            queryString += " and coalesce(si.price,0) <=" + houseBuyerRequirement.getBudgetMax();
                         }
                     }
 
@@ -418,11 +418,11 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     if (houseBuyerRequirement.isBudgetFilter()) {
 
                         if (houseBuyerRequirement.getBudgetMin() > 0) {
-                            queryString += " and coalesce(ri.rentFee,0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) >=" + houseBuyerRequirement.getBudgetMin();
+                            queryString += " and coalesce(ri.rentFee,0) >=" + houseBuyerRequirement.getBudgetMin();
                         }
 
                         if (houseBuyerRequirement.getBudgetMax() > 0) {
-                            queryString += " and coalesce(ri.rentFee, 0) + coalesce(ri.managementFee,0) + coalesce(ri.sinkingFund,0) <=" + houseBuyerRequirement.getBudgetMax();
+                            queryString += " and coalesce(ri.rentFee, 0) <=" + houseBuyerRequirement.getBudgetMax();
                         }
                     }
 
