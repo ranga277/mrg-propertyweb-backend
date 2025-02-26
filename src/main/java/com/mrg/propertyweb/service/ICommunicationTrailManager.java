@@ -95,10 +95,11 @@ public interface ICommunicationTrailManager {
      * @param callRecording
      * @param uploadedFileName
      * @param contentType
+     * @param fileName
      * @return AgentCallRecording
      * @throws CustomException
      */
-    public DOAgentCallRecording agentRecordingUpload(DOAgentCallRecording callRecording, String uploadedFileName, String contentType) throws CustomException;
+    public DOAgentCallRecording agentRecordingUpload(DOAgentCallRecording callRecording, String uploadedFileName, String contentType, String fileName) throws CustomException;
 
     /**
      * Agent Recording List

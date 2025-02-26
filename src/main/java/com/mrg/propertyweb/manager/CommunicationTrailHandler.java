@@ -279,6 +279,7 @@ public class CommunicationTrailHandler {
     private void handleCommunicationTrailRecordingUpload(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String uploadedFileName = null;
+        String fileName = null;
         String contentType = null;
         JsonObject reqObj = new JsonObject();
         String agentId = ctx.request().getParam("agentId");
@@ -325,6 +326,7 @@ public class CommunicationTrailHandler {
                 for (FileUpload f : ctx.fileUploads()) {
                     logger.debug("File uploaded to tmp directory");
                     uploadedFileName = f.uploadedFileName();
+                    fileName = f.fileName();
                     contentType = f.contentType();
                     String[] contentTypeData = contentType.split("/");
                     logger.debug("Filename:" + f.fileName() + "  Size:" + f.size() + "  type:" + f.contentType());
@@ -340,28 +342,29 @@ public class CommunicationTrailHandler {
                 }
 
                 reqObj.put("uploadedFileName", uploadedFileName);
+                reqObj.put("fileName", fileName);
                 reqObj.put("contentType", contentType);
 
             }
             JsonObject msg = EventBusMessageUtil.buildMessage("communication_trail.recording_upload", reqObj);
-            final String fileName = uploadedFileName;
+            final String ufileName = uploadedFileName;
             vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
                 if (res.succeeded()) {
                     JsonObject msgResult = (JsonObject) res.result().body();
                     if (msgResult.getBoolean("success")) {
-                        if (fileName != null) {
-                            cleanFile(ctx, fileName);
+                        if (ufileName != null) {
+                            cleanFile(ctx, ufileName);
                         }
                         response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
                     } else {
-                        if (fileName != null) {
-                            cleanFile(ctx, fileName);
+                        if (ufileName != null) {
+                            cleanFile(ctx, ufileName);
                         }
                         ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
                     }
                 } else {
-                    if (fileName != null) {
-                        cleanFile(ctx, fileName);
+                    if (ufileName != null) {
+                        cleanFile(ctx, ufileName);
                     }
                     logger.error(res.cause().getMessage());
                     ErrorResponse.internalError(ctx, res.cause());

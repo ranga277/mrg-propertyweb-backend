@@ -15,6 +15,7 @@ import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
+import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -595,8 +596,6 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
      * Agent Call Recording List
      *
      * @param agentId
-     * @param skip
-     * @param limit
      * @param filterData
      * @param orderFields
      * @param isDescending
@@ -609,7 +608,11 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
         try {
 
             String label = "AgentCallRecording";
-            String queryString = "MATCH (cr:" + label + ") WHERE cr.deleted = false and cr.agentId = '" + agentId + "' ";
+            String queryString = "MATCH (cr:" + label + ") WHERE cr.deleted = false ";
+
+            if (!agentId.equals(DataUtil.TYPE_ALL)) {
+                queryString += " and cr.agentId = '" + agentId + "' ";
+            }
 
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {

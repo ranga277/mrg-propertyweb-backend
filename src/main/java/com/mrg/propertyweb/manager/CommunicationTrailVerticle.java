@@ -155,7 +155,7 @@ public class CommunicationTrailVerticle extends AbstractVerticle {
 
     private JsonObject communicationTrailRecordingUpload(JsonObject request) throws CustomException {
         DOAgentCallRecording agentCallRecording = gson.fromJson(request.encode(), DOAgentCallRecording.class);
-        DOAgentCallRecording result = communicationTrailManager.agentRecordingUpload(agentCallRecording, request.getString("uploadedFileName"), request.getString("contentType"));
+        DOAgentCallRecording result = communicationTrailManager.agentRecordingUpload(agentCallRecording, request.getString("uploadedFileName"), request.getString("contentType"),request.getString("fileName"));
         return new JsonObject(gson.toJson(result));
     }
 

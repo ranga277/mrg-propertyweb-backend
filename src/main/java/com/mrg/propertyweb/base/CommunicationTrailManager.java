@@ -339,11 +339,12 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
      * @param callRecording
      * @param uploadedFileName
      * @param contentType
+     * @param fileName
      * @return AgentCallRecording
      * @throws CustomException
      */
     @Override
-    public DOAgentCallRecording agentRecordingUpload(DOAgentCallRecording callRecording, String uploadedFileName, String contentType) throws CustomException {
+    public DOAgentCallRecording agentRecordingUpload(DOAgentCallRecording callRecording, String uploadedFileName, String contentType, String fileName) throws CustomException {
         daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
         try {
             if (callRecording == null) {
@@ -372,7 +373,8 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
 
                 File file = new File(uploadedFileName);
                 String[] contentTypeData = contentType.split("/");
-                String callRecordingSource = "/recordings/" + agentId + "/" + callRecordingId + "." + contentTypeData[1];
+                String[] fName = fileName.split("\\.");
+                String callRecordingSource = "/recordings/" + agentId + "/" + fName[0] + "." + contentTypeData[1];
                 FileUtil.copyFile(file, DataUtil.MEDIA_BASE_PATH + callRecordingSource);
                 callRecording.setRecording(callRecordingSource);
             }
@@ -407,8 +409,10 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
         try {
 
             agentId = InputValidatorUtil.validateStringProperty("Agent Id", agentId);
-            if (!daoAgent.isExistsById(agentId)) {
-                throw new DoesNotExistException("Agent Id does not exist. Agent Id : " + agentId);
+            if (!agentId.equals(DataUtil.TYPE_ALL)) {
+                if (!daoAgent.isExistsById(agentId)) {
+                    throw new DoesNotExistException("Agent Id does not exist. Agent Id : " + agentId);
+                }
             }
             return daoCommunicationTrail.agentCallRecordingList(agentId, filterData, orderFields, isDescending);
 
