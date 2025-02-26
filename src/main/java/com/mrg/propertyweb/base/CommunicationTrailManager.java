@@ -425,4 +425,34 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
         }
     }
 
+    /**
+     * Agent Recording Attach
+     *
+     * @param recordingId
+     * @param attach
+     * @return AgentCallRecording
+     * @throws CustomException
+     */
+    @Override
+    public DOAgentCallRecording agentRecordingAttach(String recordingId, boolean attach) throws CustomException {
+        daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
+        try {
+
+            recordingId = InputValidatorUtil.validateStringProperty("Recording Id", recordingId);
+            if (!daoCommunicationTrail.isAgentCallRecordingExists(recordingId)) {
+                throw new DoesNotExistException("Recording Id does not exist. Recording Id : " + recordingId);
+            }
+
+            daoCommunicationTrail.agentCallRecordingAttach(recordingId, attach);
+            return daoCommunicationTrail.getAgentCallRecording(recordingId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
 }

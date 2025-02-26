@@ -100,6 +100,9 @@ public class CommunicationTrailVerticle extends AbstractVerticle {
                 case "communication_trail.recording_list":
                     result = communicationTrailRecordingList(req.getJsonObject("data"));
                     break;
+                case "communication_trail.recording_attach":
+                    result = communicationTrailRecordingAttach(req.getJsonObject("data"));
+                    break;
                 default:
                     throw new InvalidInputException("Invalid result");
             }
@@ -155,7 +158,7 @@ public class CommunicationTrailVerticle extends AbstractVerticle {
 
     private JsonObject communicationTrailRecordingUpload(JsonObject request) throws CustomException {
         DOAgentCallRecording agentCallRecording = gson.fromJson(request.encode(), DOAgentCallRecording.class);
-        DOAgentCallRecording result = communicationTrailManager.agentRecordingUpload(agentCallRecording, request.getString("uploadedFileName"), request.getString("contentType"),request.getString("fileName"));
+        DOAgentCallRecording result = communicationTrailManager.agentRecordingUpload(agentCallRecording, request.getString("uploadedFileName"), request.getString("contentType"), request.getString("fileName"));
         return new JsonObject(gson.toJson(result));
     }
 
@@ -163,6 +166,11 @@ public class CommunicationTrailVerticle extends AbstractVerticle {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOAgentCallRecording> result = communicationTrailManager.agentRecordingList(request.getString("agentId", ""), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject communicationTrailRecordingAttach(JsonObject request) throws CustomException {
+        DOAgentCallRecording result = communicationTrailManager.agentRecordingAttach(request.getString("recordingId"), request.getBoolean("attach", false));
+        return new JsonObject(gson.toJson(result));
     }
 
 }

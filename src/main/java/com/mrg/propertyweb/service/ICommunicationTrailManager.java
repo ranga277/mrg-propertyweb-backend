@@ -113,4 +113,14 @@ public interface ICommunicationTrailManager {
      */
     public ArrayList<DOAgentCallRecording> agentRecordingList(String agentId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
+    
+    /**
+     * Agent Recording Attach
+     * @param recordingId
+     * @param attach
+     * @return  Agent Recording
+     * @throws CustomException 
+     */
+    public DOAgentCallRecording agentRecordingAttach(String recordingId, boolean attach) throws CustomException;
+    
 }

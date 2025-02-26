@@ -65,6 +65,8 @@ public class CommunicationTrailHandler {
 
         subRouter.post(mountPoint + "/recording/:agentId/").handler(ctx -> authorize(ctx, "recording_upload")).handler(this::handleCommunicationTrailRecordingUpload);
         subRouter.post(mountPoint + "/recording/:agentId/list").handler(ctx -> authorize(ctx, "recording_list")).handler(this::handleCommunicationTrailRecordingList);
+        subRouter.put(mountPoint + "/recording/:recordingId/attach").handler(ctx -> authorize(ctx, "recording_attach")).handler(this::handleCommunicationTrailRecordingAttach);
+
     }
 
     public Router getSubRouter() {
@@ -114,6 +116,9 @@ public class CommunicationTrailHandler {
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
             case "recording_list":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "recording_attach":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
 
@@ -393,6 +398,27 @@ public class CommunicationTrailHandler {
                 JsonObject msgResult = (JsonObject) res.result().body();
                 if (msgResult.getBoolean("success")) {
                     response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handleCommunicationTrailRecordingAttach(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        String recordingId = ctx.request().getParam("recordingId");
+        reqObj.put("recordingId", recordingId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("communication_trail.recording_attach", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
                 } else {
                     ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
                 }

@@ -662,4 +662,64 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
         }
     }
 
+    /**
+     * Is Agent Call Recording Exists
+     *
+     * @param agentCallRecordingId
+     * @return exists
+     * @throws CustomException
+     */
+    @Override
+    public boolean isAgentCallRecordingExists(String agentCallRecordingId) throws CustomException {
+        try {
+            String queryString = "MATCH (cr:AgentCallRecording) WHERE cr.recordingId = '" + agentCallRecordingId + "' RETURN cr";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+
+                    return false;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Agent Call Recording Attach
+     *
+     * @param agentCallRecordingId
+     * @param attach
+     * @return attached or not
+     * @throws CustomException
+     */
+    @Override
+    public boolean agentCallRecordingAttach(String agentCallRecordingId, boolean attach) throws CustomException {
+        boolean isAttached = false;
+        try {
+            String queryString = "MATCH (cr:AgentCallRecording {recordingId:'" + agentCallRecordingId + "'}) SET cr.attached = " + attach + " RETURN cr";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+            isAttached = true;
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+        return isAttached;
+    }
+
 }
