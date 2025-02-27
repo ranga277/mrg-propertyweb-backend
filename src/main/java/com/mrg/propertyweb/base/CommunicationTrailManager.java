@@ -339,11 +339,12 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
      * @param callRecording
      * @param uploadedFileName
      * @param contentType
+     * @param fileName
      * @return AgentCallRecording
      * @throws CustomException
      */
     @Override
-    public DOAgentCallRecording agentRecordingUpload(DOAgentCallRecording callRecording, String uploadedFileName, String contentType) throws CustomException {
+    public DOAgentCallRecording agentRecordingUpload(DOAgentCallRecording callRecording, String uploadedFileName, String contentType, String fileName) throws CustomException {
         daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
         try {
             if (callRecording == null) {
@@ -372,7 +373,8 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
 
                 File file = new File(uploadedFileName);
                 String[] contentTypeData = contentType.split("/");
-                String callRecordingSource = "/recordings/" + agentId + "/" + callRecordingId + "." + contentTypeData[1];
+                String[] fName = fileName.split("\\.");
+                String callRecordingSource = "/recordings/" + agentId + "/" + fName[0] + "." + contentTypeData[1];
                 FileUtil.copyFile(file, DataUtil.MEDIA_BASE_PATH + callRecordingSource);
                 callRecording.setRecording(callRecordingSource);
             }
@@ -407,10 +409,42 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
         try {
 
             agentId = InputValidatorUtil.validateStringProperty("Agent Id", agentId);
-            if (!daoAgent.isExistsById(agentId)) {
-                throw new DoesNotExistException("Agent Id does not exist. Agent Id : " + agentId);
+            if (!agentId.equals(DataUtil.TYPE_ALL)) {
+                if (!daoAgent.isExistsById(agentId)) {
+                    throw new DoesNotExistException("Agent Id does not exist. Agent Id : " + agentId);
+                }
             }
             return daoCommunicationTrail.agentCallRecordingList(agentId, filterData, orderFields, isDescending);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Agent Recording Attach
+     *
+     * @param recordingId
+     * @param attach
+     * @return AgentCallRecording
+     * @throws CustomException
+     */
+    @Override
+    public DOAgentCallRecording agentRecordingAttach(String recordingId, boolean attach) throws CustomException {
+        daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
+        try {
+
+            recordingId = InputValidatorUtil.validateStringProperty("Recording Id", recordingId);
+            if (!daoCommunicationTrail.isAgentCallRecordingExists(recordingId)) {
+                throw new DoesNotExistException("Recording Id does not exist. Recording Id : " + recordingId);
+            }
+
+            daoCommunicationTrail.agentCallRecordingAttach(recordingId, attach);
+            return daoCommunicationTrail.getAgentCallRecording(recordingId);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

@@ -1411,6 +1411,7 @@ public class DAODataFillUtil {
         callRecording.setNote(getAsString(vData.get("note")));
         callRecording.setRecording(getAsString(vData.get("recording")));
         callRecording.setIgnored(getAsBoolean(vData.get("ignored")));
+        callRecording.setAttached(getAsBoolean(vData.get("attached")));
         callRecording.setCallDuration(getAsInt(vData.get("callDuration")));
         callRecording.setCreatedAt(getAsLong(vData.get("createdAt")));
         callRecording.setCallEndedAt(getAsLong(vData.get("callEndedAt")));

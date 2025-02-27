@@ -15,6 +15,7 @@ import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
+import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -595,8 +596,6 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
      * Agent Call Recording List
      *
      * @param agentId
-     * @param skip
-     * @param limit
      * @param filterData
      * @param orderFields
      * @param isDescending
@@ -609,7 +608,11 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
         try {
 
             String label = "AgentCallRecording";
-            String queryString = "MATCH (cr:" + label + ") WHERE cr.deleted = false and cr.agentId = '" + agentId + "' ";
+            String queryString = "MATCH (cr:" + label + ") WHERE cr.deleted = false ";
+
+            if (!agentId.equals(DataUtil.TYPE_ALL)) {
+                queryString += " and cr.agentId = '" + agentId + "' ";
+            }
 
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
@@ -657,6 +660,66 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
             logger.error(ex.getMessage());
             throw new DatabaseException(ex.getMessage());
         }
+    }
+
+    /**
+     * Is Agent Call Recording Exists
+     *
+     * @param agentCallRecordingId
+     * @return exists
+     * @throws CustomException
+     */
+    @Override
+    public boolean isAgentCallRecordingExists(String agentCallRecordingId) throws CustomException {
+        try {
+            String queryString = "MATCH (cr:AgentCallRecording) WHERE cr.recordingId = '" + agentCallRecordingId + "' RETURN cr";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+
+                    return false;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Agent Call Recording Attach
+     *
+     * @param agentCallRecordingId
+     * @param attach
+     * @return attached or not
+     * @throws CustomException
+     */
+    @Override
+    public boolean agentCallRecordingAttach(String agentCallRecordingId, boolean attach) throws CustomException {
+        boolean isAttached = false;
+        try {
+            String queryString = "MATCH (cr:AgentCallRecording {recordingId:'" + agentCallRecordingId + "'}) SET cr.attached = " + attach + " RETURN cr";
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString);
+                    return null;
+                });
+            }
+            isAttached = true;
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+        return isAttached;
     }
 
 }

@@ -42,4 +42,8 @@ public interface IDAOCommunicationTrail {
 
     public ArrayList<DOAgentCallRecording> agentCallRecordingList(String agentId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
+    public boolean isAgentCallRecordingExists(String agentCallRecordingId) throws CustomException;
+
+    public boolean agentCallRecordingAttach(String agentCallRecordingId, boolean attach) throws CustomException;
+
 }

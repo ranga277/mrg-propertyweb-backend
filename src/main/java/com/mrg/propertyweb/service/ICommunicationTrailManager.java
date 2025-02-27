@@ -95,10 +95,11 @@ public interface ICommunicationTrailManager {
      * @param callRecording
      * @param uploadedFileName
      * @param contentType
+     * @param fileName
      * @return AgentCallRecording
      * @throws CustomException
      */
-    public DOAgentCallRecording agentRecordingUpload(DOAgentCallRecording callRecording, String uploadedFileName, String contentType) throws CustomException;
+    public DOAgentCallRecording agentRecordingUpload(DOAgentCallRecording callRecording, String uploadedFileName, String contentType, String fileName) throws CustomException;
 
     /**
      * Agent Recording List
@@ -112,4 +113,14 @@ public interface ICommunicationTrailManager {
      */
     public ArrayList<DOAgentCallRecording> agentRecordingList(String agentId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
+    
+    /**
+     * Agent Recording Attach
+     * @param recordingId
+     * @param attach
+     * @return  Agent Recording
+     * @throws CustomException 
+     */
+    public DOAgentCallRecording agentRecordingAttach(String recordingId, boolean attach) throws CustomException;
+    
 }

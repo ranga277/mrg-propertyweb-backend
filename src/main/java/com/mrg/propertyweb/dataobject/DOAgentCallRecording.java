@@ -18,6 +18,7 @@ public class DOAgentCallRecording {
     private String recording;
     private String note;
     private boolean ignored;
+    private boolean attached;
     private int callDuration;
     private long callEndedAt;
     private long createdAt;
@@ -76,6 +77,14 @@ public class DOAgentCallRecording {
 
     public void setIgnored(boolean ignored) {
         this.ignored = ignored;
+    }
+
+    public boolean isAttached() {
+        return attached;
+    }
+
+    public void setAttached(boolean attached) {
+        this.attached = attached;
     }
 
     public int getCallDuration() {
