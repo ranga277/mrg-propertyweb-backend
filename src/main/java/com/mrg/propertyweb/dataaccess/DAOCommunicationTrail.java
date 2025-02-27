@@ -520,6 +520,7 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
             params.put("note", agentCallRecording.getNote());
             params.put("recording", agentCallRecording.getRecording());
             params.put("ignored", agentCallRecording.isIgnored());
+            params.put("attached", false);
             params.put("callDuration", agentCallRecording.getCallDuration());
             params.put("callEndedAt", agentCallRecording.getCallEndedAt());
             params.put("createdAt", currentTime);
@@ -533,6 +534,7 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
                     + "note:$note, "
                     + "recording:$recording, "
                     + "ignored:$ignored, "
+                    + "attached:$attached,"
                     + "callDuration:$callDuration, "
                     + "callEndedAt:$callEndedAt, "
                     + "createdAt:$createdAt, "
