@@ -200,6 +200,13 @@ public class DAODataFillUtil {
         house.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         house.setCreatedBy(getAsString(vProperty.get("createdBy")));
         house.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
+        house.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
+        house.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
+        house.setCommissionAgreementInformedMethod(getAsString(vProperty.get("propertyInspectionInformedMethod")));
+        house.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
+        house.setPromotionalTargetBudget(getAsDouble(vProperty.get("promotionalTargetBudget")));
+        house.setPromotionDeadline(getAsLong(vProperty.get("promotionDeadline")));
+
         house.setName(getAsString(vHouse.get("name")));
         house.setAddressAssessmentNo(getAsString(vHouse.get("addressAssessmentNo")));
         house.setAddressStreetName(getAsString(vHouse.get("addressStreetName")));
@@ -281,6 +288,12 @@ public class DAODataFillUtil {
         houseShare.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         houseShare.setCreatedBy(getAsString(vProperty.get("createdBy")));
         houseShare.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
+        houseShare.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
+        houseShare.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
+        houseShare.setCommissionAgreementInformedMethod(getAsString(vProperty.get("propertyInspectionInformedMethod")));
+        houseShare.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
+        houseShare.setPromotionalTargetBudget(getAsDouble(vProperty.get("promotionalTargetBudget")));
+        houseShare.setPromotionDeadline(getAsLong(vProperty.get("promotionDeadline")));
 
         houseShare.setName(getAsString(vHouse.get("name")));
         houseShare.setAddressAssessmentNo(getAsString(vHouse.get("addressAssessmentNo")));
@@ -377,6 +390,12 @@ public class DAODataFillUtil {
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         apartmentUnit.setCreatedBy(getAsString(vProperty.get("createdBy")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
+        apartmentUnit.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
+        apartmentUnit.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
+        apartmentUnit.setCommissionAgreementInformedMethod(getAsString(vProperty.get("propertyInspectionInformedMethod")));
+        apartmentUnit.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
+        apartmentUnit.setPromotionalTargetBudget(getAsDouble(vProperty.get("promotionalTargetBudget")));
+        apartmentUnit.setPromotionDeadline(getAsLong(vProperty.get("promotionDeadline")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
         apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
@@ -433,6 +452,12 @@ public class DAODataFillUtil {
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         apartmentUnit.setCreatedBy(getAsString(vProperty.get("createdBy")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
+        apartmentUnit.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
+        apartmentUnit.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
+        apartmentUnit.setCommissionAgreementInformedMethod(getAsString(vProperty.get("propertyInspectionInformedMethod")));
+        apartmentUnit.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
+        apartmentUnit.setPromotionalTargetBudget(getAsDouble(vProperty.get("promotionalTargetBudget")));
+        apartmentUnit.setPromotionDeadline(getAsLong(vProperty.get("promotionDeadline")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
         apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
@@ -936,6 +961,13 @@ public class DAODataFillUtil {
         property.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         property.setCreatedBy(getAsString(vProperty.get("createdBy")));
         property.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
+
+        property.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
+        property.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
+        property.setCommissionAgreementInformedMethod(getAsString(vProperty.get("propertyInspectionInformedMethod")));
+        property.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
+        property.setPromotionalTargetBudget(getAsDouble(vProperty.get("promotionalTargetBudget")));
+        property.setPromotionDeadline(getAsLong(vProperty.get("promotionDeadline")));
         return property;
     }
 
@@ -1153,6 +1185,13 @@ public class DAODataFillUtil {
         land.setCreatedBy(getAsString(vProperty.get("createdBy")));
         land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
+        land.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
+        land.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
+        land.setCommissionAgreementInformedMethod(getAsString(vProperty.get("propertyInspectionInformedMethod")));
+        land.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
+        land.setPromotionalTargetBudget(getAsDouble(vProperty.get("promotionalTargetBudget")));
+        land.setPromotionDeadline(getAsLong(vProperty.get("promotionDeadline")));
+
         land.setName(getAsString(vLand.get("name")));
         land.setAddressAssessmentNo(getAsString(vLand.get("addressAssessmentNo")));
         land.setAddressStreetName(getAsString(vLand.get("addressStreetName")));
@@ -1236,6 +1275,12 @@ public class DAODataFillUtil {
         land.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         land.setCreatedBy(getAsString(vProperty.get("createdBy")));
         land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
+        land.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
+        land.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
+        land.setCommissionAgreementInformedMethod(getAsString(vProperty.get("propertyInspectionInformedMethod")));
+        land.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
+        land.setPromotionalTargetBudget(getAsDouble(vProperty.get("promotionalTargetBudget")));
+        land.setPromotionDeadline(getAsLong(vProperty.get("promotionDeadline")));
 
         land.setName(getAsString(vLand.get("name")));
         land.setAddressAssessmentNo(getAsString(vLand.get("addressAssessmentNo")));
