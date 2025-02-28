@@ -118,6 +118,12 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
             params.put("yearOfConstruction", apartmentUnit.getYearOfConstruction());
+            params.put("commissionAgreementStatus", apartmentUnit.getCommissionAgreementStatus());
+            params.put("propertyInspectionStatus", apartmentUnit.getPropertyInspectionStatus());
+            params.put("propertyInspectionInformedMethod", apartmentUnit.getCommissionAgreementInformedMethod());
+            params.put("propertyGrade", apartmentUnit.getPropertyGrade());
+            params.put("promotionalTargetBudget", apartmentUnit.getPromotionalTargetBudget());
+            params.put("promotionDeadline", apartmentUnit.getPromotionDeadline());
 
             String qString = "CREATE (au:ApartmentUnit {"
                     + "pid:$pid,"
@@ -170,6 +176,12 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "exclusive: $exclusive,"
                     + "sameAsOwner: $sameAsOwner,"
                     + "isLocationCanShare: $isLocationCanShare,"
+                    + "commissionAgreementStatus:$commissionAgreementStatus, "
+                    + "propertyInspectionStatus:$propertyInspectionStatus, "
+                    + "propertyInspectionInformedMethod:$propertyInspectionInformedMethod, "
+                    + "propertyGrade:$propertyGrade, "
+                    + "promotionalTargetBudget:$promotionalTargetBudget, "
+                    + "promotionDeadline:$promotionDeadline, "
                     + "updatedAt:0,"
                     + "deleted:false"
                     + "} )";
@@ -351,6 +363,12 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("isLocationCanShare", apartmentUnit.isIsLocationCanShare());
             params.put("updatedAt", currentTime);
             params.put("yearOfConstruction", apartmentUnit.getYearOfConstruction());
+            params.put("commissionAgreementStatus", apartmentUnit.getCommissionAgreementStatus());
+            params.put("propertyInspectionStatus", apartmentUnit.getPropertyInspectionStatus());
+            params.put("propertyInspectionInformedMethod", apartmentUnit.getCommissionAgreementInformedMethod());
+            params.put("propertyGrade", apartmentUnit.getPropertyGrade());
+            params.put("promotionalTargetBudget", apartmentUnit.getPromotionalTargetBudget());
+            params.put("promotionDeadline", apartmentUnit.getPromotionDeadline());
 
             String deleteQString = "MATCH (au:ApartmentUnit {pid:$pid})-[HAS_PROPERTY]-> (pr:Property) "
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_PARKING + "]-(p:ApartmentUnitParking)"
@@ -409,6 +427,12 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.exclusive = $exclusive, "
                     + "p.sameAsOwner = $sameAsOwner, "
                     + "p.isLocationCanShare = $isLocationCanShare, "
+                    + "p.commissionAgreementStatus = $commissionAgreementStatus, "
+                    + "p.propertyInspectionStatus = $propertyInspectionStatus, "
+                    + "p.propertyInspectionInformedMethod = $propertyInspectionInformedMethod, "
+                    + "p.propertyGrade = $propertyGrade, "
+                    + "p.promotionalTargetBudget = $promotionalTargetBudget, "
+                    + "p.promotionDeadline = $promotionDeadline, "
                     + "p.updatedAt = $updatedAt";
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && apartmentUnit.getSellInformation() != null) {

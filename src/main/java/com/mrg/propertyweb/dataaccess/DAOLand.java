@@ -124,6 +124,12 @@ public class DAOLand implements IDAOLand {
             params.put("pricePerPerch", land.getPricePerPerch());
             params.put("totalValue", land.getTotalValue());
             params.put("houseAtLandValue", land.isHouseAtLandValue());
+            params.put("commissionAgreementStatus", land.getCommissionAgreementStatus());
+            params.put("propertyInspectionStatus", land.getPropertyInspectionStatus());
+            params.put("propertyInspectionInformedMethod", land.getCommissionAgreementInformedMethod());
+            params.put("propertyGrade", land.getPropertyGrade());
+            params.put("promotionalTargetBudget", land.getPromotionalTargetBudget());
+            params.put("promotionDeadline", land.getPromotionDeadline());
 
             String qString = "CREATE (l:Land {"
                     + "pid:$pid, "
@@ -187,6 +193,12 @@ public class DAOLand implements IDAOLand {
                     + "exclusive:$exclusive, "
                     + "sameAsOwner: $sameAsOwner,"
                     + "isLocationCanShare: $isLocationCanShare,"
+                    + "commissionAgreementStatus:$commissionAgreementStatus, "
+                    + "propertyInspectionStatus:$propertyInspectionStatus, "
+                    + "propertyInspectionInformedMethod:$propertyInspectionInformedMethod, "
+                    + "propertyGrade:$propertyGrade, "
+                    + "promotionalTargetBudget:$promotionalTargetBudget, "
+                    + "promotionDeadline:$promotionDeadline, "
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
                     + "updatedAt:0, "
@@ -398,6 +410,12 @@ public class DAOLand implements IDAOLand {
             params.put("pricePerPerch", land.getPricePerPerch());
             params.put("totalValue", land.getTotalValue());
             params.put("houseAtLandValue", land.isHouseAtLandValue());
+            params.put("commissionAgreementStatus", land.getCommissionAgreementStatus());
+            params.put("propertyInspectionStatus", land.getPropertyInspectionStatus());
+            params.put("propertyInspectionInformedMethod", land.getCommissionAgreementInformedMethod());
+            params.put("propertyGrade", land.getPropertyGrade());
+            params.put("promotionalTargetBudget", land.getPromotionalTargetBudget());
+            params.put("promotionDeadline", land.getPromotionDeadline());
 
             String deleteQString = "MATCH (l:Land {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
@@ -469,6 +487,12 @@ public class DAOLand implements IDAOLand {
                     + "p.exclusive = $exclusive, "
                     + "p.sameAsOwner = $sameAsOwner, "
                     + "p.isLocationCanShare = $isLocationCanShare, "
+                    + "p.commissionAgreementStatus = $commissionAgreementStatus, "
+                    + "p.propertyInspectionStatus = $propertyInspectionStatus, "
+                    + "p.propertyInspectionInformedMethod = $propertyInspectionInformedMethod, "
+                    + "p.propertyGrade = $propertyGrade, "
+                    + "p.promotionalTargetBudget = $promotionalTargetBudget, "
+                    + "p.promotionDeadline = $promotionDeadline, "
                     + "p.updatedAt = $updatedAt";
 
             if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && land.getSellInformation() != null) {

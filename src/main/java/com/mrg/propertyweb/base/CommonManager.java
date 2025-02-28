@@ -154,6 +154,9 @@ public class CommonManager implements ICommonManager {
                 case "LAND_BOUNDARIES":
                 case "LAND_UTILITIES_AND_INFRASTRUCTURE":
                 case "AGREEMENT_TEMPLATE":
+                case "PROPERTY_SELECTION_CRITERIA_DOC":
+                case "DATA_VERIFICATION_PROCESS_DOC":
+                case "COMPANY_INTRODUCTION_CRITERIA_DOC":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -186,6 +189,9 @@ public class CommonManager implements ICommonManager {
             switch (type) {
                 case "HOUSE_OUTDOOR_AND_INFRASTRUCTURE":
                 case "AGREEMENT_TEMPLATE":
+                case "PROPERTY_SELECTION_CRITERIA_DOC":
+                case "DATA_VERIFICATION_PROCESS_DOC":
+                case "COMPANY_INTRODUCTION_CRITERIA_DOC":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -238,6 +244,9 @@ public class CommonManager implements ICommonManager {
             switch (type) {
                 case "HOUSE_OUTDOOR_AND_INFRASTRUCTURE":
                 case "AGREEMENT_TEMPLATE":
+                case "PROPERTY_SELECTION_CRITERIA_DOC":
+                case "DATA_VERIFICATION_PROCESS_DOC":
+                case "COMPANY_INTRODUCTION_CRITERIA_DOC":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);

@@ -143,6 +143,12 @@ public class DAOHouse implements IDAOHouse {
             params.put("exclusive", house.isExclusive());
             params.put("sameAsOwner", house.isSameAsOwner());
             params.put("isLocationCanShare", house.isIsLocationCanShare());
+            params.put("commissionAgreementStatus", house.getCommissionAgreementStatus());
+            params.put("propertyInspectionStatus", house.getPropertyInspectionStatus());
+            params.put("propertyInspectionInformedMethod", house.getCommissionAgreementInformedMethod());
+            params.put("propertyGrade", house.getPropertyGrade());
+            params.put("promotionalTargetBudget", house.getPromotionalTargetBudget());
+            params.put("promotionDeadline", house.getPromotionDeadline());
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
             params.put("yearOfConstruction", house.getYearOfConstruction());
@@ -223,6 +229,12 @@ public class DAOHouse implements IDAOHouse {
                     + "sameAsOwner: $sameAsOwner,"
                     + "keyIsAvailable:$keyIsAvailable,"
                     + "isLocationCanShare: $isLocationCanShare,"
+                    + "commissionAgreementStatus:$commissionAgreementStatus, "
+                    + "propertyInspectionStatus:$propertyInspectionStatus, "
+                    + "propertyInspectionInformedMethod:$propertyInspectionInformedMethod, "
+                    + "propertyGrade:$propertyGrade, "
+                    + "promotionalTargetBudget:$promotionalTargetBudget, "
+                    + "promotionDeadline:$promotionDeadline, "
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
                     + "updatedAt:0, "
@@ -447,6 +459,12 @@ public class DAOHouse implements IDAOHouse {
             params.put("sameAsOwner", house.isSameAsOwner());
             params.put("isLocationCanShare", house.isIsLocationCanShare());
             params.put("updatedAt", currentTime);
+            params.put("commissionAgreementStatus", house.getCommissionAgreementStatus());
+            params.put("propertyInspectionStatus", house.getPropertyInspectionStatus());
+            params.put("propertyInspectionInformedMethod", house.getCommissionAgreementInformedMethod());
+            params.put("propertyGrade", house.getPropertyGrade());
+            params.put("promotionalTargetBudget", house.getPromotionalTargetBudget());
+            params.put("promotionDeadline", house.getPromotionDeadline());
             params.put("yearOfConstruction", house.getYearOfConstruction());
             params.put("houseAtLandValue", house.isHouseAtLandValue());
 
@@ -534,6 +552,12 @@ public class DAOHouse implements IDAOHouse {
                     + "p.sameAsOwner = $sameAsOwner, "
                     + "p.keyIsAvailable = $keyIsAvailable, "
                     + "p.isLocationCanShare = $isLocationCanShare, "
+                    + "p.commissionAgreementStatus = $commissionAgreementStatus, "
+                    + "p.propertyInspectionStatus = $propertyInspectionStatus, "
+                    + "p.propertyInspectionInformedMethod = $propertyInspectionInformedMethod, "
+                    + "p.propertyGrade = $propertyGrade, "
+                    + "p.promotionalTargetBudget = $promotionalTargetBudget, "
+                    + "p.promotionDeadline = $promotionDeadline, "
                     + "p.updatedAt = $updatedAt";
 
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && house.getSellInformation() != null) {

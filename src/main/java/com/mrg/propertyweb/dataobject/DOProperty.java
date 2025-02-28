@@ -52,6 +52,12 @@ public class DOProperty {
     private DOSellInformation sellInformation;
     private ArrayList<DODocument> documents = new ArrayList<>();
     private String status;
+    private String commissionAgreementStatus;
+    private String propertyInspectionStatus;
+    private String commissionAgreementInformedMethod;
+    private String propertyGrade;
+    private double promotionalTargetBudget;
+    private long promotionDeadline;
     private long createdAt;
     private String createdBy;
     private long updatedAt;
@@ -366,6 +372,54 @@ public class DOProperty {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getCommissionAgreementStatus() {
+        return commissionAgreementStatus;
+    }
+
+    public void setCommissionAgreementStatus(String commissionAgreementStatus) {
+        this.commissionAgreementStatus = commissionAgreementStatus;
+    }
+
+    public String getPropertyInspectionStatus() {
+        return propertyInspectionStatus;
+    }
+
+    public void setPropertyInspectionStatus(String propertyInspectionStatus) {
+        this.propertyInspectionStatus = propertyInspectionStatus;
+    }
+
+    public String getCommissionAgreementInformedMethod() {
+        return commissionAgreementInformedMethod;
+    }
+
+    public void setCommissionAgreementInformedMethod(String commissionAgreementInformedMethod) {
+        this.commissionAgreementInformedMethod = commissionAgreementInformedMethod;
+    }
+
+    public String getPropertyGrade() {
+        return propertyGrade;
+    }
+
+    public void setPropertyGrade(String propertyGrade) {
+        this.propertyGrade = propertyGrade;
+    }
+
+    public double getPromotionalTargetBudget() {
+        return promotionalTargetBudget;
+    }
+
+    public void setPromotionalTargetBudget(double promotionalTargetBudget) {
+        this.promotionalTargetBudget = promotionalTargetBudget;
+    }
+
+    public long getPromotionDeadline() {
+        return promotionDeadline;
+    }
+
+    public void setPromotionDeadline(long promotionDeadline) {
+        this.promotionDeadline = promotionDeadline;
     }
 
     public long getCreatedAt() {
