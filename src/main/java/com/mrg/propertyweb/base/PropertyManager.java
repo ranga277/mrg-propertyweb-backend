@@ -207,11 +207,34 @@ public class PropertyManager implements IPropertyManager {
                 DOSeller seller = daoSeller.get(property.getSellerId());
                 String fullName = InputValidatorUtil.fillDefaultPropertyValues(seller.getFullName());
 
+                String commissionAgreementStatus = InputValidatorUtil.fillDefaultPropertyValues(property.getCommissionAgreementStatus());
+                String propertyInspectionStatus = InputValidatorUtil.fillDefaultPropertyValues(property.getPropertyInspectionStatus());
+                String propertyGrade = InputValidatorUtil.fillDefaultPropertyValues(property.getPropertyGrade());
+                double promotionalTargetBudget = property.getPromotionalTargetBudget();
+                long promotionDeadline = property.getPromotionDeadline();
+
                 if (!seller.getStatus().equals(DataUtil.STATUS_ACTIVE)) {
                     throw new CustomException(519, "Action not allowed. Seller is not active.", "ValidationFailed", "Validation Failed");
                 }
                 if (fullName.isEmpty()) {
                     throw new CustomException(520, "Action not allowed. Seller Name is empty.", "ValidationFailed", "Validation Failed");
+                }
+
+                if (commissionAgreementStatus.isEmpty()) {
+                    throw new CustomException(522, "Action not allowed. Commission Agreement Status is empty.", "ValidationFailed", "commissionAgreementStatus");
+                }
+                if (propertyInspectionStatus.isEmpty()) {
+                    throw new CustomException(522, "Action not allowed. Property Inspection Status is empty.", "ValidationFailed", "propertyInspectionStatus");
+                }
+                if (propertyGrade.isEmpty()) {
+                    throw new CustomException(522, "Action not allowed. Property Grade is empty.", "ValidationFailed", "propertyGrade");
+                }
+
+                if (promotionalTargetBudget <= 0) {
+                    throw new CustomException(522, "Action not allowed. Promotional Target Budget is empty.", "ValidationFailed", "promotionalTargetBudget");
+                }
+                if (promotionDeadline <= 0) {
+                    throw new CustomException(522, "Action not allowed. Promotion Deadline is empty.", "ValidationFailed", "promotionDeadline");
                 }
 
                 if (property.getPropertyClass().equals(DataUtil.PROPERTY_CLASS_HOUSE)) {
