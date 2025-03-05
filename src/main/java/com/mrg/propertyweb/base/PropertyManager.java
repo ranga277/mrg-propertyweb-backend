@@ -7,6 +7,7 @@ package com.mrg.propertyweb.base;
 
 import com.google.gson.Gson;
 import com.mrg.propertyweb.dataaccess.IDAOApartmentUnit;
+import com.mrg.propertyweb.dataaccess.IDAOBuyer;
 import com.mrg.propertyweb.dataaccess.IDAOCommunicationTrail;
 import com.mrg.propertyweb.dataaccess.IDAODocument;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
@@ -33,6 +34,7 @@ import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOStatus;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
+import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.service.IPropertyManager;
 import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.InputValidatorUtil;
@@ -149,6 +151,115 @@ public class PropertyManager implements IPropertyManager {
             countResult.setCount(daoProperty.count(userId, filterData));
 
             return countResult;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOWorkflow> getWorkflowList(DOWorkflow workflow) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        IDAOBuyer daoBuyer = daoFactory.getBuyerDAO();
+
+        try {
+
+            if (workflow == null) {
+                throw new InvalidInputException("Invalid input request");
+            }
+            String name = InputValidatorUtil.fillDefaultPropertyValues(workflow.getName());
+            String pid = InputValidatorUtil.validateStringProperty("Pid", workflow.getPid());
+            String buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", workflow.getBuyerId());
+
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            if (!daoBuyer.isExistsById(buyerId)) {
+                throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
+            }
+
+            return daoProperty.getWorkflowList(pid,buyerId,name);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOWorkflow getWorkflow(String id) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        try {
+            id = InputValidatorUtil.validateStringProperty("Workflow Id", id);
+
+            if (!daoProperty.isExistsWorkflow(id)) {
+                throw new DoesNotExistException("Workflow Id does not exist. Workflow Id : " + id);
+            }
+
+            return daoProperty.getWorkflow(id);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOWorkflow setWorkflow(String userId, DOWorkflow workflow) throws CustomException {
+
+        daoProperty = daoFactory.getPropertyDAO();
+        IDAOBuyer daoBuyer = daoFactory.getBuyerDAO();
+        IDAOSeller daoSeller = daoFactory.getSellerDAO();
+        try {
+
+            if (workflow == null) {
+                throw new InvalidInputException("Invalid input request");
+            }
+            String id = InputValidatorUtil.fillDefaultPropertyValues(workflow.getId());
+            String pid = InputValidatorUtil.validateStringProperty("Pid", workflow.getPid());
+            String buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", workflow.getBuyerId());
+            String sellerId = InputValidatorUtil.validateStringProperty("Seller Id", workflow.getSellerId());
+            String name = InputValidatorUtil.validateStringProperty("Name", workflow.getName());
+            userId = InputValidatorUtil.validateStringProperty("userId", userId);
+            
+            if (workflow.getData() == null) {
+                throw new InvalidInputException("Invalid input request data");
+            }
+
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            if (!daoBuyer.isExistsById(buyerId)) {
+                throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
+            }
+
+            if (!daoSeller.isExistsById(sellerId)) {
+                throw new DoesNotExistException("Seller Id does not exist. Seller Id : " + sellerId);
+            }
+            if (id.isEmpty()) {
+                id = daoProperty.addWorkflow(userId, workflow);
+            } else {
+
+                if (!daoProperty.isExistsWorkflow(id, pid, buyerId)) {
+                    throw new DoesNotExistException("Workflow Id does not exist. pid : " + id);
+                }
+
+                daoProperty.updateWorkflow(userId, workflow);
+            }
+
+            return daoProperty.getWorkflow(id);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

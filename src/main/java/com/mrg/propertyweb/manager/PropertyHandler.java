@@ -50,6 +50,10 @@ public class PropertyHandler {
         subRouter.post(mountPoint + "/list").handler(ctx -> authorize(ctx, "list")).handler(this::handlePropertyList);
         subRouter.post(mountPoint + "/count").handler(ctx -> authorize(ctx, "count")).handler(this::handlePropertyCount);
 
+        subRouter.put(mountPoint + "/workflow/").handler(ctx -> authorize(ctx, "workflow")).handler(this::handlePropertySetWorkflow);
+        subRouter.post(mountPoint + "/workflow/").handler(ctx -> authorize(ctx, "workflow")).handler(this::handlePropertyListWorkflow);
+        subRouter.get(mountPoint + "/workflow/:id").handler(ctx -> authorize(ctx, "workflow")).handler(this::handlePropertyGetWorkflow);
+
         subRouter.get(mountPoint + "/:pid").handler(ctx -> authorize(ctx, "get")).handler(this::handlePropertyGet);
         subRouter.put(mountPoint + "/:pid/set_status").handler(ctx -> authorize(ctx, "set_status")).handler(this::handlePropertySetStatus);
         subRouter.get(mountPoint + "/:pid/get_status").handler(ctx -> authorize(ctx, "get_status")).handler(this::handlePropertyGetStatus);
@@ -191,6 +195,71 @@ public class PropertyHandler {
         JsonObject reqObj = ctx.body().asJsonObject();
         reqObj.put("userId", userId);
         JsonObject msg = EventBusMessageUtil.buildMessage("property.count", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handlePropertySetWorkflow(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String userId = ctx.queryParams().get("userId");
+        JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("userId", userId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.set_workflow", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handlePropertyListWorkflow(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+
+        String userId = ctx.queryParams().get("userId");
+        JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("userId", userId);
+
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.list_workflow", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handlePropertyGetWorkflow(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String id = ctx.request().getParam("id");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("id", id);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.get_workflow", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
