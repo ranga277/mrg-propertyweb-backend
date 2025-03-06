@@ -826,6 +826,30 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
+    public void deleteWorkflow(String id) throws CustomException {
+        try {
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("id", id);
+            String queryString = "MATCH (wf:Workflow) WHERE wf.id = $id  DELETE wf";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
     public ArrayList<DOWorkflow> getWorkflowList(String pid, String buyerId, String name) throws CustomException {
         try {
 
@@ -838,7 +862,7 @@ public class DAOProperty implements IDAOProperty {
                 queryString = queryString + " and wf.name = $name";
             }
             queryString = queryString + " RETURN wf";
-            
+
             try (Session session = dbFactory.getSession()) {
                 final String sql = queryString;
                 return session.executeRead(tx -> {

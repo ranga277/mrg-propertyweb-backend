@@ -183,7 +183,7 @@ public class PropertyManager implements IPropertyManager {
                 throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
             }
 
-            return daoProperty.getWorkflowList(pid,buyerId,name);
+            return daoProperty.getWorkflowList(pid, buyerId, name);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -216,6 +216,27 @@ public class PropertyManager implements IPropertyManager {
     }
 
     @Override
+    public void deleteWorkflow(String id) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        try {
+            id = InputValidatorUtil.validateStringProperty("Workflow Id", id);
+
+            if (!daoProperty.isExistsWorkflow(id)) {
+                throw new DoesNotExistException("Workflow Id does not exist. Workflow Id : " + id);
+            }
+
+            daoProperty.deleteWorkflow(id);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
     public DOWorkflow setWorkflow(String userId, DOWorkflow workflow) throws CustomException {
 
         daoProperty = daoFactory.getPropertyDAO();
@@ -232,7 +253,7 @@ public class PropertyManager implements IPropertyManager {
             String sellerId = InputValidatorUtil.validateStringProperty("Seller Id", workflow.getSellerId());
             String name = InputValidatorUtil.validateStringProperty("Name", workflow.getName());
             userId = InputValidatorUtil.validateStringProperty("userId", userId);
-            
+
             if (workflow.getData() == null) {
                 throw new InvalidInputException("Invalid input request data");
             }
@@ -253,7 +274,7 @@ public class PropertyManager implements IPropertyManager {
             } else {
 
                 if (!daoProperty.isExistsWorkflow(id, pid, buyerId)) {
-                    throw new DoesNotExistException("Workflow Id does not exist. pid : " + id);
+                    throw new DoesNotExistException("Workflow Id does not exist. Workflow Id : " + id);
                 }
 
                 daoProperty.updateWorkflow(userId, workflow);

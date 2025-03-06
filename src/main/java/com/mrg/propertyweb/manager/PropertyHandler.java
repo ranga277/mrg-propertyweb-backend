@@ -51,8 +51,9 @@ public class PropertyHandler {
         subRouter.post(mountPoint + "/count").handler(ctx -> authorize(ctx, "count")).handler(this::handlePropertyCount);
 
         subRouter.put(mountPoint + "/workflow/").handler(ctx -> authorize(ctx, "workflow")).handler(this::handlePropertySetWorkflow);
-        subRouter.post(mountPoint + "/workflow/").handler(ctx -> authorize(ctx, "workflow")).handler(this::handlePropertyListWorkflow);
+        subRouter.post(mountPoint + "/workflow/list").handler(ctx -> authorize(ctx, "workflow")).handler(this::handlePropertyListWorkflow);
         subRouter.get(mountPoint + "/workflow/:id").handler(ctx -> authorize(ctx, "workflow")).handler(this::handlePropertyGetWorkflow);
+        subRouter.delete(mountPoint + "/workflow/:id").handler(ctx -> authorize(ctx, "workflow")).handler(this::handlePropertyDeleteWorkflow);
 
         subRouter.get(mountPoint + "/:pid").handler(ctx -> authorize(ctx, "get")).handler(this::handlePropertyGet);
         subRouter.put(mountPoint + "/:pid/set_status").handler(ctx -> authorize(ctx, "set_status")).handler(this::handlePropertySetStatus);
@@ -265,6 +266,27 @@ public class PropertyHandler {
                 JsonObject msgResult = (JsonObject) res.result().body();
                 if (msgResult.getBoolean("success")) {
                     response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handlePropertyDeleteWorkflow(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String id = ctx.request().getParam("id");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("id", id);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.delete_workflow", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.setStatusCode(204).end();
                 } else {
                     ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
                 }

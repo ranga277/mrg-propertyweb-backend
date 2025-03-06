@@ -88,6 +88,9 @@ public class PropertyVerticle extends AbstractVerticle {
                 case "property.get_workflow":
                     result = getWorkflow(req.getJsonObject("data"));
                     break;
+                case "property.delete_workflow":
+                    result = deleteWorkflow(req.getJsonObject("data"));
+                    break;
                 case "property.list_workflow":
                     result = getWorkflowList(req.getJsonObject("data"));
                     break;
@@ -169,6 +172,11 @@ public class PropertyVerticle extends AbstractVerticle {
     private JsonObject getWorkflow(JsonObject request) throws CustomException {
         DOWorkflow workflow = propertyManager.getWorkflow(request.getString("id"));
         return new JsonObject(gson.toJson(workflow));
+    }
+
+    private JsonObject deleteWorkflow(JsonObject request) throws CustomException {
+        propertyManager.deleteWorkflow(request.getString("id"));
+        return new JsonObject();
     }
 
     private JsonArray getWorkflowList(JsonObject request) throws CustomException {

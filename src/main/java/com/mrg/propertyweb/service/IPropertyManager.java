@@ -52,6 +52,8 @@ public interface IPropertyManager {
 
     public DOWorkflow getWorkflow(String id) throws CustomException;
 
+    public void deleteWorkflow(String id) throws CustomException;
+
     public ArrayList<DOWorkflow> getWorkflowList(DOWorkflow workflow) throws CustomException;
 
     public DOWorkflow setWorkflow(String userId, DOWorkflow workflow) throws CustomException;

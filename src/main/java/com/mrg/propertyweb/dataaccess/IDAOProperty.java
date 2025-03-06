@@ -70,6 +70,8 @@ public interface IDAOProperty {
 
     public DOWorkflow getWorkflow(String id) throws CustomException;
 
+    public void deleteWorkflow(String id) throws CustomException;
+
     public ArrayList<DOWorkflow> getWorkflowList(String pid, String buyerId, String name) throws CustomException;
 
 }
