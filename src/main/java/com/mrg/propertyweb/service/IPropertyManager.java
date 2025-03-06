@@ -12,6 +12,7 @@ import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
+import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
@@ -49,6 +50,14 @@ public interface IPropertyManager {
      */
     public DOListCountResult count(String userId, List<DOPropertyFilter> filterData) throws CustomException;
 
+    public DOWorkflow getWorkflow(String id) throws CustomException;
+
+    public void deleteWorkflow(String id) throws CustomException;
+
+    public ArrayList<DOWorkflow> getWorkflowList(DOWorkflow workflow) throws CustomException;
+
+    public DOWorkflow setWorkflow(String userId, DOWorkflow workflow) throws CustomException;
+
     public DOPredefinedDocument createPredefinedDocument(DOPredefinedDocument predefinedDocument) throws CustomException;
 
     public JsonObject createPromotion(String pid, JsonObject promotion) throws CustomException;
@@ -67,7 +76,7 @@ public interface IPropertyManager {
 
     public void republishPromotionData(String pid, JsonObject promotion) throws CustomException;
 
-    public void republishPromotion(String pid,String promotionId) throws CustomException;
+    public void republishPromotion(String pid, String promotionId) throws CustomException;
 
     public DOAgent getClosestLocation(JsonObject request) throws CustomException;
 

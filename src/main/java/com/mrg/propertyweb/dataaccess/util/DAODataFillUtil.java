@@ -44,6 +44,7 @@ import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOSellerListItem;
 import com.mrg.propertyweb.dataobject.DOStaff;
 import com.mrg.propertyweb.dataobject.DOTower;
+import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.util.DataUtil;
 import io.vertx.core.json.JsonObject;
 import java.util.ArrayList;
@@ -1461,5 +1462,20 @@ public class DAODataFillUtil {
         callRecording.setCreatedAt(getAsLong(vData.get("createdAt")));
         callRecording.setCallEndedAt(getAsLong(vData.get("callEndedAt")));
         return callRecording;
+    }
+
+    public static DOWorkflow getWorkflow(Value vData) {
+        DOWorkflow workflow = new DOWorkflow();
+        workflow.setId(getAsString(vData.get("id")));
+        workflow.setPid(getAsString(vData.get("pid")));
+        workflow.setBuyerId(getAsString(vData.get("buyerId")));
+        workflow.setSellerId(getAsString(vData.get("sellerId")));
+        workflow.setName(getAsString(vData.get("name")));
+        workflow.setData(getAsJsonObject(vData.get("data")));
+        workflow.setCreatedAt(getAsLong(vData.get("createdAt")));
+        workflow.setCreatedBy(getAsString(vData.get("createdBy")));
+        workflow.setUpdatedAt(getAsLong(vData.get("updatedAt")));
+        workflow.setUpdatedBy(getAsString(vData.get("updatedBy")));
+        return workflow;
     }
 }

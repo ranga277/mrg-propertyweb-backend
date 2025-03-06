@@ -18,6 +18,7 @@ import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
+import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
 import io.vertx.core.AbstractVerticle;
@@ -80,6 +81,18 @@ public class PropertyVerticle extends AbstractVerticle {
                     break;
                 case "property.list":
                     result = propertyList(req.getJsonObject("data"));
+                    break;
+                case "property.set_workflow":
+                    result = setWorkflow(req.getJsonObject("data"));
+                    break;
+                case "property.get_workflow":
+                    result = getWorkflow(req.getJsonObject("data"));
+                    break;
+                case "property.delete_workflow":
+                    result = deleteWorkflow(req.getJsonObject("data"));
+                    break;
+                case "property.list_workflow":
+                    result = getWorkflowList(req.getJsonObject("data"));
                     break;
                 case "property.set_status":
                     result = propertySetStatus(req.getJsonObject("data"));
@@ -147,6 +160,28 @@ public class PropertyVerticle extends AbstractVerticle {
     private JsonArray propertyList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOProperty> result = propertyManager.list(request.getString("userId"), listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
+        return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject setWorkflow(JsonObject request) throws CustomException {
+        DOWorkflow workflowRequest = gson.fromJson(request.encode(), DOWorkflow.class);
+        DOWorkflow workflow = propertyManager.setWorkflow(request.getString("userId"), workflowRequest);
+        return new JsonObject(gson.toJson(workflow));
+    }
+
+    private JsonObject getWorkflow(JsonObject request) throws CustomException {
+        DOWorkflow workflow = propertyManager.getWorkflow(request.getString("id"));
+        return new JsonObject(gson.toJson(workflow));
+    }
+
+    private JsonObject deleteWorkflow(JsonObject request) throws CustomException {
+        propertyManager.deleteWorkflow(request.getString("id"));
+        return new JsonObject();
+    }
+
+    private JsonArray getWorkflowList(JsonObject request) throws CustomException {
+        DOWorkflow workflow = gson.fromJson(request.encode(), DOWorkflow.class);
+        ArrayList<DOWorkflow> result = propertyManager.getWorkflowList(workflow);
         return new JsonArray(gson.toJson(result));
     }
 
