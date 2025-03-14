@@ -60,19 +60,21 @@ public interface IPropertyManager {
 
     public DOPredefinedDocument createPredefinedDocument(DOPredefinedDocument predefinedDocument) throws CustomException;
 
-    public JsonObject createPromotion(String pid, JsonObject promotion) throws CustomException;
+    public com.google.gson.JsonObject createPromotion(String pid, JsonObject promotion) throws CustomException;
 
-    public JsonObject updatePromotion(String pid, JsonObject promotion) throws CustomException;
+    public com.google.gson.JsonObject updatePromotion(String pid, JsonObject promotion) throws CustomException;
 
-    public JsonObject getPromotion(String pid, String promotionId) throws CustomException;
+    public com.google.gson.JsonObject getPromotion(String pid, String promotionId) throws CustomException;
 
     public void deletePromotion(String pid, String promotionId) throws CustomException;
 
-    public JsonArray promotionList(String pid) throws CustomException;
+    public com.google.gson.JsonArray promotionList(String pid) throws CustomException;
 
     public DOListCountResult promotionCount(String pid) throws CustomException;
 
     public void publishPromotion(String pid, String promotionId) throws CustomException;
+
+    public void promotionChecklist(String pid, String promotionId, JsonObject request) throws CustomException;
 
     public void republishPromotionData(String pid, JsonObject promotion) throws CustomException;
 

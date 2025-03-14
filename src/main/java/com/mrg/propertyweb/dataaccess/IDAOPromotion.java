@@ -6,7 +6,6 @@
 package com.mrg.propertyweb.dataaccess;
 
 import com.mrg.propertyweb.exceptions.CustomException;
-import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 
 /**
@@ -15,17 +14,17 @@ import io.vertx.core.json.JsonObject;
  */
 public interface IDAOPromotion {
 
-    public String createPromotion(String pid, JsonObject promotion, String status) throws CustomException;
+    public String createPromotion(String pid, JsonObject promotion) throws CustomException;
 
     public void updatePromotion(String pid, JsonObject promotion) throws CustomException;
 
-    public JsonObject getPromotion(String pid, String promotionId) throws CustomException;
+    public com.google.gson.JsonObject getPromotion(String pid, String promotionId) throws CustomException;
 
     public void deletePromotion(String pid, String promotionId) throws CustomException;
 
     public boolean isExistsByPromotionId(String pid, String promotionId) throws CustomException;
 
-    public JsonArray promotionList(String pid) throws CustomException;
+    public com.google.gson.JsonArray promotionList(String pid) throws CustomException;
 
     public int promotionCount(String pid) throws CustomException;
 
@@ -36,5 +35,7 @@ public interface IDAOPromotion {
     public void republishPromotion(String pid, String promotionId) throws CustomException;
 
     public double getPromotionTotalCost(String pid) throws CustomException;
+
+    public com.google.gson.JsonObject getPromotionChecklist(String pid, String promotionId) throws CustomException;
 
 }

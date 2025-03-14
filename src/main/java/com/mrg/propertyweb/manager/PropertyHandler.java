@@ -67,9 +67,9 @@ public class PropertyHandler {
         subRouter.delete(mountPoint + "/:pid/promotion/:promotionId").handler(ctx -> authorize(ctx, "promotion_delete")).handler(this::handleDeletePromotion);
         subRouter.post(mountPoint + "/:pid/promotion/list").handler(ctx -> authorize(ctx, "promotion_list")).handler(this::handlePromotiontList);
         subRouter.post(mountPoint + "/:pid/promotion/count").handler(ctx -> authorize(ctx, "promotion_count")).handler(this::handlePromotiontCount);
-        subRouter.post(mountPoint + "/:pid/promotion/:promotionId/publish").handler(ctx -> authorize(ctx, "promotion_publish")).handler(this::handlePublishAccount);
-        subRouter.post(mountPoint + "/:pid/promotion/:promotionId/republish").handler(ctx -> authorize(ctx, "promotion_republish")).handler(this::handleRepublishData);
-        subRouter.put(mountPoint + "/:pid/promotion/:promotionId/republish").handler(ctx -> authorize(ctx, "promotion_republish")).handler(this::handleRepublishAccount);
+        subRouter.post(mountPoint + "/:pid/promotion/:promotionId/checklist").handler(ctx -> authorize(ctx, "promotion_checklist")).handler(this::handlePromotionChecklist);
+        //subRouter.post(mountPoint + "/:pid/promotion/:promotionId/republish").handler(ctx -> authorize(ctx, "promotion_republish")).handler(this::handleRepublishData);
+        //subRouter.put(mountPoint + "/:pid/promotion/:promotionId/republish").handler(ctx -> authorize(ctx, "promotion_republish")).handler(this::handleRepublishAccount);
         subRouter.post(mountPoint + "/get_closest_agent").handler(ctx -> authorize(ctx, "get_closest_agent")).handler(this::handleGetClosestAgent);
         subRouter.post(mountPoint + "/:pid/buyer_list").handler(ctx -> authorize(ctx, "buyer_list")).handler(this::handlePropertyBuyerList);
 
@@ -141,7 +141,7 @@ public class PropertyHandler {
             case "promotion_list":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
-            case "promotion_publish":
+            case "promotion_checklist":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
             case "promotion_republish":
@@ -532,14 +532,14 @@ public class PropertyHandler {
 
     }
 
-    private void handlePublishAccount(RoutingContext ctx) {
+    private void handlePromotionChecklist(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String pid = ctx.request().getParam("pid");
         String promotionId = ctx.request().getParam("promotionId");
-        JsonObject reqObj = new JsonObject();
+        JsonObject reqObj = ctx.body().asJsonObject();
         reqObj.put("pid", pid);
         reqObj.put("promotionId", promotionId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("property.publish", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.promotion_checklist", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();

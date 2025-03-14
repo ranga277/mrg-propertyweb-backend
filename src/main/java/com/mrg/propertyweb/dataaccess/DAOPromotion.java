@@ -9,7 +9,6 @@ import com.google.gson.Gson;
 import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
-import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -18,7 +17,6 @@ import com.mrg.propertyweb.util.DataUtil;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import org.apache.logging.log4j.LogManager;
@@ -42,7 +40,7 @@ public class DAOPromotion implements IDAOPromotion {
     }
 
     @Override
-    public String createPromotion(String pid, JsonObject promotion, String status) throws CustomException {
+    public String createPromotion(String pid, JsonObject promotion) throws CustomException {
         try {
 
             // String id = UUID.randomUUID().toString();
@@ -57,7 +55,6 @@ public class DAOPromotion implements IDAOPromotion {
             params.put("pid", pid);
             params.put("promotionId", id);
             params.put("promotionType", promotionType);
-            params.put("status", status);
             params.put("createdAt", currentTime);
 
             String qString = "MATCH (p:Property {"
@@ -70,13 +67,17 @@ public class DAOPromotion implements IDAOPromotion {
                     + "promotionType:$promotionType,";
 
             if (promotion.containsKey("paperName")) {
-                params.put("paperName", promotion.getString("paperName"));
+                params.put("paperName", promotion.getJsonArray("paperName").toString());
                 qString += "paperName:$paperName,";
             }
+            if (promotion.containsKey("durationWeeks")) {
+                params.put("durationWeeks", promotion.getInteger("durationWeeks"));
+                qString += "durationWeeks:$durationWeeks,";
+            }
 
-            if (promotion.containsKey("publishDate")) {
-                params.put("publishDate", promotion.getLong("publishDate"));
-                qString += "publishDate:$publishDate,";
+            if (promotion.containsKey("adSchedule")) {
+                params.put("adSchedule", promotion.getJsonArray("adSchedule").toString());
+                qString += "adSchedule:$adSchedule,";
             }
 
             if (promotion.containsKey("publishTime")) {
@@ -135,11 +136,16 @@ public class DAOPromotion implements IDAOPromotion {
                 qString += "quantity:$quantity,";
             }
 
+            if (promotion.containsKey("checklist")) {
+                params.put("checklist", promotion.getJsonObject("checklist").toString());
+                qString += "checklist:$checklist,";
+            }
+
             if (promotion.containsKey("finalAdImage")) {
                 finalAdImage = promotion.getJsonObject("finalAdImage");
             }
 
-            qString = qString + "status:$status,"
+            qString = qString
                     + "createdAt:$createdAt,"
                     + "updatedAt:0, "
                     + "deleted:false"
@@ -190,15 +196,22 @@ public class DAOPromotion implements IDAOPromotion {
             JsonObject finalAdImage = null;
             Map<String, Object> params = new HashMap<>();
             params.put("promotionId", promotionId);
-            params.put("status", DataUtil.STATUS_IN_PROGRESS);
             params.put("updatedAt", currentTime);
 
-            String qString = "MATCH (p:Promotion {promotionId:$promotionId}) SET "
-                    + "p.status = $status,";
+            String qString = "MATCH (p:Promotion {promotionId:$promotionId}) SET ";
 
             if (promotion.containsKey("paperName")) {
-                params.put("paperName", promotion.getString("paperName"));
+                params.put("paperName", promotion.getJsonArray("paperName").toString());
                 qString += "p.paperName = $paperName,";
+            }
+            if (promotion.containsKey("durationWeeks")) {
+                params.put("durationWeeks", promotion.getInteger("durationWeeks"));
+                qString += "p.durationWeeks = $durationWeeks,";
+            }
+
+            if (promotion.containsKey("adSchedule")) {
+                params.put("adSchedule", promotion.getJsonArray("adSchedule").toString());
+                qString += "p.adSchedule = $adSchedule,";
             }
 
             if (promotion.containsKey("publishDate")) {
@@ -259,6 +272,11 @@ public class DAOPromotion implements IDAOPromotion {
                 qString += "p.quantity = $quantity,";
             }
 
+            if (promotion.containsKey("checklist")) {
+                params.put("checklist", promotion.getJsonObject("checklist").toString());
+                qString += "p.checklist = $checklist,";
+            }
+
             if (promotion.containsKey("finalAdImage")) {
                 finalAdImage = promotion.getJsonObject("finalAdImage");
             }
@@ -313,13 +331,13 @@ public class DAOPromotion implements IDAOPromotion {
     }
 
     @Override
-    public JsonObject getPromotion(String pid, String promotionId) throws CustomException {
+    public com.google.gson.JsonObject getPromotion(String pid, String promotionId) throws CustomException {
         try {
             String queryString = "MATCH (p:Promotion) WHERE p.deleted = false and p.pid ='" + pid + "' and  p.promotionId = '" + promotionId + "' RETURN p";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
-                    JsonObject promotion = null;
+                    com.google.gson.JsonObject promotion = null;
 
                     Result result = (Result) tx.run(queryString);
                     while (result.hasNext()) {
@@ -330,28 +348,18 @@ public class DAOPromotion implements IDAOPromotion {
 
                     if (promotion != null) {
 
-                        String queryStringPublisingCost = "MATCH (n:RepublishPromotion) where n.promotionId = '" + promotionId + "' RETURN SUM(n.publisingCost) as republishCost ,COUNT(n) as republishCount";
-                        Result resultPublisingCost = (Result) tx.run(queryStringPublisingCost);
-                        while (resultPublisingCost.hasNext()) {
-                            org.neo4j.driver.Record record = resultPublisingCost.next();
-                            double republishCost = record.get("republishCost").asDouble();
-                            int republishCount = record.get("republishCount").asInt();
-                            promotion.put("republishCost", republishCost);
-                            promotion.put("republishCount", republishCount);
-                            break;
-                        }
-
-                        ArrayList<DODocument> documents = new ArrayList<>();
+                        com.google.gson.JsonArray documents = new com.google.gson.JsonArray();
                         String queryStringDocument = "MATCH (p:Promotion {promotionId: '" + promotionId + "'}) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]-(d:Document) RETURN d";
                         Result resultDocument = (Result) tx.run(queryStringDocument);
                         while (resultDocument.hasNext()) {
                             Value vDataDocument = resultDocument.next().fields().get(0).value();
-                            documents.add(DAODataFillUtil.getDocument(vDataDocument));
+                            DODocument doc = DAODataFillUtil.getDocument(vDataDocument);
+                            documents.add(gson.toJsonTree(doc));
                         }
-                        if (promotion.containsKey("adContent")) {
-                            JsonObject adContent = promotion.getJsonObject("adContent");
+                        if (promotion.has("adContent")) {
+                            com.google.gson.JsonObject adContent = promotion.getAsJsonObject("adContent");
                             if (adContent != null) {
-                                adContent.put("attachments", new JsonArray(gson.toJson(documents)));
+                                adContent.add("attachments", documents);
                             }
                         }
 
@@ -366,27 +374,26 @@ public class DAOPromotion implements IDAOPromotion {
                         }
 
                         if (finalAdImage != null) {
-                            promotion.put("finalAdImage", new JsonObject(gson.toJson(finalAdImage)));
+                            promotion.add("finalAdImage", gson.toJsonTree(finalAdImage));
                         }
 
-                        JsonArray republish = new JsonArray();
-                        String queryStringRepublish = "MATCH (p:Promotion {promotionId: '" + promotionId + "'}) -[:" + DAOCommonDataUtil.R_REPUBLISH + "]-(rp:RepublishPromotion) RETURN rp";
-                        Result resultRepublish = (Result) tx.run(queryStringRepublish);
-                        while (resultRepublish.hasNext()) {
-                            Value vDataRepublish = resultRepublish.next().fields().get(0).value();
-                            republish.add(DAODataFillUtil.getRepublishPromotion(vDataRepublish));
-                        }
-                        promotion.put("republish", republish);
-
-                        ArrayList<DOCommunicationTrail> summary = new ArrayList<>();
-                        String queryStringSummary = "MATCH (c:CommunicationTrail) WHERE c.deleted = false and c.propertyId = '" + pid + "' and c.referenceId ='" + promotionId + "' RETURN c ORDER BY c.createdAt";
-                        Result resultSummary = (Result) tx.run(queryStringSummary);
-                        while (resultSummary.hasNext()) {
-                            Value vDataSummary = resultSummary.next().fields().get(0).value();
-                            summary.add(DAODataFillUtil.getCommunicationTrail(vDataSummary));
-                        }
-                        promotion.put("summary", new JsonArray(gson.toJson(summary)));
-
+//                        JsonArray republish = new JsonArray();
+//                        String queryStringRepublish = "MATCH (p:Promotion {promotionId: '" + promotionId + "'}) -[:" + DAOCommonDataUtil.R_REPUBLISH + "]-(rp:RepublishPromotion) RETURN rp";
+//                        Result resultRepublish = (Result) tx.run(queryStringRepublish);
+//                        while (resultRepublish.hasNext()) {
+//                            Value vDataRepublish = resultRepublish.next().fields().get(0).value();
+//                            republish.add(DAODataFillUtil.getRepublishPromotion(vDataRepublish));
+//                        }
+//                        promotion.put("republish", republish);
+//
+//                        ArrayList<DOCommunicationTrail> summary = new ArrayList<>();
+//                        String queryStringSummary = "MATCH (c:CommunicationTrail) WHERE c.deleted = false and c.propertyId = '" + pid + "' and c.referenceId ='" + promotionId + "' RETURN c ORDER BY c.createdAt";
+//                        Result resultSummary = (Result) tx.run(queryStringSummary);
+//                        while (resultSummary.hasNext()) {
+//                            Value vDataSummary = resultSummary.next().fields().get(0).value();
+//                            summary.add(DAODataFillUtil.getCommunicationTrail(vDataSummary));
+//                        }
+//                        promotion.put("summary", new JsonArray(gson.toJson(summary)));
                     }
 
                     return promotion;
@@ -442,32 +449,31 @@ public class DAOPromotion implements IDAOPromotion {
     }
 
     @Override
-    public JsonArray promotionList(String pid) throws CustomException {
+    public com.google.gson.JsonArray promotionList(String pid) throws CustomException {
         try {
 
             String queryString = "MATCH (p:Promotion) WHERE p.deleted = false and p.pid ='" + pid + "' RETURN p ORDER BY p.pid";
 
             try (Session session = dbFactory.getSession()) {
 
-                JsonArray list = new JsonArray();
+                com.google.gson.JsonArray list = new com.google.gson.JsonArray();
                 final String sql = queryString;
                 return session.executeRead(tx -> {
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
-                        JsonObject p = DAODataFillUtil.getPromotion(vData);
+                        com.google.gson.JsonObject p = DAODataFillUtil.getPromotion(vData);
 
-                        String queryStringPublisingCost = "MATCH (n:RepublishPromotion) where n.promotionId = '" + vData.get("promotionId").asString() + "' RETURN SUM(n.publisingCost) as republishCost ,COUNT(n) as republishCount";
-                        Result resultPublisingCost = (Result) tx.run(queryStringPublisingCost);
-                        while (resultPublisingCost.hasNext()) {
-                            org.neo4j.driver.Record record = resultPublisingCost.next();
-                            double republishCost = record.get("republishCost").asDouble();
-                            int republishCount = record.get("republishCount").asInt();
-                            p.put("republishCost", republishCost);
-                            p.put("republishCount", republishCount);
-                            break;
-                        }
-
+//                        String queryStringPublisingCost = "MATCH (n:RepublishPromotion) where n.promotionId = '" + vData.get("promotionId").asString() + "' RETURN SUM(n.publisingCost) as republishCost ,COUNT(n) as republishCount";
+//                        Result resultPublisingCost = (Result) tx.run(queryStringPublisingCost);
+//                        while (resultPublisingCost.hasNext()) {
+//                            org.neo4j.driver.Record record = resultPublisingCost.next();
+//                            double republishCost = record.get("republishCost").asDouble();
+//                            int republishCount = record.get("republishCount").asInt();
+//                            p.put("republishCost", republishCost);
+//                            p.put("republishCount", republishCount);
+//                            break;
+//                        }
                         list.add(p);
                     }
                     return list;
@@ -629,6 +635,31 @@ public class DAOPromotion implements IDAOPromotion {
                 });
             }
 
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public com.google.gson.JsonObject getPromotionChecklist(String pid, String promotionId) throws CustomException {
+        try {
+            String queryString = "MATCH (p:Promotion) WHERE p.deleted = false and p.pid ='" + pid + "' and  p.promotionId = '" + promotionId + "' RETURN p";
+
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    com.google.gson.JsonObject checklist = null;
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        checklist = DAODataFillUtil.getAsJsonObject(vData.get("checklist"));
+                        break;
+                    }
+                    return checklist;
+                });
+            }
         } catch (CustomException ex) {
             throw ex;
         } catch (Exception ex) {

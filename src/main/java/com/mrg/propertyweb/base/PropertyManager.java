@@ -6,6 +6,8 @@
 package com.mrg.propertyweb.base;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonPrimitive;
 import com.mrg.propertyweb.dataaccess.IDAOApartmentUnit;
 import com.mrg.propertyweb.dataaccess.IDAOBuyer;
 import com.mrg.propertyweb.dataaccess.IDAOCommunicationTrail;
@@ -482,7 +484,7 @@ public class PropertyManager implements IPropertyManager {
      * @throws CustomException
      */
     @Override
-    public JsonObject createPromotion(String pid, JsonObject promotion) throws CustomException {
+    public com.google.gson.JsonObject createPromotion(String pid, JsonObject promotion) throws CustomException {
         daoProperty = daoFactory.getPropertyDAO();
         IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
@@ -502,22 +504,40 @@ public class PropertyManager implements IPropertyManager {
             boolean inprogress = false;
             long actionAt = 0;
 
+            JsonObject checklist = new JsonObject();
+
             switch (promotionType) {
                 case DataUtil.PROMOTION_PAPER_ADVERTISEMENT: {
                     if (!promotion.containsKey("paperName")) {
                         throw new DoesNotExistException("paperName does not exist.");
                     } else {
-                        if (promotion.getString("paperName") != null && !promotion.getString("paperName").isEmpty()) {
+                        JsonArray paperName = promotion.getJsonArray("paperName");
+                        if (paperName.isEmpty()) {
+                            throw new DoesNotExistException("paperName does not exist.");
+                        } else {
                             inprogress = true;
                         }
                     }
-                    if (!promotion.containsKey("publishDate")) {
-                        throw new DoesNotExistException("publishDate does not exist.");
+
+                    if (!promotion.containsKey("durationWeeks")) {
+                        throw new DoesNotExistException("duration does not exist.");
                     } else {
-                        if (promotion.getLong("publishDate") != null && promotion.getLong("publishDate") > 0) {
+                        if (promotion.getInteger("durationWeeks") != null && promotion.getInteger("durationWeeks") > 0) {
                             inprogress = true;
                         }
                     }
+
+                    if (!promotion.containsKey("adSchedule")) {
+                        throw new DoesNotExistException("ad Schedule does not exist.");
+                    } else {
+                        JsonArray adSchedule = promotion.getJsonArray("adSchedule");
+                        if (adSchedule.isEmpty()) {
+                            throw new DoesNotExistException("adSchedule does not exist.");
+                        } else {
+                            inprogress = true;
+                        }
+                    }
+
                     if (!promotion.containsKey("adSize")) {
                         throw new DoesNotExistException("adSize does not exist.");
 
@@ -526,6 +546,7 @@ public class PropertyManager implements IPropertyManager {
                             inprogress = true;
                         }
                     }
+
                     if (!promotion.containsKey("designCost")) {
                         throw new DoesNotExistException("designCost does not exist.");
                     } else {
@@ -541,9 +562,18 @@ public class PropertyManager implements IPropertyManager {
                         }
                     }
 
-                    actionAt = promotion.getLong("publishDate");
+                    JsonArray advertisedWeeks = new JsonArray();
+                    for (int i = 0; i < promotion.getInteger("durationWeeks"); i++) {
+                        advertisedWeeks.add(false);
+                    }
+                    checklist.put("contentApproved", false);
+                    checklist.put("artworkPrepared", false);
+                    checklist.put("advertisedWeeks", advertisedWeeks);
+                    checklist.put("completed", false);
+
                 }
                 break;
+                /*
                 case DataUtil.PROMOTION_WEBSITE_ADVERTISEMENT: {
                     if (!promotion.containsKey("siteName")) {
                         throw new DoesNotExistException("siteName does not exist.");
@@ -762,7 +792,7 @@ public class PropertyManager implements IPropertyManager {
                         }
                     }
                 }
-                break;
+                break;*/
                 default:
                     throw new InvalidInputException("Invalid Promotion Type. Promotion Type : " + promotionType);
             }
@@ -787,7 +817,7 @@ public class PropertyManager implements IPropertyManager {
 
                 }
             }
-            boolean finalAdImageAdded = false;
+            //boolean finalAdImageAdded = false;
             if (promotion.containsKey("finalAdImage")) {
                 JsonObject finalAdImage = promotion.getJsonObject("finalAdImage");
                 if (finalAdImage != null) {
@@ -795,27 +825,28 @@ public class PropertyManager implements IPropertyManager {
                     if (!daoDocument.isExistsById(documentId)) {
                         throw new DoesNotExistException("Document Id does not exist in finalAdImage. Document Id : " + documentId);
                     } else {
-                        finalAdImageAdded = true;
+                        //finalAdImageAdded = true;
                         inprogress = true;
                     }
 
                 }
             }
-            String status = DataUtil.STATUS_PLANNING;
-            if (inprogress) {
-                status = DataUtil.STATUS_IN_PROGRESS;
-            }
 
-            String promotionId = daoPromotion.createPromotion(pid, promotion, status);
+            promotion.put("checklist", checklist);
+            // String status = DataUtil.STATUS_PLANNING;
+//            if (inprogress) {
+//                status = DataUtil.STATUS_IN_PROGRESS;
+//            }
 
-            addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Promotion Initiated", DataUtil.STATUS_PLANNING, actionAt);
-            if (inprogress) {
-                addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Ad details updated", DataUtil.STATUS_IN_PROGRESS, actionAt);
-            }
-            if (finalAdImageAdded) {
-                addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS, actionAt);
-            }
+            String promotionId = daoPromotion.createPromotion(pid, promotion);
 
+//            addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Promotion Initiated", DataUtil.STATUS_PLANNING, actionAt);
+//            if (inprogress) {
+//                addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Ad details updated", DataUtil.STATUS_IN_PROGRESS, actionAt);
+//            }
+//            if (finalAdImageAdded) {
+//                addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS, actionAt);
+//            }
             return daoPromotion.getPromotion(pid, promotionId);
 
         } catch (CustomException ex) {
@@ -836,7 +867,7 @@ public class PropertyManager implements IPropertyManager {
      * @throws CustomException
      */
     @Override
-    public JsonObject updatePromotion(String pid, JsonObject promotion) throws CustomException {
+    public com.google.gson.JsonObject updatePromotion(String pid, JsonObject promotion) throws CustomException {
 
         daoProperty = daoFactory.getPropertyDAO();
         IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
@@ -860,35 +891,51 @@ public class PropertyManager implements IPropertyManager {
                 throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
             }
 
-            JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
-            if (currentPromotion.getString("status").equals(DataUtil.STATUS_PUBLISHED)) {
-                throw new InvalidInputException("Action not allowed in current status.");
-            }
+            com.google.gson.JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
+//            if (currentPromotion.get("status").getAsString().equals(DataUtil.STATUS_PUBLISHED)) {
+//                throw new InvalidInputException("Action not allowed in current status.");
+//            }
 
             String currentFinalAdImageDocumentId = null;
 
             long actionAt = 0;
 
-            if (currentPromotion.containsKey("finalAdImage")) {
-                JsonObject currentFinalAdImage = currentPromotion.getJsonObject("finalAdImage");
+            if (currentPromotion.has("finalAdImage")) {
+                com.google.gson.JsonObject currentFinalAdImage = currentPromotion.getAsJsonObject("finalAdImage");
                 if (currentFinalAdImage != null) {
-                    currentFinalAdImageDocumentId = currentFinalAdImage.getString("documentId");
+                    currentFinalAdImageDocumentId = currentFinalAdImage.get("documentId").getAsString();
                 }
             }
 
             String promotionType = promotion.getString("promotionType");
             promotionType = InputValidatorUtil.validateStringProperty("Promotion Type", promotionType);
-
+            JsonObject checklist = new JsonObject();
             switch (promotionType) {
                 case DataUtil.PROMOTION_PAPER_ADVERTISEMENT: {
                     if (!promotion.containsKey("paperName")) {
                         throw new DoesNotExistException("paperName does not exist.");
+                    } else {
+                        JsonArray paperName = promotion.getJsonArray("paperName");
+                        if (paperName.isEmpty()) {
+                            throw new DoesNotExistException("paperName does not exist.");
+                        }
                     }
-                    if (!promotion.containsKey("publishDate")) {
-                        throw new DoesNotExistException("publishDate does not exist.");
-                    }
-                    actionAt = promotion.getLong("publishDate");
 
+                    if (!promotion.containsKey("durationWeeks")) {
+                        throw new DoesNotExistException("duration does not exist.");
+                    } else {
+                        if (promotion.getInteger("durationWeeks") != null && promotion.getInteger("durationWeeks") > 0) {
+                        }
+                    }
+
+                    if (!promotion.containsKey("adSchedule")) {
+                        throw new DoesNotExistException("ad Schedule does not exist.");
+                    } else {
+                        JsonArray adSchedule = promotion.getJsonArray("adSchedule");
+                        if (adSchedule.isEmpty()) {
+                            throw new DoesNotExistException("adSchedule does not exist.");
+                        }
+                    }
                     if (!promotion.containsKey("adSize")) {
                         throw new DoesNotExistException("adSize does not exist.");
                     }
@@ -898,8 +945,18 @@ public class PropertyManager implements IPropertyManager {
                     if (!promotion.containsKey("publisingCost")) {
                         throw new DoesNotExistException("publisingCost does not exist.");
                     }
+
+                    JsonArray advertisedWeeks = new JsonArray();
+                    for (int i = 0; i < promotion.getInteger("durationWeeks"); i++) {
+                        advertisedWeeks.add(false);
+                    }
+                    checklist.put("contentApproved", false);
+                    checklist.put("artworkPrepared", false);
+                    checklist.put("advertisedWeeks", advertisedWeeks);
+                    checklist.put("completed", false);
                 }
                 break;
+                /*
                 case DataUtil.PROMOTION_WEBSITE_ADVERTISEMENT: {
                     if (!promotion.containsKey("siteName")) {
                         throw new DoesNotExistException("siteName does not exist.");
@@ -1011,7 +1068,7 @@ public class PropertyManager implements IPropertyManager {
                         throw new DoesNotExistException("publisingCost does not exist.");
                     }
                 }
-                break;
+                break;*/
                 default:
                     throw new InvalidInputException("Invalid Promotion Type. Promotion Type : " + promotionType);
             }
@@ -1035,51 +1092,55 @@ public class PropertyManager implements IPropertyManager {
                 }
             }
 
-            int finalAdImageIndex = 0; // 1 - Final Advertiesment image upload , 2 - Final Advertiesment image reupload
-            if (promotion.containsKey("finalAdImage")) {
-                JsonObject finalAdImage = promotion.getJsonObject("finalAdImage");
-                if (finalAdImage != null) {
-                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", finalAdImage.getString("documentId"));
-                    if (!daoDocument.isExistsById(documentId)) {
-                        throw new DoesNotExistException("Document Id does not exist in finalAdImage. Document Id : " + documentId);
-                    } else {
-                        if (currentFinalAdImageDocumentId != null) {
-                            if (!documentId.equals(currentFinalAdImageDocumentId)) {
-                                finalAdImageIndex = 2;
-                            } else {
-                                finalAdImageIndex = 4;
-                            }
-                        } else {
-                            finalAdImageIndex = 1;
-                        }
-
-                    }
-
-                }
+//            int finalAdImageIndex = 0; // 1 - Final Advertiesment image upload , 2 - Final Advertiesment image reupload
+//            if (promotion.containsKey("finalAdImage")) {
+//                JsonObject finalAdImage = promotion.getJsonObject("finalAdImage");
+//                if (finalAdImage != null) {
+//                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", finalAdImage.getString("documentId"));
+//                    if (!daoDocument.isExistsById(documentId)) {
+//                        throw new DoesNotExistException("Document Id does not exist in finalAdImage. Document Id : " + documentId);
+//                    } else {
+//                        if (currentFinalAdImageDocumentId != null) {
+//                            if (!documentId.equals(currentFinalAdImageDocumentId)) {
+//                                finalAdImageIndex = 2;
+//                            } else {
+//                                finalAdImageIndex = 4;
+//                            }
+//                        } else {
+//                            finalAdImageIndex = 1;
+//                        }
+//
+//                    }
+//
+//                }
+//            }
+//            if (finalAdImageIndex == 0 && currentFinalAdImageDocumentId != null) {
+//                finalAdImageIndex = 3;
+//            }
+            if (promotion.containsKey("checklist")) {
+                promotion.remove("checklist");
             }
-            if (finalAdImageIndex == 0 && currentFinalAdImageDocumentId != null) {
-                finalAdImageIndex = 3;
-            }
+            promotion.put("checklist", checklist);
 
             daoPromotion.updatePromotion(pid, promotion);
 
-            addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Ad details updated", DataUtil.STATUS_IN_PROGRESS, actionAt);
-
-            switch (finalAdImageIndex) {
-                case 1:
-                    addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS, actionAt);
-                    break;
-                case 2:
-                    addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image reupload", DataUtil.STATUS_IN_PROGRESS, actionAt);
-                    break;
-                case 3:
-                    addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image delete", DataUtil.STATUS_IN_PROGRESS, actionAt);
-                    break;
-                case 4:
-                    break;
-                default:
-                    break;
-            }
+//            addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Ad details updated", DataUtil.STATUS_IN_PROGRESS, actionAt);
+//
+//            switch (finalAdImageIndex) {
+//                case 1:
+//                    addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS, actionAt);
+//                    break;
+//                case 2:
+//                    addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image reupload", DataUtil.STATUS_IN_PROGRESS, actionAt);
+//                    break;
+//                case 3:
+//                    addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image delete", DataUtil.STATUS_IN_PROGRESS, actionAt);
+//                    break;
+//                case 4:
+//                    break;
+//                default:
+//                    break;
+//            }
             return daoPromotion.getPromotion(pid, promotionId);
 
         } catch (CustomException ex) {
@@ -1100,7 +1161,7 @@ public class PropertyManager implements IPropertyManager {
      * @throws CustomException
      */
     @Override
-    public JsonObject getPromotion(String pid, String promotionId) throws CustomException {
+    public com.google.gson.JsonObject getPromotion(String pid, String promotionId) throws CustomException {
 
         daoProperty = daoFactory.getPropertyDAO();
         IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
@@ -1155,12 +1216,11 @@ public class PropertyManager implements IPropertyManager {
                 throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
             }
 
-            JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
+            com.google.gson.JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
 
             daoPromotion.deletePromotion(pid, promotionId);
 
-            addToCommunicationTrailByPromotion(pid, promotionId, currentPromotion.getString("promotionType"), "Promo item deleted.", DataUtil.STATUS_PUBLISHED, 0);
-
+            //addToCommunicationTrailByPromotion(pid, promotionId, currentPromotion.getString("promotionType"), "Promo item deleted.", DataUtil.STATUS_PUBLISHED, 0);
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
             throw ex;
@@ -1178,7 +1238,7 @@ public class PropertyManager implements IPropertyManager {
      * @throws CustomException
      */
     @Override
-    public JsonArray promotionList(String pid) throws CustomException {
+    public com.google.gson.JsonArray promotionList(String pid) throws CustomException {
 
         daoProperty = daoFactory.getPropertyDAO();
         IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
@@ -1359,45 +1419,82 @@ public class PropertyManager implements IPropertyManager {
     }
 
     @Override
-    public void publishPromotion(String pid, String promotionId) throws CustomException {
+    public void promotionChecklist(String pid, String promotionId, JsonObject data) throws CustomException {
         daoProperty = daoFactory.getPropertyDAO();
         IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
+
         try {
 
             pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+            promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotionId);
+
+            if (!data.containsKey("key")) {
+                throw new DoesNotExistException("key does not exist.");
+            }
+            if (!data.containsKey("value")) {
+                throw new DoesNotExistException("value does not exist.");
+            }
+            if (!data.containsKey("index")) {
+                throw new DoesNotExistException("index does not exist.");
+            }
 
             if (!daoProperty.isExistsById(pid)) {
                 throw new DoesNotExistException("Pid does not exist. pid : " + pid);
             }
 
-            promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotionId);
-
             if (!daoPromotion.isExistsByPromotionId(pid, promotionId)) {
                 throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
             }
 
-            JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
-            if (!currentPromotion.getString("status").equals(DataUtil.STATUS_IN_PROGRESS)) {
-                throw new InvalidInputException("Action not allowed in current status.");
-            }
+            String key = InputValidatorUtil.validateStringProperty("key", data.getString("key"));
+            boolean value = data.getBoolean("value");
+            int index = data.getInteger("index");
+            boolean hasChange = false;
 
-            double publisingCost = currentPromotion.getDouble("publisingCost", 0.0);
-            //double designCost = currentPromotion.getDouble("designCost", 0.0);
-            //double totalCost = publisingCost + designCost;
-            long actionAt = 0;
-            if (currentPromotion.containsKey("publishDate")) {
-                actionAt = currentPromotion.getLong("publishDate");
+            com.google.gson.JsonObject promotion = daoPromotion.getPromotion(pid, promotionId);
+
+            com.google.gson.JsonObject checklist = promotion.getAsJsonObject("checklist");
+
+            if (checklist.has(key)) {
+                JsonElement jsonElement = checklist.get(key);
+                if (index == 0) {
+                    if (jsonElement.isJsonPrimitive()) {
+                        boolean v = jsonElement.getAsBoolean();
+                        if (value != v) {
+                            checklist.remove(key);
+                            checklist.addProperty(key, value);
+                            hasChange = true;
+                        }
+                    } else {
+                        throw new InvalidInputException("Invalid key or index.");
+                    }
+
+                } else {
+                    if (jsonElement.isJsonArray()) {
+                        com.google.gson.JsonArray vList = jsonElement.getAsJsonArray();
+                        if (index <= vList.size()) {
+                            boolean v = vList.get(index - 1).getAsBoolean();
+                            if (value != v) {
+                                vList.set(index - 1, new JsonPrimitive(value));
+                                hasChange = true;
+                            }
+                        } else {
+                            throw new InvalidInputException("Invalid index.");
+                        }
+                    } else {
+                        throw new InvalidInputException("Invalid key or index.");
+                    }
+
+                }
             } else {
-                actionAt = Instant.now().getEpochSecond();
+                throw new InvalidInputException("Invalid key. key : " + key);
             }
 
-            daoPromotion.publishPromotion(pid, promotionId);
-
-            double totalCost = daoPromotion.getPromotionTotalCost(pid);
-
-            String comment = "Advertiesment published. Cost: " + publisingCost + " Total Cost: " + totalCost;
-
-            addToCommunicationTrailByPromotion(pid, promotionId, currentPromotion.getString("promotionType"), comment, DataUtil.STATUS_PUBLISHED, actionAt);
+            if (hasChange) {
+                promotion.remove("checklist");
+                promotion.add("checklist", checklist);
+                daoPromotion.updatePromotion(pid, new JsonObject(gson.toJson(promotion)));
+            }
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -1406,99 +1503,149 @@ public class PropertyManager implements IPropertyManager {
             logger.error(ex.getMessage());
             throw new UnknownException(ex.getMessage());
         }
+    }
+
+    @Override
+    public void publishPromotion(String pid, String promotionId) throws CustomException {
+//        daoProperty = daoFactory.getPropertyDAO();
+//        IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
+//        try {
+//
+//            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+//
+//            if (!daoProperty.isExistsById(pid)) {
+//                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+//            }
+//
+//            promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotionId);
+//
+//            if (!daoPromotion.isExistsByPromotionId(pid, promotionId)) {
+//                throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
+//            }
+//
+//            JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
+//            if (!currentPromotion.getString("status").equals(DataUtil.STATUS_IN_PROGRESS)) {
+//                throw new InvalidInputException("Action not allowed in current status.");
+//            }
+//
+//            double publisingCost = currentPromotion.getDouble("publisingCost", 0.0);
+//            //double designCost = currentPromotion.getDouble("designCost", 0.0);
+//            //double totalCost = publisingCost + designCost;
+//            long actionAt = 0;
+//            if (currentPromotion.containsKey("publishDate")) {
+//                actionAt = currentPromotion.getLong("publishDate");
+//            } else {
+//                actionAt = Instant.now().getEpochSecond();
+//            }
+//
+//            daoPromotion.publishPromotion(pid, promotionId);
+//
+//            double totalCost = daoPromotion.getPromotionTotalCost(pid);
+//
+//            String comment = "Advertiesment published. Cost: " + publisingCost + " Total Cost: " + totalCost;
+//
+//            addToCommunicationTrailByPromotion(pid, promotionId, currentPromotion.getString("promotionType"), comment, DataUtil.STATUS_PUBLISHED, actionAt);
+//
+//        } catch (CustomException ex) {
+//            logger.error(ex.getMessage());
+//            throw ex;
+//        } catch (Exception ex) {
+//            logger.error(ex.getMessage());
+//            throw new UnknownException(ex.getMessage());
+//        }
     }
 
     @Override
     public void republishPromotionData(String pid, JsonObject promotion) throws CustomException {
-        daoProperty = daoFactory.getPropertyDAO();
-        IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
-
-        try {
-
-            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
-
-            if (!daoProperty.isExistsById(pid)) {
-                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
-            }
-
-            String promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotion.getString("promotionId"));
-
-            if (!daoPromotion.isExistsByPromotionId(pid, promotionId)) {
-                throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
-            }
-
-            JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
-            if (currentPromotion.getString("status").equals(DataUtil.STATUS_PLANNING) || currentPromotion.getString("status").equals(DataUtil.STATUS_REPUBLISH_IN_PROGRESS)) {
-                throw new InvalidInputException("Action not allowed in current status.");
-            }
-            daoPromotion.republishPromotionData(promotion);
-
-        } catch (CustomException ex) {
-            logger.error(ex.getMessage());
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new UnknownException(ex.getMessage());
-        }
+//        daoProperty = daoFactory.getPropertyDAO();
+//        IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
+//
+//        try {
+//
+//            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+//
+//            if (!daoProperty.isExistsById(pid)) {
+//                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+//            }
+//
+//            String promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotion.getString("promotionId"));
+//
+//            if (!daoPromotion.isExistsByPromotionId(pid, promotionId)) {
+//                throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
+//            }
+//
+//            com.google.gson.JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
+//            if (currentPromotion.getString("status").equals(DataUtil.STATUS_PLANNING) || currentPromotion.getString("status").equals(DataUtil.STATUS_REPUBLISH_IN_PROGRESS)) {
+//                throw new InvalidInputException("Action not allowed in current status.");
+//            }
+//            daoPromotion.republishPromotionData(promotion);
+//
+//        } catch (CustomException ex) {
+//            logger.error(ex.getMessage());
+//            throw ex;
+//        } catch (Exception ex) {
+//            logger.error(ex.getMessage());
+//            throw new UnknownException(ex.getMessage());
+//        }
     }
 
     @Override
     public void republishPromotion(String pid, String promotionId) throws CustomException {
-        daoProperty = daoFactory.getPropertyDAO();
-        IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
-
-        try {
-
-            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
-
-            if (!daoProperty.isExistsById(pid)) {
-                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
-            }
-
-            promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotionId);
-
-            if (!daoPromotion.isExistsByPromotionId(pid, promotionId)) {
-                throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
-            }
-
-            JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
-            if (!currentPromotion.getString("status").equals(DataUtil.STATUS_REPUBLISH_IN_PROGRESS)) {
-                throw new InvalidInputException("Action not allowed in current status.");
-            }
-
-            JsonArray republish = currentPromotion.getJsonArray("republish");
-            double publisingCost = 0;
-            long actionAt = 0;
-            if (republish != null && !republish.isEmpty()) {
-                int size = republish.size();
-                JsonObject promotion = republish.getJsonObject(size - 1);
-                publisingCost = promotion.getDouble("publisingCost", 0.0);
-                //actionAt = promotion.getLong("republishDate");
-                if (promotion.containsKey("publishDate")) {
-                    actionAt = promotion.getLong("publishDate");
-                } else {
-                    actionAt = Instant.now().getEpochSecond();
-                }
-            }
-
-            //double currentPublisingCost = currentPromotion.getDouble("publisingCost", 0.0);
-            //double currentDesignCost = currentPromotion.getDouble("designCost", 0.0);
-            //double currentRepublishCost = currentPromotion.getDouble("republishCost", 0.0);
-            // double totalCost = publisingCost + currentPublisingCost + currentDesignCost + currentRepublishCost;
-            daoPromotion.republishPromotion(pid, promotionId);
-
-            double totalCost = daoPromotion.getPromotionTotalCost(pid);
-            String comment = "Advertisement  Re-published. Cost: " + publisingCost + " Total Cost: " + totalCost;
-
-            addToCommunicationTrailByPromotion(pid, promotionId, currentPromotion.getString("promotionType"), comment, DataUtil.STATUS_REPUBLISHED, actionAt);
-
-        } catch (CustomException ex) {
-            logger.error(ex.getMessage());
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage());
-            throw new UnknownException(ex.getMessage());
-        }
+//        daoProperty = daoFactory.getPropertyDAO();
+//        IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
+//
+//        try {
+//
+//            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+//
+//            if (!daoProperty.isExistsById(pid)) {
+//                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+//            }
+//
+//            promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotionId);
+//
+//            if (!daoPromotion.isExistsByPromotionId(pid, promotionId)) {
+//                throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
+//            }
+//
+//            JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
+//            if (!currentPromotion.getString("status").equals(DataUtil.STATUS_REPUBLISH_IN_PROGRESS)) {
+//                throw new InvalidInputException("Action not allowed in current status.");
+//            }
+//
+//            JsonArray republish = currentPromotion.getJsonArray("republish");
+//            double publisingCost = 0;
+//            long actionAt = 0;
+//            if (republish != null && !republish.isEmpty()) {
+//                int size = republish.size();
+//                JsonObject promotion = republish.getJsonObject(size - 1);
+//                publisingCost = promotion.getDouble("publisingCost", 0.0);
+//                //actionAt = promotion.getLong("republishDate");
+//                if (promotion.containsKey("publishDate")) {
+//                    actionAt = promotion.getLong("publishDate");
+//                } else {
+//                    actionAt = Instant.now().getEpochSecond();
+//                }
+//            }
+//
+//            //double currentPublisingCost = currentPromotion.getDouble("publisingCost", 0.0);
+//            //double currentDesignCost = currentPromotion.getDouble("designCost", 0.0);
+//            //double currentRepublishCost = currentPromotion.getDouble("republishCost", 0.0);
+//            // double totalCost = publisingCost + currentPublisingCost + currentDesignCost + currentRepublishCost;
+//            daoPromotion.republishPromotion(pid, promotionId);
+//
+//            double totalCost = daoPromotion.getPromotionTotalCost(pid);
+//            String comment = "Advertisement  Re-published. Cost: " + publisingCost + " Total Cost: " + totalCost;
+//
+//            addToCommunicationTrailByPromotion(pid, promotionId, currentPromotion.getString("promotionType"), comment, DataUtil.STATUS_REPUBLISHED, actionAt);
+//
+//        } catch (CustomException ex) {
+//            logger.error(ex.getMessage());
+//            throw ex;
+//        } catch (Exception ex) {
+//            logger.error(ex.getMessage());
+//            throw new UnknownException(ex.getMessage());
+//        }
     }
 
     private void addToCommunicationTrailByPromotion(String pid, String promotionId, String promotionType, String comment, String state, long actionAt) throws CustomException {

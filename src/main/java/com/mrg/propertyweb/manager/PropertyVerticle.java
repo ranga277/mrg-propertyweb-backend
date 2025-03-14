@@ -124,8 +124,8 @@ public class PropertyVerticle extends AbstractVerticle {
                 case "property.promotion_list":
                     result = promotionList(req.getJsonObject("data"));
                     break;
-                case "property.publish":
-                    result = publishPromotion(req.getJsonObject("data"));
+                case "property.promotion_checklist":
+                    result = promotionChecklist(req.getJsonObject("data"));
                     break;
                 case "property.republish_data":
                     result = republishPromotionData(req.getJsonObject("data"));
@@ -208,13 +208,13 @@ public class PropertyVerticle extends AbstractVerticle {
     }
 
     private JsonObject createPromotion(JsonObject request) throws CustomException {
-        JsonObject result = propertyManager.createPromotion(request.getString("pid"), request);
-        return result;
+        com.google.gson.JsonObject result = propertyManager.createPromotion(request.getString("pid"), request);
+        return new JsonObject(gson.toJson(result));
     }
 
     private JsonObject updatePromotion(JsonObject request) throws CustomException {
-        JsonObject result = propertyManager.updatePromotion(request.getString("pid"), request);
-        return result;
+        com.google.gson.JsonObject result = propertyManager.updatePromotion(request.getString("pid"), request);
+        return new JsonObject(gson.toJson(result));
     }
 
     private JsonObject deletePromotion(JsonObject request) throws CustomException {
@@ -223,8 +223,8 @@ public class PropertyVerticle extends AbstractVerticle {
     }
 
     private JsonObject getPromotion(JsonObject request) throws CustomException {
-        JsonObject result = propertyManager.getPromotion(request.getString("pid"), request.getString("promotionId"));
-        return result;
+        com.google.gson.JsonObject result = propertyManager.getPromotion(request.getString("pid"), request.getString("promotionId"));
+        return new JsonObject(gson.toJson(result));
     }
 
     private JsonObject promotionCount(JsonObject request) throws CustomException {
@@ -233,12 +233,12 @@ public class PropertyVerticle extends AbstractVerticle {
     }
 
     private JsonArray promotionList(JsonObject request) throws CustomException {
-        JsonArray result = propertyManager.promotionList(request.getString("pid"));
-        return result;
+        com.google.gson.JsonArray result = propertyManager.promotionList(request.getString("pid"));
+        return new JsonArray(gson.toJson(result));
     }
 
-    private JsonObject publishPromotion(JsonObject request) throws CustomException {
-        propertyManager.publishPromotion(request.getString("pid"), request.getString("promotionId"));
+    private JsonObject promotionChecklist(JsonObject request) throws CustomException {
+        propertyManager.promotionChecklist(request.getString("pid"), request.getString("promotionId"), request);
         return new JsonObject();
     }
 
