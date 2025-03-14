@@ -461,7 +461,6 @@ public class DAOBuyer implements IDAOBuyer {
                 ArrayList<DOBuyerListItem> list = new ArrayList<>();
                 final String sql = queryString;
                 return session.executeRead(tx -> {
-
                     Result result = (Result) tx.run(sql);
                     while (result.hasNext()) {
                         Value vData = result.next().fields().get(0).value();
