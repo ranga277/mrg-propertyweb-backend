@@ -72,6 +72,7 @@ public class CommonManager implements ICommonManager {
                 case "PROMOTION_ONSITE_SIGN_BOARD_ADSIZES":
                 case "LAND_BOUNDARIES":
                 case "LAND_UTILITIES_AND_INFRASTRUCTURE":
+                case "INVENTORY_LOCATION":
 
                     break;
                 default:
@@ -157,6 +158,7 @@ public class CommonManager implements ICommonManager {
                 case "PROPERTY_SELECTION_CRITERIA_DOC":
                 case "DATA_VERIFICATION_PROCESS_DOC":
                 case "COMPANY_INTRODUCTION_CRITERIA_DOC":
+                case "INVENTORY_LOCATION":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
