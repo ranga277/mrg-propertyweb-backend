@@ -134,6 +134,10 @@ public class DAODataFillUtil {
         if (value.isNull()) {
             return null;
         }
+        if (value.asList().isEmpty()) {
+            return new com.google.gson.JsonArray();
+        }
+
         return gson.fromJson(value.asString(), com.google.gson.JsonArray.class);
     }
 
