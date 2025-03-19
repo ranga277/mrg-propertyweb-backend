@@ -5,14 +5,28 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.mrg.propertyweb.dataobject.DOPromotionPlan;
 import com.mrg.propertyweb.exceptions.CustomException;
 import io.vertx.core.json.JsonObject;
+import java.util.ArrayList;
 
 /**
  *
  * @author Suranga
  */
 public interface IDAOPromotion {
+
+    public boolean isExistsByPromotionPlanId(String promotionPlanId) throws CustomException;
+
+    public String promotionPlanCreate(DOPromotionPlan promotionPlan) throws CustomException;
+
+    public void promotionPlanUpdate(DOPromotionPlan promotionPlan) throws CustomException;
+
+    public DOPromotionPlan promotionPlanGet(String promotionPlanId) throws CustomException;
+
+    public void promotionPlanDelete(String promotionPlanId) throws CustomException;
+
+    public ArrayList<DOPromotionPlan> promotionPlanList(String promotionPlanId) throws CustomException;
 
     public String createPromotion(String pid, JsonObject promotion) throws CustomException;
 

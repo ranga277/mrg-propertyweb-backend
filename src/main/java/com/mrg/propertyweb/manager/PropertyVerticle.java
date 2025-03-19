@@ -17,6 +17,7 @@ import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
+import com.mrg.propertyweb.dataobject.DOPromotionPlan;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.dbmanager.DBManager;
@@ -106,6 +107,23 @@ public class PropertyVerticle extends AbstractVerticle {
                 case "property.create_predefined_document":
                     result = createPredefinedDocument(req.getJsonObject("data"));
                     break;
+
+                case "property.promotion_plan_create":
+                    result = createPromotionPlan(req.getJsonObject("data"));
+                    break;
+                case "property.promotion_plan_update":
+                    result = updatePromotionPlan(req.getJsonObject("data"));
+                    break;
+                case "property.promotion_plan_delete":
+                    result = deletePromotionPlan(req.getJsonObject("data"));
+                    break;
+                case "property.promotion_plan_get":
+                    result = getPromotionPlan(req.getJsonObject("data"));
+                    break;
+                case "property.promotion_plan_list":
+                    result = promotionPlanList(req.getJsonObject("data"));
+                    break;
+
                 case "property.create_promotion":
                     result = createPromotion(req.getJsonObject("data"));
                     break;
@@ -205,6 +223,33 @@ public class PropertyVerticle extends AbstractVerticle {
         DOPredefinedDocument predefinedDocument = gson.fromJson(request.encode(), DOPredefinedDocument.class);
         DOPredefinedDocument result = propertyManager.createPredefinedDocument(predefinedDocument);
         return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonObject createPromotionPlan(JsonObject request) throws CustomException {
+        DOPromotionPlan promotionPlan = gson.fromJson(request.encode(), DOPromotionPlan.class);
+        DOPromotionPlan result = propertyManager.createPromotionPlan(promotionPlan);
+        return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonObject updatePromotionPlan(JsonObject request) throws CustomException {
+        DOPromotionPlan promotionPlan = gson.fromJson(request.encode(), DOPromotionPlan.class);
+        DOPromotionPlan result = propertyManager.updatePromotionPlan(promotionPlan);
+        return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonObject deletePromotionPlan(JsonObject request) throws CustomException {
+        propertyManager.deletePromotionPlan(request.getString("promotionPlanId"));
+        return new JsonObject();
+    }
+
+    private JsonObject getPromotionPlan(JsonObject request) throws CustomException {
+        DOPromotionPlan result = propertyManager.getPromotionPlan(request.getString("promotionPlanId"));
+        return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonArray promotionPlanList(JsonObject request) throws CustomException {
+        ArrayList<DOPromotionPlan> result = propertyManager.promotionPlanList(request.getString("pid"));
+        return new JsonArray(gson.toJson(result));
     }
 
     private JsonObject createPromotion(JsonObject request) throws CustomException {

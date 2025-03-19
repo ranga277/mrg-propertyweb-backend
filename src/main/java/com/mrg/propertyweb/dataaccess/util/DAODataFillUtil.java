@@ -36,6 +36,7 @@ import com.mrg.propertyweb.dataobject.DOLandShare;
 import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOProject;
+import com.mrg.propertyweb.dataobject.DOPromotionPlan;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DORentInformation;
 import com.mrg.propertyweb.dataobject.DOSelect;
@@ -973,24 +974,27 @@ public class DAODataFillUtil {
 
     public static com.google.gson.JsonObject getPromotion(Value vData) {
         com.google.gson.JsonObject promotion = new com.google.gson.JsonObject();
-        com.google.gson.JsonObject adContent = new com.google.gson.JsonObject();
+        // com.google.gson.JsonObject adContent = new com.google.gson.JsonObject();
 
         String promotionType = getAsString(vData.get("promotionType"));
         promotion.addProperty("pid", getAsString(vData.get("pid")));
+        promotion.addProperty("promotionPlanId", getAsString(vData.get("promotionPlanId")));
         promotion.addProperty("promotionId", getAsString(vData.get("promotionId")));
         promotion.addProperty("promotionType", promotionType);
+        promotion.add("checklist", getAsJsonObject(vData.get("checklist")));
+        promotion.add("adContent", getAsJsonObject(vData.get("adContent")));
+        promotion.add("finalAdImage", getAsJsonObject(vData.get("finalAdImage")));
 
         switch (promotionType) {
             case DataUtil.PROMOTION_PAPER_ADVERTISEMENT: {
-                promotion.add("paperName", getAsJsonArray(vData.get("paperName")));
+                promotion.addProperty("paperName", getAsString(vData.get("paperName")));
                 promotion.addProperty("durationWeeks", getAsInt(vData.get("durationWeeks")));
                 promotion.add("adSchedule", getAsJsonArray(vData.get("adSchedule")));
                 promotion.addProperty("adSize", getAsString(vData.get("adSize")));
                 promotion.addProperty("designCost", getAsDouble(vData.get("designCost")));
                 promotion.addProperty("publisingCost", getAsDouble(vData.get("publisingCost")));
-                adContent.addProperty("text", getAsString(vData.get("adContentText")));
-                promotion.add("checklist", getAsJsonObject(vData.get("checklist")));
-                promotion.add("adContent", adContent);
+                //adContent.addProperty("text", getAsString(vData.get("adContentText")));
+                //promotion.add("adContent", adContent);
             }
             break;
 //            case DataUtil.PROMOTION_WEBSITE_ADVERTISEMENT: {
@@ -1478,5 +1482,17 @@ public class DAODataFillUtil {
         workflow.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         workflow.setUpdatedBy(getAsString(vData.get("updatedBy")));
         return workflow;
+    }
+
+    public static DOPromotionPlan getPromotionPlan(Value vData) {
+        DOPromotionPlan promotionPlan = new DOPromotionPlan();
+        promotionPlan.setPid(getAsString(vData.get("pid")));
+        promotionPlan.setPromotionPlanId(getAsString(vData.get("promotionPlanId")));
+        promotionPlan.setPromotionBudget(getAsDouble(vData.get("promotionBudget")));
+        promotionPlan.setPromotionTypes(getAsJsonObject(vData.get("promotionTypes")));
+        promotionPlan.setPromotionDeadline(getAsLong(vData.get("promotionDeadline")));
+        promotionPlan.setCreatedAt(getAsLong(vData.get("createdAt")));
+        promotionPlan.setUpdatedAt(getAsLong(vData.get("updatedAt")));
+        return promotionPlan;
     }
 }
