@@ -1,5 +1,6 @@
 package com.mrg.propertyweb.dataobject;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 /**
@@ -16,6 +17,7 @@ public class DOPromotionPlan {
     private JsonObject promotionTypes;
     private long createdAt;
     private long updatedAt;
+    private JsonArray promotions;
 
     public String getPid() {
         return pid;
@@ -65,6 +67,14 @@ public class DOPromotionPlan {
         this.promotionTypes = promotionTypes;
     }
 
+    public JsonArray getPromotions() {
+        return promotions;
+    }
+
+    public void setPromotions(JsonArray promotions) {
+        this.promotions = promotions;
+    }
+
     public long getCreatedAt() {
         return createdAt;
     }
@@ -81,5 +91,4 @@ public class DOPromotionPlan {
         this.updatedAt = updatedAt;
     }
 
-    
 }

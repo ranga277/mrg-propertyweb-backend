@@ -618,6 +618,13 @@ public class PropertyManager implements IPropertyManager {
             String promotionType = promotion.getString("promotionType");
             promotionType = InputValidatorUtil.validateStringProperty("Promotion Type", promotionType);
 
+            if (!promotion.containsKey("designCost")) {
+                throw new DoesNotExistException("designCost does not exist.");
+            }
+            if (!promotion.containsKey("publisingCost")) {
+                throw new DoesNotExistException("publisingCost does not exist.");
+            }
+
             JsonObject checklist = new JsonObject();
 
             switch (promotionType) {
@@ -625,27 +632,14 @@ public class PropertyManager implements IPropertyManager {
                     if (!promotion.containsKey("paperName")) {
                         throw new DoesNotExistException("paperName does not exist.");
                     }
-                    
                     if (!promotion.containsKey("durationWeeks")) {
                         throw new DoesNotExistException("duration does not exist.");
-                    } else if (!promotion.containsKey("adSchedule")) {
-                        throw new DoesNotExistException("ad Schedule does not exist.");
-                    } else {
-                        JsonArray adSchedule = promotion.getJsonArray("adSchedule");
-                        if (adSchedule.isEmpty()) {
-                            throw new DoesNotExistException("adSchedule does not exist.");
-                        }
                     }
-
+                    if (!promotion.containsKey("adSchedule")) {
+                        throw new DoesNotExistException("ad Schedule does not exist.");
+                    }
                     if (!promotion.containsKey("adSize")) {
                         throw new DoesNotExistException("adSize does not exist.");
-                    }
-
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
-                    }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
                     }
 
                     JsonArray advertisedWeeks = new JsonArray();
@@ -665,28 +659,11 @@ public class PropertyManager implements IPropertyManager {
 
                     if (!promotion.containsKey("siteName")) {
                         throw new DoesNotExistException("siteName does not exist.");
-                    } else {
-                        JsonArray siteName = promotion.getJsonArray("siteName");
-                        if (siteName.isEmpty()) {
-                            throw new DoesNotExistException("siteName does not exist.");
-                        }
                     }
-
-                    if (!promotion.containsKey("adSize")) {
-                        throw new DoesNotExistException("adSize does not exist.");
+                    if (!promotion.containsKey("adLink")) {
+                        throw new DoesNotExistException("adLink does not exist.");
                     }
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
-                    }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
-                    }
-
-                    JsonArray headingApproved = new JsonArray();
-                    for (int i = 0; i < promotion.getInteger("durationWeeks"); i++) {
-                        headingApproved.add(false);
-                    }
-                    checklist.put("headingApproved", headingApproved);
+                    checklist.put("headingApproved", false);
                     checklist.put("contentApproved", false);
                     checklist.put("photographsSelected", false);
                     checklist.put("campaignStarted", false);
@@ -695,189 +672,159 @@ public class PropertyManager implements IPropertyManager {
 
                 }
                 break;
-                /*
+
                 case DataUtil.PROMOTION_SOCIAL_MEDIA: {
                     if (!promotion.containsKey("platformName")) {
                         throw new DoesNotExistException("platformName does not exist.");
-                    } else {
-                        if (promotion.getString("platformName") != null && !promotion.getString("platformName").isEmpty()) {
-                            inprogress = true;
-                        }
                     }
-                    if (!promotion.containsKey("publishDate")) {
-                        throw new DoesNotExistException("publishDate does not exist.");
-                    } else {
-                        if (promotion.getLong("publishDate") != null && promotion.getLong("publishDate") > 0) {
-                            inprogress = true;
-                        }
+                    if (!promotion.containsKey("duration")) {
+                        throw new DoesNotExistException("duration does not exist.");
                     }
-                    if (!promotion.containsKey("adSize")) {
-                        throw new DoesNotExistException("adSize does not exist.");
-                    } else {
-                        if (promotion.getString("adSize") != null && !promotion.getString("adSize").isEmpty()) {
-                            inprogress = true;
-                        }
+                    if (!promotion.containsKey("frequency")) {
+                        throw new DoesNotExistException("frequency does not exist.");
                     }
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
-                    } else {
-                        if (promotion.getDouble("designCost") != null && promotion.getDouble("designCost") > 0) {
-                            inprogress = true;
-                        }
+                    if (!promotion.containsKey("demographics")) {
+                        throw new DoesNotExistException("demographics does not exist.");
                     }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
-                    } else {
-                        if (promotion.getDouble("publisingCost") != null && promotion.getDouble("publisingCost") > 0) {
-                            inprogress = true;
-                        }
+                    if (!promotion.containsKey("adLink")) {
+                        throw new DoesNotExistException("adLink does not exist.");
                     }
 
-                    actionAt = promotion.getLong("publishDate");
+                    checklist.put("budgetChecked", false);
+                    checklist.put("duratinDefined", false);
+                    checklist.put("FrequencySet", false);
+                    checklist.put("demographicsDecided", false);
+                    checklist.put("contentApproved", false);
+                    checklist.put("photographsSelected", false);
+                    checklist.put("artworkApproved", false);
+                    checklist.put("campaignStarted", false);
+                    checklist.put("emailed", false);
+                    checklist.put("adRemoved", false);
                 }
                 break;
                 case DataUtil.PROMOTION_ONSITE_SIGN_BOARD: {
+                    if (!promotion.containsKey("boardNumber")) {
+                        throw new DoesNotExistException("boardNumber does not exist.");
+                    }
                     if (!promotion.containsKey("adSize")) {
                         throw new DoesNotExistException("adSize does not exist.");
-                    } else {
-                        if (promotion.getString("adSize") != null && !promotion.getString("adSize").isEmpty()) {
-                            inprogress = true;
-                        }
                     }
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
-                    } else {
-                        if (promotion.getDouble("designCost") != null && promotion.getDouble("designCost") > 0) {
-                            inprogress = true;
-                        }
-                    }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
-                    } else {
-                        if (promotion.getDouble("publisingCost") != null && promotion.getDouble("publisingCost") > 0) {
-                            inprogress = true;
-                        }
-                    }
-                }
-                break;
 
-                case DataUtil.PROMOTION_ONSITE_BANNER: {
-                    if (!promotion.containsKey("adSize")) {
-                        throw new DoesNotExistException("adSize does not exist.");
-                    } else {
-                        if (promotion.getString("adSize") != null && !promotion.getString("adSize").isEmpty()) {
-                            inprogress = true;
-                        }
-                    }
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
-                    } else {
-                        if (promotion.getDouble("designCost") != null && promotion.getDouble("designCost") > 0) {
-                            inprogress = true;
-                        }
-                    }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
-                    } else {
-                        if (promotion.getDouble("publisingCost") != null && promotion.getDouble("publisingCost") > 0) {
-                            inprogress = true;
-                        }
-                    }
-                }
-                break;
-
-                case DataUtil.PROMOTION_ONSITE_HOARDING: {
-
-                    if (!promotion.containsKey("adSize")) {
-                        throw new DoesNotExistException("adSize does not exist.");
-                    } else {
-                        if (promotion.getString("adSize") != null && !promotion.getString("adSize").isEmpty()) {
-                            inprogress = true;
-                        }
-                    }
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
-                    } else {
-                        if (promotion.getDouble("designCost") != null && promotion.getDouble("designCost") > 0) {
-                            inprogress = true;
-                        }
-                    }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
-                    } else {
-                        if (promotion.getDouble("publisingCost") != null && promotion.getDouble("publisingCost") > 0) {
-                            inprogress = true;
-                        }
-                    }
+                    checklist.put("siteInspected", false);
+                    checklist.put("measurementsTaken", false);
+                    checklist.put("numberAndSizeDecided", false);
+                    checklist.put("wordingApproved", false);
+                    checklist.put("artworkApproved", false);
+                    checklist.put("quotationApproved", false);
+                    checklist.put("orderGiven", false);
+                    checklist.put("installed", false);
+                    checklist.put("emailed", false);
+                    checklist.put("completed", false);
+                    checklist.put("weatherResistantMaterialConsidered", false);
+                    checklist.put("StandardsComplied", false);
+                    checklist.put("linesEvaluated", false);
                 }
                 break;
 
                 case DataUtil.PROMOTION_BROCHURE: {
                     if (!promotion.containsKey("adSize")) {
                         throw new DoesNotExistException("adSize does not exist.");
-                    } else {
-                        if (promotion.getString("adSize") != null && !promotion.getString("adSize").isEmpty()) {
-                            inprogress = true;
-                        }
+                    }
+                    if (!promotion.containsKey("destributionMethod")) {
+                        throw new DoesNotExistException("destributionMethod does not exist.");
+                    }
+                    if (!promotion.containsKey("targetAudience")) {
+                        throw new DoesNotExistException("targetAudience does not exist.");
                     }
                     if (!promotion.containsKey("quantity")) {
                         throw new DoesNotExistException("quantity does not exist.");
-                    } else {
-                        if (promotion.getInteger("quantity") != null && promotion.getInteger("quantity") > 0) {
-                            inprogress = true;
-                        }
                     }
 
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
-                    } else {
-                        if (promotion.getDouble("designCost") != null && promotion.getDouble("designCost") > 0) {
-                            inprogress = true;
-                        }
-                    }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
-                    } else {
-                        if (promotion.getDouble("publisingCost") != null && promotion.getDouble("publisingCost") > 0) {
-                            inprogress = true;
-                        }
-                    }
+                    checklist.put("targetedAudienceDecided", false);
+                    checklist.put("quantityDecided", false);
+                    checklist.put("quotationCalled", false);
+                    checklist.put("contentApproved", false);
+                    checklist.put("photographsSelected", false);
+                    checklist.put("artworkApproved", false);
+                    checklist.put("orderGiven", false);
+                    checklist.put("distributionPlanFinished", false);
+                    checklist.put("distributionStarted", false);
+                    checklist.put("ownersInformed", false);
+                    checklist.put("completed", false);
                 }
                 break;
+
                 case DataUtil.PROMOTION_E_FLYER: {
-                    if (!promotion.containsKey("publishDate")) {
-                        throw new DoesNotExistException("publishDate does not exist.");
-                    } else {
-                        if (promotion.getLong("publishDate") != null && promotion.getLong("publishDate") > 0) {
-                            inprogress = true;
-                        }
+                    if (!promotion.containsKey("adSchedule")) {
+                        throw new DoesNotExistException("adSchedule does not exist.");
                     }
                     if (!promotion.containsKey("publishTime")) {
                         throw new DoesNotExistException("publishTime does not exist.");
-                    } else {
-                        if (promotion.getLong("publishTime") != null && promotion.getLong("publishTime") > 0) {
-                            inprogress = true;
-                        }
                     }
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
-                    } else {
-                        if (promotion.getDouble("designCost") != null && promotion.getDouble("designCost") > 0) {
-                            inprogress = true;
-                        }
+                    if (!promotion.containsKey("carrier")) {
+                        throw new DoesNotExistException("carrier does not exist.");
                     }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
-                    } else {
-                        if (promotion.getDouble("publisingCost") != null && promotion.getDouble("publisingCost") > 0) {
-                            inprogress = true;
-                        }
+                    if (!promotion.containsKey("adLink")) {
+                        throw new DoesNotExistException("adLink does not exist.");
                     }
+                    JsonArray carrier = promotion.getJsonArray("carrier");
+
+                    JsonArray carrierDecided = new JsonArray();
+                    for (int i = 0; i < carrier.size(); i++) {
+                        carrierDecided.add(false);
+                    }
+
+                    checklist.put("adScheduled", false);
+                    checklist.put("quotationCalled", false);
+                    checklist.put("carrierDecided", carrierDecided);
+                    checklist.put("wordingApproved", false);
+                    checklist.put("photographsSelected", false);
+                    checklist.put("artworkApproved", false);
+                    checklist.put("paidAndConfirmed", false);
+                    checklist.put("emailed", false);
+                    checklist.put("campaignEnded", false);
                 }
-                break;*/
+                break;
+                case DataUtil.PROMOTION_WEBSITE_ADVERTISEMENT_PROMOTIONS: {
+                    if (!promotion.containsKey("siteName")) {
+                        throw new DoesNotExistException("siteName does not exist.");
+                    }
+                    if (!promotion.containsKey("duration")) {
+                        throw new DoesNotExistException("duration does not exist.");
+                    }
+                    if (!promotion.containsKey("frequency")) {
+                        throw new DoesNotExistException("frequency does not exist.");
+                    }
+
+                    checklist.put("headingApproved", false);
+                    checklist.put("contentApproved", false);
+                    checklist.put("photographsSelected", false);
+                    checklist.put("durationFrequencySet", false);
+                    checklist.put("campaignStarted", false);
+                    checklist.put("campaignBoosted", false);
+                    checklist.put("emailed", false);
+                    checklist.put("completed", false);
+                }
+                break;
+                case DataUtil.PROMOTION_GOOGLE_ADS: {
+                    if (!promotion.containsKey("adLink")) {
+                        throw new DoesNotExistException("adLink does not exist.");
+                    }
+                    checklist.put("contentApproved", false);
+                    checklist.put("photographsSelected", false);
+                    checklist.put("conversionTrackingSet", false);
+                    checklist.put("keywordTargetingSet", false);
+                    checklist.put("campaignStarted", false);
+                    checklist.put("emailed", false);
+                    checklist.put("soldStatusUpdated", false);
+                    checklist.put("googleReviewIncluded", false);
+                    checklist.put("campaignEnded", false);
+                }
+                break;
                 default:
                     throw new InvalidInputException("Invalid Promotion Type. Promotion Type : " + promotionType);
             }
+            promotion.put("checklist", checklist);
 
             if (promotion.containsKey("adContent")) {
                 JsonObject adContent = promotion.getJsonObject("adContent");
@@ -897,7 +844,6 @@ public class PropertyManager implements IPropertyManager {
 
                 }
             }
-            //boolean finalAdImageAdded = false;
             if (promotion.containsKey("finalAdImage")) {
                 JsonObject finalAdImage = promotion.getJsonObject("finalAdImage");
                 if (finalAdImage != null) {
@@ -909,21 +855,8 @@ public class PropertyManager implements IPropertyManager {
                 }
             }
 
-            promotion.put("checklist", checklist);
-            // String status = DataUtil.STATUS_PLANNING;
-//            if (inprogress) {
-//                status = DataUtil.STATUS_IN_PROGRESS;
-//            }
-
             String promotionId = daoPromotion.createPromotion(pid, promotion);
 
-//            addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Promotion Initiated", DataUtil.STATUS_PLANNING, actionAt);
-//            if (inprogress) {
-//                addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Ad details updated", DataUtil.STATUS_IN_PROGRESS, actionAt);
-//            }
-//            if (finalAdImageAdded) {
-//                addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS, actionAt);
-//            }
             return daoPromotion.getPromotion(pid, promotionId);
 
         } catch (CustomException ex) {
@@ -961,6 +894,13 @@ public class PropertyManager implements IPropertyManager {
                 throw new DoesNotExistException("Pid does not exist. pid : " + pid);
             }
 
+            String promotionPlanId = promotion.getString("promotionPlanId");
+            promotionPlanId = InputValidatorUtil.validateStringProperty("promotionPlanId", promotionPlanId);
+
+            if (!daoPromotion.isExistsByPromotionPlanId(promotionPlanId)) {
+                throw new DoesNotExistException("PromotionPlan does not exist. promotionPlanId : " + promotionPlanId);
+            }
+
             String promotionId = promotion.getString("promotionId");
             promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotionId);
 
@@ -968,59 +908,34 @@ public class PropertyManager implements IPropertyManager {
                 throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
             }
 
-            com.google.gson.JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
-//            if (currentPromotion.get("status").getAsString().equals(DataUtil.STATUS_PUBLISHED)) {
-//                throw new InvalidInputException("Action not allowed in current status.");
-//            }
-
-            String currentFinalAdImageDocumentId = null;
-
-            long actionAt = 0;
-
-            if (currentPromotion.has("finalAdImage")) {
-                com.google.gson.JsonObject currentFinalAdImage = currentPromotion.getAsJsonObject("finalAdImage");
-                if (currentFinalAdImage != null) {
-                    currentFinalAdImageDocumentId = currentFinalAdImage.get("documentId").getAsString();
-                }
-            }
-
+            //com.google.gson.JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
             String promotionType = promotion.getString("promotionType");
             promotionType = InputValidatorUtil.validateStringProperty("Promotion Type", promotionType);
+
+            if (!promotion.containsKey("designCost")) {
+                throw new DoesNotExistException("designCost does not exist.");
+            }
+            if (!promotion.containsKey("publisingCost")) {
+                throw new DoesNotExistException("publisingCost does not exist.");
+            }
+            if (promotion.containsKey("checklist")) {
+                promotion.remove("checklist");
+            }
             JsonObject checklist = new JsonObject();
+
             switch (promotionType) {
                 case DataUtil.PROMOTION_PAPER_ADVERTISEMENT: {
                     if (!promotion.containsKey("paperName")) {
                         throw new DoesNotExistException("paperName does not exist.");
-                    } else {
-                        JsonArray paperName = promotion.getJsonArray("paperName");
-                        if (paperName.isEmpty()) {
-                            throw new DoesNotExistException("paperName does not exist.");
-                        }
                     }
-
                     if (!promotion.containsKey("durationWeeks")) {
                         throw new DoesNotExistException("duration does not exist.");
-                    } else {
-                        if (promotion.getInteger("durationWeeks") != null && promotion.getInteger("durationWeeks") > 0) {
-                        }
                     }
-
                     if (!promotion.containsKey("adSchedule")) {
                         throw new DoesNotExistException("ad Schedule does not exist.");
-                    } else {
-                        JsonArray adSchedule = promotion.getJsonArray("adSchedule");
-                        if (adSchedule.isEmpty()) {
-                            throw new DoesNotExistException("adSchedule does not exist.");
-                        }
                     }
                     if (!promotion.containsKey("adSize")) {
                         throw new DoesNotExistException("adSize does not exist.");
-                    }
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
-                    }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
                     }
 
                     JsonArray advertisedWeeks = new JsonArray();
@@ -1029,88 +944,81 @@ public class PropertyManager implements IPropertyManager {
                     }
                     checklist.put("contentApproved", false);
                     checklist.put("artworkPrepared", false);
+                    checklist.put("emailed", false);
                     checklist.put("advertisedWeeks", advertisedWeeks);
                     checklist.put("completed", false);
+
                 }
                 break;
-                /*
+
                 case DataUtil.PROMOTION_WEBSITE_ADVERTISEMENT: {
+
                     if (!promotion.containsKey("siteName")) {
                         throw new DoesNotExistException("siteName does not exist.");
                     }
-                    if (!promotion.containsKey("publishDate")) {
-                        throw new DoesNotExistException("publishDate does not exist.");
+                    if (!promotion.containsKey("adLink")) {
+                        throw new DoesNotExistException("adLink does not exist.");
                     }
-                    actionAt = promotion.getLong("publishDate");
+                    checklist.put("headingApproved", false);
+                    checklist.put("contentApproved", false);
+                    checklist.put("photographsSelected", false);
+                    checklist.put("campaignStarted", false);
+                    checklist.put("emailed", false);
+                    checklist.put("adRemoved", false);
 
-                    if (!promotion.containsKey("adSize")) {
-                        throw new DoesNotExistException("adSize does not exist.");
-                    }
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
-                    }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
-                    }
                 }
                 break;
+
                 case DataUtil.PROMOTION_SOCIAL_MEDIA: {
                     if (!promotion.containsKey("platformName")) {
                         throw new DoesNotExistException("platformName does not exist.");
                     }
-                    if (!promotion.containsKey("publishDate")) {
-                        throw new DoesNotExistException("publishDate does not exist.");
+                    if (!promotion.containsKey("duration")) {
+                        throw new DoesNotExistException("duration does not exist.");
                     }
-                    actionAt = promotion.getLong("publishDate");
+                    if (!promotion.containsKey("frequency")) {
+                        throw new DoesNotExistException("frequency does not exist.");
+                    }
+                    if (!promotion.containsKey("demographics")) {
+                        throw new DoesNotExistException("demographics does not exist.");
+                    }
+                    if (!promotion.containsKey("adLink")) {
+                        throw new DoesNotExistException("adLink does not exist.");
+                    }
 
-                    if (!promotion.containsKey("adSize")) {
-                        throw new DoesNotExistException("adSize does not exist.");
-                    }
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
-                    }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
-                    }
+                    checklist.put("budgetChecked", false);
+                    checklist.put("duratinDefined", false);
+                    checklist.put("FrequencySet", false);
+                    checklist.put("demographicsDecided", false);
+                    checklist.put("contentApproved", false);
+                    checklist.put("photographsSelected", false);
+                    checklist.put("artworkApproved", false);
+                    checklist.put("campaignStarted", false);
+                    checklist.put("emailed", false);
+                    checklist.put("adRemoved", false);
                 }
                 break;
                 case DataUtil.PROMOTION_ONSITE_SIGN_BOARD: {
+                    if (!promotion.containsKey("boardNumber")) {
+                        throw new DoesNotExistException("boardNumber does not exist.");
+                    }
                     if (!promotion.containsKey("adSize")) {
                         throw new DoesNotExistException("adSize does not exist.");
                     }
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
-                    }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
-                    }
-                }
-                break;
 
-                case DataUtil.PROMOTION_ONSITE_BANNER: {
-                    if (!promotion.containsKey("adSize")) {
-                        throw new DoesNotExistException("adSize does not exist.");
-                    }
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
-                    }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
-                    }
-                }
-                break;
-
-                case DataUtil.PROMOTION_ONSITE_HOARDING: {
-
-                    if (!promotion.containsKey("adSize")) {
-                        throw new DoesNotExistException("adSize does not exist.");
-                    }
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
-                    }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
-                    }
+                    checklist.put("siteInspected", false);
+                    checklist.put("measurementsTaken", false);
+                    checklist.put("numberAndSizeDecided", false);
+                    checklist.put("wordingApproved", false);
+                    checklist.put("artworkApproved", false);
+                    checklist.put("quotationApproved", false);
+                    checklist.put("orderGiven", false);
+                    checklist.put("installed", false);
+                    checklist.put("emailed", false);
+                    checklist.put("completed", false);
+                    checklist.put("weatherResistantMaterialConsidered", false);
+                    checklist.put("StandardsComplied", false);
+                    checklist.put("linesEvaluated", false);
                 }
                 break;
 
@@ -1118,34 +1026,97 @@ public class PropertyManager implements IPropertyManager {
                     if (!promotion.containsKey("adSize")) {
                         throw new DoesNotExistException("adSize does not exist.");
                     }
+                    if (!promotion.containsKey("destributionMethod")) {
+                        throw new DoesNotExistException("destributionMethod does not exist.");
+                    }
+                    if (!promotion.containsKey("targetAudience")) {
+                        throw new DoesNotExistException("targetAudience does not exist.");
+                    }
                     if (!promotion.containsKey("quantity")) {
                         throw new DoesNotExistException("quantity does not exist.");
                     }
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
-                    }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
-                    }
+
+                    checklist.put("targetedAudienceDecided", false);
+                    checklist.put("quantityDecided", false);
+                    checklist.put("quotationCalled", false);
+                    checklist.put("contentApproved", false);
+                    checklist.put("photographsSelected", false);
+                    checklist.put("artworkApproved", false);
+                    checklist.put("orderGiven", false);
+                    checklist.put("distributionPlanFinished", false);
+                    checklist.put("distributionStarted", false);
+                    checklist.put("ownersInformed", false);
+                    checklist.put("completed", false);
                 }
                 break;
-                case DataUtil.PROMOTION_E_FLYER: {
-                    if (!promotion.containsKey("publishDate")) {
-                        throw new DoesNotExistException("publishDate does not exist.");
-                    }
-                    actionAt = promotion.getLong("publishDate");
 
+                case DataUtil.PROMOTION_E_FLYER: {
+                    if (!promotion.containsKey("adSchedule")) {
+                        throw new DoesNotExistException("adSchedule does not exist.");
+                    }
                     if (!promotion.containsKey("publishTime")) {
                         throw new DoesNotExistException("publishTime does not exist.");
                     }
-                    if (!promotion.containsKey("designCost")) {
-                        throw new DoesNotExistException("designCost does not exist.");
+                    if (!promotion.containsKey("carrier")) {
+                        throw new DoesNotExistException("carrier does not exist.");
                     }
-                    if (!promotion.containsKey("publisingCost")) {
-                        throw new DoesNotExistException("publisingCost does not exist.");
+                    if (!promotion.containsKey("adLink")) {
+                        throw new DoesNotExistException("adLink does not exist.");
                     }
+                    JsonArray carrier = promotion.getJsonArray("carrier");
+
+                    JsonArray carrierDecided = new JsonArray();
+                    for (int i = 0; i < carrier.size(); i++) {
+                        carrierDecided.add(false);
+                    }
+
+                    checklist.put("adScheduled", false);
+                    checklist.put("quotationCalled", false);
+                    checklist.put("carrierDecided", carrierDecided);
+                    checklist.put("wordingApproved", false);
+                    checklist.put("photographsSelected", false);
+                    checklist.put("artworkApproved", false);
+                    checklist.put("paidAndConfirmed", false);
+                    checklist.put("emailed", false);
+                    checklist.put("campaignEnded", false);
                 }
-                break;*/
+                break;
+                case DataUtil.PROMOTION_WEBSITE_ADVERTISEMENT_PROMOTIONS: {
+                    if (!promotion.containsKey("siteName")) {
+                        throw new DoesNotExistException("siteName does not exist.");
+                    }
+                    if (!promotion.containsKey("duration")) {
+                        throw new DoesNotExistException("duration does not exist.");
+                    }
+                    if (!promotion.containsKey("frequency")) {
+                        throw new DoesNotExistException("frequency does not exist.");
+                    }
+
+                    checklist.put("headingApproved", false);
+                    checklist.put("contentApproved", false);
+                    checklist.put("photographsSelected", false);
+                    checklist.put("durationFrequencySet", false);
+                    checklist.put("campaignStarted", false);
+                    checklist.put("campaignBoosted", false);
+                    checklist.put("emailed", false);
+                    checklist.put("completed", false);
+                }
+                break;
+                case DataUtil.PROMOTION_GOOGLE_ADS: {
+                    if (!promotion.containsKey("adLink")) {
+                        throw new DoesNotExistException("adLink does not exist.");
+                    }
+                    checklist.put("contentApproved", false);
+                    checklist.put("photographsSelected", false);
+                    checklist.put("conversionTrackingSet", false);
+                    checklist.put("keywordTargetingSet", false);
+                    checklist.put("campaignStarted", false);
+                    checklist.put("emailed", false);
+                    checklist.put("soldStatusUpdated", false);
+                    checklist.put("googleReviewIncluded", false);
+                    checklist.put("campaignEnded", false);
+                }
+                break;
                 default:
                     throw new InvalidInputException("Invalid Promotion Type. Promotion Type : " + promotionType);
             }
@@ -1169,55 +1140,10 @@ public class PropertyManager implements IPropertyManager {
                 }
             }
 
-//            int finalAdImageIndex = 0; // 1 - Final Advertiesment image upload , 2 - Final Advertiesment image reupload
-//            if (promotion.containsKey("finalAdImage")) {
-//                JsonObject finalAdImage = promotion.getJsonObject("finalAdImage");
-//                if (finalAdImage != null) {
-//                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", finalAdImage.getString("documentId"));
-//                    if (!daoDocument.isExistsById(documentId)) {
-//                        throw new DoesNotExistException("Document Id does not exist in finalAdImage. Document Id : " + documentId);
-//                    } else {
-//                        if (currentFinalAdImageDocumentId != null) {
-//                            if (!documentId.equals(currentFinalAdImageDocumentId)) {
-//                                finalAdImageIndex = 2;
-//                            } else {
-//                                finalAdImageIndex = 4;
-//                            }
-//                        } else {
-//                            finalAdImageIndex = 1;
-//                        }
-//
-//                    }
-//
-//                }
-//            }
-//            if (finalAdImageIndex == 0 && currentFinalAdImageDocumentId != null) {
-//                finalAdImageIndex = 3;
-//            }
-            if (promotion.containsKey("checklist")) {
-                promotion.remove("checklist");
-            }
             promotion.put("checklist", checklist);
 
             daoPromotion.updatePromotion(pid, promotion);
 
-//            addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Ad details updated", DataUtil.STATUS_IN_PROGRESS, actionAt);
-//
-//            switch (finalAdImageIndex) {
-//                case 1:
-//                    addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image upload", DataUtil.STATUS_IN_PROGRESS, actionAt);
-//                    break;
-//                case 2:
-//                    addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image reupload", DataUtil.STATUS_IN_PROGRESS, actionAt);
-//                    break;
-//                case 3:
-//                    addToCommunicationTrailByPromotion(pid, promotionId, promotionType, "Final Advertiesment image delete", DataUtil.STATUS_IN_PROGRESS, actionAt);
-//                    break;
-//                case 4:
-//                    break;
-//                default:
-//                    break;
-//            }
             return daoPromotion.getPromotion(pid, promotionId);
 
         } catch (CustomException ex) {

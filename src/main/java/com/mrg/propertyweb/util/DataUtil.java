@@ -102,10 +102,10 @@ public class DataUtil {
     public final static String PROMOTION_WEBSITE_ADVERTISEMENT = "Website Advertisement";
     public final static String PROMOTION_SOCIAL_MEDIA = "Social Media";
     public final static String PROMOTION_ONSITE_SIGN_BOARD = "Onsite-Sign Board";
-    public final static String PROMOTION_ONSITE_BANNER = "Onsite-Banner";
-    public final static String PROMOTION_ONSITE_HOARDING = "Onsite-Hoarding";
     public final static String PROMOTION_BROCHURE = "Brochure";
     public final static String PROMOTION_E_FLYER = "E-flyer";
+    public final static String PROMOTION_WEBSITE_ADVERTISEMENT_PROMOTIONS = "Website Advertisement Promotions";
+    public final static String PROMOTION_GOOGLE_ADS = "Google Ads";
 
     public final static String FORMAT_5 = "00000";
     public final static String PREFIX_APARTMENT_SELL = "SA";
@@ -118,7 +118,7 @@ public class DataUtil {
     public final static String PREFIX_LAND_RENT = "RL";
 
     public final static String APPLICATION_HOUSE_LAND = "House @ Land Value";
-    
-     public final static String TYPE_ALL = "ALL";
+
+    public final static String TYPE_ALL = "ALL";
 
 }
