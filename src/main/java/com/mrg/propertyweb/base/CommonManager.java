@@ -73,6 +73,9 @@ public class CommonManager implements ICommonManager {
                 case "LAND_BOUNDARIES":
                 case "LAND_UTILITIES_AND_INFRASTRUCTURE":
                 case "INVENTORY_LOCATION":
+                case "PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS":
+                case "PROMOTION_BROCHURE_TARGET_AUDIENCE":
+                case "PROMOTION_EFLYER_CARRIER":
 
                     break;
                 default:
@@ -160,6 +163,9 @@ public class CommonManager implements ICommonManager {
                 case "COMPANY_INTRODUCTION_CRITERIA_DOC":
                 case "INVENTORY_LOCATION":
                 case "AGREEMENT_CLAUSE":
+                case "PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS":
+                case "PROMOTION_BROCHURE_TARGET_AUDIENCE":
+                case "PROMOTION_EFLYER_CARRIER":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
