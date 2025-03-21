@@ -166,6 +166,8 @@ public class CommonManager implements ICommonManager {
                 case "PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS":
                 case "PROMOTION_BROCHURE_TARGET_AUDIENCE":
                 case "PROMOTION_EFLYER_CARRIER":
+                case "INVENTORY_INFORMATION_DOC":
+                case "USER_GUIDE_DOC":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -202,6 +204,8 @@ public class CommonManager implements ICommonManager {
                 case "DATA_VERIFICATION_PROCESS_DOC":
                 case "COMPANY_INTRODUCTION_CRITERIA_DOC":
                 case "AGREEMENT_CLAUSE":
+                case "INVENTORY_INFORMATION_DOC":
+                case "USER_GUIDE_DOC":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -258,6 +262,8 @@ public class CommonManager implements ICommonManager {
                 case "DATA_VERIFICATION_PROCESS_DOC":
                 case "COMPANY_INTRODUCTION_CRITERIA_DOC":
                 case "AGREEMENT_CLAUSE":
+                case "INVENTORY_INFORMATION_DOC":
+                case "USER_GUIDE_DOC":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
