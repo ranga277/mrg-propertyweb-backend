@@ -36,6 +36,7 @@ import com.mrg.propertyweb.dataobject.DOLandShare;
 import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOProject;
+import com.mrg.propertyweb.dataobject.DOPromotionPlan;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DORentInformation;
 import com.mrg.propertyweb.dataobject.DOSelect;
@@ -46,7 +47,6 @@ import com.mrg.propertyweb.dataobject.DOStaff;
 import com.mrg.propertyweb.dataobject.DOTower;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.util.DataUtil;
-import io.vertx.core.json.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
 import org.neo4j.driver.Value;
@@ -134,7 +134,6 @@ public class DAODataFillUtil {
         if (value.isNull()) {
             return null;
         }
-
         return gson.fromJson(value.asString(), com.google.gson.JsonArray.class);
     }
 
@@ -973,109 +972,87 @@ public class DAODataFillUtil {
         return property;
     }
 
-    public static JsonObject getPromotion(Value vData) {
-        JsonObject promotion = new JsonObject();
-        JsonObject adContent = new JsonObject();
-
+    public static com.google.gson.JsonObject getPromotionListItem(Value vData) {
+        com.google.gson.JsonObject promotion = new com.google.gson.JsonObject();
         String promotionType = getAsString(vData.get("promotionType"));
-        promotion.put("pid", getAsString(vData.get("pid")));
-        promotion.put("promotionId", getAsString(vData.get("promotionId")));
-        promotion.put("promotionType", promotionType);
+        //promotion.addProperty("pid", getAsString(vData.get("pid")));
+        // promotion.addProperty("promotionPlanId", getAsString(vData.get("promotionPlanId")));
+        promotion.addProperty("promotionId", getAsString(vData.get("promotionId")));
+        promotion.addProperty("promotionType", promotionType);
+        promotion.addProperty("designCost", getAsDouble(vData.get("designCost")));
+        promotion.addProperty("publisingCost", getAsDouble(vData.get("publisingCost")));
 
         switch (promotionType) {
             case DataUtil.PROMOTION_PAPER_ADVERTISEMENT: {
-                promotion.put("paperName", getAsString(vData.get("paperName")));
-                promotion.put("publishDate", getAsLong(vData.get("publishDate")));
-                promotion.put("adSize", getAsString(vData.get("adSize")));
-                promotion.put("designCost", getAsDouble(vData.get("designCost")));
-                promotion.put("publisingCost", getAsDouble(vData.get("publisingCost")));
-                adContent.put("text", getAsString(vData.get("adContentText")));
-                promotion.put("adContent", adContent);
+                promotion.addProperty("paperName", getAsString(vData.get("paperName")));
+                promotion.addProperty("durationWeeks", getAsInt(vData.get("durationWeeks")));
+                promotion.add("adSchedule", getAsJsonArray(vData.get("adSchedule")));
+                promotion.addProperty("adSize", getAsString(vData.get("adSize")));
             }
             break;
             case DataUtil.PROMOTION_WEBSITE_ADVERTISEMENT: {
-                promotion.put("siteName", getAsString(vData.get("siteName")));
-                promotion.put("publishDate", getAsLong(vData.get("publishDate")));
-                promotion.put("adSize", getAsString(vData.get("adSize")));
-                promotion.put("designCost", getAsDouble(vData.get("designCost")));
-                promotion.put("publisingCost", getAsDouble(vData.get("publisingCost")));
-                adContent.put("text", getAsString(vData.get("adContentText")));
-                promotion.put("adContent", adContent);
+                promotion.addProperty("siteName", getAsString(vData.get("siteName")));
+                promotion.addProperty("adLink", getAsString(vData.get("adLink")));
             }
             break;
             case DataUtil.PROMOTION_SOCIAL_MEDIA: {
-                promotion.put("platformName", getAsString(vData.get("platformName")));
-                promotion.put("publishDate", getAsLong(vData.get("publishDate")));
-                promotion.put("adSize", getAsString(vData.get("adSize")));
-                promotion.put("designCost", getAsDouble(vData.get("designCost")));
-                promotion.put("publisingCost", getAsDouble(vData.get("publisingCost")));
-                adContent.put("text", getAsString(vData.get("adContentText")));
-                adContent.put("link", getAsString(vData.get("adContentLink")));
-                promotion.put("adContent", adContent);
-
+                promotion.addProperty("platformName", getAsString(vData.get("platformName")));
+                promotion.add("duration", getAsJsonObject(vData.get("duration")));
+                promotion.addProperty("frequency", getAsString(vData.get("frequency")));
+                promotion.add("demographics", getAsJsonArray(vData.get("demographics")));
+                promotion.addProperty("adLink", getAsString(vData.get("adLink")));
             }
             break;
             case DataUtil.PROMOTION_ONSITE_SIGN_BOARD: {
-                promotion.put("adSize", getAsString(vData.get("adSize")));
-                promotion.put("designCost", getAsDouble(vData.get("designCost")));
-                promotion.put("publisingCost", getAsDouble(vData.get("publisingCost")));
-                adContent.put("text", getAsString(vData.get("adContentText")));
-                promotion.put("adContent", adContent);
-            }
-            break;
-
-            case DataUtil.PROMOTION_ONSITE_BANNER: {
-                promotion.put("adSize", getAsString(vData.get("adSize")));
-                promotion.put("designCost", getAsDouble(vData.get("designCost")));
-                promotion.put("publisingCost", getAsDouble(vData.get("publisingCost")));
-                adContent.put("text", getAsString(vData.get("adContentText")));
-                promotion.put("adContent", adContent);
-            }
-            break;
-
-            case DataUtil.PROMOTION_ONSITE_HOARDING: {
-                promotion.put("adSize", getAsString(vData.get("adSize")));
-                promotion.put("designCost", getAsDouble(vData.get("designCost")));
-                promotion.put("publisingCost", getAsDouble(vData.get("publisingCost")));
-                adContent.put("text", getAsString(vData.get("adContentText")));
-                promotion.put("adContent", adContent);
+                promotion.addProperty("boardNumber", getAsInt(vData.get("boardNumber")));
+                promotion.addProperty("adSize", getAsString(vData.get("adSize")));
             }
             break;
 
             case DataUtil.PROMOTION_BROCHURE: {
-                promotion.put("adSize", getAsString(vData.get("adSize")));
-                promotion.put("quantity", getAsInt(vData.get("quantity")));
-                promotion.put("designCost", getAsDouble(vData.get("designCost")));
-                promotion.put("publisingCost", getAsDouble(vData.get("publisingCost")));
-                adContent.put("text", getAsString(vData.get("adContentText")));
-                promotion.put("adContent", adContent);
+                promotion.addProperty("adSize", getAsString(vData.get("adSize")));
+                promotion.addProperty("destributionMethod", getAsString(vData.get("destributionMethod")));
+                promotion.addProperty("targetAudience", getAsString(vData.get("targetAudience")));
+                promotion.addProperty("quantity", getAsInt(vData.get("quantity")));
             }
             break;
             case DataUtil.PROMOTION_E_FLYER: {
-                promotion.put("publishDate", getAsLong(vData.get("publishDate")));
-                promotion.put("publishTime", getAsLong(vData.get("publishTime")));
-                promotion.put("designCost", getAsDouble(vData.get("designCost")));
-                promotion.put("publisingCost", getAsDouble(vData.get("publisingCost")));
+                promotion.add("adSchedule", getAsJsonArray(vData.get("adSchedule")));
+                promotion.addProperty("publishTime", getAsLong(vData.get("publishTime")));
+                promotion.add("carrier", getAsJsonArray(vData.get("carrier")));
+                promotion.addProperty("adLink", getAsString(vData.get("adLink")));
+            }
+            break;
+
+            case DataUtil.PROMOTION_WEBSITE_ADVERTISEMENT_PROMOTIONS: {
+                promotion.addProperty("siteName", getAsString(vData.get("siteName")));
+                promotion.add("duration", getAsJsonObject(vData.get("duration")));
+                promotion.addProperty("frequency", getAsString(vData.get("frequency")));
+            }
+            break;
+            case DataUtil.PROMOTION_GOOGLE_ADS: {
+
+                promotion.addProperty("adLink", getAsString(vData.get("adLink")));
             }
             break;
             default:
 
         }
 
-        promotion.put("status", getAsString(vData.get("status")));
-        promotion.put("createdAt", getAsLong(vData.get("createdAt")));
-        promotion.put("updatedAt", getAsLong(vData.get("updatedAt")));
+        promotion.addProperty("createdAt", getAsLong(vData.get("createdAt")));
+        promotion.addProperty("updatedAt", getAsLong(vData.get("updatedAt")));
+        System.out.println("--------------------------------------------------");
+        System.out.println(promotion.toString());
         return promotion;
     }
 
-    public static JsonObject getRepublishPromotion(Value vData) {
-        JsonObject promotion = new JsonObject();
-        promotion.put("description", getAsString(vData.get("description")));
-        promotion.put("publisingCost", getAsDouble(vData.get("publisingCost")));
-        promotion.put("republishDate", getAsLong(vData.get("republishDate")));
-        promotion.put("republishAt", getAsLong(vData.get("republishAt")));
-        promotion.put("createdAt", getAsLong(vData.get("createdAt")));
-
+    public static com.google.gson.JsonObject getPromotion(Value vData) {
+        com.google.gson.JsonObject promotion = getPromotionListItem(vData);
+        promotion.addProperty("pid", getAsString(vData.get("pid")));
+        promotion.addProperty("promotionPlanId", getAsString(vData.get("promotionPlanId")));
+        promotion.add("checklist", getAsJsonObject(vData.get("checklist")));
+        promotion.add("adContent", getAsJsonObject(vData.get("adContent")));
+        promotion.add("finalAdImage", getAsJsonObject(vData.get("finalAdImage")));
         return promotion;
     }
 
@@ -1478,5 +1455,17 @@ public class DAODataFillUtil {
         workflow.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         workflow.setUpdatedBy(getAsString(vData.get("updatedBy")));
         return workflow;
+    }
+
+    public static DOPromotionPlan getPromotionPlan(Value vData) {
+        DOPromotionPlan promotionPlan = new DOPromotionPlan();
+        promotionPlan.setPid(getAsString(vData.get("pid")));
+        promotionPlan.setPromotionPlanId(getAsString(vData.get("promotionPlanId")));
+        promotionPlan.setPromotionBudget(getAsDouble(vData.get("promotionBudget")));
+        promotionPlan.setPromotionTypes(getAsJsonObject(vData.get("promotionTypes")));
+        promotionPlan.setPromotionDeadline(getAsLong(vData.get("promotionDeadline")));
+        promotionPlan.setCreatedAt(getAsLong(vData.get("createdAt")));
+        promotionPlan.setUpdatedAt(getAsLong(vData.get("updatedAt")));
+        return promotionPlan;
     }
 }

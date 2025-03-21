@@ -10,11 +10,11 @@ import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
+import com.mrg.propertyweb.dataobject.DOPromotionPlan;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
-import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
@@ -60,19 +60,31 @@ public interface IPropertyManager {
 
     public DOPredefinedDocument createPredefinedDocument(DOPredefinedDocument predefinedDocument) throws CustomException;
 
-    public JsonObject createPromotion(String pid, JsonObject promotion) throws CustomException;
+    public DOPromotionPlan createPromotionPlan(DOPromotionPlan promotionPlan) throws CustomException;
 
-    public JsonObject updatePromotion(String pid, JsonObject promotion) throws CustomException;
+    public DOPromotionPlan updatePromotionPlan(DOPromotionPlan promotionPlan) throws CustomException;
 
-    public JsonObject getPromotion(String pid, String promotionId) throws CustomException;
+    public DOPromotionPlan getPromotionPlan(String promotionPlanId) throws CustomException;
+
+    public void deletePromotionPlan(String promotionPlanId) throws CustomException;
+
+    public ArrayList<DOPromotionPlan> promotionPlanList(String pid) throws CustomException;
+
+    public com.google.gson.JsonObject createPromotion(String pid, JsonObject promotion) throws CustomException;
+
+    public com.google.gson.JsonObject updatePromotion(String pid, JsonObject promotion) throws CustomException;
+
+    public com.google.gson.JsonObject getPromotion(String pid, String promotionId) throws CustomException;
 
     public void deletePromotion(String pid, String promotionId) throws CustomException;
 
-    public JsonArray promotionList(String pid) throws CustomException;
+    public com.google.gson.JsonArray promotionList(String pid) throws CustomException;
 
     public DOListCountResult promotionCount(String pid) throws CustomException;
 
     public void publishPromotion(String pid, String promotionId) throws CustomException;
+
+    public void promotionChecklist(String pid, String promotionId, JsonObject request) throws CustomException;
 
     public void republishPromotionData(String pid, JsonObject promotion) throws CustomException;
 

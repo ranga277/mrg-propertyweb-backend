@@ -61,15 +61,20 @@ public class PropertyHandler {
 
         subRouter.post(mountPoint + "/predefined_document/").handler(ctx -> authorize(ctx, "predefined_document")).handler(this::handleCreatePredefinedDocument);
 
+        subRouter.post(mountPoint + "/:pid/promotion_plan/").handler(ctx -> authorize(ctx, "promotion_plan_create")).handler(this::handlePromotionPlanCreate);
+        subRouter.get(mountPoint + "/:pid/promotion_plan/:promotionPlanId").handler(ctx -> authorize(ctx, "promotion_plan_get")).handler(this::handlePromotionPlanGet);
+        subRouter.put(mountPoint + "/:pid/promotion_plan/").handler(ctx -> authorize(ctx, "promotion_plan_update")).handler(this::handlePromotionPlanUpdate);
+        subRouter.post(mountPoint + "/:pid/promotion_plan/list").handler(ctx -> authorize(ctx, "promotion_list")).handler(this::handlePromotionPlanList);
+        subRouter.delete(mountPoint + "/:pid/promotion_plan/:promotionPlanId").handler(ctx -> authorize(ctx, "promotion_list")).handler(this::handlePromotionPlanDelete);
+
         subRouter.post(mountPoint + "/:pid/promotion/").handler(ctx -> authorize(ctx, "promotion_create")).handler(this::handleCreatePromotion);
         subRouter.put(mountPoint + "/:pid/promotion/").handler(ctx -> authorize(ctx, "promotion_update")).handler(this::handleUpdatePromotion);
         subRouter.get(mountPoint + "/:pid/promotion/:promotionId").handler(ctx -> authorize(ctx, "promotion_get")).handler(this::handleGetPromotion);
         subRouter.delete(mountPoint + "/:pid/promotion/:promotionId").handler(ctx -> authorize(ctx, "promotion_delete")).handler(this::handleDeletePromotion);
         subRouter.post(mountPoint + "/:pid/promotion/list").handler(ctx -> authorize(ctx, "promotion_list")).handler(this::handlePromotiontList);
         subRouter.post(mountPoint + "/:pid/promotion/count").handler(ctx -> authorize(ctx, "promotion_count")).handler(this::handlePromotiontCount);
-        subRouter.post(mountPoint + "/:pid/promotion/:promotionId/publish").handler(ctx -> authorize(ctx, "promotion_publish")).handler(this::handlePublishAccount);
-        subRouter.post(mountPoint + "/:pid/promotion/:promotionId/republish").handler(ctx -> authorize(ctx, "promotion_republish")).handler(this::handleRepublishData);
-        subRouter.put(mountPoint + "/:pid/promotion/:promotionId/republish").handler(ctx -> authorize(ctx, "promotion_republish")).handler(this::handleRepublishAccount);
+        subRouter.post(mountPoint + "/:pid/promotion/:promotionId/checklist").handler(ctx -> authorize(ctx, "promotion_checklist")).handler(this::handlePromotionChecklist);
+
         subRouter.post(mountPoint + "/get_closest_agent").handler(ctx -> authorize(ctx, "get_closest_agent")).handler(this::handleGetClosestAgent);
         subRouter.post(mountPoint + "/:pid/buyer_list").handler(ctx -> authorize(ctx, "buyer_list")).handler(this::handlePropertyBuyerList);
 
@@ -141,7 +146,7 @@ public class PropertyHandler {
             case "promotion_list":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
-            case "promotion_publish":
+            case "promotion_checklist":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
             case "promotion_republish":
@@ -532,37 +537,14 @@ public class PropertyHandler {
 
     }
 
-    private void handlePublishAccount(RoutingContext ctx) {
-        HttpServerResponse response = ctx.response();
-        String pid = ctx.request().getParam("pid");
-        String promotionId = ctx.request().getParam("promotionId");
-        JsonObject reqObj = new JsonObject();
-        reqObj.put("pid", pid);
-        reqObj.put("promotionId", promotionId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("property.publish", reqObj);
-        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
-            if (res.succeeded()) {
-                JsonObject msgResult = (JsonObject) res.result().body();
-                if (msgResult.getBoolean("success")) {
-                    response.setStatusCode(204).end();
-                } else {
-                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
-                }
-            } else {
-                ErrorResponse.internalError(ctx, res.cause());
-            }
-        });
-
-    }
-
-    private void handleRepublishData(RoutingContext ctx) {
+    private void handlePromotionChecklist(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String pid = ctx.request().getParam("pid");
         String promotionId = ctx.request().getParam("promotionId");
         JsonObject reqObj = ctx.body().asJsonObject();
         reqObj.put("pid", pid);
         reqObj.put("promotionId", promotionId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("property.republish_data", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.promotion_checklist", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
@@ -578,14 +560,78 @@ public class PropertyHandler {
 
     }
 
-    private void handleRepublishAccount(RoutingContext ctx) {
+    private void handlePromotionPlanCreate(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String pid = ctx.request().getParam("pid");
-        String promotionId = ctx.request().getParam("promotionId");
+        JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("pid", pid);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.promotion_plan_create", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handlePromotionPlanGet(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String pid = ctx.request().getParam("pid");
+        String promotionPlanId = ctx.request().getParam("promotionPlanId");
         JsonObject reqObj = new JsonObject();
         reqObj.put("pid", pid);
-        reqObj.put("promotionId", promotionId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("property.republish", reqObj);
+        reqObj.put("promotionPlanId", promotionPlanId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.promotion_plan_get", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handlePromotionPlanUpdate(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String pid = ctx.request().getParam("pid");
+        JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("pid", pid);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.promotion_plan_update", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handlePromotionPlanDelete(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String pid = ctx.request().getParam("pid");
+        String promotionPlanId = ctx.request().getParam("promotionPlanId");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("pid", pid);
+        reqObj.put("promotionPlanId", promotionPlanId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.promotion_plan_delete", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
@@ -599,6 +645,27 @@ public class PropertyHandler {
             }
         });
 
+    }
+
+    private void handlePromotionPlanList(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        String pid = ctx.request().getParam("pid");
+        reqObj.put("pid", pid);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.promotion_plan_list", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
     }
 
     private void handlePropertyBuyerList(RoutingContext ctx) {
