@@ -79,6 +79,9 @@ public class CommonVerticle extends AbstractVerticle {
                 case "common.object_create":
                     result = objectCreate(req.getJsonObject("data"));
                     break;
+                case "common.object_update":
+                    result = objectUpdate(req.getJsonObject("data"));
+                    break;
                 case "common.object_list":
                     result = objectList(req.getJsonObject("data"));
                     break;
@@ -120,6 +123,18 @@ public class CommonVerticle extends AbstractVerticle {
         }
         com.google.gson.JsonObject data = gson.fromJson(request.encode(), com.google.gson.JsonObject.class);
         com.google.gson.JsonObject result = commonManager.objectCreate(type, data);
+        return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonObject objectUpdate(JsonObject request) throws CustomException {
+
+        String type = null;
+        if (request.containsKey("type")) {
+            type = request.getString("type");
+            request.remove("type");
+        }
+        com.google.gson.JsonObject data = gson.fromJson(request.encode(), com.google.gson.JsonObject.class);
+        com.google.gson.JsonObject result = commonManager.objectUpdate(type, data);
         return new JsonObject(gson.toJson(result));
     }
 

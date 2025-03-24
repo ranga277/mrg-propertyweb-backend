@@ -180,6 +180,33 @@ public class DAOCommon implements IDAOCommon {
     }
 
     @Override
+    public void objectUpdate(String type, String name, JsonObject data) throws CustomException {
+        try {
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("name", name);
+            params.put("data", data.toString());
+
+            String queryString = "MATCH (a:" + type + " {name:$name}) SET "
+                    + "a.data = $data";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
     public ArrayList<JsonObject> objectList(String type) throws CustomException {
         try {
 
@@ -238,4 +265,5 @@ public class DAOCommon implements IDAOCommon {
             throw new DatabaseException(ex.getMessage());
         }
     }
+
 }

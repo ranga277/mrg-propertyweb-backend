@@ -25,6 +25,8 @@ public interface IDAOCommon {
 
     public void objectCreate(String type, String name, JsonObject data) throws CustomException;
 
+    public void objectUpdate(String type, String name, JsonObject data) throws CustomException;
+
     public ArrayList<JsonObject> objectList(String type) throws CustomException;
 
     public JsonObject objectDetail(String type, String name) throws CustomException;
