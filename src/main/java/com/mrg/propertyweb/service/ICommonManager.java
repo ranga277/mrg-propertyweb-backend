@@ -52,6 +52,15 @@ public interface ICommonManager {
     /**
      *
      * @param type
+     * @param data
+     * @return
+     * @throws CustomException
+     */
+    public JsonObject objectUpdate(String type, JsonObject data) throws CustomException;
+
+    /**
+     *
+     * @param type
      * @return
      * @throws CustomException
      */

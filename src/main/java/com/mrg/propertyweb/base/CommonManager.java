@@ -232,6 +232,47 @@ public class CommonManager implements ICommonManager {
     }
 
     @Override
+    public JsonObject objectUpdate(String type, JsonObject data) throws CustomException {
+        daoCommon = daoFactory.getCommonDAO();
+        try {
+            type = InputValidatorUtil.validateStringProperty("Type", type);
+
+            switch (type) {
+                case "HOUSE_OUTDOOR_AND_INFRASTRUCTURE":
+                case "AGREEMENT_TEMPLATE":
+                case "PROPERTY_SELECTION_CRITERIA_DOC":
+                case "DATA_VERIFICATION_PROCESS_DOC":
+                case "COMPANY_INTRODUCTION_CRITERIA_DOC":
+                case "AGREEMENT_CLAUSE":
+                case "INVENTORY_INFORMATION_DOC":
+                case "USER_GUIDE_DOC":
+                    break;
+                default:
+                    throw new InvalidInputException("Invalid type . type : " + type);
+
+            }
+
+            String name = InputValidatorUtil.validateStringProperty("Name", data.get("name").getAsString());
+            type = type.toLowerCase();
+
+            if (!daoCommon.isExists(type, name)) {
+                throw new DoesNotExistException("Does Not Exist. Name : " + name);
+            }
+
+            daoCommon.objectUpdate(type, name, data);
+
+            return data;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
     public ArrayList<JsonObject> objectList(String type) throws CustomException {
         daoCommon = daoFactory.getCommonDAO();
         try {

@@ -6,7 +6,6 @@
 package com.mrg.propertyweb.manager;
 
 import com.mrg.propertyweb.exceptions.AuthorizationFailedException;
-import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.EventBusMessageUtil;
 import com.mrg.propertyweb.util.JwtTokenUtil;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
@@ -54,6 +53,8 @@ public class CommonHandler {
         subRouter.post(mountPoint + "/list").handler(ctx -> authorize(ctx, "common_list")).handler(this::handleCommonList);
 
         subRouter.post(mountPoint + "/object/").handler(ctx -> authorize(ctx, "common_object_create")).handler(this::handleObjectCreateCommon);
+        subRouter.put(mountPoint + "/object/").handler(ctx -> authorize(ctx, "common_object_update")).handler(this::handleObjectUpdateCommon);
+
         subRouter.post(mountPoint + "/object/list").handler(ctx -> authorize(ctx, "common_object_list")).handler(this::handleObjectCommonList);
         subRouter.post(mountPoint + "/object/detail").handler(ctx -> authorize(ctx, "common_object_detail")).handler(this::handleObjectDetailCommon);
 
@@ -174,6 +175,25 @@ public class CommonHandler {
         HttpServerResponse response = ctx.response();
         JsonObject reqObj = ctx.body().asJsonObject();
         JsonObject msg = EventBusMessageUtil.buildMessage("common.object_create", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handleObjectUpdateCommon(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        JsonObject msg = EventBusMessageUtil.buildMessage("common.object_update", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
