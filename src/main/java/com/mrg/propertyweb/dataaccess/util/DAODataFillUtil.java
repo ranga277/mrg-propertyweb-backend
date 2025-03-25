@@ -1436,7 +1436,7 @@ public class DAODataFillUtil {
         DOExternalDoctor externalDoctor = new DOExternalDoctor();
         externalDoctor.setDoctorId(getAsString(vData.get("doctorId")));
         externalDoctor.setName(getAsString(vData.get("name")));
-        externalDoctor.setSpecialty(getAsString(vData.get("speciality")));
+        externalDoctor.setSpecialty(getAsString(vData.get("specialty")));
         externalDoctor.setLocation(getAsString(vData.get("location")));
         externalDoctor.setHospital(getAsString(vData.get("hospital")));
         return externalDoctor;

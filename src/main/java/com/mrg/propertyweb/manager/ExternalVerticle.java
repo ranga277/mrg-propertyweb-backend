@@ -75,7 +75,7 @@ public class ExternalVerticle extends AbstractVerticle {
     }
 
     private JsonArray getExternalDetails(JsonObject data) throws CustomException {
-        ArrayList<DOExternalDoctor> result = externalManager.getDoctors(data.getString("speciality",""), data.getString("location",""), data.getString("name",""));
+        ArrayList<DOExternalDoctor> result = externalManager.getDoctors(data.getString("specialty",""), data.getString("location",""), data.getString("name",""));
         return new JsonArray(gson.toJson(result));
     }
 }

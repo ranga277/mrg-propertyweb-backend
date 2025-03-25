@@ -35,15 +35,15 @@ public class DAOExternal implements IDAOExternal {
 
 
     @Override
-    public ArrayList<DOExternalDoctor> getDoctors(String speciality, String location, String name) throws CustomException {
+    public ArrayList<DOExternalDoctor> getDoctors(String specialty, String location, String name) throws CustomException {
         ArrayList<DOExternalDoctor> doctors = new ArrayList<>();
         try (Session session = dbFactory.getSession()) {
             StringBuilder whereClause = new StringBuilder();
             List<Object> parameters = new ArrayList<>();
 
-            if (!speciality.isEmpty()) {
-                whereClause.append(" toLower(n.speciality) CONTAINS toLower($speciality) ");
-                parameters.add(speciality);
+            if (!specialty.isEmpty()) {
+                whereClause.append(" toLower(n.specialty) CONTAINS toLower($specialty) ");
+                parameters.add(specialty);
             }
             if (!location.isEmpty()) {
                 if (!whereClause.isEmpty()) whereClause.append(" AND ");
@@ -61,7 +61,7 @@ public class DAOExternal implements IDAOExternal {
                     " RETURN n";
 
             Result result = session.run(cypherQuery,
-                    Values.parameters("speciality", speciality, "location", location, "name", name));
+                    Values.parameters("specialty", specialty, "location", location, "name", name));
 
             while (result.hasNext()) {
                 Value vData = result.next().fields().get(0).value();

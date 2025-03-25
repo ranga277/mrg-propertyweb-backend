@@ -16,6 +16,6 @@ import java.util.ArrayList;
  */
 public interface IExternalManager {
 
-    ArrayList<DOExternalDoctor> getDoctors(String speciality, String location, String name) throws CustomException;
+    ArrayList<DOExternalDoctor> getDoctors(String specialty, String location, String name) throws CustomException;
 
 }

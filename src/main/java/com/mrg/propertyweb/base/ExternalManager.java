@@ -42,16 +42,16 @@ public class ExternalManager implements IExternalManager {
     }
 
     @Override
-    public ArrayList<DOExternalDoctor> getDoctors(String speciality, String location, String name) throws CustomException {
+    public ArrayList<DOExternalDoctor> getDoctors(String specialty, String location, String name) throws CustomException {
         IDAOExternal daoExternal = daoFactory.getExternalDAO();
         try {
 
             location = InputValidatorUtil.fillDefaultPropertyValues(location);
             name = InputValidatorUtil.fillDefaultPropertyValues(name);
-            speciality = InputValidatorUtil.fillDefaultPropertyValues(speciality);
+            specialty = InputValidatorUtil.fillDefaultPropertyValues(specialty);
 
 
-            return daoExternal.getDoctors(speciality, location, name);
+            return daoExternal.getDoctors(specialty, location, name);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

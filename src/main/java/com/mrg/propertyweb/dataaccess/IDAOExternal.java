@@ -10,5 +10,5 @@ import java.util.ArrayList;
  * @author yohan
  */
 public interface IDAOExternal {
-    ArrayList<DOExternalDoctor> getDoctors(String speciality, String location, String name) throws CustomException;
+    ArrayList<DOExternalDoctor> getDoctors(String specialty, String location, String name) throws CustomException;
 }
