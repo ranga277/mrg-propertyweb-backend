@@ -77,13 +77,10 @@ public class PDFCreator {
     }
 
     private void addLogo(Document document) throws IOException {
-        Path filePath = Paths.get("./src/main/resources/logo.jpg");
-        // Load Image Data as Bytes
-        File imageLogoFile = filePath.toFile();
+        File imageLogoFile = new File(DataUtil.MEDIA_BASE_PATH + "/resources/logo.jpg");
         byte[] imageLogoData = Files.readAllBytes(imageLogoFile.toPath());
         Image imageLogo = Image.getInstance(imageLogoData);
-
-        imageLogo.scaleToFit(200, 70); // Width x Height
+        //imageLogo.scaleToFit(200, 70); // Width x Height
         imageLogo.setAlignment(Image.ALIGN_CENTER);
 
         document.add(imageLogo);
