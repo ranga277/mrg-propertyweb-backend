@@ -464,6 +464,11 @@ public class AccountManager implements IAccountManager {
             loginRequest.setPassword(password);
 
             String hashedPassword = daoAccount.getPasswordByUserName(username);
+
+            if (hashedPassword == null) {
+                throw new DoesNotExistException("Username does not exist.");
+            }
+
             if (!HashUtil.verifyPassword(hashedPassword, password)) {
                 throw new AuthenticationFailedException("Invalid password");
             }
