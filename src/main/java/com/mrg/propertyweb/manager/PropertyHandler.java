@@ -19,6 +19,7 @@ import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
 import io.vertx.ext.web.handler.BodyHandler;
 import io.vertx.ext.web.handler.JWTAuthHandler;
+import java.io.File;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -49,6 +50,8 @@ public class PropertyHandler {
 
         subRouter.post(mountPoint + "/list").handler(ctx -> authorize(ctx, "list")).handler(this::handlePropertyList);
         subRouter.post(mountPoint + "/count").handler(ctx -> authorize(ctx, "count")).handler(this::handlePropertyCount);
+
+        subRouter.post(mountPoint + "/report/").handler(ctx -> authorize(ctx, "report")).handler(this::handlePropertyReport);
 
         subRouter.put(mountPoint + "/workflow/").handler(ctx -> authorize(ctx, "workflow")).handler(this::handlePropertySetWorkflow);
         subRouter.post(mountPoint + "/workflow/list").handler(ctx -> authorize(ctx, "workflow")).handler(this::handlePropertyListWorkflow);
@@ -206,6 +209,31 @@ public class PropertyHandler {
                 JsonObject msgResult = (JsonObject) res.result().body();
                 if (msgResult.getBoolean("success")) {
                     response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handlePropertyReport(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+
+        String userId = ctx.queryParams().get("userId");
+        JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("userId", userId);
+
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.report", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    String outpuPath = msgResult.getJsonObject("data").getString("outpuPath");
+                    File filePath = new File(outpuPath);
+                    response.sendFile(filePath.getAbsolutePath());
                 } else {
                     ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
                 }

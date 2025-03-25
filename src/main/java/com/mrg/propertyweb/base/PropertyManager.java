@@ -41,6 +41,7 @@ import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.service.IPropertyManager;
 import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.InputValidatorUtil;
+import com.mrg.propertyweb.util.PDFCreator;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import java.time.Instant;
@@ -154,6 +155,65 @@ public class PropertyManager implements IPropertyManager {
             countResult.setCount(daoProperty.count(userId, filterData));
 
             return countResult;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public String propertyReport(String userId, String pid, String buyerId) throws CustomException {
+        String outpuPath = "";
+        daoProperty = daoFactory.getPropertyDAO();
+        IDAOBuyer daoBuyer = daoFactory.getBuyerDAO();
+        //IDAOApartmentUnit daoApartment = daoFactory.getApartmentUnitDAO();
+        IDAOHouse daoHouse = daoFactory.getHouseDAO();
+        //IDAOLand daoLand = daoFactory.getLandDAO();
+        PDFCreator pdfCreator = new PDFCreator();
+        try {
+
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyerId);
+
+            if (!daoBuyer.isExistsById(buyerId)) {
+                throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
+            }
+
+            DOProperty property = daoProperty.getProperty(pid);
+
+            if (property == null) {
+                throw new DoesNotExistException("Pid does not exist. Pid : " + pid);
+            }
+
+            ArrayList<DOWorkflow> workflowList = daoProperty.getWorkflowList(pid, buyerId, "");
+
+            String reportId = pid + "_" + buyerId;
+            switch (property.getPropertyClass()) {
+                case DataUtil.PROPERTY_CLASS_APARTMENT: {
+                    //DOApartmentUnit apartmentUnit = daoApartment.get(pid);
+                    throw new NotImplementedException();
+                    //break;
+                }
+                case DataUtil.PROPERTY_CLASS_HOUSE:
+                    DOHouse house = daoHouse.get(pid);
+                    outpuPath = pdfCreator.houseReport(reportId, house, workflowList);
+                    break;
+                case DataUtil.PROPERTY_CLASS_LAND:
+                    //DOLand land = daoLand.get(pid);
+                    throw new NotImplementedException();
+                //break;
+                case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
+                    throw new NotImplementedException();
+                default:
+                    throw new InvalidInputException("Invalid property class. Property Class : " + property.getPropertyClass());
+            }
+
+            return outpuPath;
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -371,7 +431,6 @@ public class PropertyManager implements IPropertyManager {
 //                if (promotionDeadline <= 0) {
 //                    throw new CustomException(522, "Action not allowed. Promotion Deadline is empty.", "ValidationFailed", "promotionDeadline");
 //                }
-
                 if (property.getPropertyClass().equals(DataUtil.PROPERTY_CLASS_HOUSE)) {
 
                     DOHouse house = daoHouse.get(pid);
