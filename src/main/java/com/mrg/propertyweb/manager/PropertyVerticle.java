@@ -83,6 +83,9 @@ public class PropertyVerticle extends AbstractVerticle {
                 case "property.list":
                     result = propertyList(req.getJsonObject("data"));
                     break;
+                case "property.report":
+                    result = propertyReport(req.getJsonObject("data"));
+                    break;
                 case "property.set_workflow":
                     result = setWorkflow(req.getJsonObject("data"));
                     break;
@@ -179,6 +182,11 @@ public class PropertyVerticle extends AbstractVerticle {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
         ArrayList<DOProperty> result = propertyManager.list(request.getString("userId"), listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject propertyReport(JsonObject request) throws CustomException {
+        String outpuPath = propertyManager.propertyReport(request.getString("userId"), request.getString("pid"), request.getString("buyerId"));
+        return new JsonObject().put("outpuPath", outpuPath);
     }
 
     private JsonObject setWorkflow(JsonObject request) throws CustomException {

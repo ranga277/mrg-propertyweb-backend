@@ -129,6 +129,11 @@ public class MainVerticle extends AbstractVerticle {
                 options2,
                 CommonVerticle.class.getName()
         ));
+        list.add(VerticleDeployHelper.deployHelper(
+                vertx,
+                options2,
+                ExternalVerticle.class.getName()
+        ));
         CompositeFuture.all(list)
                 .onComplete(
                         result -> {
@@ -159,15 +164,14 @@ public class MainVerticle extends AbstractVerticle {
                     try {
 
                         String dbName = config.getString("db_name", "propertyweb");//vsperdev,vsperqaranga,neo4j 
-                        String dbUrl = config.getString("db_url", "bolt://localhost:7690");//dev
-                        //String dbUrl = config.getString("db_url", "neo4j://localhost:7687");//dev
+                        String dbUrl = config.getString("db_url", "bolt://localhost:7687");//dev
                         String dbAccountname = config.getString("db_accountname", "neo4j");
                         String dbPassword = config.getString("db_password", "password");//dev
 
-//                        String dbName = config.getString("db_name", "neo4j");//vsperdev,vsperqaranga,neo4j 
-//                        String dbUrl = config.getString("db_url", "bolt://13.64.227.156:7687");//dev
+//                        String dbName = config.getString("db_name", "devpropweb");//vsperdev,vsperqaranga,neo4j ,stagepropweb
+//                        String dbUrl = config.getString("db_url", "neo4j://20.198.168.222:7687");//dev
 //                        String dbAccountname = config.getString("db_accountname", "neo4j");
-//                        String dbPassword = config.getString("db_password", "Mrg2024@#");//dev
+//                        String dbPassword = config.getString("db_password", "Mrg2024@#");//dev                      
                         DataUtil.ALLOWED_TYPES_STR = config.getString("allowed_types_str", "jpg,jpeg,png,webp,pdf,wav,mp3,mp4,mkv,avi");
                         DataUtil.MEDIA_BASE_PATH = config.getString("media_base_path", "D:\\spk\\propertyweb");
                         DataUtil.GOOGLE_API_URL = config.getString("google_api_url", "https://maps.googleapis.com/maps/api/");

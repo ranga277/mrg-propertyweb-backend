@@ -109,4 +109,9 @@ public class Neo4jDbDAOFactory implements IDAOFactory {
         return new DAOCommon(dbFactory);
     }
 
+    @Override
+    public IDAOExternal getExternalDAO() {
+        return new DAOExternal(dbFactory);
+    }
+
 }

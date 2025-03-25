@@ -7,52 +7,14 @@ package com.mrg.propertyweb.dataaccess.util;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import com.mrg.propertyweb.dataobject.DODocument;
-import com.mrg.propertyweb.dataobject.DOAccount;
-import com.mrg.propertyweb.dataobject.DOActivity;
-import com.mrg.propertyweb.dataobject.DOAgent;
-import com.mrg.propertyweb.dataobject.DOAgentCallRecording;
-import com.mrg.propertyweb.dataobject.DOAgentListItem;
-import com.mrg.propertyweb.dataobject.DOAllocateArea;
-import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
-import com.mrg.propertyweb.dataobject.DOApartmentUnit;
-import com.mrg.propertyweb.dataobject.DOApartmentProject;
-import com.mrg.propertyweb.dataobject.DOApartmentProjectListItem;
-import com.mrg.propertyweb.dataobject.DOApartmentUnitParking;
-import com.mrg.propertyweb.dataobject.DOApartmentUnitShare;
-import com.mrg.propertyweb.dataobject.DOBuyer;
-import com.mrg.propertyweb.dataobject.DOBuyerListItem;
-import com.mrg.propertyweb.dataobject.DOBuyerRequirement;
-import com.mrg.propertyweb.dataobject.DOCommercial;
-import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
-import com.mrg.propertyweb.dataobject.DODistance;
-import com.mrg.propertyweb.dataobject.DOHouse;
-import com.mrg.propertyweb.dataobject.DOHouseBuyerRequirement;
-import com.mrg.propertyweb.dataobject.DOHouseFloor;
-import com.mrg.propertyweb.dataobject.DOHouseShare;
-import com.mrg.propertyweb.dataobject.DOLand;
-import com.mrg.propertyweb.dataobject.DOLandBuyerRequirement;
-import com.mrg.propertyweb.dataobject.DOLandShare;
-import com.mrg.propertyweb.dataobject.DOLocation;
-import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
-import com.mrg.propertyweb.dataobject.DOProject;
-import com.mrg.propertyweb.dataobject.DOPromotionPlan;
-import com.mrg.propertyweb.dataobject.DOProperty;
-import com.mrg.propertyweb.dataobject.DORentInformation;
-import com.mrg.propertyweb.dataobject.DOSelect;
-import com.mrg.propertyweb.dataobject.DOSellInformation;
-import com.mrg.propertyweb.dataobject.DOSeller;
-import com.mrg.propertyweb.dataobject.DOSellerListItem;
-import com.mrg.propertyweb.dataobject.DOStaff;
-import com.mrg.propertyweb.dataobject.DOTower;
-import com.mrg.propertyweb.dataobject.DOWorkflow;
+import com.mrg.propertyweb.dataobject.*;
 import com.mrg.propertyweb.util.DataUtil;
-import java.util.ArrayList;
-import java.util.List;
 import org.neo4j.driver.Value;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
- *
  * @author Suranga
  */
 public class DAODataFillUtil {
@@ -1199,7 +1161,7 @@ public class DAODataFillUtil {
         String boundariesJson = getAsString(vLand.get("boundaries"));
         List<DOSelect> boundaries = (boundariesJson != null && !boundariesJson.isEmpty())
                 ? gson.fromJson(boundariesJson, new TypeToken<ArrayList<DOSelect>>() {
-                }.getType())
+        }.getType())
                 : new ArrayList<>();
         land.setBoundaries(new ArrayList<>(boundaries));
         land.setComment(getAsString(vLand.get("comment")));
@@ -1207,7 +1169,7 @@ public class DAODataFillUtil {
         String utilitiesAndInfrastructureJson = getAsString(vLand.get("utilitiesAndInfrastructure"));
         List<DOSelect> utilitiesAndInfrastructure = (utilitiesAndInfrastructureJson != null && !utilitiesAndInfrastructureJson.isEmpty())
                 ? gson.fromJson(utilitiesAndInfrastructureJson, new TypeToken<ArrayList<DOSelect>>() {
-                }.getType())
+        }.getType())
                 : new ArrayList<>();
         land.setUtilitiesAndInfrastructure(new ArrayList<>(utilitiesAndInfrastructure));
 
@@ -1289,7 +1251,7 @@ public class DAODataFillUtil {
         String boundariesJson = getAsString(vLand.get("boundaries"));
         List<DOSelect> boundaries = (boundariesJson != null && !boundariesJson.isEmpty())
                 ? gson.fromJson(boundariesJson, new TypeToken<ArrayList<DOSelect>>() {
-                }.getType())
+        }.getType())
                 : new ArrayList<>();
         land.setBoundaries(new ArrayList<>(boundaries));
         land.setComment(getAsString(vLand.get("comment")));
@@ -1297,7 +1259,7 @@ public class DAODataFillUtil {
         String utilitiesAndInfrastructureJson = getAsString(vLand.get("utilitiesAndInfrastructure"));
         List<DOSelect> utilitiesAndInfrastructure = (utilitiesAndInfrastructureJson != null && !utilitiesAndInfrastructureJson.isEmpty())
                 ? gson.fromJson(utilitiesAndInfrastructureJson, new TypeToken<ArrayList<DOSelect>>() {
-                }.getType())
+        }.getType())
                 : new ArrayList<>();
         land.setUtilitiesAndInfrastructure(new ArrayList<>(utilitiesAndInfrastructure));
 
@@ -1467,5 +1429,16 @@ public class DAODataFillUtil {
         promotionPlan.setCreatedAt(getAsLong(vData.get("createdAt")));
         promotionPlan.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return promotionPlan;
+    }
+
+    //------------------------------------------    external data fill     ---------------------------------------
+    public static DOExternalDoctor getExternalDoctor(Value vData) {
+        DOExternalDoctor externalDoctor = new DOExternalDoctor();
+        externalDoctor.setDoctorId(getAsString(vData.get("doctorId")));
+        externalDoctor.setName(getAsString(vData.get("name")));
+        externalDoctor.setSpecialty(getAsString(vData.get("specialty")));
+        externalDoctor.setLocation(getAsString(vData.get("location")));
+        externalDoctor.setHospital(getAsString(vData.get("hospital")));
+        return externalDoctor;
     }
 }

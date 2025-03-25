@@ -50,6 +50,8 @@ public interface IPropertyManager {
      */
     public DOListCountResult count(String userId, List<DOPropertyFilter> filterData) throws CustomException;
 
+    public String propertyReport(String userId, String pid, String buyerId) throws CustomException;
+
     public DOWorkflow getWorkflow(String id) throws CustomException;
 
     public void deleteWorkflow(String id) throws CustomException;
