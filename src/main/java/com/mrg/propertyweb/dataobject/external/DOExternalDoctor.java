@@ -1,4 +1,4 @@
-package com.mrg.propertyweb.dataobject;
+package com.mrg.propertyweb.dataobject.external;
 
 /**
  * @author yohan
@@ -50,3 +50,5 @@ public class DOExternalDoctor {
         this.hospital = hospital;
     }
 }
+
+

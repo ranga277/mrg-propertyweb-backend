@@ -9,11 +9,17 @@ package com.mrg.propertyweb.base;
 import com.mrg.propertyweb.dataaccess.IDAOExternal;
 import com.mrg.propertyweb.dataaccess.IDAOFactory;
 import com.mrg.propertyweb.dataaccess.Neo4jDbDAOFactory;
-import com.mrg.propertyweb.dataobject.DOExternalDoctor;
+import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
+import com.mrg.propertyweb.dataobject.external.DOExternalAppointment;
+import com.mrg.propertyweb.dataobject.external.DOExternalDoctor;
+import com.mrg.propertyweb.dataobject.external.DOExternalSession;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.CustomException;
+import com.mrg.propertyweb.exceptions.DoesNotExistException;
+import com.mrg.propertyweb.exceptions.InvalidInputException;
 import com.mrg.propertyweb.exceptions.UnknownException;
 import com.mrg.propertyweb.service.IExternalManager;
+import com.mrg.propertyweb.util.DataUtil;
 import com.mrg.propertyweb.util.InputValidatorUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -62,5 +68,49 @@ public class ExternalManager implements IExternalManager {
         }
     }
 
+    @Override
+    public ArrayList<DOExternalSession> getSessions(String doctorId, Long date) throws CustomException {
+        IDAOExternal daoExternal = daoFactory.getExternalDAO();
+        try {
+
+            doctorId = InputValidatorUtil.fillDefaultPropertyValues(doctorId);
+
+            return daoExternal.getSessions(doctorId, date);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOExternalAppointment createAppointment(DOExternalAppointment appointment) throws CustomException {
+        IDAOExternal daoExternal = daoFactory.getExternalDAO();
+        try {
+            String appointmentId = DAOIDGenerator.getId("appointment", "AP-", DataUtil.FORMAT_5);
+            appointment.setAppointmentId(appointmentId);
+            appointment.setStatus("NEW");
+
+            String sessionId = InputValidatorUtil.validateStringProperty("Session Id", appointment.getSessionId());
+            DOExternalSession session = daoExternal.getSessionById(sessionId);
+            if (session == null) {
+                throw new DoesNotExistException("Session does not exist");
+            }
+            if (session.getStatus().equals("FULL")) {
+                throw new InvalidInputException("Session is full. Please select another session");
+            }
+            return daoExternal.createAppointment(appointment);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
 
 }
