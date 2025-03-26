@@ -168,8 +168,7 @@ public class CommonManager implements ICommonManager {
                 case "PROMOTION_EFLYER_CARRIER":
                 case "INVENTORY_INFORMATION_DOC":
                 case "USER_GUIDE_DOC":
-                case "LEASE_AGREEMENT_LESSER_EMAIL":
-                case "LEASE_AGREEMENT_LESSEE_EMAIL":
+                case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -208,8 +207,7 @@ public class CommonManager implements ICommonManager {
                 case "AGREEMENT_CLAUSE":
                 case "INVENTORY_INFORMATION_DOC":
                 case "USER_GUIDE_DOC":
-                case "LEASE_AGREEMENT_LESSER_EMAIL":
-                case "LEASE_AGREEMENT_LESSEE_EMAIL":
+                case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -250,8 +248,7 @@ public class CommonManager implements ICommonManager {
                 case "AGREEMENT_CLAUSE":
                 case "INVENTORY_INFORMATION_DOC":
                 case "USER_GUIDE_DOC":
-                case "LEASE_AGREEMENT_LESSER_EMAIL":
-                case "LEASE_AGREEMENT_LESSEE_EMAIL":
+                case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -311,8 +308,7 @@ public class CommonManager implements ICommonManager {
                 case "AGREEMENT_CLAUSE":
                 case "INVENTORY_INFORMATION_DOC":
                 case "USER_GUIDE_DOC":
-                case "LEASE_AGREEMENT_LESSER_EMAIL":
-                case "LEASE_AGREEMENT_LESSEE_EMAIL":
+                case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
