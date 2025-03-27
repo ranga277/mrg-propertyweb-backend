@@ -37,7 +37,7 @@ public class ExternalHandler {
         subRouter.post(mountPoint + "/get_doctors").handler(this::handleGetDoctors);
         subRouter.post(mountPoint + "/get_sessions").handler(this::handleGetSessions);
         subRouter.post(mountPoint + "/appointment").handler(this::handleAppointment);
-        subRouter.get(mountPoint + ).handler(this::getCurrentDate);
+        subRouter.get(mountPoint + "/get_current_date").handler(this::getCurrentDate);
 
     }
 
