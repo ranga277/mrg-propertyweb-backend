@@ -13,6 +13,7 @@ import com.mrg.propertyweb.dataobject.external.DOExternalSession;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
+import com.mrg.propertyweb.util.DataUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.neo4j.driver.Result;
@@ -40,7 +41,7 @@ public class DAOExternal implements IDAOExternal {
 
     public static long getStartOfDayEpoch(long epochSeconds) {
         return Instant.ofEpochSecond(epochSeconds)
-                .atZone(ZoneId.of("Asia/Colombo"))
+                .atZone(ZoneId.of(DataUtil.TIME_ZONE))
                 .toLocalDate()
                 .atStartOfDay(ZoneId.systemDefault())
                 .toInstant()
@@ -49,7 +50,7 @@ public class DAOExternal implements IDAOExternal {
 
     public static long getEndOfDayEpoch(long epochSeconds) {
         return Instant.ofEpochSecond(epochSeconds)
-                .atZone(ZoneId.of("Asia/Colombo"))
+                .atZone(ZoneId.of(DataUtil.TIME_ZONE))
                 .toLocalDate()
                 .atTime(LocalTime.MAX)
                 .atZone(ZoneId.systemDefault())
@@ -111,12 +112,12 @@ public class DAOExternal implements IDAOExternal {
                 parameters.add(doctorId);
             }
 
-            long dayStart = getStartOfDayEpoch(date);
+
             long dayEnd = getEndOfDayEpoch(date);
             if (date > 0) {
                 if (!whereClause.isEmpty()) whereClause.append(" AND ");
                 whereClause.append(" n.startTime >= $start AND n.endTime <= $end ");
-                parameters.add(dayStart);
+                parameters.add(date);
                 parameters.add(dayEnd);
             }
 
@@ -126,7 +127,7 @@ public class DAOExternal implements IDAOExternal {
                     " RETURN n";
 
             Result result = session.run(cypherQuery,
-                    Values.parameters("doctorId", doctorId, "start", dayStart, "end", dayEnd));
+                    Values.parameters("doctorId", doctorId, "start", date, "end", dayEnd));
 
             while (result.hasNext()) {
                 Value vData = result.next().fields().get(0).value();

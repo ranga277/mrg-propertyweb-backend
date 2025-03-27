@@ -15,6 +15,9 @@ import io.vertx.ext.web.handler.BodyHandler;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 /**
  * @author Yohan
  */
@@ -34,6 +37,7 @@ public class ExternalHandler {
         subRouter.post(mountPoint + "/get_doctors").handler(this::handleGetDoctors);
         subRouter.post(mountPoint + "/get_sessions").handler(this::handleGetSessions);
         subRouter.post(mountPoint + "/appointment").handler(this::handleAppointment);
+        subRouter.get(mountPoint + ).handler(this::getCurrentDate);
 
     }
 
@@ -72,7 +76,7 @@ public class ExternalHandler {
         HttpServerResponse response = ctx.response();
         JsonObject requestObj = new JsonObject();
         String doctorId = ctx.request().getParam("doctorId");
-        long date = ctx.request().getParam("date") != null ? Long.parseLong(ctx.request().getParam("date")) : 0;
+        String date = ctx.request().getParam("date");
         requestObj.put("doctorId", doctorId);
         requestObj.put("date", date);
         JsonObject msg = new JsonObject().put("method", "external.get_sessions").put("data", requestObj);
@@ -109,6 +113,17 @@ public class ExternalHandler {
                 ErrorResponse.internalError(ctx, res.cause());
             }
         });
+
+    }
+
+    private void getCurrentDate(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        LocalDate today = LocalDate.now(); // Get current date
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        JsonObject res = new JsonObject();
+        res.put("currentDate", today.format(formatter));
+        response.putHeader("content-type", "application/json")
+                .end(res.encodePrettily());
 
     }
 

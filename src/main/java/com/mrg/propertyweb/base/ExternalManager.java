@@ -24,6 +24,8 @@ import com.mrg.propertyweb.util.InputValidatorUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 
 /**
@@ -69,13 +71,18 @@ public class ExternalManager implements IExternalManager {
     }
 
     @Override
-    public ArrayList<DOExternalSession> getSessions(String doctorId, Long date) throws CustomException {
+    public ArrayList<DOExternalSession> getSessions(String doctorId, String date) throws CustomException {
         IDAOExternal daoExternal = daoFactory.getExternalDAO();
         try {
 
             doctorId = InputValidatorUtil.fillDefaultPropertyValues(doctorId);
-
-            return daoExternal.getSessions(doctorId, date);
+            date = InputValidatorUtil.fillDefaultPropertyValues(date);
+            long epoch = 0L;
+            if (!date.isEmpty()) {
+                LocalDate localDate = LocalDate.parse(date);
+                epoch = localDate.atStartOfDay(ZoneId.systemDefault()).toEpochSecond();
+            }
+            return daoExternal.getSessions(doctorId, epoch);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

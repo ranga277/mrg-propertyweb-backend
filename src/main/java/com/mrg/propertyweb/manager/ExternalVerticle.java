@@ -87,7 +87,7 @@ public class ExternalVerticle extends AbstractVerticle {
     }
 
     private JsonArray getExternalSessions(JsonObject data) throws CustomException {
-        ArrayList<DOExternalSession> result = externalManager.getSessions(data.getString("doctorId", ""), data.getLong("date"));
+        ArrayList<DOExternalSession> result = externalManager.getSessions(data.getString("doctorId", ""), data.getString("date",""));
         return new JsonArray(gson.toJson(result));
     }
 

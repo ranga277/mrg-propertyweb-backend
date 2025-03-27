@@ -20,7 +20,7 @@ public interface IExternalManager {
 
     ArrayList<DOExternalDoctor> getDoctors(String specialty, String location, String name) throws CustomException;
 
-    ArrayList<DOExternalSession> getSessions(String doctorId, Long date) throws CustomException;
+    ArrayList<DOExternalSession> getSessions(String doctorId, String date) throws CustomException;
 
     DOExternalAppointment createAppointment(DOExternalAppointment appointment) throws CustomException;
 
