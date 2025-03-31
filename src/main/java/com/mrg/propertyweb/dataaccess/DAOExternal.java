@@ -7,10 +7,13 @@ package com.mrg.propertyweb.dataaccess;
 
 
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
-import com.mrg.propertyweb.dataobject.DOExternalDoctor;
+import com.mrg.propertyweb.dataobject.external.DOExternalAppointment;
+import com.mrg.propertyweb.dataobject.external.DOExternalDoctor;
+import com.mrg.propertyweb.dataobject.external.DOExternalSession;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
+import com.mrg.propertyweb.util.DataUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.neo4j.driver.Result;
@@ -18,6 +21,9 @@ import org.neo4j.driver.Session;
 import org.neo4j.driver.Value;
 import org.neo4j.driver.Values;
 
+import java.time.Instant;
+import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,6 +39,24 @@ public class DAOExternal implements IDAOExternal {
         dbFactory = db;
     }
 
+    public static long getStartOfDayEpoch(long epochSeconds) {
+        return Instant.ofEpochSecond(epochSeconds)
+                .atZone(ZoneId.of(DataUtil.TIME_ZONE))
+                .toLocalDate()
+                .atStartOfDay(ZoneId.systemDefault())
+                .toInstant()
+                .toEpochMilli() / 1000;
+    }
+
+    public static long getEndOfDayEpoch(long epochSeconds) {
+        return Instant.ofEpochSecond(epochSeconds)
+                .atZone(ZoneId.of(DataUtil.TIME_ZONE))
+                .toLocalDate()
+                .atTime(LocalTime.MAX)
+                .atZone(ZoneId.systemDefault())
+                .toInstant()
+                .toEpochMilli() / 1000;
+    }
 
     @Override
     public ArrayList<DOExternalDoctor> getDoctors(String specialty, String location, String name) throws CustomException {
@@ -68,6 +92,100 @@ public class DAOExternal implements IDAOExternal {
                 doctors.add(DAODataFillUtil.getExternalDoctor(vData));
             }
             return doctors;
+        } catch (com.mrg.propertyweb.exceptions.CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOExternalSession> getSessions(String doctorId, Long date) throws CustomException {
+        ArrayList<DOExternalSession> sessions = new ArrayList<>();
+        try (Session session = dbFactory.getSession()) {
+            StringBuilder whereClause = new StringBuilder();
+            List<Object> parameters = new ArrayList<>();
+
+            if (!doctorId.isEmpty()) {
+                whereClause.append(" toLower(n.doctorId) CONTAINS toLower($doctorId) ");
+                parameters.add(doctorId);
+            }
+
+
+            long dayEnd = getEndOfDayEpoch(date);
+            if (date > 0) {
+                if (!whereClause.isEmpty()) whereClause.append(" AND ");
+                whereClause.append(" n.startTime >= $start AND n.endTime <= $end ");
+                parameters.add(date);
+                parameters.add(dayEnd);
+            }
+
+
+            String cypherQuery = "MATCH (n:ExternalSession) " +
+                    (!whereClause.isEmpty() ? "WHERE " + whereClause : "") +
+                    " RETURN n";
+
+            Result result = session.run(cypherQuery,
+                    Values.parameters("doctorId", doctorId, "start", date, "end", dayEnd));
+
+            while (result.hasNext()) {
+                Value vData = result.next().fields().get(0).value();
+                sessions.add(DAODataFillUtil.getExternalSession(vData));
+            }
+            return sessions;
+        } catch (com.mrg.propertyweb.exceptions.CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOExternalSession getSessionById(String sessionId) throws CustomException {
+        DOExternalSession session = null;
+        try (Session dbSession = dbFactory.getSession()) {
+            String cypherQuery = "MATCH (n:ExternalSession {sessionId: $sessionId}) RETURN n";
+            Result result = dbSession.run(cypherQuery, Values.parameters("sessionId", sessionId));
+            if (result.hasNext()) {
+                Value vData = result.next().fields().get(0).value();
+                session = DAODataFillUtil.getExternalSession(vData);
+            }
+            return session;
+        } catch (com.mrg.propertyweb.exceptions.CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOExternalAppointment createAppointment(DOExternalAppointment appointment) throws CustomException {
+
+        try (Session dbSession = dbFactory.getSession()) {
+            // Create appointment
+            String createAppointmentQuery = "CREATE (a:ExternalAppointment {appointmentId: $appointmentId, sessionId: $sessionId, patientName: $patientName, doctorId: $doctorId, mobile: $mobile, number: $number, age: $age, status: $status}) RETURN a";
+            dbSession.run(createAppointmentQuery, Values.parameters(
+                    "appointmentId", appointment.getAppointmentId(),
+                    "sessionId", appointment.getSessionId(),
+                    "patientName", appointment.getPatientName(),
+                    "mobile", appointment.getMobile(),
+                    "doctorId", appointment.getDoctorId(),
+                    "number", appointment.getNumber(),
+                    "age", appointment.getAge(),
+                    "status", appointment.getStatus()));
+
+            // Increment session current number
+            String incrementSessionQuery = "MATCH (s:ExternalSession {sessionId: $sessionId}) SET s.currentNumber = s.currentNumber + 1, s.status = CASE WHEN s.currentNumber + 1 >= s.maxNumber THEN 'FULL' ELSE s.status END RETURN s";
+            Result result = dbSession.run(incrementSessionQuery, Values.parameters("sessionId", appointment.getSessionId()));
+
+            if (result.hasNext()) {
+                System.out.println("Session updated");
+            }
+
+            return appointment;
         } catch (com.mrg.propertyweb.exceptions.CustomException ex) {
             throw ex;
         } catch (Exception ex) {

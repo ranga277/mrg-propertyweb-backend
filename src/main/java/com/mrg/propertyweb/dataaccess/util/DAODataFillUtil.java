@@ -8,6 +8,9 @@ package com.mrg.propertyweb.dataaccess.util;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.mrg.propertyweb.dataobject.*;
+import com.mrg.propertyweb.dataobject.external.DOExternalAppointment;
+import com.mrg.propertyweb.dataobject.external.DOExternalDoctor;
+import com.mrg.propertyweb.dataobject.external.DOExternalSession;
 import com.mrg.propertyweb.util.DataUtil;
 import org.neo4j.driver.Value;
 
@@ -1441,4 +1444,31 @@ public class DAODataFillUtil {
         externalDoctor.setHospital(getAsString(vData.get("hospital")));
         return externalDoctor;
     }
+
+    public static DOExternalSession getExternalSession(Value vData) {
+        DOExternalSession externalSession = new DOExternalSession();
+        externalSession.setSessionId(getAsString(vData.get("sessionId")));
+        externalSession.setDoctorId(getAsString(vData.get("doctorId")));
+        externalSession.setStartTime(getAsLong(vData.get("startTime")));
+        externalSession.setEndTime(getAsLong(vData.get("endTime")));
+        externalSession.setSlotDuration(getAsInt(vData.get("slotDuration")));
+        externalSession.setCurrentNumber(getAsInt(vData.get("currentNumber")));
+        externalSession.setMaxNumber(getAsInt(vData.get("maxNumber")));
+        externalSession.setStatus(getAsString(vData.get("status")));
+        externalSession.setFee(getAsInt(vData.get("fee")));
+        return externalSession;
+    }
+
+    public static DOExternalAppointment getExternalAppointment(Value vData) {
+        DOExternalAppointment externalAppointment = new DOExternalAppointment();
+        externalAppointment.setAppointmentId(getAsString(vData.get("appointmentId")));
+        externalAppointment.setDoctorId(getAsString(vData.get("doctorId")));
+        externalAppointment.setPatientName(getAsString(vData.get("patientName")));
+        externalAppointment.setMobile(getAsString(vData.get("mobile")));
+        externalAppointment.setSessionId(getAsString(vData.get("sessionId")));
+        externalAppointment.setNumber(getAsInt(vData.get("number")));
+        externalAppointment.setStatus(getAsString(vData.get("status")));
+        return externalAppointment;
+    }
+
 }
