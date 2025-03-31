@@ -1,5 +1,6 @@
 package com.mrg.propertyweb.util;
 
+import com.google.gson.JsonElement;
 import com.lowagie.text.Chunk;
 import com.lowagie.text.Document;
 import com.lowagie.text.Element;
@@ -11,11 +12,9 @@ import com.lowagie.text.ListItem;
 import com.lowagie.text.PageSize;
 import com.lowagie.text.Paragraph;
 import com.lowagie.text.Phrase;
-import com.lowagie.text.Rectangle;
 import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
-import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -100,7 +99,7 @@ public class PDFCreator {
             }
 
             // Address
-            String addressStr = house.getAddressAssessmentNo() + ", " + house.getAddressStreetName() + ", " + house.getAddressTown() + "";
+            String addressStr = InputValidatorUtil.fillDefaultPropertyValues(house.getAddressAssessmentNo()) + ", " + InputValidatorUtil.fillDefaultPropertyValues(house.getAddressStreetName()) + ", " + InputValidatorUtil.fillDefaultPropertyValues(house.getAddressTown()) + "";
             Paragraph address = new Paragraph("ADDRESS: \n" + addressStr, FONT_BOLD_16);
             address.setAlignment(Element.ALIGN_CENTER);
             address.setSpacingBefore(10);
@@ -110,6 +109,7 @@ public class PDFCreator {
             String checkOutPerson = "";
             long checkInTime = 0;
             long checkOutTime = 0;
+            com.google.gson.JsonArray inventoryItems = null;
             for (DOWorkflow dOWorkflow : workflowList) {
                 if (dOWorkflow.getName().equals("INVENTORY")) {
                     com.google.gson.JsonObject data = dOWorkflow.getData();
@@ -118,6 +118,7 @@ public class PDFCreator {
                         checkOutPerson = data.get("checkOutPerson").getAsString();
                         checkInTime = data.get("checkInTime").getAsLong();
                         checkOutTime = data.get("checkOutTime").getAsLong();
+                        inventoryItems = data.getAsJsonArray("inventoryItems");
                     }
                     break;
                 }
@@ -346,16 +347,17 @@ public class PDFCreator {
             addressParagraph.setSpacingAfter(10);
             document.add(addressParagraph);
 
-            ArrayList<DODocument> attachedPhotos = house.getAttachedPhotos();
-            if (attachedPhotos != null) {
+            if (inventoryItems != null) {
 
                 PdfPTable table = new PdfPTable(3); // 2 columns
                 table.setWidthPercentage(100); // Full width
                 table.setSpacingBefore(10f); // Space before the table
                 table.setSpacingAfter(10f);  // Space after the table
-                for (DODocument attachedPhoto : attachedPhotos) {
-                    if (attachedPhoto.getDocumentId() != null && !attachedPhoto.getDocumentId().isEmpty()) {
-                        PdfPCell cell = createImageCell(attachedPhoto.getDocumentId());
+                for (JsonElement attachedPhoto : inventoryItems) {
+                    com.google.gson.JsonObject image = attachedPhoto.getAsJsonObject();
+                    if (image != null && image.get("documentId") != null) {
+                        String documentId = image.get("documentId").getAsString();
+                        PdfPCell cell = createImageCell(documentId);
                         if (cell != null) {
                             table.addCell(cell);
                         }
