@@ -1,5 +1,6 @@
 
 import com.google.gson.JsonObject;
+import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -43,6 +44,7 @@ public class PDFCreatorTest {
 
     private DOHouse getH1() {
         DOHouse house = new DOHouse();
+        ArrayList<DODocument> attachedPhotos = new ArrayList<>();
         house.setPid("9a7c5003-7559-41aa-b98f-feb130cd7106");
         house.setPropertyId("LH03613");
         house.setRentOrSell("RENT");
@@ -50,6 +52,13 @@ public class PDFCreatorTest {
         house.setAddressStreetName("Heenatiya");
         house.setAddressTown("Balapitiya");
         house.setPreviewImageUrl("/media?thumb=true&mediaId=b288cdbe-2cdb-4da8-b479-230690c6a306");
+
+        for (int i = 1; i <= 10; i++) {
+            house.setAttachedPhotos(attachedPhotos);
+            DODocument d = new DODocument();
+            d.setDocumentId("d" + i);
+            attachedPhotos.add(d);
+        }
         return house;
     }
 
