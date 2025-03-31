@@ -1,12 +1,16 @@
 package com.mrg.propertyweb.util;
 
+import com.lowagie.text.Chunk;
 import com.lowagie.text.Document;
 import com.lowagie.text.Element;
 import com.lowagie.text.Font;
 import com.lowagie.text.FontFactory;
 import com.lowagie.text.Image;
+import com.lowagie.text.List;
+import com.lowagie.text.ListItem;
 import com.lowagie.text.PageSize;
 import com.lowagie.text.Paragraph;
+import com.lowagie.text.Phrase;
 import com.lowagie.text.pdf.PdfWriter;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
@@ -15,71 +19,26 @@ import com.mrg.propertyweb.exceptions.InvalidInputException;
 import java.awt.Color;
 import java.io.*;
 import java.nio.file.Files;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Date;
 
 public class PDFCreator {
 
-    public static void main(String[] args) {
-        try {
-            DataUtil.MEDIA_BASE_PATH = "D:\\spk\\propertyweb";
-            String reportId = "9a7c5003-7559-41aa-b98f-feb130cd7106_8c2008f4-2750-4917-a8f2-34fc4178b368";
-            DOHouse house = new DOHouse();
-            house.setPid("9a7c5003-7559-41aa-b98f-feb130cd7106");
-            house.setPropertyId("LH03613");
-            house.setRentOrSell("RENT");
-            house.setAddressAssessmentNo("258");
-            house.setAddressStreetName("276/9");
-            house.setAddressTown("Beddagana");
-            house.setPreviewImageUrl("/media?thumb=true&mediaId=b288cdbe-2cdb-4da8-b479-230690c6a306");
+    Font FONT_BOLD_UNDERLINE_14 = FontFactory.getFont(FontFactory.TIMES, 14, Font.BOLD | Font.UNDERLINE);
+    Font FONT_BOLD_20_C1 = FontFactory.getFont(FontFactory.TIMES_BOLD, 20, new Color(79, 129, 189));
+    Font FONT_BOLD_14_C1 = FontFactory.getFont(FontFactory.TIMES_BOLD, 14, new Color(79, 129, 189));
+    Font FONT_BOLD_16 = FontFactory.getFont(FontFactory.TIMES_BOLD, 16);
+    Font FONT_13 = FontFactory.getFont(FontFactory.TIMES, 13);
+    Font FONT_12 = FontFactory.getFont(FontFactory.TIMES, 12);
+    Font FONT_BOLD_13 = FontFactory.getFont(FontFactory.TIMES_BOLD, 13);
+    Font FONT_BOLD_BLUE_16 = FontFactory.getFont(FontFactory.TIMES_BOLD, 16, Color.BLUE);
+    Font FONT_BOLD_12 = FontFactory.getFont(FontFactory.TIMES_BOLD, 12);
 
-            ArrayList<DOWorkflow> workflowList = new ArrayList<>();
-
-            PDFCreator c = new PDFCreator();
-            c.houseReport(reportId, house, workflowList);
-        } catch (CustomException e) {
-            System.out.println("Error.." + e);
-        }
-    }
-
-    public String formatDate(long epochTime) {
-        if (epochTime == 0) {
-            return "";
-        }
-        Date date = new Date(epochTime * 1000); // Convert seconds to milliseconds
-        SimpleDateFormat dayFormat = new SimpleDateFormat("d");
-        SimpleDateFormat monthYearFormat = new SimpleDateFormat("MMMM yyyy");
-
-        int day = Integer.parseInt(dayFormat.format(date));
-        String suffix = getDaySuffix(day);
-
-        return day + suffix + " " + monthYearFormat.format(date);
-    }
-
-    private String getDaySuffix(int day) {
-        if (day >= 11 && day <= 13) {
-            return "th";
-        }
-        switch (day % 10) {
-            case 1:
-                return "st";
-            case 2:
-                return "nd";
-            case 3:
-                return "rd";
-            default:
-                return "th";
-        }
-    }
-
-    private void addLogo(Document document) throws IOException {
+    private void addLogo(Document document, int alignment, float fitWidth, float fitHeight) throws IOException {
         File imageLogoFile = new File(DataUtil.MEDIA_BASE_PATH + "/resources/logo.jpg");
         byte[] imageLogoData = Files.readAllBytes(imageLogoFile.toPath());
         Image imageLogo = Image.getInstance(imageLogoData);
-        //imageLogo.scaleToFit(200, 70); // Width x Height
-        imageLogo.setAlignment(Image.ALIGN_CENTER);
-
+        imageLogo.scaleToFit(fitWidth, fitHeight);
+        imageLogo.setAlignment(alignment);
         document.add(imageLogo);
     }
 
@@ -94,37 +53,34 @@ public class PDFCreator {
             if (reportId.isEmpty()) {
                 throw new InvalidInputException("Invalid input reportId data");
             }
-
             if (house == null) {
                 throw new InvalidInputException("Invalid input house data");
             }
-
             if (workflowList == null) {
                 throw new InvalidInputException("Invalid input workflow data");
             }
 
-            Document document = new Document(PageSize.A4, 50, 50, 50, 50);
-            PdfWriter.getInstance(document, new FileOutputStream(outpuPath));
+            Document document = new Document(PageSize.A4, 75.84f, 50.0f, 50.0f, 50.0f);
+            PdfWriter writer = PdfWriter.getInstance(document, new FileOutputStream(outpuPath));
             document.open();
 
-            addLogo(document);
+            addLogo(document, Image.ALIGN_CENTER, 312.96f, 85.44f);//85.44,312.96
+
+            String divisionType = house.getRentOrSell().equals("RENT") ? "Rental Division" : "Sale Division";
 
             // Title 
-            Font titleFont = FontFactory.getFont(FontFactory.TIMES_BOLD, 20, new Color(79, 129, 189));
-            String divisionType = house.getRentOrSell().equals("RENT") ? "RENTAL DIVISION" : "SALE DIVISION";
-            Paragraph title = new Paragraph(divisionType, titleFont);
-            title.setAlignment(Element.ALIGN_CENTER);
-            document.add(title);
+            Paragraph titleP1 = new Paragraph(divisionType.toUpperCase(), FONT_BOLD_20_C1);
+            titleP1.setAlignment(Element.ALIGN_CENTER);
+            document.add(titleP1);
 
-            Font title2Font = FontFactory.getFont(FontFactory.TIMES_BOLD, 14, new Color(79, 129, 189));
-            Paragraph title2 = new Paragraph("CONDITION REPORT AND SCHEDULE OF \nINVENTORY FOR " + house.getPropertyId(), title2Font);
-            title2.setAlignment(Element.ALIGN_CENTER);
-            document.add(title2);
+            // Sub Title 
+            Paragraph title2P1 = new Paragraph("CONDITION REPORT AND SCHEDULE OF \nINVENTORY FOR " + house.getPropertyId(), FONT_BOLD_14_C1);
+            title2P1.setAlignment(Element.ALIGN_CENTER);
+            document.add(title2P1);
 
+            //load Preview Image
             if (house.getPreviewImageUrl() != null && house.getPreviewImageUrl().length() > 36) {
                 String mediaId = house.getPreviewImageUrl().substring(house.getPreviewImageUrl().length() - 36);
-                // Load Image Data as Bytes
-                //File imageFile = new File(DataUtil.MEDIA_BASE_PATH + "/" + mediaId + "/thumb/" + mediaId + ".png"); // Change to your file path
                 File filePath = new File(DataUtil.MEDIA_BASE_PATH + "/" + mediaId);
                 if (filePath.isDirectory()) {
                     File[] files = filePath.listFiles();
@@ -136,14 +92,12 @@ public class PDFCreator {
                         image.setAlignment(Image.ALIGN_CENTER);
                         document.add(image);
                     }
-
                 }
             }
 
-            // Title 
-            Font addressFont = FontFactory.getFont(FontFactory.TIMES_BOLD, 16);
-            String addressStr = "ADDRESS: \n" + house.getAddressAssessmentNo() + ", " + house.getAddressStreetName() + ", " + house.getAddressTown() + "";
-            Paragraph address = new Paragraph(addressStr, addressFont);
+            // Address
+            String addressStr = house.getAddressAssessmentNo() + ", " + house.getAddressStreetName() + ", " + house.getAddressTown() + "";
+            Paragraph address = new Paragraph("ADDRESS: \n" + addressStr, FONT_BOLD_16);
             address.setAlignment(Element.ALIGN_CENTER);
             address.setSpacingBefore(10);
             document.add(address);
@@ -161,16 +115,232 @@ public class PDFCreator {
                         checkInTime = data.get("checkInTime").getAsLong();
                         checkOutTime = data.get("checkOutTime").getAsLong();
                     }
+                    break;
                 }
             }
 
             Font contentFont = FontFactory.getFont(FontFactory.TIMES, 14);
-            Paragraph content = new Paragraph("Date of Check-In                     :           " + formatDate(checkInTime), contentFont);
+            Paragraph content = new Paragraph("Date of Check-In                     :           " + DateTimeUtil.formatDate(checkInTime), contentFont);
             content.add("\n\nCheck-In by                             :           " + checkInPerson);
-            content.add("\n\nDate of Check-Out                  :           " + formatDate(checkOutTime));
+            content.add("\n\nDate of Check-Out                  :           " + DateTimeUtil.formatDate(checkOutTime));
             content.add("\n\nCheck-Out by                          :           " + checkOutPerson);
-            content.setSpacingBefore(20);
+            content.setSpacingBefore(20f);
             document.add(content);
+
+            // Insert a page break
+            document.newPage();
+
+            //Insert a Logo
+            addLogo(document, Image.ALIGN_RIGHT, 209.28f, 56.64f);
+
+            document.add(new Paragraph("Safetynet (Private) Limited - " + divisionType, FONT_BOLD_UNDERLINE_14));
+
+            // Dear Landlord,
+            Paragraph page2Dear = new Paragraph("Dear Landlord,", FONT_13);
+            page2Dear.setSpacingBefore(20f);
+            document.add(page2Dear);
+
+            Chunk chunk1 = new Chunk("Please find enclosed the report produced by Safetynet (Private) Limited. Also carefully read the ");
+            chunk1.setFont(FONT_13);
+            Chunk chunk2 = new Chunk("Important Information for the Landlord and Tenant,");
+            chunk2.setFont(FONT_BOLD_13);
+            Chunk chunk3 = new Chunk(" included in this report.");
+            chunk3.setFont(FONT_13);
+
+            Phrase phrase1 = new Phrase();
+            phrase1.add(chunk1);
+            phrase1.add(chunk2);
+            phrase1.add(chunk3);
+            Paragraph page2Paragraph1 = new Paragraph();
+            page2Paragraph1.add(phrase1);
+            page2Paragraph1.setSpacingBefore(25f);
+            page2Paragraph1.setLeading(30f);
+            page2Paragraph1.setAlignment(Element.ALIGN_JUSTIFIED);
+            document.add(page2Paragraph1);
+
+            // page2 Paragraph 2,
+            Paragraph page2Paragraph2 = new Paragraph("Should you have any questions or queries or require further clarification about any items/ comments noted in the report, please do not hesitate to contact us directly on 0777410444 or email rentals@bimsara.com.", FONT_13);
+            page2Paragraph2.setSpacingBefore(25f);
+            page2Paragraph2.setLeading(30f);
+            page2Paragraph2.setAlignment(Element.ALIGN_JUSTIFIED);
+            document.add(page2Paragraph2);
+
+            // Yours faithfully,
+            Paragraph page2Paragraph3 = new Paragraph("Yours faithfully,", FONT_13);
+            //page2Paragraph3.setSpacingBefore(30f);
+            document.add(page2Paragraph3);
+
+            // SAFETYNET (PRIVATE) LIMITED
+            Paragraph page2Paragraph4 = new Paragraph("SAFETYNET (PRIVATE) LIMITED", FONT_BOLD_13);
+            page2Paragraph4.setSpacingBefore(30f);
+            document.add(page2Paragraph4);
+
+            // Sandumini Wanigasinghe, 
+            Paragraph page2Paragraph5 = new Paragraph("Sandumini Wanigasinghe,", FONT_13);
+            page2Paragraph5.setSpacingBefore(50f);
+            document.add(page2Paragraph5);
+
+            Paragraph page2Paragraph6 = new Paragraph(divisionType, FONT_13);
+            page2Paragraph6.setSpacingBefore(30f);
+            document.add(page2Paragraph6);
+
+            File imageContactFile = new File(DataUtil.MEDIA_BASE_PATH + "/resources/contact_info.jpg");
+            byte[] imageContactFileData = Files.readAllBytes(imageContactFile.toPath());
+            Image imageContact = Image.getInstance(imageContactFileData);
+            imageContact.scaleToFit(500.0f, 97.0f);
+            imageContact.setAbsolutePosition(document.leftMargin(), document.bottomMargin());
+            document.add(imageContact);
+
+            document.newPage();
+
+            // Create the Table of Contents title
+            Paragraph page3Paragraph1 = new Paragraph("TABLE OF CONTENTS", FONT_BOLD_16);
+            page3Paragraph1.setSpacingAfter(50);
+            page3Paragraph1.setAlignment(Element.ALIGN_CENTER);
+            document.add(page3Paragraph1);
+
+            document.newPage();
+
+            //Insert a Logo
+            addLogo(document, Image.ALIGN_RIGHT, 209.28f, 56.64f);
+
+            document.add(new Paragraph("Important Information for the Landlord and Tenant", FONT_BOLD_BLUE_16));
+
+            // page2 Paragraph 2,
+            Paragraph page4Paragraph2 = new Paragraph("The enclosed report has been compiled by Safetynet (Private) Limited. Should you have any questions or queries related to the information within this report, please do not hesitate to contact Safetynet (Private) Limited directly on 0777410444 or by emailing rentals@bimsara.com. Reports produced by Safetynet (Private) Limited includes fair and accurate descriptions of the condition and contents of the property at the time of the appointment.", FONT_13);
+            page4Paragraph2.setSpacingBefore(30f);
+            page4Paragraph2.setSpacingAfter(30f);
+            page4Paragraph2.setLeading(20f);
+            page4Paragraph2.setAlignment(Element.ALIGN_JUSTIFIED);
+            document.add(page4Paragraph2);
+
+            // Create a numbered list
+            List numberedList = new List(List.ORDERED);
+
+            ListItem item1 = new ListItem("Any disagreement with the contents of this report should be notified, by emailing to rentals@bimsara.com, Safetynet (Private) Limited for review no later than 10 working days from completion of the inspection. After this time, it will be deemed that all parties are in agreement as to the content and accuracy of the report. The signatures provided by the tenants are in agreement with the cleaning summary, inventory, meter readings and hand over or hand back of keys.", FONT_12);
+            item1.setAlignment(Element.ALIGN_JUSTIFIED);
+            item1.setLeading(20f);
+            item1.setSpacingAfter(30f);
+            numberedList.add(item1);
+
+            ListItem item2 = new ListItem("Our staff members are submitted to an extensive internal training programme; however, they are not experts in fabrics, woods, materials, antiques, plant life, etc. nor are they qualified surveyors. The terminology used to describe the items herein should be used for identification purposes only.", FONT_12);
+            item2.setAlignment(Element.ALIGN_JUSTIFIED);
+            item2.setLeading(20f);
+            numberedList.add(item2);
+
+            String boldText3 = "Items left in the property for use by the tenants ";
+            String text3 = "-Should a selection of un-matching items be left in the property (for instance, glasses), they will be counted and noted as such, and like for like replacements during the tenancy will not be deemed tenant cost. Should matching sets be left for the tenant's use, any damages made or items missing at the end of the tenancy will be a cost to the tenants, and a contribution made to replace the item and not the whole set. Safetynet (Private) Limited is not aware of any items have been recently purchased and as such we will only comment on their condition. New is only stated if an item is still within its packaging.";
+            ListItem item3 = getNumberedListItem(boldText3, text3);
+            numberedList.add(item3);
+
+            String boldText4 = "Items stored in the property ";
+            String text4 = "- (in bin bags/ boxes/ cupboards/ closets/ drawers etc) will not be inspected and no detailed comments will be made in the report with regard to their contents; however, a comment will be made to identify the bin bag/box, etc. Should the contents be required to be included in the inventory report, arrangements must be made by the managing party to position items within the rooms required for inspection by Safetynet (Private) Limited staff.";
+            ListItem item4 = getNumberedListItem(boldText4, text4);
+            numberedList.add(item4);
+
+            String boldText5 = "Fire safety labels ";
+            String text5 = "– where they are seen, they will be noted; however, it should not be interpreted to mean that the item complies with current fire safety regulations.";
+            ListItem item5 = getNumberedListItem(boldText5, text5);
+            numberedList.add(item5);
+
+            String boldText6 = "Furniture and soft furnishings ";
+            String text6 = "where physically possible (within the staffs' capability) will be moved and the area behind/beneath inspected. Where items cannot be moved it will be noted in the body of the report that the item was not moved and the area behind/beneath not inspected. However, should any damage be caused due to this test, Safetynet (Private) Limited cannot be held responsible in any way, nor will Safetynet (Private) Limited reimburse any persons for any damage caused to the property. The following items, in most cases, will not be moved by Safetynet (Private) Limited in order to avoid damage being caused to the property, and in the safety interests of our staff.\n"
+                    + "\n\n"
+                    + "•	Sofas and Armchairs                                                   •  Chest of Drawers\n"
+                    + "•	TV’s and TV units                                                       •  Desks\n"
+                    + "•	Washing machines, Dryers, Fridges, and Freezers     •  Book cases\n"
+                    + "•	Kitchen tables, Dining table                                        •  Display cabinets\n"
+                    + "•	Any wall mounted item                                               •  Wardrobes\n"
+                    + "•	Iron or heavy wooden outside furniture                      •  Bedside tables\n"
+                    + "•	Rugs or mats will be lifted or rolled out in order to check the condition of the flooring beneath them, providing that no obstructing items have been placed on top of the rug or mat.\n"
+                    + "\n\n"
+                    + "Although the above items have been outlined, whether or not we are able to move furniture it at the discretion of our staff, it depends on the type of furniture and our staff capability to safely move the items, without causing damage to the item, the area around it, or the staff concerned. Linen should be freshly washed and thoroughly dried for both check in and"
+                    + " \n"
+                    + "check out and should be left in the relevant rooms for inspection. Please be aware that if beds are made up, the linen for the bed will be stripped and inspected but the bed will not be returned to a made-up state, therefore were commend that the linen is left folded in the relevant room where it will be refolded once inspected. Items deemed by our clerk to be of little or no value will be purposefully excluded from the inventory report, for instance; magazines, books, telephone directories, perishables, house plants, cleaning products, etc.";
+            ListItem item6 = getNumberedListItem(boldText6, text6);
+            numberedList.add(item6);
+
+            String boldText7 = "Manuals ";
+            String text7 = "- It is recommended that copies of operating manuals for appliances are left in the property for tenant use, these will be noted in the body of our reports at both the check in and check out, and photographed at both inspections.";
+            ListItem item7 = getNumberedListItem(boldText7, text7);
+            numberedList.add(item7);
+
+            String boldText8 = "Keys ";
+            String text8 = "- Any keys left in the property will be noted in the body of our report, but will not form part of the signed declaration. Only keys handed to us by the landlord will form part of the signed declaration.";
+            ListItem item8 = getNumberedListItem(boldText8, text8);
+            numberedList.add(item8);
+
+            String boldText9 = "Outside areas ";
+            String text9 = "- Refer to your tenancy agreement to determine whether the garden is the responsibility of the tenants or landlord during the tenancy. It is expected that general garden maintenance is carried out by the tenant during the tenancy and should be in, at least, seasonal condition throughout the duration of the tenancy.";
+            ListItem item9 = getNumberedListItem(boldText9, text9);
+            numberedList.add(item9);
+
+            String boldText10 = "Water Supplied Items ";
+            String text10 = "– Safetynet (Private) Limited will test the flushes of all WC’s, and all taps will be turned on and off to test the water supply. However, should any damage be caused due to any of these tests, Safetynet (Private) Limited cannot be held responsible in any way, nor will Safetynet (Private) Limited reimburse any persons for any damage caused to the property.";
+            ListItem item10 = getNumberedListItem(boldText10, text10);
+            numberedList.add(item10);
+
+            ListItem item11 = new ListItem("Please note that Safetynet (Private) Limited staff members are not responsible for testing the following items. Should any faults be discovered, these should be reported directly to the Landlord, and not to Safetynet (Private) Limited Management.\n\n"
+                    + "•	Testing appliances.\n"
+                    + "•	Testing electrical items\n"
+                    + "•	Testing alarms and/ or alarm sensors.\n"
+                    + "•	Inspecting the loft, attic or cellar and its contents unless requested by the landlord/tenant. To inspect this area, it must be within the physical capability of the inventory staff.", FONT_13);
+            item11.setAlignment(Element.ALIGN_JUSTIFIED);
+            item11.setLeading(20f);
+            item11.setSpacingBefore(25f);
+            numberedList.add(item11);
+
+            String boldText12 = "Reports ";
+            String text12 = "- will be emailed to the Landlord 48 hours after the inspection is carried out. Safetynet (Private) Limited will only release to the landlord in duplicate and it is the responsibility of the landlord to share the report with the tenant.";
+            ListItem item12 = getNumberedListItem(boldText12, text12);
+            numberedList.add(item12);
+
+            String boldText13 = "Inventory/Check in ";
+            String text13 = "- The inventory is compiled to offer a fair and accurate description of the property and its contents at the time of the appointment. It will include any dilapidation issues and the general cleanliness of the property.";
+            ListItem item13 = getNumberedListItem(boldText13, text13);
+            numberedList.add(item13);
+
+            ListItem item14 = new ListItem("Please be aware that any item left not clean at check out, where it was clean at check in will be a cost to the tenants, no cleaning issues at a check out will be apportioned to Fair Wear and Tear. Please note that if the property was professionally cleaned at the check in, it should be professionally cleaned at the checkout. In order for Safetynet (Private) Limited to make note of this, copies of receipts for the professional cleaning must be available at the check in/out", FONT_12);
+            item14.setLeading(20f);
+            item14.setSpacingBefore(25f);
+            item14.setAlignment(Element.ALIGN_JUSTIFIED);
+            numberedList.add(item14);
+
+            ListItem item15 = new ListItem("If items of furniture have been moved during the tenancy these should be moved back to their original position. Items not found it their correct original place will be chargeable to the tenant as a cost to replace or reposition; it is not the responsibility of the landlord to reposition these items.", FONT_12);
+            item15.setLeading(20f);
+            item15.setSpacingBefore(25f);
+            item15.setAlignment(Element.ALIGN_JUSTIFIED);
+
+            numberedList.add(item15);
+
+            ListItem item16 = new ListItem();
+            Chunk chunkBold = new Chunk("Should you wish to discuss any of these points in further detail, a member of our management team will be happy to assist. They can be contacted by telephone on 077410444, by email to rentals@bimsara.com, or in writing to:\n\n");
+            chunkBold.setFont(FONT_12);
+            Chunk chunk = new Chunk("Safetynet (Private) Limited,\n No. 199/58,\n Rajagiriya Road, Rajagiriya.");
+            chunk.setFont(FONT_BOLD_12);
+            Phrase phrase = new Phrase();
+            phrase.add(chunkBold);
+            phrase.add(chunk);
+            item16.add(phrase);
+            item16.setLeading(20f);
+            item16.setSpacingBefore(25f);
+            item16.setAlignment(Element.ALIGN_JUSTIFIED);
+            numberedList.add(item16);
+
+            // Add the list to the document
+            document.add(numberedList);
+
+            document.newPage();
+
+            Paragraph picturesTitleP1 = new Paragraph("Pictures of Inventory Items", FONT_BOLD_BLUE_16);
+            picturesTitleP1.setAlignment(Element.ALIGN_CENTER);
+            document.add(picturesTitleP1);
+
+            Paragraph picturesAddress = new Paragraph(addressStr, FONT_BOLD_16);
+            picturesAddress.setAlignment(Element.ALIGN_CENTER);
+            picturesAddress.setSpacingBefore(10);
+            document.add(picturesAddress);
+
             // PDF Clos
             document.close();
 
@@ -181,5 +351,21 @@ public class PDFCreator {
             System.out.println("Error.." + e);
             throw new InvalidInputException("PDF Create Error");
         }
+    }
+
+    private ListItem getNumberedListItem(String boldText, String text) {
+        ListItem item = new ListItem();
+        Chunk chunkBold = new Chunk(boldText);
+        chunkBold.setFont(FONT_BOLD_12);
+        Chunk chunk = new Chunk(text);
+        chunk.setFont(FONT_12);
+        Phrase phrase = new Phrase();
+        phrase.add(chunkBold);
+        phrase.add(chunk);
+        item.add(phrase);
+        item.setSpacingBefore(25f);
+        item.setLeading(20f);
+        item.setAlignment(Element.ALIGN_JUSTIFIED);
+        return item;
     }
 }

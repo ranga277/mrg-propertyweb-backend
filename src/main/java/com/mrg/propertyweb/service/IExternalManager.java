@@ -6,7 +6,9 @@
 package com.mrg.propertyweb.service;
 
 
-import com.mrg.propertyweb.dataobject.DOExternalDoctor;
+import com.mrg.propertyweb.dataobject.external.DOExternalAppointment;
+import com.mrg.propertyweb.dataobject.external.DOExternalDoctor;
+import com.mrg.propertyweb.dataobject.external.DOExternalSession;
 import com.mrg.propertyweb.exceptions.CustomException;
 
 import java.util.ArrayList;
@@ -17,5 +19,9 @@ import java.util.ArrayList;
 public interface IExternalManager {
 
     ArrayList<DOExternalDoctor> getDoctors(String specialty, String location, String name) throws CustomException;
+
+    ArrayList<DOExternalSession> getSessions(String doctorId, String date) throws CustomException;
+
+    DOExternalAppointment createAppointment(DOExternalAppointment appointment) throws CustomException;
 
 }
