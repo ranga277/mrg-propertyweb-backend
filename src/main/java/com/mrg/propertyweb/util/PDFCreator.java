@@ -347,16 +347,20 @@ public class PDFCreator {
             addressParagraph.setSpacingAfter(10);
             document.add(addressParagraph);
 
+            System.out.println("-----------------inventoryItems---------------------");
             if (inventoryItems != null) {
 
                 PdfPTable table = new PdfPTable(3); // 2 columns
                 table.setWidthPercentage(100); // Full width
                 table.setSpacingBefore(10f); // Space before the table
                 table.setSpacingAfter(10f);  // Space after the table
+
+                System.out.println("inventoryItems size---------------------" + inventoryItems.size());
                 for (JsonElement attachedPhoto : inventoryItems) {
                     com.google.gson.JsonObject image = attachedPhoto.getAsJsonObject();
                     if (image != null && image.get("documentId") != null) {
                         String documentId = image.get("documentId").getAsString();
+                        System.out.println("documentId---------------------" + documentId);
                         PdfPCell cell = createImageCell(documentId);
                         if (cell != null) {
                             table.addCell(cell);
@@ -367,6 +371,8 @@ public class PDFCreator {
 
                 // Add the table to the document
                 document.add(table);
+            } else {
+                System.out.println("-----------------inventoryItems not found---------------------");
             }
 
             document.newPage();
@@ -411,12 +417,16 @@ public class PDFCreator {
         try {
             File imageFile = new File(DataUtil.MEDIA_BASE_PATH + "/" + documentId + "/thumb/" + documentId + ".png");
             if (imageFile.isFile()) {
+                System.out.println("img fount");
+                System.out.println(imageFile.toPath());
                 byte[] imageData = Files.readAllBytes(imageFile.toPath());
                 Image img = Image.getInstance(imageData);
                 img.scaleToFit(100, 100); // Resize image to fit
                 cell = new PdfPCell(img, true);
                 //cell.setBorder(Rectangle.BOX); // Add border
                 cell.setPadding(10); // Add padding
+            } else {
+                System.out.println("img not fount");
             }
 
             return cell;
