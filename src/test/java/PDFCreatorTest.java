@@ -1,4 +1,5 @@
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOHouse;
@@ -44,7 +45,6 @@ public class PDFCreatorTest {
 
     private DOHouse getH1() {
         DOHouse house = new DOHouse();
-        ArrayList<DODocument> attachedPhotos = new ArrayList<>();
         house.setPid("9a7c5003-7559-41aa-b98f-feb130cd7106");
         house.setPropertyId("LH03613");
         house.setRentOrSell("RENT");
@@ -52,13 +52,6 @@ public class PDFCreatorTest {
         house.setAddressStreetName("Heenatiya");
         house.setAddressTown("Balapitiya");
         house.setPreviewImageUrl("/media?thumb=true&mediaId=b288cdbe-2cdb-4da8-b479-230690c6a306");
-
-        for (int i = 1; i <= 10; i++) {
-            house.setAttachedPhotos(attachedPhotos);
-            DODocument d = new DODocument();
-            d.setDocumentId("d" + i);
-            attachedPhotos.add(d);
-        }
         return house;
     }
 
@@ -71,7 +64,17 @@ public class PDFCreatorTest {
         data.addProperty("checkOutPerson", "Suranga Kumara");
         data.addProperty("checkInTime", 1742256000);
         data.addProperty("checkOutTime", 1742860800);
+
+        com.google.gson.JsonArray inventoryItems = new JsonArray();
+        for (int i = 1; i <= 5; i++) {
+            com.google.gson.JsonObject image = new JsonObject();
+            image.addProperty("documentId", "d" + i);
+            inventoryItems.add(image);
+        }
+        data.add("inventoryItems", inventoryItems);
+
         wf.setData(data);
+
         workflowList.add(wf);
         return workflowList;
     }
