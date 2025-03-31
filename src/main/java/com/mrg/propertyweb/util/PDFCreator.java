@@ -407,20 +407,14 @@ public class PDFCreator {
     private static PdfPCell createImageCell(String documentId) {
         PdfPCell cell = null;
         try {
-
-            File filePath = new File(DataUtil.MEDIA_BASE_PATH + "/" + documentId);
-            if (filePath.isDirectory()) {
-                File[] files = filePath.listFiles();
-                if (files.length > 0) {
-                    File imageFile = files[0];
-                    byte[] imageData = Files.readAllBytes(imageFile.toPath());
-                    Image img = Image.getInstance(imageData);
-                    img.scaleToFit(100, 100); // Resize image to fit
-                    cell = new PdfPCell(img, true);
-                    //cell.setBorder(Rectangle.BOX); // Add border
-                    cell.setPadding(10); // Add padding
-
-                }
+            File imageFile = new File(DataUtil.MEDIA_BASE_PATH + "/" + documentId + "/thumb/" + documentId + ".png");
+            if (imageFile.isFile()) {
+                byte[] imageData = Files.readAllBytes(imageFile.toPath());
+                Image img = Image.getInstance(imageData);
+                img.scaleToFit(100, 100); // Resize image to fit
+                cell = new PdfPCell(img, true);
+                //cell.setBorder(Rectangle.BOX); // Add border
+                cell.setPadding(10); // Add padding
             }
 
             return cell;
