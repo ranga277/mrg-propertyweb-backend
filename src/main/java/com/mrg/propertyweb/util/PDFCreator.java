@@ -11,7 +11,11 @@ import com.lowagie.text.ListItem;
 import com.lowagie.text.PageSize;
 import com.lowagie.text.Paragraph;
 import com.lowagie.text.Phrase;
+import com.lowagie.text.Rectangle;
+import com.lowagie.text.pdf.PdfPCell;
+import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
+import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.exceptions.CustomException;
@@ -336,10 +340,40 @@ public class PDFCreator {
             picturesTitleP1.setAlignment(Element.ALIGN_CENTER);
             document.add(picturesTitleP1);
 
-            Paragraph picturesAddress = new Paragraph(addressStr, FONT_BOLD_16);
-            picturesAddress.setAlignment(Element.ALIGN_CENTER);
-            picturesAddress.setSpacingBefore(10);
-            document.add(picturesAddress);
+            Paragraph addressParagraph = new Paragraph(addressStr, FONT_BOLD_16);
+            addressParagraph.setAlignment(Element.ALIGN_CENTER);
+            addressParagraph.setSpacingBefore(10);
+            addressParagraph.setSpacingAfter(10);
+            document.add(addressParagraph);
+
+            ArrayList<DODocument> attachedPhotos = house.getAttachedPhotos();
+            if (attachedPhotos != null) {
+
+                PdfPTable table = new PdfPTable(3); // 2 columns
+                table.setWidthPercentage(100); // Full width
+                table.setSpacingBefore(10f); // Space before the table
+                table.setSpacingAfter(10f);  // Space after the table
+                for (DODocument attachedPhoto : attachedPhotos) {
+                    if (attachedPhoto.getDocumentId() != null && !attachedPhoto.getDocumentId().isEmpty()) {
+                        PdfPCell cell = createImageCell(attachedPhoto.getDocumentId());
+                        if (cell != null) {
+                            table.addCell(cell);
+                        }
+                    }
+
+                }
+
+                // Add the table to the document
+                document.add(table);
+            }
+
+            document.newPage();
+
+            Paragraph inventoryTitleP1 = new Paragraph("Inventory Items", FONT_BOLD_BLUE_16);
+            inventoryTitleP1.setAlignment(Element.ALIGN_CENTER);
+            document.add(inventoryTitleP1);
+
+            document.add(addressParagraph);
 
             // PDF Clos
             document.close();
@@ -367,5 +401,32 @@ public class PDFCreator {
         item.setLeading(20f);
         item.setAlignment(Element.ALIGN_JUSTIFIED);
         return item;
+    }
+
+    // Helper method to create a PdfPCell containing an image
+    private static PdfPCell createImageCell(String documentId) {
+        PdfPCell cell = null;
+        try {
+
+            File filePath = new File(DataUtil.MEDIA_BASE_PATH + "/" + documentId);
+            if (filePath.isDirectory()) {
+                File[] files = filePath.listFiles();
+                if (files.length > 0) {
+                    File imageFile = files[0];
+                    byte[] imageData = Files.readAllBytes(imageFile.toPath());
+                    Image img = Image.getInstance(imageData);
+                    img.scaleToFit(100, 100); // Resize image to fit
+                    cell = new PdfPCell(img, true);
+                    //cell.setBorder(Rectangle.BOX); // Add border
+                    cell.setPadding(10); // Add padding
+
+                }
+            }
+
+            return cell;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new PdfPCell(new Paragraph("Image not found")); // If image is missing
+        }
     }
 }
