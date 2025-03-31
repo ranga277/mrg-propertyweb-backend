@@ -14,7 +14,7 @@ import java.util.ArrayList;
  * @author Suranga
  */
 public class PDFCreatorTest {
-
+    
     public static void main(String[] args) {
         try {
             DataUtil.MEDIA_BASE_PATH = "D:\\spk\\propertyweb";
@@ -26,7 +26,7 @@ public class PDFCreatorTest {
             System.out.println("Error.." + e);
         }
     }
-
+    
     private void test1() throws CustomException {
         String reportId = "9a7c5003-7559-41aa-b98f-feb130cd7106_8c2008f4-2750-4917-a8f2-34fc4178b368";
         DOHouse house = getH1();
@@ -34,7 +34,7 @@ public class PDFCreatorTest {
         PDFCreator pdfCreator = new PDFCreator();
         pdfCreator.houseReport(reportId, house, workflowList);
     }
-
+    
     private void test2() throws CustomException {
         String reportId = "9a7c5003-7559-41aa-b98f-feb130cd7106_8c2008f4-2750-4917-a8f2-34fc4178b368";
         DOHouse house = getH1();
@@ -42,7 +42,7 @@ public class PDFCreatorTest {
         PDFCreator pdfCreator = new PDFCreator();
         pdfCreator.houseReport(reportId, house, workflowList);
     }
-
+    
     private DOHouse getH1() {
         DOHouse house = new DOHouse();
         house.setPid("9a7c5003-7559-41aa-b98f-feb130cd7106");
@@ -54,7 +54,7 @@ public class PDFCreatorTest {
         house.setPreviewImageUrl("/media?thumb=true&mediaId=b288cdbe-2cdb-4da8-b479-230690c6a306");
         return house;
     }
-
+    
     private ArrayList<DOWorkflow> getWorkflowList1() {
         ArrayList<DOWorkflow> workflowList = new ArrayList<>();
         DOWorkflow wf = new DOWorkflow();
@@ -64,21 +64,24 @@ public class PDFCreatorTest {
         data.addProperty("checkOutPerson", "Suranga Kumara");
         data.addProperty("checkInTime", 1742256000);
         data.addProperty("checkOutTime", 1742860800);
-
+        
         com.google.gson.JsonArray inventoryItems = new JsonArray();
-        for (int i = 1; i <= 5; i++) {
+        
+        for (int i = 1; i <= 2; i++) {
+            com.google.gson.JsonObject inventoryItem = new JsonObject();
             com.google.gson.JsonObject image = new JsonObject();
             image.addProperty("documentId", "d" + i);
-            inventoryItems.add(image);
+            inventoryItem.add("image", image);
+            inventoryItems.add(inventoryItem);
         }
         data.add("inventoryItems", inventoryItems);
-
+        
         wf.setData(data);
-
+        
         workflowList.add(wf);
         return workflowList;
     }
-
+    
     private ArrayList<DOWorkflow> getWorkflowList2() {
         ArrayList<DOWorkflow> workflowList = new ArrayList<>();
         DOWorkflow wf = new DOWorkflow();

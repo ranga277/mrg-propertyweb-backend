@@ -12,6 +12,7 @@ import com.lowagie.text.ListItem;
 import com.lowagie.text.PageSize;
 import com.lowagie.text.Paragraph;
 import com.lowagie.text.Phrase;
+import com.lowagie.text.Rectangle;
 import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
@@ -348,8 +349,8 @@ public class PDFCreator {
             document.add(addressParagraph);
 
             System.out.println("-----------------inventoryItems---------------------");
-            if (inventoryItems != null) {
-
+            if (inventoryItems != null && inventoryItems.size() > 0) {
+                int mode = inventoryItems.size() % 3;
                 PdfPTable table = new PdfPTable(3); // 2 columns
                 table.setWidthPercentage(100); // Full width
                 table.setSpacingBefore(10f); // Space before the table
@@ -357,8 +358,8 @@ public class PDFCreator {
 
                 System.out.println("inventoryItems size---------------------" + inventoryItems.size());
                 for (JsonElement attachedPhoto : inventoryItems) {
-                    com.google.gson.JsonObject image = attachedPhoto.getAsJsonObject();
-                    if (image != null && image.get("documentId") != null) {
+                    com.google.gson.JsonObject image = attachedPhoto.getAsJsonObject().getAsJsonObject("image");
+                    if (image != null) {
                         String documentId = image.get("documentId").getAsString();
                         System.out.println("documentId---------------------" + documentId);
                         PdfPCell cell = createImageCell(documentId);
@@ -367,6 +368,13 @@ public class PDFCreator {
                         }
                     }
 
+                }
+                if (mode > 0) {
+                    for (int i = mode; i < 3; i++) {
+                        PdfPCell cell = new PdfPCell(new Paragraph());
+                        cell.setBorder(Rectangle.NO_BORDER);
+                        table.addCell(cell);
+                    }
                 }
 
                 // Add the table to the document
@@ -424,6 +432,7 @@ public class PDFCreator {
                 img.scaleToFit(100, 100); // Resize image to fit
                 cell = new PdfPCell(img, true);
                 //cell.setBorder(Rectangle.BOX); // Add border
+                cell.setBorder(Rectangle.NO_BORDER);
                 cell.setPadding(10); // Add padding
             } else {
                 System.out.println("img not fount");
