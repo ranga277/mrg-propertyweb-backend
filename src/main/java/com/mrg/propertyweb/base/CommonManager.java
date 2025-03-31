@@ -169,6 +169,7 @@ public class CommonManager implements ICommonManager {
                 case "INVENTORY_INFORMATION_DOC":
                 case "USER_GUIDE_DOC":
                 case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
+                case "OFFER_SHEET_EMAIL_BODY":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -208,6 +209,7 @@ public class CommonManager implements ICommonManager {
                 case "INVENTORY_INFORMATION_DOC":
                 case "USER_GUIDE_DOC":
                 case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
+                case "OFFER_SHEET_EMAIL_BODY":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -249,6 +251,7 @@ public class CommonManager implements ICommonManager {
                 case "INVENTORY_INFORMATION_DOC":
                 case "USER_GUIDE_DOC":
                 case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
+                case "OFFER_SHEET_EMAIL_BODY":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -309,6 +312,7 @@ public class CommonManager implements ICommonManager {
                 case "INVENTORY_INFORMATION_DOC":
                 case "USER_GUIDE_DOC":
                 case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
+                case "OFFER_SHEET_EMAIL_BODY":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
