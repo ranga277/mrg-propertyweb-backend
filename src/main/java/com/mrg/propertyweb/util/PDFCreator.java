@@ -1,5 +1,6 @@
 package com.mrg.propertyweb.util;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.lowagie.text.Chunk;
 import com.lowagie.text.Document;
@@ -13,8 +14,11 @@ import com.lowagie.text.PageSize;
 import com.lowagie.text.Paragraph;
 import com.lowagie.text.Phrase;
 import com.lowagie.text.Rectangle;
+import com.lowagie.text.pdf.ColumnText;
+import com.lowagie.text.pdf.PdfContentByte;
 import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
+import com.lowagie.text.pdf.PdfPageEventHelper;
 import com.lowagie.text.pdf.PdfWriter;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOInventoryItem;
@@ -26,9 +30,10 @@ import java.io.*;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
-public class PDFCreator {
+public class PDFCreator extends PdfPageEventHelper {
 
     Font FONT_BOLD_UNDERLINE_14 = FontFactory.getFont(FontFactory.TIMES, 14, Font.BOLD | Font.UNDERLINE);
     Font FONT_BOLD_20_C1 = FontFactory.getFont(FontFactory.TIMES_BOLD, 20, new Color(79, 129, 189));
@@ -39,6 +44,29 @@ public class PDFCreator {
     Font FONT_BOLD_13 = FontFactory.getFont(FontFactory.TIMES_BOLD, 13);
     Font FONT_BOLD_BLUE_16 = FontFactory.getFont(FontFactory.TIMES_BOLD, 16, Color.BLUE);
     Font FONT_BOLD_12 = FontFactory.getFont(FontFactory.TIMES_BOLD, 12);
+    Font FONT_11 = FontFactory.getFont(FontFactory.TIMES, 11);
+
+    @Override
+    public void onEndPage(PdfWriter writer, Document document) {
+
+        if (writer.getPageNumber() > 2) {
+            PdfContentByte cb = writer.getDirectContent();
+            Phrase footer = new Phrase(writer.getPageNumber() + "| Page", FONT_11);
+            // Set line width
+            cb.setLineWidth(0.01f);
+
+            // Move to start point (left) and draw line to end point (right)
+            cb.moveTo(document.leftMargin(), document.bottomMargin());
+            cb.lineTo(document.right(), document.bottomMargin());
+            // Draw the line
+            cb.stroke();
+            ColumnText.showTextAligned(cb, Element.ALIGN_RIGHT,
+                    footer,
+                    document.right(),
+                    document.bottom() - 10,
+                    0);
+        }
+    }
 
     private void addLogo(Document document, int alignment, float fitWidth, float fitHeight) throws IOException {
         File imageLogoFile = new File(DataUtil.MEDIA_BASE_PATH + "/resources/logo.jpg");
@@ -47,6 +75,16 @@ public class PDFCreator {
         imageLogo.scaleToFit(fitWidth, fitHeight);
         imageLogo.setAlignment(alignment);
         document.add(imageLogo);
+    }
+
+    private static PdfPCell createContentCell(String text, Font font, boolean right) {
+        PdfPCell cell = new PdfPCell(new Phrase(text, font));
+        if (right) {
+            cell.setHorizontalAlignment(cell.ALIGN_RIGHT);
+        }
+        cell.setPadding(10);
+        cell.setBorder(Rectangle.NO_BORDER);
+        return cell;
     }
 
     public String houseReport(String reportId, DOHouse house, ArrayList<DOWorkflow> workflowList) throws CustomException {
@@ -69,6 +107,9 @@ public class PDFCreator {
 
             Document document = new Document(PageSize.A4, 75.84f, 50.0f, 50.0f, 50.0f);
             PdfWriter writer = PdfWriter.getInstance(document, new FileOutputStream(outpuPath));
+
+            // Add footer page event
+            writer.setPageEvent(new PDFCreator());
             document.open();
 
             addLogo(document, Image.ALIGN_CENTER, 312.96f, 85.44f);//85.44,312.96
@@ -126,6 +167,10 @@ public class PDFCreator {
                     }
                     break;
                 }
+            }
+
+            if (inventoryItems == null) {
+                inventoryItems = new JsonArray();
             }
 
             Font contentFont = FontFactory.getFont(FontFactory.TIMES, 14);
@@ -207,6 +252,30 @@ public class PDFCreator {
             page3Paragraph1.setSpacingAfter(50);
             page3Paragraph1.setAlignment(Element.ALIGN_CENTER);
             document.add(page3Paragraph1);
+
+            int size = inventoryItems.size() / 12;
+            int mode = inventoryItems.size() % 12;
+            if (mode > 0) {
+                size++;
+            }
+            if (size == 0) {
+                size++;
+            }
+            int inventoryItemsPage = size + 7;
+
+            PdfPTable tableContents = new PdfPTable(2);
+            tableContents.setWidthPercentage(100);
+            float[] columnWidthsContents = {6f, 1f};
+            tableContents.setWidths(columnWidthsContents);
+            tableContents.addCell(createContentCell("Important Information for the Landlord and Tenant", FONT_12, false));
+            tableContents.addCell(createContentCell("4", FONT_12, true));
+            tableContents.addCell(createContentCell("Pictures of Inventory Items", FONT_12, false));
+            tableContents.addCell(createContentCell("8", FONT_12, true));
+            tableContents.addCell(createContentCell("Inventory Items", FONT_12, false));
+            tableContents.addCell(createContentCell("" + inventoryItemsPage, FONT_12, true));
+            //tableContents.addCell(createContentCell("Annexure", FONT_12, false));
+            //tableContents.addCell(createContentCell("30", FONT_12, true));
+            document.add(tableContents);
 
             document.newPage();
 
@@ -345,15 +414,16 @@ public class PDFCreator {
             addressParagraph.setAlignment(Element.ALIGN_CENTER);
             addressParagraph.setSpacingBefore(10);
             addressParagraph.setSpacingAfter(10);
-            document.add(addressParagraph);
 
             Paragraph picturesTitleP1 = new Paragraph("Pictures of Inventory Items", FONT_BOLD_BLUE_16);
             picturesTitleP1.setAlignment(Element.ALIGN_CENTER);
             document.add(picturesTitleP1);
 
+            document.add(addressParagraph);
+
             System.out.println("-----------------inventoryItems---------------------");
-            if (inventoryItems != null && inventoryItems.size() > 0) {
-                int mode = inventoryItems.size() % 3;
+            if (inventoryItems.size() > 0) {
+
                 PdfPTable table = new PdfPTable(3); // 2 columns
                 table.setWidthPercentage(100); // Full width
                 table.setSpacingBefore(10f); // Space before the table
@@ -364,8 +434,9 @@ public class PDFCreator {
                     com.google.gson.JsonObject image = attachedPhoto.getAsJsonObject().getAsJsonObject("image");
                     if (image != null) {
                         String documentId = image.get("documentId").getAsString();
+                        String imageId = image.get("imageId").getAsString();
                         System.out.println("documentId---------------------" + documentId);
-                        PdfPCell cell = createImageCell(documentId);
+                        PdfPCell cell = createImageCell(documentId, imageId);
                         if (cell != null) {
                             table.addCell(cell);
                         }
@@ -395,26 +466,42 @@ public class PDFCreator {
             document.add(addressParagraph);
 
             PdfPTable tableInventory = new PdfPTable(5);
+            tableInventory.setWidthPercentage(100);
 
-            tableInventory.addCell(createTextCell("Area", FONT_BOLD_12));
-            tableInventory.addCell(createTextCell("Item Description", FONT_BOLD_12));
-            tableInventory.addCell(createTextCell("Qty", FONT_BOLD_12));
-            tableInventory.addCell(createTextCell("Picture Ref#", FONT_BOLD_12));
-            tableInventory.addCell(createTextCell("Value (Rs.)", FONT_BOLD_12));
+            float[] columnWidths = {2f, 4f, 1f, 2f, 2f};
+            tableInventory.setWidths(columnWidths);
 
+            tableInventory.addCell(createTextCell("Area", FONT_BOLD_12, true));
+            tableInventory.addCell(createTextCell("Item Description", FONT_BOLD_12, true));
+            tableInventory.addCell(createTextCell("Qty", FONT_BOLD_12, true));
+            tableInventory.addCell(createTextCell("Picture Ref#", FONT_BOLD_12, true));
+            tableInventory.addCell(createTextCell("Value (Rs.)", FONT_BOLD_12, true));
             HashMap<String, DOInventoryItem> items = getInventoryItemList(inventoryItems);
+            ArrayList<ArrayList<DOInventoryItem>> listOfList = getInventoryListOfList(items);
 
-            for (Map.Entry<String, DOInventoryItem> entry : items.entrySet()) {
-                String key = entry.getKey();
-                System.out.println("key : " + key);
-                DOInventoryItem inventoryItem = entry.getValue();
-                tableInventory.addCell(createTextCell(inventoryItem.getLocation(), FONT_12));
-                tableInventory.addCell(createTextCell(inventoryItem.getName(), FONT_12));
-                tableInventory.addCell(createTextCell("" + inventoryItem.getQuantity(), FONT_12));
-                tableInventory.addCell(createTextCell(inventoryItem.getImageId(), FONT_12));
-                tableInventory.addCell(createTextCell(inventoryItem.getValue(), FONT_12));
+            System.out.println("---------------------------------------------------------------------");
+            for (ArrayList<DOInventoryItem> list : listOfList) {
+
+                if (!list.isEmpty()) {
+                    // Create a cell that spans 2 rows
+                    PdfPCell mergedCell = createTextCell(list.get(0).getLocation(), FONT_11, true);
+                    mergedCell.setRowspan(list.size());  // Spanning across 2 rows
+                    mergedCell.setHorizontalAlignment(Element.ALIGN_CENTER);
+                    mergedCell.setVerticalAlignment(Element.ALIGN_MIDDLE);
+                    tableInventory.addCell(mergedCell);
+                    for (DOInventoryItem inventoryItem : list) {
+                        System.out.println(inventoryItem.getLocation() + " | " + inventoryItem.getName() + " | " + inventoryItem.getQuantity() + " | " + inventoryItem.getImageId());
+                        tableInventory.addCell(createTextCell(inventoryItem.getName(), FONT_11, false));
+                        tableInventory.addCell(createTextCell("" + inventoryItem.getQuantity(), FONT_11, true));
+                        tableInventory.addCell(createTextCell(inventoryItem.getImageId(), FONT_11, true));
+                        tableInventory.addCell(createTextCell(inventoryItem.getValue(), FONT_11, true));
+
+                    }
+                }
+
+                System.out.println("---------------------------------------------------------------------");
             }
-            
+
             document.add(tableInventory);
             // PDF Clos
             document.close();
@@ -445,17 +532,28 @@ public class PDFCreator {
     }
 
     // Helper method to create a PdfPCell containing an image
-    private static PdfPCell createImageCell(String documentId) {
+    private static PdfPCell createImageCell(String documentId, String imageId) {
         PdfPCell cell = null;
         try {
+            //documentId = "d1";
             File imageFile = new File(DataUtil.MEDIA_BASE_PATH + "/" + documentId + "/thumb/" + documentId + ".png");
             if (imageFile.isFile()) {
-                System.out.println("img fount");
-                System.out.println(imageFile.toPath());
+                PdfPTable tableCell = new PdfPTable(1);
                 byte[] imageData = Files.readAllBytes(imageFile.toPath());
                 Image img = Image.getInstance(imageData);
                 img.scaleToFit(100, 100); // Resize image to fit
-                cell = new PdfPCell(img, true);
+                PdfPCell cellImage = new PdfPCell(img, true);
+                cellImage.setBorder(Rectangle.NO_BORDER);
+                tableCell.addCell(cellImage);
+                Paragraph pImageId = new Paragraph(imageId, FontFactory.getFont(FontFactory.TIMES_BOLD, 13));
+                pImageId.setAlignment(Element.ALIGN_CENTER);
+                PdfPCell imageIdCell = new PdfPCell(pImageId);
+                imageIdCell.setPadding(10);
+                imageIdCell.setHorizontalAlignment(cell.ALIGN_CENTER);
+                imageIdCell.setBorder(Rectangle.NO_BORDER);
+                tableCell.addCell(imageIdCell);
+
+                cell = new PdfPCell(tableCell);
                 //cell.setBorder(Rectangle.BOX); // Add border
                 cell.setBorder(Rectangle.NO_BORDER);
                 cell.setPadding(10); // Add padding
@@ -474,13 +572,17 @@ public class PDFCreator {
     }
     // Helper method to create a PdfPCell without a border
 
-    private static PdfPCell createTextCell(String text, Font font) {
+    private static PdfPCell createTextCell(String text, Font font, boolean center) {
         PdfPCell cell = new PdfPCell(new Phrase(text, font));
+        if (center) {
+            cell.setHorizontalAlignment(cell.ALIGN_CENTER);
+        }
+        cell.setPadding(5);
         return cell;
     }
 
     private HashMap<String, DOInventoryItem> getInventoryItemList(com.google.gson.JsonArray inventoryItems) {
-        HashMap<String, DOInventoryItem> items = new HashMap<>();
+        HashMap<String, DOInventoryItem> items = new LinkedHashMap<>();
 
         if (inventoryItems != null) {
             for (JsonElement jsonElement : inventoryItems) {
@@ -492,6 +594,7 @@ public class PDFCreator {
                 try {
                     quantity = inventoryItem.has("quantity") ? inventoryItem.get("quantity").getAsInt() : 0;
                 } catch (Exception e) {
+                    System.out.println(name);
                 }
                 String imageId = "";
                 com.google.gson.JsonObject image = inventoryItem.getAsJsonObject("image");
@@ -513,5 +616,25 @@ public class PDFCreator {
 
         return items;
 
+    }
+
+    private ArrayList<ArrayList<DOInventoryItem>> getInventoryListOfList(HashMap<String, DOInventoryItem> items) {
+        ArrayList<ArrayList<DOInventoryItem>> listOfList = new ArrayList<>();
+        String area = "";
+        ArrayList<DOInventoryItem> dataList = new ArrayList<>();
+        for (Map.Entry<String, DOInventoryItem> entry : items.entrySet()) {
+            //String key = entry.getKey();
+            DOInventoryItem value = entry.getValue();
+            String location = value.getLocation();
+            if (!area.isEmpty() && !location.equals(area)) {
+                listOfList.add(dataList);
+                dataList = new ArrayList<>();
+                area = "";
+            }
+            area = location;
+            dataList.add(value);
+
+        }
+        return listOfList;
     }
 }
