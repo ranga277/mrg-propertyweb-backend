@@ -338,15 +338,15 @@ public class PDFCreator {
 
             document.newPage();
 
-            Paragraph picturesTitleP1 = new Paragraph("Pictures of Inventory Items", FONT_BOLD_BLUE_16);
-            picturesTitleP1.setAlignment(Element.ALIGN_CENTER);
-            document.add(picturesTitleP1);
-
             Paragraph addressParagraph = new Paragraph(addressStr, FONT_BOLD_16);
             addressParagraph.setAlignment(Element.ALIGN_CENTER);
             addressParagraph.setSpacingBefore(10);
             addressParagraph.setSpacingAfter(10);
             document.add(addressParagraph);
+
+            Paragraph picturesTitleP1 = new Paragraph("Pictures of Inventory Items", FONT_BOLD_BLUE_16);
+            picturesTitleP1.setAlignment(Element.ALIGN_CENTER);
+            document.add(picturesTitleP1);
 
             System.out.println("-----------------inventoryItems---------------------");
             if (inventoryItems != null && inventoryItems.size() > 0) {
@@ -391,6 +391,36 @@ public class PDFCreator {
 
             document.add(addressParagraph);
 
+            PdfPTable tableInventory = new PdfPTable(5);
+
+            tableInventory.addCell(createTextCell("Area", FONT_BOLD_12));
+            tableInventory.addCell(createTextCell("Item Description", FONT_BOLD_12));
+            tableInventory.addCell(createTextCell("Qty", FONT_BOLD_12));
+            tableInventory.addCell(createTextCell("Picture Ref#", FONT_BOLD_12));
+            tableInventory.addCell(createTextCell("Value (Rs.)", FONT_BOLD_12));
+
+            for (JsonElement attachedPhoto : inventoryItems) {
+                com.google.gson.JsonObject inventoryItem = attachedPhoto.getAsJsonObject();
+                com.google.gson.JsonObject image = inventoryItem.getAsJsonObject("image");
+                if (image != null) {
+                    String location = inventoryItem.has("location") ? inventoryItem.get("location").getAsString() : "";
+                    String name = inventoryItem.has("name") ? inventoryItem.get("name").getAsString() : "";
+                    String quantity = inventoryItem.has("quantity") ? inventoryItem.get("quantity").getAsString() : "";
+                    String imageId = image.has("imageId") ? image.get("imageId").getAsString() : "";
+                    String value = inventoryItem.has("value") ? inventoryItem.get("value").getAsString() : "";
+                    tableInventory.addCell(createTextCell(location, FONT_12));
+                    tableInventory.addCell(createTextCell(name, FONT_12));
+                    tableInventory.addCell(createTextCell(quantity, FONT_12));
+                    tableInventory.addCell(createTextCell(imageId, FONT_12));
+                    tableInventory.addCell(createTextCell(value, FONT_12));
+
+                    System.out.println("name : " + name);
+
+                }
+
+            }
+
+            document.add(tableInventory);
             // PDF Clos
             document.close();
 
@@ -436,6 +466,9 @@ public class PDFCreator {
                 cell.setPadding(10); // Add padding
             } else {
                 System.out.println("img not fount");
+                cell = new PdfPCell(new Paragraph());
+                cell.setBorder(Rectangle.NO_BORDER);
+
             }
 
             return cell;
@@ -443,5 +476,11 @@ public class PDFCreator {
             e.printStackTrace();
             return new PdfPCell(new Paragraph("Image not found")); // If image is missing
         }
+    }
+    // Helper method to create a PdfPCell without a border
+
+    private static PdfPCell createTextCell(String text, Font font) {
+        PdfPCell cell = new PdfPCell(new Phrase(text, font));
+        return cell;
     }
 }
