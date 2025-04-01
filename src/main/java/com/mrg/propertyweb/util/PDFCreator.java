@@ -17,6 +17,7 @@ import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
 import com.mrg.propertyweb.dataobject.DOHouse;
+import com.mrg.propertyweb.dataobject.DOInventoryItem;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.InvalidInputException;
@@ -24,6 +25,8 @@ import java.awt.Color;
 import java.io.*;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class PDFCreator {
 
@@ -338,15 +341,15 @@ public class PDFCreator {
 
             document.newPage();
 
-            Paragraph picturesTitleP1 = new Paragraph("Pictures of Inventory Items", FONT_BOLD_BLUE_16);
-            picturesTitleP1.setAlignment(Element.ALIGN_CENTER);
-            document.add(picturesTitleP1);
-
             Paragraph addressParagraph = new Paragraph(addressStr, FONT_BOLD_16);
             addressParagraph.setAlignment(Element.ALIGN_CENTER);
             addressParagraph.setSpacingBefore(10);
             addressParagraph.setSpacingAfter(10);
             document.add(addressParagraph);
+
+            Paragraph picturesTitleP1 = new Paragraph("Pictures of Inventory Items", FONT_BOLD_BLUE_16);
+            picturesTitleP1.setAlignment(Element.ALIGN_CENTER);
+            document.add(picturesTitleP1);
 
             System.out.println("-----------------inventoryItems---------------------");
             if (inventoryItems != null && inventoryItems.size() > 0) {
@@ -391,6 +394,28 @@ public class PDFCreator {
 
             document.add(addressParagraph);
 
+            PdfPTable tableInventory = new PdfPTable(5);
+
+            tableInventory.addCell(createTextCell("Area", FONT_BOLD_12));
+            tableInventory.addCell(createTextCell("Item Description", FONT_BOLD_12));
+            tableInventory.addCell(createTextCell("Qty", FONT_BOLD_12));
+            tableInventory.addCell(createTextCell("Picture Ref#", FONT_BOLD_12));
+            tableInventory.addCell(createTextCell("Value (Rs.)", FONT_BOLD_12));
+
+            HashMap<String, DOInventoryItem> items = getInventoryItemList(inventoryItems);
+
+            for (Map.Entry<String, DOInventoryItem> entry : items.entrySet()) {
+                String key = entry.getKey();
+                System.out.println("key : " + key);
+                DOInventoryItem inventoryItem = entry.getValue();
+                tableInventory.addCell(createTextCell(inventoryItem.getLocation(), FONT_12));
+                tableInventory.addCell(createTextCell(inventoryItem.getName(), FONT_12));
+                tableInventory.addCell(createTextCell("" + inventoryItem.getQuantity(), FONT_12));
+                tableInventory.addCell(createTextCell(inventoryItem.getImageId(), FONT_12));
+                tableInventory.addCell(createTextCell(inventoryItem.getValue(), FONT_12));
+            }
+            
+            document.add(tableInventory);
             // PDF Clos
             document.close();
 
@@ -436,6 +461,9 @@ public class PDFCreator {
                 cell.setPadding(10); // Add padding
             } else {
                 System.out.println("img not fount");
+                cell = new PdfPCell(new Paragraph());
+                cell.setBorder(Rectangle.NO_BORDER);
+
             }
 
             return cell;
@@ -443,5 +471,47 @@ public class PDFCreator {
             e.printStackTrace();
             return new PdfPCell(new Paragraph("Image not found")); // If image is missing
         }
+    }
+    // Helper method to create a PdfPCell without a border
+
+    private static PdfPCell createTextCell(String text, Font font) {
+        PdfPCell cell = new PdfPCell(new Phrase(text, font));
+        return cell;
+    }
+
+    private HashMap<String, DOInventoryItem> getInventoryItemList(com.google.gson.JsonArray inventoryItems) {
+        HashMap<String, DOInventoryItem> items = new HashMap<>();
+
+        if (inventoryItems != null) {
+            for (JsonElement jsonElement : inventoryItems) {
+
+                com.google.gson.JsonObject inventoryItem = jsonElement.getAsJsonObject();
+                String location = inventoryItem.has("location") ? inventoryItem.get("location").getAsString() : "-";
+                String name = inventoryItem.has("name") ? inventoryItem.get("name").getAsString() : "-";
+                int quantity = 0;
+                try {
+                    quantity = inventoryItem.has("quantity") ? inventoryItem.get("quantity").getAsInt() : 0;
+                } catch (Exception e) {
+                }
+                String imageId = "";
+                com.google.gson.JsonObject image = inventoryItem.getAsJsonObject("image");
+                if (image != null) {
+                    imageId = image.has("imageId") ? image.get("imageId").getAsString() : "-";
+                }
+                String value = inventoryItem.has("value") ? inventoryItem.get("value").getAsString() : "-";
+                String key = location.trim() + "#" + name.trim();
+                //System.out.println("key : " + key);
+                if (items.containsKey(key)) {
+                    DOInventoryItem item = items.get(key);
+                    item.add(quantity, imageId);
+                } else {
+                    DOInventoryItem item = new DOInventoryItem(location, name, quantity, imageId, value);
+                    items.put(key, item);
+                }
+            }
+        }
+
+        return items;
+
     }
 }
