@@ -17,6 +17,7 @@ import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
 import com.mrg.propertyweb.dataobject.DOHouse;
+import com.mrg.propertyweb.dataobject.DOInventoryItem;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.InvalidInputException;
@@ -24,6 +25,8 @@ import java.awt.Color;
 import java.io.*;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class PDFCreator {
 
@@ -399,27 +402,19 @@ public class PDFCreator {
             tableInventory.addCell(createTextCell("Picture Ref#", FONT_BOLD_12));
             tableInventory.addCell(createTextCell("Value (Rs.)", FONT_BOLD_12));
 
-            for (JsonElement attachedPhoto : inventoryItems) {
-                com.google.gson.JsonObject inventoryItem = attachedPhoto.getAsJsonObject();
-                com.google.gson.JsonObject image = inventoryItem.getAsJsonObject("image");
-                if (image != null) {
-                    String location = inventoryItem.has("location") ? inventoryItem.get("location").getAsString() : "";
-                    String name = inventoryItem.has("name") ? inventoryItem.get("name").getAsString() : "";
-                    String quantity = inventoryItem.has("quantity") ? inventoryItem.get("quantity").getAsString() : "";
-                    String imageId = image.has("imageId") ? image.get("imageId").getAsString() : "";
-                    String value = inventoryItem.has("value") ? inventoryItem.get("value").getAsString() : "";
-                    tableInventory.addCell(createTextCell(location, FONT_12));
-                    tableInventory.addCell(createTextCell(name, FONT_12));
-                    tableInventory.addCell(createTextCell(quantity, FONT_12));
-                    tableInventory.addCell(createTextCell(imageId, FONT_12));
-                    tableInventory.addCell(createTextCell(value, FONT_12));
+            HashMap<String, DOInventoryItem> items = getInventoryItemList(inventoryItems);
 
-                    System.out.println("name : " + name);
-
-                }
-
+            for (Map.Entry<String, DOInventoryItem> entry : items.entrySet()) {
+                String key = entry.getKey();
+                System.out.println("key : " + key);
+                DOInventoryItem inventoryItem = entry.getValue();
+                tableInventory.addCell(createTextCell(inventoryItem.getLocation(), FONT_12));
+                tableInventory.addCell(createTextCell(inventoryItem.getName(), FONT_12));
+                tableInventory.addCell(createTextCell("" + inventoryItem.getQuantity(), FONT_12));
+                tableInventory.addCell(createTextCell(inventoryItem.getImageId(), FONT_12));
+                tableInventory.addCell(createTextCell(inventoryItem.getValue(), FONT_12));
             }
-
+            
             document.add(tableInventory);
             // PDF Clos
             document.close();
@@ -482,5 +477,41 @@ public class PDFCreator {
     private static PdfPCell createTextCell(String text, Font font) {
         PdfPCell cell = new PdfPCell(new Phrase(text, font));
         return cell;
+    }
+
+    private HashMap<String, DOInventoryItem> getInventoryItemList(com.google.gson.JsonArray inventoryItems) {
+        HashMap<String, DOInventoryItem> items = new HashMap<>();
+
+        if (inventoryItems != null) {
+            for (JsonElement jsonElement : inventoryItems) {
+
+                com.google.gson.JsonObject inventoryItem = jsonElement.getAsJsonObject();
+                String location = inventoryItem.has("location") ? inventoryItem.get("location").getAsString() : "-";
+                String name = inventoryItem.has("name") ? inventoryItem.get("name").getAsString() : "-";
+                int quantity = 0;
+                try {
+                    quantity = inventoryItem.has("quantity") ? inventoryItem.get("quantity").getAsInt() : 0;
+                } catch (Exception e) {
+                }
+                String imageId = "";
+                com.google.gson.JsonObject image = inventoryItem.getAsJsonObject("image");
+                if (image != null) {
+                    imageId = image.has("imageId") ? image.get("imageId").getAsString() : "-";
+                }
+                String value = inventoryItem.has("value") ? inventoryItem.get("value").getAsString() : "-";
+                String key = location.trim() + "#" + name.trim();
+                //System.out.println("key : " + key);
+                if (items.containsKey(key)) {
+                    DOInventoryItem item = items.get(key);
+                    item.add(quantity, imageId);
+                } else {
+                    DOInventoryItem item = new DOInventoryItem(location, name, quantity, imageId, value);
+                    items.put(key, item);
+                }
+            }
+        }
+
+        return items;
+
     }
 }
