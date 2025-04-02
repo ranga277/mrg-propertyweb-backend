@@ -861,7 +861,7 @@ public class DAOProperty implements IDAOProperty {
             if (!name.isEmpty()) {
                 queryString = queryString + " and wf.name = $name";
             }
-            queryString = queryString + " RETURN wf ORDER BY wf.createdBy";
+            queryString = queryString + " RETURN wf ORDER BY wf.createdAt";
 
             try (Session session = dbFactory.getSession()) {
                 final String sql = queryString;
