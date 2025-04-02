@@ -291,7 +291,8 @@ public class PropertyVerticle extends AbstractVerticle {
     }
 
     private JsonObject promotionChecklist(JsonObject request) throws CustomException {
-        propertyManager.promotionChecklist(request.getString("pid"), request.getString("promotionId"), request);
+        JsonArray jsonArray = request.getJsonArray("list");
+        propertyManager.promotionChecklist(request.getString("pid"), request.getString("promotionId"), jsonArray);
         return new JsonObject();
     }
 

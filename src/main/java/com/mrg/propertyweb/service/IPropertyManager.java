@@ -15,6 +15,7 @@ import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
+import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
@@ -86,7 +87,7 @@ public interface IPropertyManager {
 
     public void publishPromotion(String pid, String promotionId) throws CustomException;
 
-    public void promotionChecklist(String pid, String promotionId, JsonObject request) throws CustomException;
+    public void promotionChecklist(String pid, String promotionId, JsonArray jsonArray) throws CustomException;
 
     public void republishPromotionData(String pid, JsonObject promotion) throws CustomException;
 

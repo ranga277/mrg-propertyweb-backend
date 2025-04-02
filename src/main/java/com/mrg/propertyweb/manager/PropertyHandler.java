@@ -569,9 +569,11 @@ public class PropertyHandler {
         HttpServerResponse response = ctx.response();
         String pid = ctx.request().getParam("pid");
         String promotionId = ctx.request().getParam("promotionId");
-        JsonObject reqObj = ctx.body().asJsonObject();
+        JsonArray reqArray = ctx.body().asJsonArray();
+        JsonObject reqObj = new JsonObject();
         reqObj.put("pid", pid);
         reqObj.put("promotionId", promotionId);
+        reqObj.put("list", reqArray);
         JsonObject msg = EventBusMessageUtil.buildMessage("property.promotion_checklist", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {

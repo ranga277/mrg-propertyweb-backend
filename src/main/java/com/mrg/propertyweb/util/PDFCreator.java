@@ -82,16 +82,6 @@ public class PDFCreator extends PdfPageEventHelper {
         document.add(imageLogo);
     }
 
-    private static PdfPCell createContentCell(String text, Font font, boolean right) {
-        PdfPCell cell = new PdfPCell(new Phrase(text, font));
-        if (right) {
-            cell.setHorizontalAlignment(cell.ALIGN_RIGHT);
-        }
-        cell.setPadding(10);
-        cell.setBorder(Rectangle.NO_BORDER);
-        return cell;
-    }
-
     static class TocEntry {
 
         String title;
@@ -526,9 +516,32 @@ public class PDFCreator extends PdfPageEventHelper {
 
             Paragraph annexureP2 = new Paragraph("Final Water, Electricity & SLT Payments done by the Landlord", FONT_14);
             annexureP2.setAlignment(Element.ALIGN_CENTER);
+            annexureP2.setSpacingBefore(25f);
             document.add(annexureP2);
 
             document.newPage();
+
+            PdfPTable tableOrder = new PdfPTable(3);
+            tableOrder.setWidthPercentage(100);
+
+            float[] columnWidthsOrder = {3f, 1f, 4f};
+            tableOrder.setWidths(columnWidthsOrder);
+
+            tableOrder.addCell(createTextCellNoBorder("Handed-over in Good Order", FONT_14, false));
+            tableOrder.addCell(createTextCellNoBorder(":", FONT_14, true));
+            tableOrder.addCell(createTextCellNoBorder(". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .", FONT_11, false));
+            tableOrder.addCell(createTextCellNoBorder("Received in Good Order", FONT_14, false));
+            tableOrder.addCell(createTextCellNoBorder(":", FONT_14, true));
+            tableOrder.addCell(createTextCellNoBorder(". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .", FONT_11, false));
+            tableOrder.addCell(createTextCellNoBorder("Date", FONT_14, false));
+            tableOrder.addCell(createTextCellNoBorder(":", FONT_14, true));
+            tableOrder.addCell(createTextCellNoBorder(". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .", FONT_11, false));
+            document.add(tableOrder);
+
+            document.add(new Paragraph("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"));
+            Paragraph annexureP3 = new Paragraph("- End of Report -", FONT_BOLD_16);
+            annexureP3.setAlignment(Element.ALIGN_CENTER);
+            document.add(annexureP3);
 
             // System.out.println("------------------------Annexure End---------------------------------------------");
             // PDF Clos
@@ -692,5 +705,17 @@ public class PDFCreator extends PdfPageEventHelper {
 
         }
         return listOfList;
+    }
+
+    private static PdfPCell createTextCellNoBorder(String text, Font font, boolean center) {
+        PdfPCell cell = new PdfPCell(new Phrase(text, font));
+        if (center) {
+            cell.setHorizontalAlignment(cell.ALIGN_CENTER);
+        }
+        //cell.setPadding(10);
+        cell.setPaddingBottom(30);
+        cell.setPaddingTop(30);
+        cell.setBorder(Rectangle.NO_BORDER);
+        return cell;
     }
 }
