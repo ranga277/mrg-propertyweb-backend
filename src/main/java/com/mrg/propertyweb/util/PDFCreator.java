@@ -36,8 +36,8 @@ import java.util.Map;
 public class PDFCreator extends PdfPageEventHelper {
 
     Font FONT_BOLD_UNDERLINE_14 = FontFactory.getFont(FontFactory.TIMES, 14, Font.BOLD | Font.UNDERLINE);
-    Font FONT_BOLD_20_C1 = FontFactory.getFont(FontFactory.TIMES_BOLD, 20, new Color(79, 129, 189));
-    Font FONT_BOLD_14_C1 = FontFactory.getFont(FontFactory.TIMES_BOLD, 14, new Color(79, 129, 189));
+    Font FONT_BOLD_20_C1 = FontFactory.getFont(FontFactory.TIMES_BOLD, 20, new Color(17, 37, 120));
+    Font FONT_BOLD_14_C1 = FontFactory.getFont(FontFactory.TIMES_BOLD, 14, new Color(17, 37, 120));
     Font FONT_BOLD_16 = FontFactory.getFont(FontFactory.TIMES_BOLD, 16);
     Font FONT_13 = FontFactory.getFont(FontFactory.TIMES, 13);
     Font FONT_12 = FontFactory.getFont(FontFactory.TIMES, 12);
@@ -63,7 +63,7 @@ public class PDFCreator extends PdfPageEventHelper {
             ColumnText.showTextAligned(cb, Element.ALIGN_RIGHT,
                     footer,
                     document.right(),
-                    document.bottom() - 10,
+                    document.bottom() - 12,
                     0);
         }
     }
@@ -112,7 +112,7 @@ public class PDFCreator extends PdfPageEventHelper {
             writer.setPageEvent(new PDFCreator());
             document.open();
 
-            addLogo(document, Image.ALIGN_CENTER, 312.96f, 85.44f);//85.44,312.96
+            addLogo(document, Image.ALIGN_CENTER, 209.28f, 56.64f);//85.44,312.96
 
             String divisionType = house.getRentOrSell().equals("RENT") ? "Rental Division" : "Sale Division";
 
