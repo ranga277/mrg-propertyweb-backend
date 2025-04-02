@@ -51,7 +51,7 @@ public class PDFCreator extends PdfPageEventHelper {
 
         if (writer.getPageNumber() > 2) {
             PdfContentByte cb = writer.getDirectContent();
-            Phrase footer = new Phrase(writer.getPageNumber() + "| Page", FONT_11);
+            Phrase footer = new Phrase(writer.getPageNumber() + " | Page", FONT_11);
             // Set line width
             cb.setLineWidth(0.01f);
 
@@ -134,9 +134,10 @@ public class PDFCreator extends PdfPageEventHelper {
                     File[] files = filePath.listFiles();
                     if (files.length > 0) {
                         File imageFile = files[0];
-                        byte[] imageData = Files.readAllBytes(imageFile.toPath());
+                        File previewImageFile = FileUtil.createPreviewImage(imageFile, mediaId);
+                        byte[] imageData = Files.readAllBytes(previewImageFile.toPath());
                         Image image = Image.getInstance(imageData);
-                        image.scaleToFit(400, 300); // Width x Height
+                        image.scaleToFit(435, 435); // Width x Height
                         image.setAlignment(Image.ALIGN_CENTER);
                         document.add(image);
                     }

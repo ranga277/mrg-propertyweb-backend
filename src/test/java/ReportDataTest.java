@@ -10,7 +10,6 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -24,8 +23,9 @@ public class ReportDataTest {
     public static void main(String[] args) {
         DataUtil.MEDIA_BASE_PATH = "D:\\spk\\propertyweb";
         ReportDataTest test = new ReportDataTest();
-        test.test1();
-        //test.test2("d4");
+        //test.test1();
+        test.test2("s1");
+        test.test3("s1");
     }
 
     private void test2(String documentId) {
@@ -36,6 +36,20 @@ public class ReportDataTest {
             String thumbnailSource = DataUtil.MEDIA_BASE_PATH + "/" + documentId + "/thumb/" + documentId + ".png";
             try {
                 FileUtil.createThumbnail(file, thumbnailSource);
+            } catch (CustomException ex) {
+                System.out.println(ex);
+            }
+        }
+
+    }
+
+    private void test3(String documentId) {
+
+        String imageSource = DataUtil.MEDIA_BASE_PATH + "/" + documentId + "/" + documentId + ".jpg";
+        File file = new File(imageSource);
+        if (file.isFile()) {
+            try {
+                FileUtil.createPreviewImage(file, documentId);
             } catch (CustomException ex) {
                 System.out.println(ex);
             }
