@@ -1481,24 +1481,14 @@ public class PropertyManager implements IPropertyManager {
     }
 
     @Override
-    public void promotionChecklist(String pid, String promotionId, JsonObject data) throws CustomException {
+    public void promotionChecklist(String pid, String promotionId, JsonArray jsonArray) throws CustomException {
         daoProperty = daoFactory.getPropertyDAO();
         IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
-
+        //JsonObject data
         try {
 
             pid = InputValidatorUtil.validateStringProperty("Pid", pid);
             promotionId = InputValidatorUtil.validateStringProperty("promotionId", promotionId);
-
-            if (!data.containsKey("key")) {
-                throw new DoesNotExistException("key does not exist.");
-            }
-            if (!data.containsKey("value")) {
-                throw new DoesNotExistException("value does not exist.");
-            }
-            if (!data.containsKey("index")) {
-                throw new DoesNotExistException("index does not exist.");
-            }
 
             if (!daoProperty.isExistsById(pid)) {
                 throw new DoesNotExistException("Pid does not exist. pid : " + pid);
@@ -1508,48 +1498,61 @@ public class PropertyManager implements IPropertyManager {
                 throw new DoesNotExistException("promotionId does not exist. promotionId : " + promotionId);
             }
 
-            String key = InputValidatorUtil.validateStringProperty("key", data.getString("key"));
-            boolean value = data.getBoolean("value");
-            int index = data.getInteger("index");
-            boolean hasChange = false;
-
             com.google.gson.JsonObject promotion = daoPromotion.getPromotion(pid, promotionId);
 
             com.google.gson.JsonObject checklist = promotion.getAsJsonObject("checklist");
+            boolean hasChange = false;
+            for (int i = 0; i < jsonArray.size(); i++) {
+                JsonObject data = jsonArray.getJsonObject(i);
 
-            if (checklist.has(key)) {
-                JsonElement jsonElement = checklist.get(key);
-                if (index == 0) {
-                    if (jsonElement.isJsonPrimitive()) {
-                        boolean v = jsonElement.getAsBoolean();
-                        if (value != v) {
-                            checklist.remove(key);
-                            checklist.addProperty(key, value);
-                            hasChange = true;
-                        }
-                    } else {
-                        throw new InvalidInputException("Invalid key or index.");
-                    }
+                if (!data.containsKey("key")) {
+                    throw new DoesNotExistException("key does not exist.");
+                }
+                if (!data.containsKey("value")) {
+                    throw new DoesNotExistException("value does not exist.");
+                }
+                if (!data.containsKey("index")) {
+                    throw new DoesNotExistException("index does not exist.");
+                }
 
-                } else {
-                    if (jsonElement.isJsonArray()) {
-                        com.google.gson.JsonArray vList = jsonElement.getAsJsonArray();
-                        if (index <= vList.size()) {
-                            boolean v = vList.get(index - 1).getAsBoolean();
+                String key = InputValidatorUtil.validateStringProperty("key", data.getString("key"));
+                boolean value = data.getBoolean("value");
+                int index = data.getInteger("index");
+
+                if (checklist.has(key)) {
+                    JsonElement jsonElement = checklist.get(key);
+                    if (index == 0) {
+                        if (jsonElement.isJsonPrimitive()) {
+                            boolean v = jsonElement.getAsBoolean();
                             if (value != v) {
-                                vList.set(index - 1, new JsonPrimitive(value));
+                                checklist.remove(key);
+                                checklist.addProperty(key, value);
                                 hasChange = true;
                             }
                         } else {
-                            throw new InvalidInputException("Invalid index.");
+                            throw new InvalidInputException("Invalid key or index.");
                         }
-                    } else {
-                        throw new InvalidInputException("Invalid key or index.");
-                    }
 
+                    } else {
+                        if (jsonElement.isJsonArray()) {
+                            com.google.gson.JsonArray vList = jsonElement.getAsJsonArray();
+                            if (index <= vList.size()) {
+                                boolean v = vList.get(index - 1).getAsBoolean();
+                                if (value != v) {
+                                    vList.set(index - 1, new JsonPrimitive(value));
+                                    hasChange = true;
+                                }
+                            } else {
+                                throw new InvalidInputException("Invalid index.");
+                            }
+                        } else {
+                            throw new InvalidInputException("Invalid key or index.");
+                        }
+
+                    }
+                } else {
+                    throw new InvalidInputException("Invalid key. key : " + key);
                 }
-            } else {
-                throw new InvalidInputException("Invalid key. key : " + key);
             }
 
             if (hasChange) {
