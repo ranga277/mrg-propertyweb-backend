@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.lowagie.text.Chunk;
 import com.lowagie.text.Document;
+import com.lowagie.text.DocumentException;
 import com.lowagie.text.Element;
 import com.lowagie.text.Font;
 import com.lowagie.text.FontFactory;
@@ -19,7 +20,10 @@ import com.lowagie.text.pdf.PdfContentByte;
 import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfPageEventHelper;
+import com.lowagie.text.pdf.PdfReader;
+import com.lowagie.text.pdf.PdfStamper;
 import com.lowagie.text.pdf.PdfWriter;
+import com.lowagie.text.pdf.draw.DottedLineSeparator;
 import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOInventoryItem;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
@@ -41,6 +45,7 @@ public class PDFCreator extends PdfPageEventHelper {
     Font FONT_BOLD_16 = FontFactory.getFont(FontFactory.TIMES_BOLD, 16);
     Font FONT_13 = FontFactory.getFont(FontFactory.TIMES, 13);
     Font FONT_12 = FontFactory.getFont(FontFactory.TIMES, 12);
+    Font FONT_14 = FontFactory.getFont(FontFactory.TIMES, 14);
     Font FONT_BOLD_13 = FontFactory.getFont(FontFactory.TIMES_BOLD, 13);
     Font FONT_BOLD_BLUE_16 = FontFactory.getFont(FontFactory.TIMES_BOLD, 16, Color.BLUE);
     Font FONT_BOLD_12 = FontFactory.getFont(FontFactory.TIMES_BOLD, 12);
@@ -87,6 +92,22 @@ public class PDFCreator extends PdfPageEventHelper {
         return cell;
     }
 
+    static class TocEntry {
+
+        String title;
+        int pageNumber;
+
+        TocEntry(String title, int pageNumber) {
+            this.title = title;
+            this.pageNumber = pageNumber;
+        }
+    }
+
+    private static void addSection(Document document, PdfWriter writer, java.util.List<TocEntry> tocEntries, String title) throws DocumentException {
+        // Record title and page number
+        tocEntries.add(new TocEntry(title, writer.getPageNumber()));
+    }
+
     public String houseReport(String reportId, DOHouse house, ArrayList<DOWorkflow> workflowList) throws CustomException {
 
         String outpuPath = DataUtil.MEDIA_BASE_PATH + "/reports/" + reportId + ".pdf";
@@ -106,12 +127,18 @@ public class PDFCreator extends PdfPageEventHelper {
             }
 
             Document document = new Document(PageSize.A4, 75.84f, 50.0f, 50.0f, 50.0f);
-            PdfWriter writer = PdfWriter.getInstance(document, new FileOutputStream(outpuPath));
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            PdfWriter writer = PdfWriter.getInstance(document, baos);
+            document.open();
 
             // Add footer page event
             writer.setPageEvent(new PDFCreator());
             document.open();
 
+            // Store TOC entries
+            java.util.List<TocEntry> tocEntries = new ArrayList<>();
+
+            // System.out.println("------------------------Home page Start---------------------------------------------");
             addLogo(document, Image.ALIGN_CENTER, 209.28f, 56.64f);//85.44,312.96
 
             String divisionType = house.getRentOrSell().equals("RENT") ? "Rental Division" : "Sale Division";
@@ -182,6 +209,7 @@ public class PDFCreator extends PdfPageEventHelper {
             content.setSpacingBefore(20f);
             document.add(content);
 
+            // System.out.println("------------------------Home page End---------------------------------------------");
             // Insert a page break
             document.newPage();
 
@@ -246,6 +274,9 @@ public class PDFCreator extends PdfPageEventHelper {
             imageContact.setAbsolutePosition(document.leftMargin(), document.bottomMargin());
             document.add(imageContact);
 
+            // Remember TOC page number
+            int tocPageNumber = writer.getPageNumber();
+
             document.newPage();
 
             // Create the Table of Contents title
@@ -254,31 +285,8 @@ public class PDFCreator extends PdfPageEventHelper {
             page3Paragraph1.setAlignment(Element.ALIGN_CENTER);
             document.add(page3Paragraph1);
 
-            int size = inventoryItems.size() / 12;
-            int mode = inventoryItems.size() % 12;
-            if (mode > 0) {
-                size++;
-            }
-            if (size == 0) {
-                size++;
-            }
-            int inventoryItemsPage = size + 7;
-
-            PdfPTable tableContents = new PdfPTable(2);
-            tableContents.setWidthPercentage(100);
-            float[] columnWidthsContents = {6f, 1f};
-            tableContents.setWidths(columnWidthsContents);
-            tableContents.addCell(createContentCell("Important Information for the Landlord and Tenant", FONT_12, false));
-            tableContents.addCell(createContentCell("4", FONT_12, true));
-            tableContents.addCell(createContentCell("Pictures of Inventory Items", FONT_12, false));
-            tableContents.addCell(createContentCell("8", FONT_12, true));
-            tableContents.addCell(createContentCell("Inventory Items", FONT_12, false));
-            tableContents.addCell(createContentCell("" + inventoryItemsPage, FONT_12, true));
-            //tableContents.addCell(createContentCell("Annexure", FONT_12, false));
-            //tableContents.addCell(createContentCell("30", FONT_12, true));
-            document.add(tableContents);
-
             document.newPage();
+            addSection(document, writer, tocEntries, "Important Information for the Landlord and Tenant");
 
             //Insert a Logo
             addLogo(document, Image.ALIGN_RIGHT, 209.28f, 56.64f);
@@ -411,6 +419,8 @@ public class PDFCreator extends PdfPageEventHelper {
 
             document.newPage();
 
+            addSection(document, writer, tocEntries, "Pictures of Inventory Items");
+
             Paragraph addressParagraph = new Paragraph(addressStr, FONT_BOLD_16);
             addressParagraph.setAlignment(Element.ALIGN_CENTER);
             addressParagraph.setSpacingBefore(10);
@@ -424,11 +434,11 @@ public class PDFCreator extends PdfPageEventHelper {
 
             System.out.println("-----------------inventoryItems---------------------");
             if (inventoryItems.size() > 0) {
-
-                PdfPTable table = new PdfPTable(3); // 2 columns
-                table.setWidthPercentage(100); // Full width
-                table.setSpacingBefore(10f); // Space before the table
-                table.setSpacingAfter(10f);  // Space after the table
+                int mode = inventoryItems.size() % 3;
+                PdfPTable table = new PdfPTable(3);
+                table.setWidthPercentage(100);
+                table.setSpacingBefore(10f);
+                table.setSpacingAfter(10f);
 
                 System.out.println("inventoryItems size---------------------" + inventoryItems.size());
                 for (JsonElement attachedPhoto : inventoryItems) {
@@ -436,7 +446,7 @@ public class PDFCreator extends PdfPageEventHelper {
                     if (image != null) {
                         String documentId = image.get("documentId").getAsString();
                         String imageId = image.get("imageId").getAsString();
-                        System.out.println("documentId---------------------" + documentId);
+                        //System.out.println("documentId---------------------" + documentId);
                         PdfPCell cell = createImageCell(documentId, imageId);
                         if (cell != null) {
                             table.addCell(cell);
@@ -459,6 +469,7 @@ public class PDFCreator extends PdfPageEventHelper {
             }
 
             document.newPage();
+            addSection(document, writer, tocEntries, "Inventory Items");
 
             Paragraph inventoryTitleP1 = new Paragraph("Inventory Items", FONT_BOLD_BLUE_16);
             inventoryTitleP1.setAlignment(Element.ALIGN_CENTER);
@@ -504,8 +515,52 @@ public class PDFCreator extends PdfPageEventHelper {
             }
 
             document.add(tableInventory);
+
+            document.newPage();
+
+            // System.out.println("------------------------Annexure Start---------------------------------------------");
+            addSection(document, writer, tocEntries, "Annexure");
+            Paragraph annexureTitleP1 = new Paragraph("Annexure", FONT_BOLD_BLUE_16);
+            annexureTitleP1.setAlignment(Element.ALIGN_CENTER);
+            document.add(annexureTitleP1);
+
+            Paragraph annexureP2 = new Paragraph("Final Water, Electricity & SLT Payments done by the Landlord", FONT_14);
+            annexureP2.setAlignment(Element.ALIGN_CENTER);
+            document.add(annexureP2);
+
+            document.newPage();
+
+            // System.out.println("------------------------Annexure End---------------------------------------------");
             // PDF Clos
             document.close();
+
+            // Second pass: Create a new PDF with TOC inserted on second page
+            PdfReader reader = new PdfReader(baos.toByteArray());
+            PdfStamper stamper = new PdfStamper(reader, new FileOutputStream(outpuPath));
+
+            // Add TOC to second page
+            PdfContentByte cb = stamper.getOverContent(tocPageNumber);
+            ColumnText ct = new ColumnText(cb);
+            ct.setSimpleColumn(document.left(), document.bottom(), document.right(), document.top() - 50);
+
+            for (TocEntry entry : tocEntries) {
+                Chunk titleChunk = new Chunk(entry.title, FONT_12);
+                Chunk pageChunk = new Chunk("  " + entry.pageNumber, FONT_12);
+                Paragraph tocEntry = new Paragraph();
+                tocEntry.add(titleChunk);
+
+                // Add dotted line
+                DottedLineSeparator dls = new DottedLineSeparator();
+                dls.setPercentage(0); // Adjust as needed for line length
+                tocEntry.add(new Chunk(dls));
+                tocEntry.add(pageChunk);
+                ct.addElement(tocEntry);
+                ct.addElement(Chunk.NEWLINE);
+            }
+
+            ct.go();
+            stamper.close();
+            reader.close();
 
             System.out.println("PDF Created Successfully!");
 
