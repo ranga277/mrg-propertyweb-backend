@@ -110,6 +110,12 @@ public class PDFCreatorTest {
                 + "            \"checkOutPerson\": \"jagath\",\n"
                 + "            \"checkInTime\": 1742774400,\n"
                 + "            \"checkOutTime\": 1743379200,\n"
+                + "            \"lastPaidBills\": {\n"
+                + "                \"water\": true,\n"
+                + "                \"slt\": true,\n"
+                + "                \"electricity\": true,\n"
+                + "                \"tv\": true\n"
+                + "            },\n"
                 + "            \"inventoryItems\": [\n"
                 + "                {\n"
                 + "                    \"id\": \"1_L_A_D_A\",\n"
@@ -1254,7 +1260,7 @@ public class PDFCreatorTest {
                 + "        },\n"
                 + "        \"createdAt\": 1743402010,\n"
                 + "        \"createdBy\": \"e3e51c95-6ad3-477e-92a7-be09f802655b\",\n"
-                + "        \"updatedAt\": 1743494417,\n"
+                + "        \"updatedAt\": 1743649486,\n"
                 + "        \"updatedBy\": \"00000000-0000-0000-0000-000000000001\"\n"
                 + "    }";
         DOWorkflow wf = gson.fromJson(jsonData, DOWorkflow.class);
