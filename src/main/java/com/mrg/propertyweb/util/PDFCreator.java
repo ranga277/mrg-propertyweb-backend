@@ -130,7 +130,6 @@ public class PDFCreator extends PdfPageEventHelper {
 
             // System.out.println("------------------------Home page Start---------------------------------------------");
             addLogo(document, Image.ALIGN_CENTER, 209.28f, 56.64f);//85.44,312.96
-
             String divisionType = house.getRentOrSell().equals("RENT") ? "Rental Division" : "Sale Division";
 
             // Title 
@@ -173,6 +172,7 @@ public class PDFCreator extends PdfPageEventHelper {
             long checkInTime = 0;
             long checkOutTime = 0;
             com.google.gson.JsonArray inventoryItems = null;
+            com.google.gson.JsonObject lastPaidBills = null;
             for (DOWorkflow dOWorkflow : workflowList) {
                 if (dOWorkflow.getName().equals("INVENTORY")) {
                     com.google.gson.JsonObject data = dOWorkflow.getData();
@@ -182,6 +182,7 @@ public class PDFCreator extends PdfPageEventHelper {
                         checkInTime = data.get("checkInTime").getAsLong();
                         checkOutTime = data.get("checkOutTime").getAsLong();
                         inventoryItems = data.getAsJsonArray("inventoryItems");
+                        lastPaidBills = data.getAsJsonObject("lastPaidBills");
                     }
                     break;
                 }
@@ -514,10 +515,40 @@ public class PDFCreator extends PdfPageEventHelper {
             annexureTitleP1.setAlignment(Element.ALIGN_CENTER);
             document.add(annexureTitleP1);
 
-            Paragraph annexureP2 = new Paragraph("Final Water, Electricity & SLT Payments done by the Landlord", FONT_14);
-            annexureP2.setAlignment(Element.ALIGN_CENTER);
-            annexureP2.setSpacingBefore(25f);
-            document.add(annexureP2);
+            if (lastPaidBills != null) {
+                ArrayList<String> bills = new ArrayList<>();
+                boolean water = lastPaidBills.has("water") ? lastPaidBills.get("water").getAsBoolean() : false;
+                if (water) {
+                    bills.add("Water");
+                }
+                boolean electricity = lastPaidBills.has("electricity") ? lastPaidBills.get("electricity").getAsBoolean() : false;
+                if (electricity) {
+                    bills.add("Electricity");
+                }
+                boolean slt = lastPaidBills.has("slt") ? lastPaidBills.get("slt").getAsBoolean() : false;
+                if (slt) {
+                    bills.add("SLT");
+                }
+                boolean tv = lastPaidBills.has("tv") ? lastPaidBills.get("tv").getAsBoolean() : false;
+                if (tv) {
+                    bills.add("TV");
+                }
+                if (!bills.isEmpty()) {
+                    String strTest = "";
+                    if (bills.size() > 1) {
+                        String last = bills.remove(bills.size() - 1);
+                        strTest = String.join(", ", bills);
+                        strTest = strTest + " & " + last;
+                    } else {
+                        strTest = bills.get(0);
+                    }
+                    Paragraph annexureP2 = new Paragraph("Final " + strTest + " Payments done by the Landlord", FONT_14);
+                    annexureP2.setAlignment(Element.ALIGN_CENTER);
+                    annexureP2.setSpacingBefore(25f);
+                    document.add(annexureP2);
+                }
+
+            }
 
             document.newPage();
 
