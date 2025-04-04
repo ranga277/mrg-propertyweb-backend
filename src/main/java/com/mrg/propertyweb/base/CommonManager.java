@@ -170,6 +170,7 @@ public class CommonManager implements ICommonManager {
                 case "USER_GUIDE_DOC":
                 case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
                 case "OFFER_SHEET_EMAIL_BODY":
+                case "POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -210,6 +211,7 @@ public class CommonManager implements ICommonManager {
                 case "USER_GUIDE_DOC":
                 case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
                 case "OFFER_SHEET_EMAIL_BODY":
+                case "POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -252,6 +254,7 @@ public class CommonManager implements ICommonManager {
                 case "USER_GUIDE_DOC":
                 case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
                 case "OFFER_SHEET_EMAIL_BODY":
+                case "POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -313,6 +316,7 @@ public class CommonManager implements ICommonManager {
                 case "USER_GUIDE_DOC":
                 case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
                 case "OFFER_SHEET_EMAIL_BODY":
+                case "POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
