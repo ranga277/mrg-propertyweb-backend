@@ -121,6 +121,5 @@ public class DataUtil {
 
     public final static String TYPE_ALL = "ALL";
 
-    public final static String TIME_ZONE = "Asia/Colombo";
 
 }
