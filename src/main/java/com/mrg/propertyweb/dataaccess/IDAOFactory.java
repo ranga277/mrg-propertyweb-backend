@@ -47,6 +47,4 @@ public interface IDAOFactory {
 
     public IDAOCommon getCommonDAO();
 
-    public IDAOExternal getExternalDAO();
-
 }
