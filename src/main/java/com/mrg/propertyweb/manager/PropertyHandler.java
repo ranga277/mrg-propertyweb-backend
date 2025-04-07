@@ -57,8 +57,8 @@ public class PropertyHandler {
         subRouter.post(mountPoint + "/workflow/list").handler(ctx -> authorize(ctx, "workflow")).handler(this::handlePropertyListWorkflow);
         subRouter.get(mountPoint + "/workflow/:id").handler(ctx -> authorize(ctx, "workflow")).handler(this::handlePropertyGetWorkflow);
         subRouter.delete(mountPoint + "/workflow/:id").handler(ctx -> authorize(ctx, "workflow")).handler(this::handlePropertyDeleteWorkflow);
-
         subRouter.get(mountPoint + "/:pid").handler(ctx -> authorize(ctx, "get")).handler(this::handlePropertyGet);
+        subRouter.post(mountPoint + "/:pid/clone").handler(ctx -> authorize(ctx, "clone")).handler(this::handlePropertyClone);
         subRouter.put(mountPoint + "/:pid/set_status").handler(ctx -> authorize(ctx, "set_status")).handler(this::handlePropertySetStatus);
         subRouter.get(mountPoint + "/:pid/get_status").handler(ctx -> authorize(ctx, "get_status")).handler(this::handlePropertyGetStatus);
 
@@ -217,6 +217,29 @@ public class PropertyHandler {
                 ErrorResponse.internalError(ctx, res.cause());
             }
         });
+    }
+
+    private void handlePropertyClone(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String pid = ctx.request().getParam("pid");
+        String userId = ctx.queryParams().get("userId");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("userId", userId);
+        reqObj.put("pid", pid);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.clone", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
     }
 
     private void handlePropertyReport(RoutingContext ctx) {

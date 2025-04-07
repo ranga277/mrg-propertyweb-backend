@@ -104,6 +104,9 @@ public class PropertyVerticle extends AbstractVerticle {
                 case "property.get_status":
                     result = propertyGetStatus(req.getJsonObject("data"));
                     break;
+                case "property.clone":
+                    result = propertyClone(req.getJsonObject("data"));
+                    break;
                 case "property.get":
                     result = propertyGet(req.getJsonObject("data"));
                     break;
@@ -219,6 +222,11 @@ public class PropertyVerticle extends AbstractVerticle {
     private JsonObject propertyGetStatus(JsonObject request) throws CustomException {
         DOStatusDetail seller = propertyManager.getStatus(request.getString("pid"));
         JsonObject result = new JsonObject(gson.toJson(seller));
+        return result;
+    }
+
+    private JsonObject propertyClone(JsonObject request) throws CustomException {
+        JsonObject result = propertyManager.propertyClone(request.getString("userId"), request.getString("pid"));
         return result;
     }
 
