@@ -1746,7 +1746,7 @@ public class PropertyManager implements IPropertyManager {
                 throw new DoesNotExistException("Pid does not exist. Pid : " + pid);
             }
             String propertyId = getClonePropertyId(property.getPropertyId());
-            ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(property.getPropertyClass(), property.getRentOrSell());
+            //ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(property.getPropertyClass(), property.getRentOrSell());
             JsonObject result = new JsonObject();
             String id = "";
             int noOfBathrooms = 0;
@@ -1755,7 +1755,7 @@ public class PropertyManager implements IPropertyManager {
                 case DataUtil.PROPERTY_CLASS_APARTMENT:
                     DOApartmentUnit apartmentUnit = daoApartment.get(pid);
                     apartmentUnit.setPropertyId(propertyId);
-                    id = daoApartment.create(userId, apartmentUnit, predefinedDocuments);
+                    id = daoApartment.create(userId, apartmentUnit, null);
                     result = new JsonObject(gson.toJson(daoApartment.get(id)));
                     break;
                 case DataUtil.PROPERTY_CLASS_HOUSE:
@@ -1766,14 +1766,14 @@ public class PropertyManager implements IPropertyManager {
                         noOfRooms += floor.getNoOfBedRooms();
                     }
                     house.setStatus(DataUtil.STATUS_REGISTERED);
-                    id = daoHouse.create(userId, house, predefinedDocuments, noOfRooms, noOfBathrooms);
+                    id = daoHouse.create(userId, house, null, noOfRooms, noOfBathrooms);
                     result = new JsonObject(gson.toJson(daoHouse.get(id)));
                     break;
                 case DataUtil.PROPERTY_CLASS_LAND:
                     DOLand land = daoLand.get(pid);
                     land.setPropertyId(propertyId);
                     land.setStatus(DataUtil.STATUS_REGISTERED);
-                    id = daoLand.create(userId, land, predefinedDocuments);
+                    id = daoLand.create(userId, land, null);
                     result = new JsonObject(gson.toJson(daoLand.get(id)));
                     break;
                 case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
