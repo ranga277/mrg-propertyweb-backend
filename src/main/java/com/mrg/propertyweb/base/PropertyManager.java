@@ -28,9 +28,12 @@ import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
 import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DOHouse;
+import com.mrg.propertyweb.dataobject.DOHouseFloor;
+import com.mrg.propertyweb.dataobject.DOLand;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOPromotionPlan;
 import com.mrg.propertyweb.dataobject.DOProperty;
@@ -1725,6 +1728,100 @@ public class PropertyManager implements IPropertyManager {
         communicationTrail.setActionAt(actionAt);
         communicationTrail.setReferenceId(promotionId);
         daoCommunicationTrail.create(communicationTrail);
+    }
+
+    @Override
+    public JsonObject propertyClone(String userId, String pid) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        IDAOApartmentUnit daoApartment = daoFactory.getApartmentUnitDAO();
+        IDAOHouse daoHouse = daoFactory.getHouseDAO();
+        IDAOLand daoLand = daoFactory.getLandDAO();
+        try {
+
+            pid = InputValidatorUtil.validateStringProperty("Pid", pid);
+
+            DOProperty property = daoProperty.getProperty(pid);
+
+            if (property == null) {
+                throw new DoesNotExistException("Pid does not exist. Pid : " + pid);
+            }
+            String propertyId = getClonePropertyId(property.getPropertyId());
+            ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(property.getPropertyClass(), property.getRentOrSell());
+            JsonObject result = new JsonObject();
+            String id = "";
+            int noOfBathrooms = 0;
+            int noOfRooms = 0;
+            switch (property.getPropertyClass()) {
+                case DataUtil.PROPERTY_CLASS_APARTMENT:
+                    DOApartmentUnit apartmentUnit = daoApartment.get(pid);
+                    apartmentUnit.setPropertyId(propertyId);
+                    id = daoApartment.create(userId, apartmentUnit, predefinedDocuments);
+                    result = new JsonObject(gson.toJson(daoApartment.get(id)));
+                    break;
+                case DataUtil.PROPERTY_CLASS_HOUSE:
+                    DOHouse house = daoHouse.get(pid);
+                    house.setPropertyId(propertyId);
+                    for (DOHouseFloor floor : house.getFloors()) {
+                        noOfBathrooms += floor.getNoOfAttachedBathrooms();
+                        noOfRooms += floor.getNoOfBedRooms();
+                    }
+                    id = daoHouse.create(userId, house, predefinedDocuments, noOfRooms, noOfBathrooms);
+                    result = new JsonObject(gson.toJson(daoHouse.get(id)));
+                    break;
+                case DataUtil.PROPERTY_CLASS_LAND:
+                    DOLand land = daoLand.get(pid);
+                    land.setPropertyId(propertyId);
+                    id = daoLand.create(userId, land, predefinedDocuments);
+                    result = new JsonObject(gson.toJson(daoLand.get(id)));
+                    break;
+                case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
+                    throw new NotImplementedException();
+                default:
+                    throw new InvalidInputException("Invalid property class.");
+            }
+
+            return result;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    private String getClonePropertyId(String propertyId) throws CustomException {
+
+        String pValue = "";
+        String[] propertyData = propertyId.split("/");
+        int value = 0;
+        boolean isExists = true;
+        if (propertyData.length > 1) {
+            try {
+                value = Integer.parseInt(propertyData[1]);
+                value++;
+                pValue = propertyData[0];
+            } catch (Exception e) {
+                throw new InvalidInputException("Invalid property Id.");
+            }
+        } else {
+            value++;
+            pValue = propertyId;
+        }
+        propertyId = pValue + "-" + value;
+
+        while (isExists) {
+            isExists = daoProperty.isExistsByPropertyId(propertyId);
+            if (isExists) {
+                value++;
+                propertyId = pValue + "-" + value;
+            } else {
+                break;
+            }
+        }
+
+        return propertyId;
     }
 
 }
