@@ -1765,12 +1765,14 @@ public class PropertyManager implements IPropertyManager {
                         noOfBathrooms += floor.getNoOfAttachedBathrooms();
                         noOfRooms += floor.getNoOfBedRooms();
                     }
+                    house.setStatus(DataUtil.STATUS_REGISTERED);
                     id = daoHouse.create(userId, house, predefinedDocuments, noOfRooms, noOfBathrooms);
                     result = new JsonObject(gson.toJson(daoHouse.get(id)));
                     break;
                 case DataUtil.PROPERTY_CLASS_LAND:
                     DOLand land = daoLand.get(pid);
                     land.setPropertyId(propertyId);
+                    land.setStatus(DataUtil.STATUS_REGISTERED);
                     id = daoLand.create(userId, land, predefinedDocuments);
                     result = new JsonObject(gson.toJson(daoLand.get(id)));
                     break;
