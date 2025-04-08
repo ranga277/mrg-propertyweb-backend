@@ -254,6 +254,12 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                 }
             }
 
+            if (apartmentUnit.getDocuments() != null && !apartmentUnit.getDocuments().isEmpty()) {
+                for (DODocument document : apartmentUnit.getDocuments()) {
+                    qString += " WITH au,p MATCH (dc:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (au)-[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(dc)";
+                }
+            }
+
             if (apartmentUnit.getParkings() != null && !apartmentUnit.getParkings().isEmpty()) {
                 for (DOApartmentUnitParking apartmentUnitParking : apartmentUnit.getParkings()) {
                     qString += ",(au) -[:" + DAOCommonDataUtil.R_PARKING + "]->(:ApartmentUnitParking  {covered:'" + apartmentUnitParking.getCovered() + "', identification:'" + apartmentUnitParking.getIdentification() + "'} )";

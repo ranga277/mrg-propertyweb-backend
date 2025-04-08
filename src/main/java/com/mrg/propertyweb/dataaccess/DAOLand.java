@@ -269,14 +269,18 @@ public class DAOLand implements IDAOLand {
                 qString += "  WITH p,l MATCH (s:Seller {sellerId:'" + land.getSellerId() + "'}) CREATE (p)-[:" + DAOCommonDataUtil.R_SELLER + "]->(s)";
             }
 
-            if (!predefinedDocuments.isEmpty()) {
+            if (predefinedDocuments != null && !predefinedDocuments.isEmpty()) {
                 for (int i = 0; i < predefinedDocuments.size(); i++) {
                     DOPredefinedDocument predefinedDocument = predefinedDocuments.get(i);
                     String preferedId = UUID.randomUUID().toString();
                     qString += ",(l) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" + land.getPid() + "', remark:'', name:'" + predefinedDocument.getDocumentName() + "',description:'" + predefinedDocument.getDocumentDescription() + "',type:'" + predefinedDocument.getPropertyClass() + "_" + predefinedDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,predefined:true,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
                 }
             }
-
+            if (land.getDocuments() != null && !land.getDocuments().isEmpty()) {
+                for (DODocument document : land.getDocuments()) {
+                    qString += " WITH l,p MATCH (dc:Document {documentId: '" + document.getDocumentId() + "'}) CREATE (l)-[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(dc)";
+                }
+            }
             if (!land.getLandmarks().isEmpty()) {
                 for (DODistance distance : land.getLandmarks()) {
                     qString += ",(l) -[:" + DAOCommonDataUtil.R_LANDMARK + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
