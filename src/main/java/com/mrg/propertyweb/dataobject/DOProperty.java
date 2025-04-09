@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataobject;
 
+import com.google.gson.JsonObject;
 import java.util.ArrayList;
 
 /**
@@ -58,6 +59,7 @@ public class DOProperty {
     private String propertyGrade;
     private double promotionalTargetBudget;
     private long promotionDeadline;
+    private JsonObject data;
     private long createdAt;
     private String createdBy;
     private long updatedAt;
@@ -424,6 +426,14 @@ public class DOProperty {
 
     public long getCreatedAt() {
         return createdAt;
+    }
+
+    public JsonObject getData() {
+        return data;
+    }
+
+    public void setData(JsonObject data) {
+        this.data = data;
     }
 
     public void setCreatedAt(long createdAt) {

@@ -1796,7 +1796,7 @@ public class PropertyManager implements IPropertyManager {
     private String getClonePropertyId(String propertyId) throws CustomException {
 
         String pValue = "";
-        String[] propertyData = propertyId.split("/");
+        String[] propertyData = propertyId.split("-");
         int value = 0;
         boolean isExists = true;
         if (propertyData.length > 1) {

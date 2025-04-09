@@ -159,6 +159,7 @@ public class DAODataFillUtil {
         house.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
         house.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         house.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
+        house.setData(getAsJsonObject(vProperty.get("data")));
         house.setStatus(getAsString(vProperty.get("status")));
         house.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         house.setCreatedBy(getAsString(vProperty.get("createdBy")));
@@ -248,6 +249,7 @@ public class DAODataFillUtil {
         houseShare.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         houseShare.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         houseShare.setStatus(getAsString(vProperty.get("status")));
+        houseShare.setData(getAsJsonObject(vProperty.get("data")));
         houseShare.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         houseShare.setCreatedBy(getAsString(vProperty.get("createdBy")));
         houseShare.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
@@ -350,6 +352,7 @@ public class DAODataFillUtil {
         apartmentUnit.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         apartmentUnit.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
+        apartmentUnit.setData(getAsJsonObject(vProperty.get("data")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         apartmentUnit.setCreatedBy(getAsString(vProperty.get("createdBy")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
@@ -412,6 +415,7 @@ public class DAODataFillUtil {
         apartmentUnit.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         apartmentUnit.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
+        apartmentUnit.setData(getAsJsonObject(vProperty.get("data")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         apartmentUnit.setCreatedBy(getAsString(vProperty.get("createdBy")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
@@ -921,6 +925,7 @@ public class DAODataFillUtil {
         property.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         property.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         property.setStatus(getAsString(vProperty.get("status")));
+        property.setData(getAsJsonObject(vProperty.get("data")));
         property.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         property.setCreatedBy(getAsString(vProperty.get("createdBy")));
         property.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
@@ -1122,6 +1127,7 @@ public class DAODataFillUtil {
         land.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         land.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         land.setStatus(getAsString(vProperty.get("status")));
+        land.setData(getAsJsonObject(vProperty.get("data")));
         land.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         land.setCreatedBy(getAsString(vProperty.get("createdBy")));
         land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
@@ -1161,7 +1167,7 @@ public class DAODataFillUtil {
         String boundariesJson = getAsString(vLand.get("boundaries"));
         List<DOSelect> boundaries = (boundariesJson != null && !boundariesJson.isEmpty())
                 ? gson.fromJson(boundariesJson, new TypeToken<ArrayList<DOSelect>>() {
-        }.getType())
+                }.getType())
                 : new ArrayList<>();
         land.setBoundaries(new ArrayList<>(boundaries));
         land.setComment(getAsString(vLand.get("comment")));
@@ -1169,7 +1175,7 @@ public class DAODataFillUtil {
         String utilitiesAndInfrastructureJson = getAsString(vLand.get("utilitiesAndInfrastructure"));
         List<DOSelect> utilitiesAndInfrastructure = (utilitiesAndInfrastructureJson != null && !utilitiesAndInfrastructureJson.isEmpty())
                 ? gson.fromJson(utilitiesAndInfrastructureJson, new TypeToken<ArrayList<DOSelect>>() {
-        }.getType())
+                }.getType())
                 : new ArrayList<>();
         land.setUtilitiesAndInfrastructure(new ArrayList<>(utilitiesAndInfrastructure));
 
@@ -1212,6 +1218,7 @@ public class DAODataFillUtil {
         land.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
         land.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         land.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
+        land.setData(getAsJsonObject(vProperty.get("data")));
         land.setStatus(getAsString(vProperty.get("status")));
         land.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         land.setCreatedBy(getAsString(vProperty.get("createdBy")));
@@ -1251,7 +1258,7 @@ public class DAODataFillUtil {
         String boundariesJson = getAsString(vLand.get("boundaries"));
         List<DOSelect> boundaries = (boundariesJson != null && !boundariesJson.isEmpty())
                 ? gson.fromJson(boundariesJson, new TypeToken<ArrayList<DOSelect>>() {
-        }.getType())
+                }.getType())
                 : new ArrayList<>();
         land.setBoundaries(new ArrayList<>(boundaries));
         land.setComment(getAsString(vLand.get("comment")));
@@ -1259,7 +1266,7 @@ public class DAODataFillUtil {
         String utilitiesAndInfrastructureJson = getAsString(vLand.get("utilitiesAndInfrastructure"));
         List<DOSelect> utilitiesAndInfrastructure = (utilitiesAndInfrastructureJson != null && !utilitiesAndInfrastructureJson.isEmpty())
                 ? gson.fromJson(utilitiesAndInfrastructureJson, new TypeToken<ArrayList<DOSelect>>() {
-        }.getType())
+                }.getType())
                 : new ArrayList<>();
         land.setUtilitiesAndInfrastructure(new ArrayList<>(utilitiesAndInfrastructure));
 
@@ -1353,6 +1360,7 @@ public class DAODataFillUtil {
         commercial.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         commercial.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         commercial.setStatus(getAsString(vProperty.get("status")));
+        commercial.setData(getAsJsonObject(vProperty.get("data")));
         commercial.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         commercial.setCreatedBy(getAsString(vProperty.get("createdBy")));
         commercial.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
