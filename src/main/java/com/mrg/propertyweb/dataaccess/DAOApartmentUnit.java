@@ -124,6 +124,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("propertyGrade", apartmentUnit.getPropertyGrade());
             params.put("promotionalTargetBudget", apartmentUnit.getPromotionalTargetBudget());
             params.put("promotionDeadline", apartmentUnit.getPromotionDeadline());
+            params.put("data", gson.toJson(apartmentUnit.getData()));
 
             String qString = "CREATE (au:ApartmentUnit {"
                     + "pid:$pid,"
@@ -182,6 +183,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "propertyGrade:$propertyGrade, "
                     + "promotionalTargetBudget:$promotionalTargetBudget, "
                     + "promotionDeadline:$promotionDeadline, "
+                    + "data:$data, "
                     + "updatedAt:0,"
                     + "deleted:false"
                     + "} )";
@@ -375,6 +377,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("propertyGrade", apartmentUnit.getPropertyGrade());
             params.put("promotionalTargetBudget", apartmentUnit.getPromotionalTargetBudget());
             params.put("promotionDeadline", apartmentUnit.getPromotionDeadline());
+            params.put("data", gson.toJson(apartmentUnit.getData()));
 
             String deleteQString = "MATCH (au:ApartmentUnit {pid:$pid})-[HAS_PROPERTY]-> (pr:Property) "
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_PARKING + "]-(p:ApartmentUnitParking)"
@@ -439,6 +442,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.propertyGrade = $propertyGrade, "
                     + "p.promotionalTargetBudget = $promotionalTargetBudget, "
                     + "p.promotionDeadline = $promotionDeadline, "
+                    + "p.data = $data, "
                     + "p.updatedAt = $updatedAt";
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && apartmentUnit.getSellInformation() != null) {

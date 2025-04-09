@@ -149,6 +149,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("propertyGrade", house.getPropertyGrade());
             params.put("promotionalTargetBudget", house.getPromotionalTargetBudget());
             params.put("promotionDeadline", house.getPromotionDeadline());
+            params.put("data", gson.toJson(house.getData()));
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
             params.put("yearOfConstruction", house.getYearOfConstruction());
@@ -235,6 +236,7 @@ public class DAOHouse implements IDAOHouse {
                     + "propertyGrade:$propertyGrade, "
                     + "promotionalTargetBudget:$promotionalTargetBudget, "
                     + "promotionDeadline:$promotionDeadline, "
+                    + "data:$data, "
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
                     + "updatedAt:0, "
@@ -473,6 +475,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("promotionDeadline", house.getPromotionDeadline());
             params.put("yearOfConstruction", house.getYearOfConstruction());
             params.put("houseAtLandValue", house.isHouseAtLandValue());
+            params.put("data", gson.toJson(house.getData()));
 
             String deleteQString = "MATCH (h:House {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
@@ -564,6 +567,7 @@ public class DAOHouse implements IDAOHouse {
                     + "p.propertyGrade = $propertyGrade, "
                     + "p.promotionalTargetBudget = $promotionalTargetBudget, "
                     + "p.promotionDeadline = $promotionDeadline, "
+                    + "p.data = $data, "
                     + "p.updatedAt = $updatedAt";
 
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && house.getSellInformation() != null) {
