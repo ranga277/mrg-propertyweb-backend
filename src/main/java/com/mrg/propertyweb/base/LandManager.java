@@ -72,7 +72,9 @@ public class LandManager implements ILandManager {
             String housePrefix = "";
             String propertyClass = DataUtil.PROPERTY_CLASS_LAND;
             land.setPropertyClass(propertyClass);
-
+            if (land.getData() == null) {
+                land.setData(new com.google.gson.JsonObject());
+            }
             //String category = InputValidatorUtil.validateStringProperty("Category", land.getCategory());
             //land.setCategory(category);
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", land.getRentOrSell()).toUpperCase();
@@ -245,6 +247,10 @@ public class LandManager implements ILandManager {
 
             if (!daoProperty.isExistsById(pid)) {
                 throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+
+            if (land.getData() == null) {
+                land.setData(new com.google.gson.JsonObject());
             }
 
             DOLand landData = daoLand.get(pid);
