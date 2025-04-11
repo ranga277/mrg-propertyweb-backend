@@ -171,6 +171,12 @@ public class CommonManager implements ICommonManager {
                 case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
                 case "OFFER_SHEET_EMAIL_BODY":
                 case "POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
+                case "COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+                case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -212,6 +218,12 @@ public class CommonManager implements ICommonManager {
                 case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
                 case "OFFER_SHEET_EMAIL_BODY":
                 case "POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
+                case "COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+                case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -255,6 +267,12 @@ public class CommonManager implements ICommonManager {
                 case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
                 case "OFFER_SHEET_EMAIL_BODY":
                 case "POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
+                case "COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+                case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -317,6 +335,13 @@ public class CommonManager implements ICommonManager {
                 case "LEASE_AGREEMENT_APPOINTMENT_TEMPLATE":
                 case "OFFER_SHEET_EMAIL_BODY":
                 case "POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
+                case "COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+                case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
