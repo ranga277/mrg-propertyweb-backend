@@ -470,15 +470,24 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             if (apartmentBuyerRequirement.getPreferedProjectId() != null && !apartmentBuyerRequirement.getPreferedProjectId().isEmpty() && !apartmentBuyerRequirement.isLookForOther()) {
                 queryString += " and au.projectId = '" + apartmentBuyerRequirement.getPreferedProjectId() + "' ";
             } else {
-                //if (!apartmentBuyerRequirement.getAcceptableLocations().isEmpty()) {
-                for (DOLocation acceptableLocation : apartmentBuyerRequirement.getAcceptableLocations()) {
-                    locationString += " , point({latitude: " + acceptableLocation.getLatitude() + ", longitude: " + acceptableLocation.getLongitude() + "})";
-                }
-                locationString = locationString.replaceFirst(",", " WITH [") + "] AS centers ";
+                if (!apartmentBuyerRequirement.getAcceptableLocations().isEmpty()) {
 
-                afterQuery = " UNWIND centers AS center WITH au,p, center, point.distance(point({latitude: p.locationLatitude, longitude: p.locationLongitude}), center) AS distance "
-                        + " WHERE distance <=  " + apartmentBuyerRequirement.getAcceptableLocations().get(0).getRadius() * 1000 + " ";
-                // }
+                    for (DOLocation acceptableLocation : apartmentBuyerRequirement.getAcceptableLocations()) {
+                        locationString += " , point({latitude: " + acceptableLocation.getLatitude() + ", longitude: " + acceptableLocation.getLongitude() + "})";
+                    }
+                    locationString = locationString.replaceFirst(",", " WITH [") + "] AS centers ";
+
+                    if (apartmentBuyerRequirement.getPreferedProjectId() != null && !apartmentBuyerRequirement.getPreferedProjectId().isEmpty()) {
+
+                        afterQuery = " WHERE ( ANY(center IN centers WHERE point.distance(point({latitude: p.locationLatitude, longitude: p.locationLongitude}), center) <= " + apartmentBuyerRequirement.getAcceptableLocations().get(0).getRadius() * 1000 + ") OR au.projectId = '" + apartmentBuyerRequirement.getPreferedProjectId() + "')";
+
+                    } else {
+                        afterQuery = " UNWIND centers AS center WITH au,p, center, point.distance(point({latitude: p.locationLatitude, longitude: p.locationLongitude}), center) AS distance "
+                                + " WHERE distance <=  " + apartmentBuyerRequirement.getAcceptableLocations().get(0).getRadius() * 1000 + " ";
+
+                    }
+
+                }
             }
 
             queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + apartmentBuyerRequirement.getBuyerRequirementId() + "'} ) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(osi:SellInformation) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ori:RentInformation) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId})  RETURN DISTINCT au,p,pr,r,ori,osi,s,ra,sa";
