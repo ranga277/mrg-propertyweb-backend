@@ -479,7 +479,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
                     if (apartmentBuyerRequirement.getPreferedProjectId() != null && !apartmentBuyerRequirement.getPreferedProjectId().isEmpty()) {
 
-                        afterQuery = " WHERE ( ANY(center IN centers WHERE point.distance(point({latitude: p.locationLatitude, longitude: p.locationLongitude}), center) <= " + apartmentBuyerRequirement.getAcceptableLocations().get(0).getRadius() * 1000 + ") OR au.projectId = '" + apartmentBuyerRequirement.getPreferedProjectId() + "')";
+                        afterQuery = " WITH au, p, centers WHERE ( ANY(center IN centers WHERE point.distance(point({latitude: p.locationLatitude, longitude: p.locationLongitude}), center) <= " + apartmentBuyerRequirement.getAcceptableLocations().get(0).getRadius() * 1000 + ") OR au.projectId = '" + apartmentBuyerRequirement.getPreferedProjectId() + "')";
 
                     } else {
                         afterQuery = " UNWIND centers AS center WITH au,p, center, point.distance(point({latitude: p.locationLatitude, longitude: p.locationLongitude}), center) AS distance "
