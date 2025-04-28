@@ -279,6 +279,12 @@ public class DAOPromotion implements IDAOPromotion {
                 params.put("demographics", promotion.getJsonArray("demographics").toString());
                 qString += "demographics:$demographics,";
             }
+
+            if (promotion.containsKey("socialMediaFrequency")) {
+                params.put("socialMediaFrequency", promotion.getJsonArray("socialMediaFrequency").toString());
+                qString += "socialMediaFrequency:$socialMediaFrequency,";
+            }
+
             if (promotion.containsKey("duration")) {
                 JsonObject duration = promotion.getJsonObject("duration");
                 if (duration != null) {
@@ -421,6 +427,10 @@ public class DAOPromotion implements IDAOPromotion {
             if (promotion.containsKey("demographics")) {
                 params.put("demographics", promotion.getJsonArray("demographics").toString());
                 qString += "p.demographics = $demographics,";
+            }
+            if (promotion.containsKey("socialMediaFrequency")) {
+                params.put("socialMediaFrequency", promotion.getJsonArray("socialMediaFrequency").toString());
+                qString += "p.socialMediaFrequency = $socialMediaFrequency,";
             }
 
             if (promotion.containsKey("duration")) {

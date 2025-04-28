@@ -751,6 +751,10 @@ public class PropertyManager implements IPropertyManager {
                     if (!promotion.containsKey("demographics")) {
                         throw new DoesNotExistException("demographics does not exist.");
                     }
+                    if (!promotion.containsKey("socialMediaFrequency")) {
+                        throw new DoesNotExistException("socialMediaFrequency does not exist.");
+                    }
+
                     if (!promotion.containsKey("adLink")) {
                         throw new DoesNotExistException("adLink does not exist.");
                     }
@@ -1055,6 +1059,9 @@ public class PropertyManager implements IPropertyManager {
                     }
                     if (!promotion.containsKey("demographics")) {
                         throw new DoesNotExistException("demographics does not exist.");
+                    }
+                    if (!promotion.containsKey("socialMediaFrequency")) {
+                        throw new DoesNotExistException("socialMediaFrequency does not exist.");
                     }
                     if (!promotion.containsKey("adLink")) {
                         throw new DoesNotExistException("adLink does not exist.");

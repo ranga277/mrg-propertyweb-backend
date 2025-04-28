@@ -967,6 +967,7 @@ public class DAODataFillUtil {
                 promotion.add("duration", getAsJsonObject(vData.get("duration")));
                 promotion.addProperty("frequency", getAsString(vData.get("frequency")));
                 promotion.add("demographics", getAsJsonArray(vData.get("demographics")));
+                promotion.add("socialMediaFrequency", getAsJsonArray(vData.get("socialMediaFrequency")));
                 promotion.addProperty("adLink", getAsString(vData.get("adLink")));
             }
             break;
