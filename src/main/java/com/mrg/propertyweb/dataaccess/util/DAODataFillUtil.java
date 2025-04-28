@@ -1019,7 +1019,7 @@ public class DAODataFillUtil {
         promotion.addProperty("promotionPlanId", getAsString(vData.get("promotionPlanId")));
         promotion.add("checklist", getAsJsonObject(vData.get("checklist")));
         promotion.add("adContent", getAsJsonObject(vData.get("adContent")));
-        promotion.add("finalAdImage", getAsJsonObject(vData.get("finalAdImage")));
+        promotion.add("finalAdImages", getAsJsonArray(vData.get("finalAdImages")));
         return promotion;
     }
 

@@ -361,13 +361,12 @@ public class DAOPromotion implements IDAOPromotion {
                 qString += "checklist:$checklist,";
             }
 
-            if (promotion.containsKey("finalAdImage")) {
-                JsonObject finalAdImage = promotion.getJsonObject("finalAdImage");
-                if (finalAdImage != null) {
-                    params.put("finalAdImage", finalAdImage.encode());
-                    qString += "finalAdImage:$finalAdImage,";
+            if (promotion.containsKey("finalAdImages")) {
+                JsonArray finalAdImages = promotion.getJsonArray("finalAdImages");
+                if (finalAdImages != null) {
+                    params.put("finalAdImages", finalAdImages.encode());
+                    qString += "finalAdImages:$finalAdImages,";
                 }
-
             }
 
             qString = qString
@@ -507,13 +506,12 @@ public class DAOPromotion implements IDAOPromotion {
                 qString += "p.checklist = $checklist,";
             }
 
-            if (promotion.containsKey("finalAdImage")) {
-                JsonObject finalAdImage = promotion.getJsonObject("finalAdImage");
-                if (finalAdImage != null) {
-                    params.put("finalAdImage", finalAdImage.encode());
-                    qString += "p.finalAdImage = $finalAdImage,";
+            if (promotion.containsKey("finalAdImages")) {
+                JsonArray finalAdImages = promotion.getJsonArray("finalAdImages");
+                if (finalAdImages != null) {
+                    params.put("finalAdImages", finalAdImages.encode());
+                    qString += "p.finalAdImages = $finalAdImages,";
                 }
-
             }
 
             qString += "p.updatedAt = $updatedAt";
