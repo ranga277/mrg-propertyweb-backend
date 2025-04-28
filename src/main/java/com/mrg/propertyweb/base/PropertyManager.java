@@ -711,6 +711,7 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("contentApproved", false);
                     checklist.put("artworkPrepared", false);
                     checklist.put("emailed", false);
+                    checklist.put("readyToPublish", false);
                     checklist.put("advertisedWeeks", advertisedWeeks);
                     checklist.put("completed", false);
 
@@ -728,8 +729,10 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("headingApproved", false);
                     checklist.put("contentApproved", false);
                     checklist.put("photographsSelected", false);
-                    checklist.put("campaignStarted", false);
+                    checklist.put("readyToPublish", false);
+                    checklist.put("published", false);
                     checklist.put("emailed", false);
+                    checklist.put("removeRequired", false);
                     checklist.put("adRemoved", false);
 
                 }
@@ -748,6 +751,10 @@ public class PropertyManager implements IPropertyManager {
                     if (!promotion.containsKey("demographics")) {
                         throw new DoesNotExistException("demographics does not exist.");
                     }
+                    if (!promotion.containsKey("socialMediaFrequency")) {
+                        throw new DoesNotExistException("socialMediaFrequency does not exist.");
+                    }
+
                     if (!promotion.containsKey("adLink")) {
                         throw new DoesNotExistException("adLink does not exist.");
                     }
@@ -759,6 +766,8 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("contentApproved", false);
                     checklist.put("photographsSelected", false);
                     checklist.put("artworkApproved", false);
+                    checklist.put("readyToPost", false);
+                    checklist.put("Posted", false);
                     checklist.put("campaignStarted", false);
                     checklist.put("emailed", false);
                     checklist.put("adRemoved", false);
@@ -781,6 +790,7 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("orderGiven", false);
                     checklist.put("installed", false);
                     checklist.put("emailed", false);
+                    checklist.put("boardsRemoved", false);
                     checklist.put("completed", false);
                     checklist.put("weatherResistantMaterialConsidered", false);
                     checklist.put("StandardsComplied", false);
@@ -906,14 +916,17 @@ public class PropertyManager implements IPropertyManager {
 
                 }
             }
-            if (promotion.containsKey("finalAdImage")) {
-                JsonObject finalAdImage = promotion.getJsonObject("finalAdImage");
-                if (finalAdImage != null) {
-                    String documentId = InputValidatorUtil.validateStringProperty("Document Id", finalAdImage.getString("documentId"));
-                    if (!daoDocument.isExistsById(documentId)) {
-                        throw new DoesNotExistException("Document Id does not exist in finalAdImage. Document Id : " + documentId);
-                    }
 
+            if (promotion.containsKey("finalAdImages")) {
+                JsonArray finalAdImages = promotion.getJsonArray("finalAdImages");
+                if (finalAdImages != null) {
+                    for (int i = 0; i < finalAdImages.size(); i++) {
+                        JsonObject document = finalAdImages.getJsonObject(i);
+                        String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getString("documentId"));
+                        if (!daoDocument.isExistsById(documentId)) {
+                            throw new DoesNotExistException("Document Id does not exist in finalAdImage. Document Id : " + documentId);
+                        }
+                    }
                 }
             }
 
@@ -1007,6 +1020,7 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("contentApproved", false);
                     checklist.put("artworkPrepared", false);
                     checklist.put("emailed", false);
+                    checklist.put("readyToPublish", false);
                     checklist.put("advertisedWeeks", advertisedWeeks);
                     checklist.put("completed", false);
 
@@ -1024,8 +1038,10 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("headingApproved", false);
                     checklist.put("contentApproved", false);
                     checklist.put("photographsSelected", false);
-                    checklist.put("campaignStarted", false);
+                    checklist.put("readyToPublish", false);
+                    checklist.put("published", false);
                     checklist.put("emailed", false);
+                    checklist.put("removeRequired", false);
                     checklist.put("adRemoved", false);
 
                 }
@@ -1044,6 +1060,9 @@ public class PropertyManager implements IPropertyManager {
                     if (!promotion.containsKey("demographics")) {
                         throw new DoesNotExistException("demographics does not exist.");
                     }
+                    if (!promotion.containsKey("socialMediaFrequency")) {
+                        throw new DoesNotExistException("socialMediaFrequency does not exist.");
+                    }
                     if (!promotion.containsKey("adLink")) {
                         throw new DoesNotExistException("adLink does not exist.");
                     }
@@ -1055,6 +1074,8 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("contentApproved", false);
                     checklist.put("photographsSelected", false);
                     checklist.put("artworkApproved", false);
+                    checklist.put("readyToPost", false);
+                    checklist.put("Posted", false);
                     checklist.put("campaignStarted", false);
                     checklist.put("emailed", false);
                     checklist.put("adRemoved", false);
@@ -1077,6 +1098,7 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("orderGiven", false);
                     checklist.put("installed", false);
                     checklist.put("emailed", false);
+                    checklist.put("boardsRemoved", false);
                     checklist.put("completed", false);
                     checklist.put("weatherResistantMaterialConsidered", false);
                     checklist.put("StandardsComplied", false);
@@ -1199,6 +1221,19 @@ public class PropertyManager implements IPropertyManager {
                         }
                     }
 
+                }
+            }
+
+            if (promotion.containsKey("finalAdImages")) {
+                JsonArray finalAdImages = promotion.getJsonArray("finalAdImages");
+                if (finalAdImages != null) {
+                    for (int i = 0; i < finalAdImages.size(); i++) {
+                        JsonObject document = finalAdImages.getJsonObject(i);
+                        String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getString("documentId"));
+                        if (!daoDocument.isExistsById(documentId)) {
+                            throw new DoesNotExistException("Document Id does not exist in finalAdImage. Document Id : " + documentId);
+                        }
+                    }
                 }
             }
 

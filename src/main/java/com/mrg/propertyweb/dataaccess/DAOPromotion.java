@@ -279,6 +279,12 @@ public class DAOPromotion implements IDAOPromotion {
                 params.put("demographics", promotion.getJsonArray("demographics").toString());
                 qString += "demographics:$demographics,";
             }
+
+            if (promotion.containsKey("socialMediaFrequency")) {
+                params.put("socialMediaFrequency", promotion.getJsonArray("socialMediaFrequency").toString());
+                qString += "socialMediaFrequency:$socialMediaFrequency,";
+            }
+
             if (promotion.containsKey("duration")) {
                 JsonObject duration = promotion.getJsonObject("duration");
                 if (duration != null) {
@@ -361,13 +367,12 @@ public class DAOPromotion implements IDAOPromotion {
                 qString += "checklist:$checklist,";
             }
 
-            if (promotion.containsKey("finalAdImage")) {
-                JsonObject finalAdImage = promotion.getJsonObject("finalAdImage");
-                if (finalAdImage != null) {
-                    params.put("finalAdImage", finalAdImage.encode());
-                    qString += "finalAdImage:$finalAdImage,";
+            if (promotion.containsKey("finalAdImages")) {
+                JsonArray finalAdImages = promotion.getJsonArray("finalAdImages");
+                if (finalAdImages != null) {
+                    params.put("finalAdImages", finalAdImages.encode());
+                    qString += "finalAdImages:$finalAdImages,";
                 }
-
             }
 
             qString = qString
@@ -422,6 +427,10 @@ public class DAOPromotion implements IDAOPromotion {
             if (promotion.containsKey("demographics")) {
                 params.put("demographics", promotion.getJsonArray("demographics").toString());
                 qString += "p.demographics = $demographics,";
+            }
+            if (promotion.containsKey("socialMediaFrequency")) {
+                params.put("socialMediaFrequency", promotion.getJsonArray("socialMediaFrequency").toString());
+                qString += "p.socialMediaFrequency = $socialMediaFrequency,";
             }
 
             if (promotion.containsKey("duration")) {
@@ -507,13 +516,12 @@ public class DAOPromotion implements IDAOPromotion {
                 qString += "p.checklist = $checklist,";
             }
 
-            if (promotion.containsKey("finalAdImage")) {
-                JsonObject finalAdImage = promotion.getJsonObject("finalAdImage");
-                if (finalAdImage != null) {
-                    params.put("finalAdImage", finalAdImage.encode());
-                    qString += "p.finalAdImage = $finalAdImage,";
+            if (promotion.containsKey("finalAdImages")) {
+                JsonArray finalAdImages = promotion.getJsonArray("finalAdImages");
+                if (finalAdImages != null) {
+                    params.put("finalAdImages", finalAdImages.encode());
+                    qString += "p.finalAdImages = $finalAdImages,";
                 }
-
             }
 
             qString += "p.updatedAt = $updatedAt";
