@@ -181,6 +181,7 @@ public class CommonManager implements ICommonManager {
                 case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
                 case "PROMOTION_WEB_PROMOTION_ADSIZES":
                 case "PROMOTION_WEB_PROMOTION_SITE_NAMES":
+                case "INVOICE_DOCUMENT":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -228,6 +229,7 @@ public class CommonManager implements ICommonManager {
                 case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
                 case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
                 case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+                case "INVOICE_DOCUMENT":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -277,6 +279,7 @@ public class CommonManager implements ICommonManager {
                 case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
                 case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
                 case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+                case "INVOICE_DOCUMENT":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -345,6 +348,7 @@ public class CommonManager implements ICommonManager {
                 case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
                 case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
                 case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+                case "INVOICE_DOCUMENT":
 
                     break;
                 default:
