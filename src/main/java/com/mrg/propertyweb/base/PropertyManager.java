@@ -8,6 +8,7 @@ package com.mrg.propertyweb.base;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
+import com.mrg.propertyweb.dataaccess.IDAOApartmentProject;
 import com.mrg.propertyweb.dataaccess.IDAOApartmentUnit;
 import com.mrg.propertyweb.dataaccess.IDAOBuyer;
 import com.mrg.propertyweb.dataaccess.IDAOCommunicationTrail;
@@ -28,6 +29,7 @@ import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
 import com.mrg.propertyweb.dataobject.DOAgent;
+import com.mrg.propertyweb.dataobject.DOApartmentProject;
 import com.mrg.propertyweb.dataobject.DOApartmentUnit;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
@@ -173,9 +175,10 @@ public class PropertyManager implements IPropertyManager {
         String outpuPath = "";
         daoProperty = daoFactory.getPropertyDAO();
         IDAOBuyer daoBuyer = daoFactory.getBuyerDAO();
-        //IDAOApartmentUnit daoApartment = daoFactory.getApartmentUnitDAO();
+        IDAOApartmentProject daoApartmentProject = daoFactory.getApartmentProjectDAO();
+        IDAOApartmentUnit daoApartment = daoFactory.getApartmentUnitDAO();
         IDAOHouse daoHouse = daoFactory.getHouseDAO();
-        //IDAOLand daoLand = daoFactory.getLandDAO();
+        IDAOLand daoLand = daoFactory.getLandDAO();
         PDFCreator pdfCreator = new PDFCreator();
         try {
 
@@ -198,18 +201,19 @@ public class PropertyManager implements IPropertyManager {
             String reportId = pid + "_" + buyerId;
             switch (property.getPropertyClass()) {
                 case DataUtil.PROPERTY_CLASS_APARTMENT: {
-                    //DOApartmentUnit apartmentUnit = daoApartment.get(pid);
-                    throw new NotImplementedException();
-                    //break;
+                    DOApartmentUnit apartmentUnit = daoApartment.get(pid);
+                    DOApartmentProject apartmentProject = daoApartmentProject.get(apartmentUnit.getProjectId());
+                    outpuPath = pdfCreator.apartmentUnitReport(reportId, apartmentUnit, apartmentProject, workflowList);
+                    break;
                 }
                 case DataUtil.PROPERTY_CLASS_HOUSE:
                     DOHouse house = daoHouse.get(pid);
                     outpuPath = pdfCreator.houseReport(reportId, house, workflowList);
                     break;
                 case DataUtil.PROPERTY_CLASS_LAND:
-                    //DOLand land = daoLand.get(pid);
-                    throw new NotImplementedException();
-                //break;
+                    DOLand land = daoLand.get(pid);
+                    outpuPath = pdfCreator.landReport(reportId, land, workflowList);
+                    break;
                 case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
                     throw new NotImplementedException();
                 default:
