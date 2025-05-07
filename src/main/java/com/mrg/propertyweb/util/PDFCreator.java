@@ -735,6 +735,10 @@ public class PDFCreator extends PdfPageEventHelper {
             dataList.add(value);
 
         }
+
+        if (!dataList.isEmpty()) {
+            listOfList.add(dataList);
+        }
         return listOfList;
     }
 
