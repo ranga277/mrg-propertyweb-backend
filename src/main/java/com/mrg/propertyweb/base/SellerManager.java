@@ -90,6 +90,9 @@ public class SellerManager implements ISellerManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
+            String id = InputValidatorUtil.fillDefaultPropertyValues(seller.getSellerId());
+            seller.setSellerId(id);
+
 //            String fullName = InputValidatorUtil.validateStringProperty("Full Name", seller.getFullName());
 //            seller.setFullName(fullName);
             String primaryContactNumber = InputValidatorUtil.validateStringProperty("Primary Contact Number", seller.getPrimaryContactNumber());

@@ -57,7 +57,11 @@ public class DAOSeller implements IDAOSeller {
 
         try {
 
-            String id = UUID.randomUUID().toString();
+            String id = seller.getSellerId();
+            if (id.isEmpty()) {
+                id = UUID.randomUUID().toString();
+            }
+            //String id = UUID.randomUUID().toString();
 
             long currentTime = Instant.now().getEpochSecond();
 
