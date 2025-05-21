@@ -93,6 +93,8 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             params.put("noOfParkingsFilter", buyerRequirement.isNoOfParkingsFilter());
             params.put("noOfCoveredParkings", buyerRequirement.getNoOfCoveredParkings());
             params.put("noOfUnCoveredParkings", buyerRequirement.getNoOfUnCoveredParkings());
+            params.put("locationVerified", buyerRequirement.isLocationVerified());
+            params.put("recommended", buyerRequirement.isRecommended());
 
             String qString = "CREATE (br:BuyerRequirement {"
                     + "buyerRequirementId:$buyerRequirementId,"
@@ -101,6 +103,8 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     + "propertyClass:$propertyClass,"
                     + "categories:$categories,"
                     + "transactionType:$transactionType,"
+                    + "locationVerified:$locationVerified,"
+                    + "recommended:$recommended,"
                     + "createdAt:$createdAt,"
                     + "updatedAt:$updatedAt,"
                     + "deleted:$deleted"
@@ -219,12 +223,16 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             params.put("noOfParkingsFilter", buyerRequirement.isNoOfParkingsFilter());
             params.put("noOfCoveredParkings", buyerRequirement.getNoOfCoveredParkings());
             params.put("noOfUnCoveredParkings", buyerRequirement.getNoOfUnCoveredParkings());
+            params.put("locationVerified", buyerRequirement.isLocationVerified());
+            params.put("recommended", buyerRequirement.isRecommended());
 
             String qString = "MATCH (br:BuyerRequirement {"
                     + "buyerRequirementId:$buyerRequirementId}) "
                     + "SET  br.name = $name,"
                     + "br.categories = $categories,"
                     + "br.transactionType = $transactionType,"
+                    + "br.locationVerified = $locationVerified,"
+                    + "br.recommended = $recommended,"
                     + "br.updatedAt = $updatedAt";
 
             qString += " CREATE (br) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->(:HouseBuyerRequirement  {"

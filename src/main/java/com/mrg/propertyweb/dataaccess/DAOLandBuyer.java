@@ -81,6 +81,8 @@ public class DAOLandBuyer implements IDAOLandBuyer {
             params.put("utilitiesAndInfrastructure", buyerRequirement.getUtilitiesAndInfrastructure());
             params.put("boundaries", buyerRequirement.getBoundaries());
             params.put("soilCondition", buyerRequirement.getSoilCondition());
+            params.put("locationVerified", buyerRequirement.isLocationVerified());
+            params.put("recommended", buyerRequirement.isRecommended());
 
             String qString = "CREATE (br:BuyerRequirement {"
                     + "buyerRequirementId:$buyerRequirementId,"
@@ -89,6 +91,8 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                     + "propertyClass:$propertyClass,"
                     + "categories:$categories,"
                     + "transactionType:$transactionType,"
+                    + "locationVerified:$locationVerified,"
+                    + "recommended:$recommended,"
                     + "createdAt:$createdAt,"
                     + "updatedAt:$updatedAt,"
                     + "deleted:$deleted"
@@ -191,12 +195,16 @@ public class DAOLandBuyer implements IDAOLandBuyer {
             params.put("utilitiesAndInfrastructure", buyerRequirement.getUtilitiesAndInfrastructure());
             params.put("boundaries", buyerRequirement.getBoundaries());
             params.put("soilCondition", buyerRequirement.getSoilCondition());
+            params.put("locationVerified", buyerRequirement.isLocationVerified());
+            params.put("recommended", buyerRequirement.isRecommended());
 
             String qString = "MATCH (br:BuyerRequirement {"
                     + "buyerRequirementId:$buyerRequirementId}) "
                     + "SET  br.name = $name,"
                     + "br.categories = $categories,"
                     + "br.transactionType = $transactionType,"
+                    + "br.locationVerified = $locationVerified,"
+                    + "br.recommended = $recommended,"
                     + "br.updatedAt = $updatedAt";
 
             qString += " CREATE (br) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->(:LandBuyerRequirement  {"

@@ -19,6 +19,8 @@ public class DOBuyerRequirement {
     private String propertyClass;
     private ArrayList<String> categories = new ArrayList<>();
     private String transactionType;
+    private boolean locationVerified;
+    private boolean recommended;
     private long createdAt;
     private long updatedAt;
 
@@ -68,6 +70,22 @@ public class DOBuyerRequirement {
 
     public void setTransactionType(String transactionType) {
         this.transactionType = transactionType;
+    }
+
+    public boolean isLocationVerified() {
+        return locationVerified;
+    }
+
+    public void setLocationVerified(boolean locationVerified) {
+        this.locationVerified = locationVerified;
+    }
+
+    public boolean isRecommended() {
+        return recommended;
+    }
+
+    public void setRecommended(boolean recommended) {
+        this.recommended = recommended;
     }
 
     public long getCreatedAt() {
