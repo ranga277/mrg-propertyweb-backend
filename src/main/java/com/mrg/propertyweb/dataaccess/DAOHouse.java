@@ -6,13 +6,11 @@
 package com.mrg.propertyweb.dataaccess;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonArray;
 import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
-import com.mrg.propertyweb.dataaccess.util.DAOIDGenerator;
 import com.mrg.propertyweb.dataobject.DODistance;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOHouse;
@@ -150,6 +148,13 @@ public class DAOHouse implements IDAOHouse {
             params.put("promotionalTargetBudget", house.getPromotionalTargetBudget());
             params.put("promotionDeadline", house.getPromotionDeadline());
             params.put("data", gson.toJson(house.getData()));
+            params.put("locationVerified", house.isLocationVerified());
+            params.put("recommended", house.isRecommended());
+            params.put("unaccompaniedViewingPermitted", house.isUnaccompaniedViewingPermitted());
+            params.put("uniqueSellingProposition", house.getUniqueSellingProposition());
+            params.put("technicalBrandedFeatures", house.getTechnicalBrandedFeatures());
+            params.put("aestheticDesignFeatures", house.getAestheticDesignFeatures());
+            params.put("inspectionArrangements", house.getInspectionArrangements());
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
             params.put("yearOfConstruction", house.getYearOfConstruction());
@@ -237,6 +242,13 @@ public class DAOHouse implements IDAOHouse {
                     + "promotionalTargetBudget:$promotionalTargetBudget, "
                     + "promotionDeadline:$promotionDeadline, "
                     + "data:$data, "
+                    + "locationVerified:$locationVerified, "
+                    + "recommended:$recommended, "
+                    + "unaccompaniedViewingPermitted:$unaccompaniedViewingPermitted, "
+                    + "uniqueSellingProposition:$uniqueSellingProposition, "
+                    + "technicalBrandedFeatures:$technicalBrandedFeatures, "
+                    + "aestheticDesignFeatures:$aestheticDesignFeatures, "
+                    + "inspectionArrangements:$inspectionArrangements, "
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
                     + "updatedAt:0, "
@@ -476,6 +488,13 @@ public class DAOHouse implements IDAOHouse {
             params.put("yearOfConstruction", house.getYearOfConstruction());
             params.put("houseAtLandValue", house.isHouseAtLandValue());
             params.put("data", gson.toJson(house.getData()));
+            params.put("locationVerified", house.isLocationVerified());
+            params.put("recommended", house.isRecommended());
+            params.put("unaccompaniedViewingPermitted", house.isUnaccompaniedViewingPermitted());
+            params.put("uniqueSellingProposition", house.getUniqueSellingProposition());
+            params.put("technicalBrandedFeatures", house.getTechnicalBrandedFeatures());
+            params.put("aestheticDesignFeatures", house.getAestheticDesignFeatures());
+            params.put("inspectionArrangements", house.getInspectionArrangements());
 
             String deleteQString = "MATCH (h:House {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
@@ -568,6 +587,13 @@ public class DAOHouse implements IDAOHouse {
                     + "p.promotionalTargetBudget = $promotionalTargetBudget, "
                     + "p.promotionDeadline = $promotionDeadline, "
                     + "p.data = $data, "
+                    + "p.locationVerified = $locationVerified, "
+                    + "p.recommended = $recommended, "
+                    + "p.unaccompaniedViewingPermitted = $unaccompaniedViewingPermitted, "
+                    + "p.uniqueSellingProposition = $uniqueSellingProposition, "
+                    + "p.technicalBrandedFeatures = $technicalBrandedFeatures, "
+                    + "p.aestheticDesignFeatures = $aestheticDesignFeatures, "
+                    + "p.inspectionArrangements = $inspectionArrangements, "
                     + "p.updatedAt = $updatedAt";
 
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && house.getSellInformation() != null) {

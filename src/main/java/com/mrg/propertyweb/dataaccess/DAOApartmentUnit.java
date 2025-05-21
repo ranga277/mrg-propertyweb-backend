@@ -125,6 +125,13 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("promotionalTargetBudget", apartmentUnit.getPromotionalTargetBudget());
             params.put("promotionDeadline", apartmentUnit.getPromotionDeadline());
             params.put("data", gson.toJson(apartmentUnit.getData()));
+            params.put("locationVerified", apartmentUnit.isLocationVerified());
+            params.put("recommended", apartmentUnit.isRecommended());
+            params.put("unaccompaniedViewingPermitted", apartmentUnit.isUnaccompaniedViewingPermitted());
+            params.put("uniqueSellingProposition", apartmentUnit.getUniqueSellingProposition());
+            params.put("technicalBrandedFeatures", apartmentUnit.getTechnicalBrandedFeatures());
+            params.put("aestheticDesignFeatures", apartmentUnit.getAestheticDesignFeatures());
+            params.put("inspectionArrangements", apartmentUnit.getInspectionArrangements());
 
             String qString = "CREATE (au:ApartmentUnit {"
                     + "pid:$pid,"
@@ -184,6 +191,13 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "promotionalTargetBudget:$promotionalTargetBudget, "
                     + "promotionDeadline:$promotionDeadline, "
                     + "data:$data, "
+                    + "locationVerified:$locationVerified, "
+                    + "recommended:$recommended, "
+                    + "unaccompaniedViewingPermitted:$unaccompaniedViewingPermitted, "
+                    + "uniqueSellingProposition:$uniqueSellingProposition, "
+                    + "technicalBrandedFeatures:$technicalBrandedFeatures, "
+                    + "aestheticDesignFeatures:$aestheticDesignFeatures, "
+                    + "inspectionArrangements:$inspectionArrangements, "
                     + "updatedAt:0,"
                     + "deleted:false"
                     + "} )";
@@ -378,6 +392,13 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("promotionalTargetBudget", apartmentUnit.getPromotionalTargetBudget());
             params.put("promotionDeadline", apartmentUnit.getPromotionDeadline());
             params.put("data", gson.toJson(apartmentUnit.getData()));
+            params.put("locationVerified", apartmentUnit.isLocationVerified());
+            params.put("recommended", apartmentUnit.isRecommended());
+            params.put("unaccompaniedViewingPermitted", apartmentUnit.isUnaccompaniedViewingPermitted());
+            params.put("uniqueSellingProposition", apartmentUnit.getUniqueSellingProposition());
+            params.put("technicalBrandedFeatures", apartmentUnit.getTechnicalBrandedFeatures());
+            params.put("aestheticDesignFeatures", apartmentUnit.getAestheticDesignFeatures());
+            params.put("inspectionArrangements", apartmentUnit.getInspectionArrangements());
 
             String deleteQString = "MATCH (au:ApartmentUnit {pid:$pid})-[HAS_PROPERTY]-> (pr:Property) "
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_PARKING + "]-(p:ApartmentUnitParking)"
@@ -443,6 +464,13 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.promotionalTargetBudget = $promotionalTargetBudget, "
                     + "p.promotionDeadline = $promotionDeadline, "
                     + "p.data = $data, "
+                    + "p.locationVerified = $locationVerified, "
+                    + "p.recommended = $recommended, "
+                    + "p.unaccompaniedViewingPermitted = $unaccompaniedViewingPermitted, "
+                    + "p.uniqueSellingProposition = $uniqueSellingProposition, "
+                    + "p.technicalBrandedFeatures = $technicalBrandedFeatures, "
+                    + "p.aestheticDesignFeatures = $aestheticDesignFeatures, "
+                    + "p.inspectionArrangements = $inspectionArrangements, "
                     + "p.updatedAt = $updatedAt";
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && apartmentUnit.getSellInformation() != null) {
