@@ -115,6 +115,9 @@ public class BuyerVerticle extends AbstractVerticle {
                 case "buyer_requirement.list":
                     result = buyerRequirementList(req.getJsonObject("data"));
                     break;
+                case "buyer_requirement.count":
+                    result = buyerRequirementCount(req.getJsonObject("data"));
+                    break;
                 case "buyer_requirement.match_list_by_id":
                     result = buyerRequirementMatchListById(req.getJsonObject("data"));
                     break;
@@ -211,8 +214,14 @@ public class BuyerVerticle extends AbstractVerticle {
 
     private JsonArray buyerRequirementList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
-        ArrayList<DOBuyerRequirement> result = buyerManager.buyerRequirementList(request.getString("buyerId"), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
+        ArrayList<DOBuyerRequirement> result = buyerManager.buyerRequirementList(request.getString("buyerId"), listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject buyerRequirementCount(JsonObject request) throws CustomException {
+        DOCountRequest countRequest = gson.fromJson(request.encode(), DOCountRequest.class);
+        DOListCountResult result = buyerManager.buyerRequirementcount(request.getString("buyerId"), countRequest.getFilterData());
+        return new JsonObject(gson.toJson(result));
     }
 
     private JsonArray buyerRequirementMatchListById(JsonObject request) throws CustomException {

@@ -139,13 +139,26 @@ public interface IBuyerManager {
      * get Buyer Requirement list
      *
      * @param buyerId
+     * @param skip
+     * @param limit
      * @param filterData
      * @param orderFields
      * @param isDescending
      * @return buyer requirement list
      * @throws CustomException
      */
-    public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+    public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+
+    /**
+     *
+     * get buyer requirement count
+     *
+     * @param buyerId
+     * @param filterData
+     * @return buyer requirement count
+     * @throws CustomException
+     */
+    public DOListCountResult buyerRequirementcount(String buyerId, List<DOPropertyFilter> filterData) throws CustomException;
 
     /**
      * get buyer requirement match list

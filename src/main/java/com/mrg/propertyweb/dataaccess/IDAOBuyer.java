@@ -41,7 +41,7 @@ public interface IDAOBuyer {
 
     public String getStatus(String buyerId) throws CustomException;
 
-    public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+    public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     public int buyerRequirementCount(String buyerId, List<DOPropertyFilter> filterData) throws CustomException;
 

@@ -119,7 +119,6 @@ public class BuyerManager implements IBuyerManager {
 //                    }
 //                }
 //            }
-
             String address = InputValidatorUtil.fillDefaultPropertyValues(buyer.getAddress());
             buyer.setAddress(address);
 
@@ -212,7 +211,6 @@ public class BuyerManager implements IBuyerManager {
 //                    }
 //                }
 //            }
-
             String address = InputValidatorUtil.fillDefaultPropertyValues(buyer.getAddress());
             buyer.setAddress(address);
 
@@ -233,7 +231,7 @@ public class BuyerManager implements IBuyerManager {
 
             String idType = InputValidatorUtil.fillDefaultPropertyValues(buyer.getIdType());
             buyer.setIdType(idType);
-            
+
             if (buyer.getOverseasNumber() == null) {
                 buyer.setOverseasNumber(new com.google.gson.JsonObject());
             }
@@ -778,12 +776,49 @@ public class BuyerManager implements IBuyerManager {
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+    public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         daoBuyer = daoFactory.getBuyerDAO();
         try {
+            if (skip <= 0) {
+                skip = 0;
+            }
+            if (limit <= 0) {
+                limit = 20;
+            }
 
-            return daoBuyer.buyerRequirementList(buyerId, filterData, orderFields, isDescending);
+            buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyerId);
+
+            if (!daoBuyer.isExistsById(buyerId)) {
+                throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
+            }
+
+            return daoBuyer.buyerRequirementList(buyerId, skip, limit, filterData, orderFields, isDescending);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOListCountResult buyerRequirementcount(String buyerId, List<DOPropertyFilter> filterData) throws CustomException {
+        daoBuyer = daoFactory.getBuyerDAO();
+        DOListCountResult countResult = new DOListCountResult();
+        try {
+
+            buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyerId);
+
+            if (!daoBuyer.isExistsById(buyerId)) {
+                throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
+            }
+
+            countResult.setCount(daoBuyer.buyerRequirementCount(buyerId, filterData));
+
+            return countResult;
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
