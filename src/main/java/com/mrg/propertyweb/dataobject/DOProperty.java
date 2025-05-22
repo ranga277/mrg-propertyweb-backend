@@ -60,6 +60,13 @@ public class DOProperty {
     private double promotionalTargetBudget;
     private long promotionDeadline;
     private JsonObject data;
+    private boolean locationVerified;
+    private boolean recommended;
+    private boolean unaccompaniedViewingPermitted;
+    private String uniqueSellingProposition;
+    private String technicalBrandedFeatures;
+    private String aestheticDesignFeatures;
+    private String inspectionArrangements;
     private long createdAt;
     private String createdBy;
     private long updatedAt;
@@ -424,16 +431,72 @@ public class DOProperty {
         this.promotionDeadline = promotionDeadline;
     }
 
-    public long getCreatedAt() {
-        return createdAt;
-    }
-
     public JsonObject getData() {
         return data;
     }
 
     public void setData(JsonObject data) {
         this.data = data;
+    }
+
+    public boolean isLocationVerified() {
+        return locationVerified;
+    }
+
+    public void setLocationVerified(boolean locationVerified) {
+        this.locationVerified = locationVerified;
+    }
+
+    public boolean isRecommended() {
+        return recommended;
+    }
+
+    public void setRecommended(boolean recommended) {
+        this.recommended = recommended;
+    }
+
+    public boolean isUnaccompaniedViewingPermitted() {
+        return unaccompaniedViewingPermitted;
+    }
+
+    public void setUnaccompaniedViewingPermitted(boolean unaccompaniedViewingPermitted) {
+        this.unaccompaniedViewingPermitted = unaccompaniedViewingPermitted;
+    }
+
+    public String getUniqueSellingProposition() {
+        return uniqueSellingProposition;
+    }
+
+    public void setUniqueSellingProposition(String uniqueSellingProposition) {
+        this.uniqueSellingProposition = uniqueSellingProposition;
+    }
+
+    public String getTechnicalBrandedFeatures() {
+        return technicalBrandedFeatures;
+    }
+
+    public void setTechnicalBrandedFeatures(String technicalBrandedFeatures) {
+        this.technicalBrandedFeatures = technicalBrandedFeatures;
+    }
+
+    public String getAestheticDesignFeatures() {
+        return aestheticDesignFeatures;
+    }
+
+    public void setAestheticDesignFeatures(String aestheticDesignFeatures) {
+        this.aestheticDesignFeatures = aestheticDesignFeatures;
+    }
+
+    public String getInspectionArrangements() {
+        return inspectionArrangements;
+    }
+
+    public void setInspectionArrangements(String inspectionArrangements) {
+        this.inspectionArrangements = inspectionArrangements;
+    }
+
+    public long getCreatedAt() {
+        return createdAt;
     }
 
     public void setCreatedAt(long createdAt) {

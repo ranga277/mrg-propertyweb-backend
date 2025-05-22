@@ -170,6 +170,13 @@ public class DAODataFillUtil {
         house.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
         house.setPromotionalTargetBudget(getAsDouble(vProperty.get("promotionalTargetBudget")));
         house.setPromotionDeadline(getAsLong(vProperty.get("promotionDeadline")));
+        house.setLocationVerified(getAsBoolean(vProperty.get("locationVerified")));
+        house.setRecommended(getAsBoolean(vProperty.get("recommended")));
+        house.setUnaccompaniedViewingPermitted(getAsBoolean(vProperty.get("unaccompaniedViewingPermitted")));
+        house.setUniqueSellingProposition(getAsString(vProperty.get("uniqueSellingProposition")));
+        house.setTechnicalBrandedFeatures(getAsString(vProperty.get("technicalBrandedFeatures")));
+        house.setAestheticDesignFeatures(getAsString(vProperty.get("aestheticDesignFeatures")));
+        house.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
 
         house.setName(getAsString(vHouse.get("name")));
         house.setAddressAssessmentNo(getAsString(vHouse.get("addressAssessmentNo")));
@@ -259,6 +266,13 @@ public class DAODataFillUtil {
         houseShare.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
         houseShare.setPromotionalTargetBudget(getAsDouble(vProperty.get("promotionalTargetBudget")));
         houseShare.setPromotionDeadline(getAsLong(vProperty.get("promotionDeadline")));
+        houseShare.setLocationVerified(getAsBoolean(vProperty.get("locationVerified")));
+        houseShare.setRecommended(getAsBoolean(vProperty.get("recommended")));
+        houseShare.setUnaccompaniedViewingPermitted(getAsBoolean(vProperty.get("unaccompaniedViewingPermitted")));
+        houseShare.setUniqueSellingProposition(getAsString(vProperty.get("uniqueSellingProposition")));
+        houseShare.setTechnicalBrandedFeatures(getAsString(vProperty.get("technicalBrandedFeatures")));
+        houseShare.setAestheticDesignFeatures(getAsString(vProperty.get("aestheticDesignFeatures")));
+        houseShare.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
 
         houseShare.setName(getAsString(vHouse.get("name")));
         houseShare.setAddressAssessmentNo(getAsString(vHouse.get("addressAssessmentNo")));
@@ -362,6 +376,13 @@ public class DAODataFillUtil {
         apartmentUnit.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
         apartmentUnit.setPromotionalTargetBudget(getAsDouble(vProperty.get("promotionalTargetBudget")));
         apartmentUnit.setPromotionDeadline(getAsLong(vProperty.get("promotionDeadline")));
+        apartmentUnit.setLocationVerified(getAsBoolean(vProperty.get("locationVerified")));
+        apartmentUnit.setRecommended(getAsBoolean(vProperty.get("recommended")));
+        apartmentUnit.setUnaccompaniedViewingPermitted(getAsBoolean(vProperty.get("unaccompaniedViewingPermitted")));
+        apartmentUnit.setUniqueSellingProposition(getAsString(vProperty.get("uniqueSellingProposition")));
+        apartmentUnit.setTechnicalBrandedFeatures(getAsString(vProperty.get("technicalBrandedFeatures")));
+        apartmentUnit.setAestheticDesignFeatures(getAsString(vProperty.get("aestheticDesignFeatures")));
+        apartmentUnit.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
         apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
@@ -425,6 +446,13 @@ public class DAODataFillUtil {
         apartmentUnit.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
         apartmentUnit.setPromotionalTargetBudget(getAsDouble(vProperty.get("promotionalTargetBudget")));
         apartmentUnit.setPromotionDeadline(getAsLong(vProperty.get("promotionDeadline")));
+        apartmentUnit.setLocationVerified(getAsBoolean(vProperty.get("locationVerified")));
+        apartmentUnit.setRecommended(getAsBoolean(vProperty.get("recommended")));
+        apartmentUnit.setUnaccompaniedViewingPermitted(getAsBoolean(vProperty.get("unaccompaniedViewingPermitted")));
+        apartmentUnit.setUniqueSellingProposition(getAsString(vProperty.get("uniqueSellingProposition")));
+        apartmentUnit.setTechnicalBrandedFeatures(getAsString(vProperty.get("technicalBrandedFeatures")));
+        apartmentUnit.setAestheticDesignFeatures(getAsString(vProperty.get("aestheticDesignFeatures")));
+        apartmentUnit.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
         apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
@@ -826,6 +854,8 @@ public class DAODataFillUtil {
         buyerRequirement.setPropertyClass(getAsString(vData.get("propertyClass")));
         buyerRequirement.setCategories(getAsArrayList(vData.get("categories")));
         buyerRequirement.setTransactionType(getAsString(vData.get("transactionType")));
+        buyerRequirement.setLocationVerified(getAsBoolean(vData.get("locationVerified")));
+        buyerRequirement.setRecommended(getAsBoolean(vData.get("recommended")));
         buyerRequirement.setCreatedAt(getAsLong(vData.get("createdAt")));
         buyerRequirement.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return buyerRequirement;
@@ -839,6 +869,8 @@ public class DAODataFillUtil {
         apartmentBuyerRequirement.setPropertyClass(getAsString(vDataBuyerRequirement.get("propertyClass")));
         apartmentBuyerRequirement.setCategories(getAsArrayList(vDataBuyerRequirement.get("categories")));
         apartmentBuyerRequirement.setTransactionType(getAsString(vDataBuyerRequirement.get("transactionType")));
+        apartmentBuyerRequirement.setLocationVerified(getAsBoolean(vDataBuyerRequirement.get("locationVerified")));
+        apartmentBuyerRequirement.setRecommended(getAsBoolean(vDataBuyerRequirement.get("recommended")));
         apartmentBuyerRequirement.setCreatedAt(getAsLong(vDataBuyerRequirement.get("createdAt")));
         apartmentBuyerRequirement.setUpdatedAt(getAsLong(vDataBuyerRequirement.get("updatedAt")));
 
@@ -936,6 +968,13 @@ public class DAODataFillUtil {
         property.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
         property.setPromotionalTargetBudget(getAsDouble(vProperty.get("promotionalTargetBudget")));
         property.setPromotionDeadline(getAsLong(vProperty.get("promotionDeadline")));
+        property.setLocationVerified(getAsBoolean(vProperty.get("locationVerified")));
+        property.setRecommended(getAsBoolean(vProperty.get("recommended")));
+        property.setUnaccompaniedViewingPermitted(getAsBoolean(vProperty.get("unaccompaniedViewingPermitted")));
+        property.setUniqueSellingProposition(getAsString(vProperty.get("uniqueSellingProposition")));
+        property.setTechnicalBrandedFeatures(getAsString(vProperty.get("technicalBrandedFeatures")));
+        property.setAestheticDesignFeatures(getAsString(vProperty.get("aestheticDesignFeatures")));
+        property.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
         return property;
     }
 
@@ -1055,6 +1094,8 @@ public class DAODataFillUtil {
         houseBuyerRequirement.setPropertyClass(getAsString(vDataBuyerRequirement.get("propertyClass")));
         houseBuyerRequirement.setCategories(getAsArrayList(vDataBuyerRequirement.get("categories")));
         houseBuyerRequirement.setTransactionType(getAsString(vDataBuyerRequirement.get("transactionType")));
+        houseBuyerRequirement.setLocationVerified(getAsBoolean(vDataBuyerRequirement.get("locationVerified")));
+        houseBuyerRequirement.setRecommended(getAsBoolean(vDataBuyerRequirement.get("recommended")));
         houseBuyerRequirement.setCreatedAt(getAsLong(vDataBuyerRequirement.get("createdAt")));
         houseBuyerRequirement.setUpdatedAt(getAsLong(vDataBuyerRequirement.get("updatedAt")));
 
@@ -1139,6 +1180,13 @@ public class DAODataFillUtil {
         land.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
         land.setPromotionalTargetBudget(getAsDouble(vProperty.get("promotionalTargetBudget")));
         land.setPromotionDeadline(getAsLong(vProperty.get("promotionDeadline")));
+        land.setLocationVerified(getAsBoolean(vProperty.get("locationVerified")));
+        land.setRecommended(getAsBoolean(vProperty.get("recommended")));
+        land.setUnaccompaniedViewingPermitted(getAsBoolean(vProperty.get("unaccompaniedViewingPermitted")));
+        land.setUniqueSellingProposition(getAsString(vProperty.get("uniqueSellingProposition")));
+        land.setTechnicalBrandedFeatures(getAsString(vProperty.get("technicalBrandedFeatures")));
+        land.setAestheticDesignFeatures(getAsString(vProperty.get("aestheticDesignFeatures")));
+        land.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
 
         land.setName(getAsString(vLand.get("name")));
         land.setAddressAssessmentNo(getAsString(vLand.get("addressAssessmentNo")));
@@ -1230,6 +1278,13 @@ public class DAODataFillUtil {
         land.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
         land.setPromotionalTargetBudget(getAsDouble(vProperty.get("promotionalTargetBudget")));
         land.setPromotionDeadline(getAsLong(vProperty.get("promotionDeadline")));
+        land.setLocationVerified(getAsBoolean(vProperty.get("locationVerified")));
+        land.setRecommended(getAsBoolean(vProperty.get("recommended")));
+        land.setUnaccompaniedViewingPermitted(getAsBoolean(vProperty.get("unaccompaniedViewingPermitted")));
+        land.setUniqueSellingProposition(getAsString(vProperty.get("uniqueSellingProposition")));
+        land.setTechnicalBrandedFeatures(getAsString(vProperty.get("technicalBrandedFeatures")));
+        land.setAestheticDesignFeatures(getAsString(vProperty.get("aestheticDesignFeatures")));
+        land.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
 
         land.setName(getAsString(vLand.get("name")));
         land.setAddressAssessmentNo(getAsString(vLand.get("addressAssessmentNo")));
@@ -1297,6 +1352,8 @@ public class DAODataFillUtil {
         landBuyerRequirement.setPropertyClass(getAsString(vDataBuyerRequirement.get("propertyClass")));
         landBuyerRequirement.setCategories(getAsArrayList(vDataBuyerRequirement.get("categories")));
         landBuyerRequirement.setTransactionType(getAsString(vDataBuyerRequirement.get("transactionType")));
+        landBuyerRequirement.setLocationVerified(getAsBoolean(vDataBuyerRequirement.get("locationVerified")));
+        landBuyerRequirement.setRecommended(getAsBoolean(vDataBuyerRequirement.get("recommended")));
         landBuyerRequirement.setCreatedAt(getAsLong(vDataBuyerRequirement.get("createdAt")));
         landBuyerRequirement.setUpdatedAt(getAsLong(vDataBuyerRequirement.get("updatedAt")));
 

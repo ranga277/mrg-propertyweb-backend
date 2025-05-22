@@ -131,6 +131,13 @@ public class DAOLand implements IDAOLand {
             params.put("promotionalTargetBudget", land.getPromotionalTargetBudget());
             params.put("promotionDeadline", land.getPromotionDeadline());
             params.put("data", gson.toJson(land.getData()));
+            params.put("locationVerified", land.isLocationVerified());
+            params.put("recommended", land.isRecommended());
+            params.put("unaccompaniedViewingPermitted", land.isUnaccompaniedViewingPermitted());
+            params.put("uniqueSellingProposition", land.getUniqueSellingProposition());
+            params.put("technicalBrandedFeatures", land.getTechnicalBrandedFeatures());
+            params.put("aestheticDesignFeatures", land.getAestheticDesignFeatures());
+            params.put("inspectionArrangements", land.getInspectionArrangements());
 
             String qString = "CREATE (l:Land {"
                     + "pid:$pid, "
@@ -201,6 +208,13 @@ public class DAOLand implements IDAOLand {
                     + "promotionalTargetBudget:$promotionalTargetBudget, "
                     + "promotionDeadline:$promotionDeadline, "
                     + "data:$data, "
+                    + "locationVerified:$locationVerified, "
+                    + "recommended:$recommended, "
+                    + "unaccompaniedViewingPermitted:$unaccompaniedViewingPermitted, "
+                    + "uniqueSellingProposition:$uniqueSellingProposition, "
+                    + "technicalBrandedFeatures:$technicalBrandedFeatures, "
+                    + "aestheticDesignFeatures:$aestheticDesignFeatures, "
+                    + "inspectionArrangements:$inspectionArrangements, "
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
                     + "updatedAt:0, "
@@ -423,6 +437,13 @@ public class DAOLand implements IDAOLand {
             params.put("promotionalTargetBudget", land.getPromotionalTargetBudget());
             params.put("promotionDeadline", land.getPromotionDeadline());
             params.put("data", gson.toJson(land.getData()));
+            params.put("locationVerified", land.isLocationVerified());
+            params.put("recommended", land.isRecommended());
+            params.put("unaccompaniedViewingPermitted", land.isUnaccompaniedViewingPermitted());
+            params.put("uniqueSellingProposition", land.getUniqueSellingProposition());
+            params.put("technicalBrandedFeatures", land.getTechnicalBrandedFeatures());
+            params.put("aestheticDesignFeatures", land.getAestheticDesignFeatures());
+            params.put("inspectionArrangements", land.getInspectionArrangements());
 
             String deleteQString = "MATCH (l:Land {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
@@ -501,6 +522,13 @@ public class DAOLand implements IDAOLand {
                     + "p.promotionalTargetBudget = $promotionalTargetBudget, "
                     + "p.promotionDeadline = $promotionDeadline, "
                     + "p.data = $data, "
+                    + "p.locationVerified = $locationVerified, "
+                    + "p.recommended = $recommended, "
+                    + "p.unaccompaniedViewingPermitted = $unaccompaniedViewingPermitted, "
+                    + "p.uniqueSellingProposition = $uniqueSellingProposition, "
+                    + "p.technicalBrandedFeatures = $technicalBrandedFeatures, "
+                    + "p.aestheticDesignFeatures = $aestheticDesignFeatures, "
+                    + "p.inspectionArrangements = $inspectionArrangements, "
                     + "p.updatedAt = $updatedAt";
 
             if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && land.getSellInformation() != null) {

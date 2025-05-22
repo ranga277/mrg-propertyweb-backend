@@ -183,6 +183,8 @@ public class CommonManager implements ICommonManager {
                 case "PROMOTION_WEB_PROMOTION_SITE_NAMES":
                 case "INVOICE_DOCUMENT":
                 case "COMMISSION_AGREEMENT_PROTOCOL":
+                case "RENTAL_CA_WITHIN_THE_AREA":
+                case "RENTAL_CA_OUTSTATION":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -232,6 +234,8 @@ public class CommonManager implements ICommonManager {
                 case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
                 case "INVOICE_DOCUMENT":
                 case "COMMISSION_AGREEMENT_PROTOCOL":
+                case "RENTAL_CA_WITHIN_THE_AREA":
+                case "RENTAL_CA_OUTSTATION":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -283,6 +287,8 @@ public class CommonManager implements ICommonManager {
                 case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
                 case "INVOICE_DOCUMENT":
                 case "COMMISSION_AGREEMENT_PROTOCOL":
+                case "RENTAL_CA_WITHIN_THE_AREA":
+                case "RENTAL_CA_OUTSTATION":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -353,6 +359,8 @@ public class CommonManager implements ICommonManager {
                 case "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
                 case "INVOICE_DOCUMENT":
                 case "COMMISSION_AGREEMENT_PROTOCOL":
+                case "RENTAL_CA_WITHIN_THE_AREA":
+                case "RENTAL_CA_OUTSTATION":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);

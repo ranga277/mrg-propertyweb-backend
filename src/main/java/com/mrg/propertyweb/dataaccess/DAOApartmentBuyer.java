@@ -81,7 +81,8 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             params.put("noOfParkings", buyerRequirement.getNoOfParkings());
             params.put("maidsRoom", buyerRequirement.isMaidsRoom());
             params.put("maidToiletAndBathroom", buyerRequirement.isMaidToiletAndBathroom());
-
+            params.put("locationVerified", buyerRequirement.isLocationVerified());
+            params.put("recommended", buyerRequirement.isRecommended());
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
 
@@ -92,6 +93,8 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + "propertyClass:$propertyClass,"
                     + "categories:$categories,"
                     + "transactionType:$transactionType,"
+                    + "locationVerified:$locationVerified,"
+                    + "recommended:$recommended,"
                     + "createdAt:$createdAt,"
                     + "updatedAt:0,"
                     + "deleted:false"
@@ -192,6 +195,8 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             params.put("noOfParkings", buyerRequirement.getNoOfParkings());
             params.put("maidsRoom", buyerRequirement.isMaidsRoom());
             params.put("maidToiletAndBathroom", buyerRequirement.isMaidToiletAndBathroom());
+            params.put("locationVerified", buyerRequirement.isLocationVerified());
+            params.put("recommended", buyerRequirement.isRecommended());
             params.put("updatedAt", currentTime);
 
             String deleteQString = "MATCH (br:BuyerRequirement {buyerRequirementId:'" + buyerRequirement.getBuyerRequirementId() + "'})"
@@ -204,6 +209,8 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + "SET  br.name = $name,"
                     + "br.categories = $categories,"
                     + "br.transactionType = $transactionType,"
+                    + "br.locationVerified = $locationVerified,"
+                    + "br.recommended = $recommended,"
                     + "br.updatedAt = $updatedAt";
 
             qString += " CREATE (br) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]->(:ApartmentBuyerRequirement  {"

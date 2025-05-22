@@ -553,7 +553,7 @@ public class DAOBuyer implements IDAOBuyer {
     }
 
     @Override
-    public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+    public ArrayList<DOBuyerRequirement> buyerRequirementList(String buyerId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
         try {
 
             String queryString = "MATCH (a:BuyerRequirement) WHERE a.buyerId ='" + buyerId + "' and a.deleted = false ";
@@ -579,6 +579,8 @@ public class DAOBuyer implements IDAOBuyer {
                     queryString += " DESC";
                 }
             }
+
+            queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
 
             try (Session session = dbFactory.getSession()) {
 
