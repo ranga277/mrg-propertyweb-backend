@@ -970,6 +970,10 @@ public class DAOHouse implements IDAOHouse {
             }
             queryString = queryString + odrStr + " SKIP " + skip + " LIMIT " + limit;
 
+            logger.debug("--------------------------query-----------------------------------------");
+            logger.debug(queryString);
+            logger.debug("---------------------------------------------------------------------------");
+
             try (Session session = dbFactory.getSession()) {
 
                 ArrayList<DOHouse> list = new ArrayList<>();

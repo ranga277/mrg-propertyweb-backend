@@ -891,6 +891,10 @@ public class DAOLand implements IDAOLand {
             }
             queryString = queryString + odrStr + " SKIP " + skip + " LIMIT " + limit;
 
+            logger.debug("--------------------------query-----------------------------------------");
+            logger.debug(queryString);
+            logger.debug("---------------------------------------------------------------------------");
+
             try (Session session = dbFactory.getSession()) {
 
                 ArrayList<DOLand> list = new ArrayList<>();
