@@ -334,7 +334,7 @@ public class FilterUtil {
                 }
 
                 if (temp != null && !temp.isEmpty()) {
-                    if (f.getGroupingOperator() != null) {
+                    if (f.getGroupingOperator() != null && !buff.isEmpty()) {
                         switch (f.getGroupingOperator()) {
                             case AND:
                                 buff.append(" AND ");
