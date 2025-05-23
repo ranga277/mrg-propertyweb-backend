@@ -839,6 +839,9 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                 }
             }
             queryString = queryString + odrStr + " SKIP " + skip + " LIMIT " + limit;
+            logger.debug("--------------------------query-----------------------------------------");
+            logger.debug(queryString);
+            logger.debug("---------------------------------------------------------------------------");
 
             try (Session session = dbFactory.getSession()) {
 

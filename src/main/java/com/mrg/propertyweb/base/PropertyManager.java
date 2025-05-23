@@ -431,6 +431,9 @@ public class PropertyManager implements IPropertyManager {
                 if (propertyGrade.isEmpty()) {
                     throw new CustomException(522, "Action not allowed. Property Grade is empty.", "ValidationFailed", "propertyGrade");
                 }
+                if (!property.isLocationVerified()) {
+                    throw new CustomException(522, "Action not allowed.  Location is not verified.", "ValidationFailed", "LocationVerified");
+                }
 
 //                if (promotionalTargetBudget <= 0) {
 //                    throw new CustomException(522, "Action not allowed. Promotional Target Budget is empty.", "ValidationFailed", "promotionalTargetBudget");

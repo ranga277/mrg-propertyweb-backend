@@ -186,6 +186,7 @@ public class FilterUtil {
 
     private static String generatePropertyClause(String[] refs, List<String> optional, DOPropertyFilter pFilter) throws CustomException {
         try {
+            String clauseString = "";
             if (optional.contains(pFilter.getProperty())) {
                 return buildClause(pFilter.getProperty(), pFilter);
             }
@@ -200,7 +201,11 @@ public class FilterUtil {
                     pClause.append(clause);
                 }
             }
-            return pClause.toString();
+            clauseString = pClause.toString();
+            if (!clauseString.isEmpty() && refs.length > 1) {
+                clauseString = "(" + clauseString + ")";
+            }
+            return clauseString;
         } catch (Exception ex) {
             throw new InvalidInputException("Generating where clause failed");
         }
@@ -329,7 +334,7 @@ public class FilterUtil {
                 }
 
                 if (temp != null && !temp.isEmpty()) {
-                    if (f.getGroupingOperator() != null) {
+                    if (f.getGroupingOperator() != null && !buff.isEmpty()) {
                         switch (f.getGroupingOperator()) {
                             case AND:
                                 buff.append(" AND ");
