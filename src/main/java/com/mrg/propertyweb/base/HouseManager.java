@@ -78,6 +78,10 @@ public class HouseManager implements IHouseManager {
                 house.setData(new com.google.gson.JsonObject());
             }
 
+            if (house.getSourceData() == null) {
+                house.setSourceData(new com.google.gson.JsonObject());
+            }
+
             //String category = InputValidatorUtil.validateStringProperty("Category", house.getCategory());
             //house.setCategory(category);
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", house.getRentOrSell()).toUpperCase();
@@ -303,9 +307,11 @@ public class HouseManager implements IHouseManager {
             if (house.getData() == null) {
                 house.setData(new com.google.gson.JsonObject());
             }
-
+            if (house.getSourceData() == null) {
+                house.setSourceData(new com.google.gson.JsonObject());
+            }
             switch (rentOrSell) {
-                
+
                 case DataUtil.TRANSACTION_TYPE_SELL:
                     if (house.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
