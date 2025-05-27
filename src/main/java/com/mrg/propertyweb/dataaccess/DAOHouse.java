@@ -158,6 +158,8 @@ public class DAOHouse implements IDAOHouse {
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
             params.put("yearOfConstruction", house.getYearOfConstruction());
+            params.put("sourceType", house.getSourceType());
+            params.put("sourceData", gson.toJson(house.getSourceData()));
 
             String qString = "CREATE (h:House {"
                     + "pid:$pid, "
@@ -249,6 +251,8 @@ public class DAOHouse implements IDAOHouse {
                     + "technicalBrandedFeatures:$technicalBrandedFeatures, "
                     + "aestheticDesignFeatures:$aestheticDesignFeatures, "
                     + "inspectionArrangements:$inspectionArrangements, "
+                    + "sourceType:$sourceType,"
+                    + "sourceData:$sourceData,"
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
                     + "updatedAt:0, "
@@ -495,6 +499,8 @@ public class DAOHouse implements IDAOHouse {
             params.put("technicalBrandedFeatures", house.getTechnicalBrandedFeatures());
             params.put("aestheticDesignFeatures", house.getAestheticDesignFeatures());
             params.put("inspectionArrangements", house.getInspectionArrangements());
+            params.put("sourceType", house.getSourceType());
+            params.put("sourceData", gson.toJson(house.getSourceData()));
 
             String deleteQString = "MATCH (h:House {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
@@ -594,6 +600,8 @@ public class DAOHouse implements IDAOHouse {
                     + "p.technicalBrandedFeatures = $technicalBrandedFeatures, "
                     + "p.aestheticDesignFeatures = $aestheticDesignFeatures, "
                     + "p.inspectionArrangements = $inspectionArrangements, "
+                    + "p.sourceType = $sourceType, "
+                    + "p.sourceData = $sourceData, "
                     + "p.updatedAt = $updatedAt";
 
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && house.getSellInformation() != null) {
