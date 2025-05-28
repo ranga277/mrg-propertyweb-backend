@@ -30,6 +30,7 @@ public class DOSellerListItem {
     private long dateOfAdvertisement;
     private JsonObject overseasNumber;
     private boolean directContact;
+    private boolean broker;
     private String note;
     private String city;
     private String country;
@@ -168,6 +169,14 @@ public class DOSellerListItem {
 
     public void setDirectContact(boolean directContact) {
         this.directContact = directContact;
+    }
+
+    public boolean isBroker() {
+        return broker;
+    }
+
+    public void setBroker(boolean broker) {
+        this.broker = broker;
     }
 
     public String getNote() {

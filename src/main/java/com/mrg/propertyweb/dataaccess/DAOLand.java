@@ -138,6 +138,8 @@ public class DAOLand implements IDAOLand {
             params.put("technicalBrandedFeatures", land.getTechnicalBrandedFeatures());
             params.put("aestheticDesignFeatures", land.getAestheticDesignFeatures());
             params.put("inspectionArrangements", land.getInspectionArrangements());
+            params.put("sourceType", land.getSourceType());
+            params.put("sourceData", gson.toJson(land.getSourceData()));
 
             String qString = "CREATE (l:Land {"
                     + "pid:$pid, "
@@ -215,6 +217,8 @@ public class DAOLand implements IDAOLand {
                     + "technicalBrandedFeatures:$technicalBrandedFeatures, "
                     + "aestheticDesignFeatures:$aestheticDesignFeatures, "
                     + "inspectionArrangements:$inspectionArrangements, "
+                    + "sourceType:$sourceType,"
+                    + "sourceData:$sourceData,"
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
                     + "updatedAt:0, "
@@ -444,6 +448,8 @@ public class DAOLand implements IDAOLand {
             params.put("technicalBrandedFeatures", land.getTechnicalBrandedFeatures());
             params.put("aestheticDesignFeatures", land.getAestheticDesignFeatures());
             params.put("inspectionArrangements", land.getInspectionArrangements());
+            params.put("sourceType", land.getSourceType());
+            params.put("sourceData", gson.toJson(land.getSourceData()));
 
             String deleteQString = "MATCH (l:Land {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
@@ -529,6 +535,8 @@ public class DAOLand implements IDAOLand {
                     + "p.technicalBrandedFeatures = $technicalBrandedFeatures, "
                     + "p.aestheticDesignFeatures = $aestheticDesignFeatures, "
                     + "p.inspectionArrangements = $inspectionArrangements, "
+                    + "p.sourceType = $sourceType, "
+                    + "p.sourceData = $sourceData, "
                     + "p.updatedAt = $updatedAt";
 
             if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && land.getSellInformation() != null) {

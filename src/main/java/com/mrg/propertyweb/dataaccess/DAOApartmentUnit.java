@@ -132,6 +132,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("technicalBrandedFeatures", apartmentUnit.getTechnicalBrandedFeatures());
             params.put("aestheticDesignFeatures", apartmentUnit.getAestheticDesignFeatures());
             params.put("inspectionArrangements", apartmentUnit.getInspectionArrangements());
+            params.put("sourceType", apartmentUnit.getSourceType());
+            params.put("sourceData", gson.toJson(apartmentUnit.getSourceData()));
 
             String qString = "CREATE (au:ApartmentUnit {"
                     + "pid:$pid,"
@@ -198,6 +200,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "technicalBrandedFeatures:$technicalBrandedFeatures, "
                     + "aestheticDesignFeatures:$aestheticDesignFeatures, "
                     + "inspectionArrangements:$inspectionArrangements, "
+                    + "sourceType:$sourceType,"
+                    + "sourceData:$sourceData,"
                     + "updatedAt:0,"
                     + "deleted:false"
                     + "} )";
@@ -399,6 +403,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("technicalBrandedFeatures", apartmentUnit.getTechnicalBrandedFeatures());
             params.put("aestheticDesignFeatures", apartmentUnit.getAestheticDesignFeatures());
             params.put("inspectionArrangements", apartmentUnit.getInspectionArrangements());
+            params.put("sourceType", apartmentUnit.getSourceType());
+            params.put("sourceData", gson.toJson(apartmentUnit.getSourceData()));
 
             String deleteQString = "MATCH (au:ApartmentUnit {pid:$pid})-[HAS_PROPERTY]-> (pr:Property) "
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_PARKING + "]-(p:ApartmentUnitParking)"
@@ -471,6 +477,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.technicalBrandedFeatures = $technicalBrandedFeatures, "
                     + "p.aestheticDesignFeatures = $aestheticDesignFeatures, "
                     + "p.inspectionArrangements = $inspectionArrangements, "
+                    + "p.sourceType = $sourceType, "
+                    + "p.sourceData = $sourceData, "
                     + "p.updatedAt = $updatedAt";
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && apartmentUnit.getSellInformation() != null) {

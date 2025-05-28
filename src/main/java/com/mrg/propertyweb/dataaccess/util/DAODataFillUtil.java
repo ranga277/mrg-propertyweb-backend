@@ -177,6 +177,8 @@ public class DAODataFillUtil {
         house.setTechnicalBrandedFeatures(getAsString(vProperty.get("technicalBrandedFeatures")));
         house.setAestheticDesignFeatures(getAsString(vProperty.get("aestheticDesignFeatures")));
         house.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
+        house.setSourceType(getAsString(vProperty.get("sourceType")));
+        house.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
 
         house.setName(getAsString(vHouse.get("name")));
         house.setAddressAssessmentNo(getAsString(vHouse.get("addressAssessmentNo")));
@@ -273,6 +275,8 @@ public class DAODataFillUtil {
         houseShare.setTechnicalBrandedFeatures(getAsString(vProperty.get("technicalBrandedFeatures")));
         houseShare.setAestheticDesignFeatures(getAsString(vProperty.get("aestheticDesignFeatures")));
         houseShare.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
+        houseShare.setSourceType(getAsString(vProperty.get("sourceType")));
+        houseShare.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
 
         houseShare.setName(getAsString(vHouse.get("name")));
         houseShare.setAddressAssessmentNo(getAsString(vHouse.get("addressAssessmentNo")));
@@ -383,6 +387,8 @@ public class DAODataFillUtil {
         apartmentUnit.setTechnicalBrandedFeatures(getAsString(vProperty.get("technicalBrandedFeatures")));
         apartmentUnit.setAestheticDesignFeatures(getAsString(vProperty.get("aestheticDesignFeatures")));
         apartmentUnit.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
+        apartmentUnit.setSourceType(getAsString(vProperty.get("sourceType")));
+        apartmentUnit.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
         apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
@@ -453,6 +459,8 @@ public class DAODataFillUtil {
         apartmentUnit.setTechnicalBrandedFeatures(getAsString(vProperty.get("technicalBrandedFeatures")));
         apartmentUnit.setAestheticDesignFeatures(getAsString(vProperty.get("aestheticDesignFeatures")));
         apartmentUnit.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
+        apartmentUnit.setSourceType(getAsString(vProperty.get("sourceType")));
+        apartmentUnit.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
         apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
@@ -553,6 +561,7 @@ public class DAODataFillUtil {
         seller.setSourceData(getAsJsonObject(vData.get("sourceData")));
         seller.setDateOfAdvertisement(getAsLong(vData.get("dateOfAdvertisement")));
         seller.setDirectContact(getAsBoolean(vData.get("directContact")));
+        seller.setBroker(getAsBoolean(vData.get("broker")));
         seller.setNote(getAsString(vData.get("note")));
         seller.setRemark(getAsString(vData.get("remark")));
         seller.setStatus(getAsString(vData.get("status")));
@@ -584,6 +593,7 @@ public class DAODataFillUtil {
         seller.setSourceData(getAsJsonObject(vData.get("sourceData")));
         seller.setDateOfAdvertisement(getAsLong(vData.get("dateOfAdvertisement")));
         seller.setDirectContact(getAsBoolean(vData.get("directContact")));
+        seller.setBroker(getAsBoolean(vData.get("broker")));
         seller.setNote(getAsString(vData.get("note")));
         seller.setRemark(getAsString(vData.get("remark")));
         seller.setStatus(getAsString(vData.get("status")));
@@ -975,6 +985,8 @@ public class DAODataFillUtil {
         property.setTechnicalBrandedFeatures(getAsString(vProperty.get("technicalBrandedFeatures")));
         property.setAestheticDesignFeatures(getAsString(vProperty.get("aestheticDesignFeatures")));
         property.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
+        property.setSourceType(getAsString(vProperty.get("sourceType")));
+        property.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         return property;
     }
 
@@ -1187,6 +1199,8 @@ public class DAODataFillUtil {
         land.setTechnicalBrandedFeatures(getAsString(vProperty.get("technicalBrandedFeatures")));
         land.setAestheticDesignFeatures(getAsString(vProperty.get("aestheticDesignFeatures")));
         land.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
+        land.setSourceType(getAsString(vProperty.get("sourceType")));
+        land.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
 
         land.setName(getAsString(vLand.get("name")));
         land.setAddressAssessmentNo(getAsString(vLand.get("addressAssessmentNo")));
@@ -1285,6 +1299,8 @@ public class DAODataFillUtil {
         land.setTechnicalBrandedFeatures(getAsString(vProperty.get("technicalBrandedFeatures")));
         land.setAestheticDesignFeatures(getAsString(vProperty.get("aestheticDesignFeatures")));
         land.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
+        land.setSourceType(getAsString(vProperty.get("sourceType")));
+        land.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
 
         land.setName(getAsString(vLand.get("name")));
         land.setAddressAssessmentNo(getAsString(vLand.get("addressAssessmentNo")));

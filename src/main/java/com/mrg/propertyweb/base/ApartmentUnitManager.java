@@ -109,7 +109,9 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             if (apartmentUnit.getData() == null) {
                 apartmentUnit.setData(new com.google.gson.JsonObject());
             }
-
+            if (apartmentUnit.getSourceData() == null) {
+                apartmentUnit.setSourceData(new com.google.gson.JsonObject());
+            }
             String projectId = InputValidatorUtil.validateStringProperty("projectId", apartmentUnit.getProjectId());
 
             if (!daoApartmentProject.isExistsById(projectId)) {
@@ -276,8 +278,12 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
 
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", apartmentUnit.getRentOrSell()).toUpperCase();
             apartmentUnit.setRentOrSell(rentOrSell);
+
             if (apartmentUnit.getData() == null) {
                 apartmentUnit.setData(new com.google.gson.JsonObject());
+            }
+            if (apartmentUnit.getSourceData() == null) {
+                apartmentUnit.setSourceData(new com.google.gson.JsonObject());
             }
             switch (rentOrSell) {
                 case DataUtil.TRANSACTION_TYPE_SELL:

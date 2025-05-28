@@ -89,6 +89,7 @@ public class DAOSeller implements IDAOSeller {
             params.put("isIdNumberAvailable", seller.isIsIdNumberAvailable());
             params.put("dateOfAdvertisement", seller.getDateOfAdvertisement());
             params.put("directContact", seller.isDirectContact());
+            params.put("broker", seller.isBroker());
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
@@ -117,6 +118,7 @@ public class DAOSeller implements IDAOSeller {
                     + "status:$status,"
                     + "dateOfAdvertisement:$dateOfAdvertisement,"
                     + "directContact :$directContact,"
+                    + "broker :$broker,"
                     + "createdAt :$createdAt,"
                     + "createdBy :$createdBy,"
                     + "updatedAt : 0} ) RETURN a";
@@ -183,6 +185,7 @@ public class DAOSeller implements IDAOSeller {
             params.put("isIdNumberAvailable", seller.isIsIdNumberAvailable());
             params.put("dateOfAdvertisement", seller.getDateOfAdvertisement());
             params.put("directContact", seller.isDirectContact());
+            params.put("broker", seller.isBroker());
             params.put("updatedAt", currentTime);
 
             String queryString = "MATCH (a:Seller {sellerId:$sellerId}) SET "
@@ -208,6 +211,7 @@ public class DAOSeller implements IDAOSeller {
                     + "a.isIdNumberAvailable = $isIdNumberAvailable,"
                     + "a.dateOfAdvertisement = $dateOfAdvertisement,"
                     + "a.directContact = $directContact,"
+                    + "a.broker = $broker,"
                     + "a.updatedAt = $updatedAt"
                     + " RETURN a";
 

@@ -75,6 +75,9 @@ public class LandManager implements ILandManager {
             if (land.getData() == null) {
                 land.setData(new com.google.gson.JsonObject());
             }
+            if (land.getSourceData() == null) {
+                land.setSourceData(new com.google.gson.JsonObject());
+            }
             //String category = InputValidatorUtil.validateStringProperty("Category", land.getCategory());
             //land.setCategory(category);
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", land.getRentOrSell()).toUpperCase();
@@ -252,7 +255,9 @@ public class LandManager implements ILandManager {
             if (land.getData() == null) {
                 land.setData(new com.google.gson.JsonObject());
             }
-
+            if (land.getSourceData() == null) {
+                land.setSourceData(new com.google.gson.JsonObject());
+            }
             DOLand landData = daoLand.get(pid);
 
             String rentOrSell = InputValidatorUtil.validateStringProperty("Rent Or Sell", land.getRentOrSell()).toUpperCase();

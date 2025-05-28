@@ -67,6 +67,8 @@ public class DOProperty {
     private String technicalBrandedFeatures;
     private String aestheticDesignFeatures;
     private String inspectionArrangements;
+    private String sourceType;
+    private JsonObject sourceData;
     private long createdAt;
     private String createdBy;
     private long updatedAt;
@@ -493,6 +495,22 @@ public class DOProperty {
 
     public void setInspectionArrangements(String inspectionArrangements) {
         this.inspectionArrangements = inspectionArrangements;
+    }
+
+    public String getSourceType() {
+        return sourceType;
+    }
+
+    public void setSourceType(String sourceType) {
+        this.sourceType = sourceType;
+    }
+
+    public JsonObject getSourceData() {
+        return sourceData;
+    }
+
+    public void setSourceData(JsonObject sourceData) {
+        this.sourceData = sourceData;
     }
 
     public long getCreatedAt() {
