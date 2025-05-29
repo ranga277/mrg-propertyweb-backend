@@ -566,7 +566,8 @@ public class DAOProperty implements IDAOProperty {
                     + "ORDER BY distance ASC LIMIT 1";*/
 
             String queryString = "MATCH (a:Agent) WITH a, apoc.convert.fromJsonList(a.allocateAreasSearch) AS allocateAreasSearch  WHERE "
-                    + " a.propertyClass = '" + propertyClass + "' AND"
+                    //+ " a.propertyClass = '" + propertyClass + "' AND"
+                    + " ANY(pc IN ['" + propertyClass + "'] WHERE pc IN a.propertyClasses) AND"
                     + " a.transactionType = '" + transactionType + "' AND"
                     + " a.status IN ['" + DataUtil.STATUS_ACTIVE_F_L1 + "', '" + DataUtil.STATUS_ACTIVE_F_L2 + "', '" + DataUtil.STATUS_ACTIVE + "'] AND"
                     + " a.priceRangeMax >=" + price + " AND"

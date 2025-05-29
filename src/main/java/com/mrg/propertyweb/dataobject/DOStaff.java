@@ -25,7 +25,7 @@ public class DOStaff {
     private String address;
     private String idNumber;
     private String idType;
-    private String propertyClass;
+    private ArrayList<String> propertyClasses = new ArrayList<>();
     private ArrayList<String> categories = new ArrayList<>();
     private double priceRangeMin;
     private double priceRangeMax;
@@ -127,12 +127,12 @@ public class DOStaff {
         this.idType = idType;
     }
 
-    public String getPropertyClass() {
-        return propertyClass;
+    public ArrayList<String> getPropertyClasses() {
+        return propertyClasses;
     }
 
-    public void setPropertyClass(String propertyClass) {
-        this.propertyClass = propertyClass;
+    public void setPropertyClasses(ArrayList<String> propertyClasses) {
+        this.propertyClasses = propertyClasses;
     }
 
     public ArrayList<String> getCategories() {

@@ -72,7 +72,7 @@ public class DAOAgent implements IDAOAgent {
             params.put("whatsAppNumber", agent.getWhatsAppNumber());
             params.put("otherContactNumbers", gson.toJson(agent.getOtherContactNumbers()));
             params.put("address", agent.getAddress());
-            params.put("propertyClass", agent.getPropertyClass());
+            params.put("propertyClasses", agent.getPropertyClasses());
             params.put("categories", agent.getCategories());
             params.put("transactionType", agent.getTransactionType());
             params.put("idNumber", agent.getIdNumber());
@@ -98,7 +98,7 @@ public class DAOAgent implements IDAOAgent {
                     + "address:$address,"
                     + "idNumber:$idNumber,"
                     + "idType:$idType,"
-                    + "propertyClass:$propertyClass,"
+                    + "propertyClasses:$propertyClasses,"
                     + "categories:$categories,"
                     + "transactionType:$transactionType,"
                     + "status:$status,"
@@ -168,7 +168,7 @@ public class DAOAgent implements IDAOAgent {
             params.put("whatsAppNumber", agent.getWhatsAppNumber());
             params.put("otherContactNumbers", gson.toJson(agent.getOtherContactNumbers()));
             params.put("address", agent.getAddress());
-            params.put("propertyClass", agent.getPropertyClass());
+            params.put("propertyClasses", agent.getPropertyClasses());
             params.put("categories", agent.getCategories());
             params.put("transactionType", agent.getTransactionType());
             params.put("idNumber", agent.getIdNumber());
@@ -195,7 +195,7 @@ public class DAOAgent implements IDAOAgent {
                     + "a.idNumber = $idNumber,"
                     + "a.idType = $idType,"
                     + "a.address = $address,"
-                    + "a.propertyClass = $propertyClass,"
+                    + "a.propertyClasses = $propertyClasses,"
                     + "a.categories = $categories,"
                     + "a.transactionType = $transactionType,"
                     + "a.priceRangeMin = $priceRangeMin,"

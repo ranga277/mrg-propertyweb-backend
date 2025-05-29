@@ -1443,6 +1443,10 @@ public class PropertyManager implements IPropertyManager {
             String dsDivision = InputValidatorUtil.validateStringProperty("dsDivision", request.getString("dsDivision"));
             String district = InputValidatorUtil.validateStringProperty("district", request.getString("district"));
             String province = InputValidatorUtil.validateStringProperty("province", request.getString("province"));
+            
+            if(!request.containsKey("price")){
+                 throw new InvalidInputException("Invalid price.");
+            }
             double price = request.getDouble("price");
 
             return daoProperty.getClosestAgent(propertyClass, transactionType, province, district, dsDivision, price, category.encode());
