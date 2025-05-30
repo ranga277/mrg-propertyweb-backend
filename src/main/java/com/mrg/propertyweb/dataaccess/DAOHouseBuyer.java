@@ -588,6 +588,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
 
                         if (!sellerValue.isNull()) {
                             houseShare.setSellerName(sellerValue.get("fullName").asString());
+                            houseShare.setSellerType(sellerValue.get("type").asString());
                             houseShare.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
                             houseShare.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
@@ -648,6 +649,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                         }
                         if (!sellerValue.isNull()) {
                             houseShare.setSellerName(sellerValue.get("fullName").asString());
+                            houseShare.setSellerType(sellerValue.get("type").asString());
                             houseShare.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
                             houseShare.setSellerSalutation(sellerValue.get("salutation").asString());
                         }

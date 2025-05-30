@@ -636,6 +636,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         }
                         if (!sellerValue.isNull()) {
                             apartmentUnit.setSellerName(sellerValue.get("fullName").asString());
+                            apartmentUnit.setSellerType(sellerValue.get("type").asString());
                             apartmentUnit.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
                             apartmentUnit.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
@@ -876,6 +877,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         }
                         if (!sellerValue.isNull()) {
                             apartmentUnit.setSellerName(sellerValue.get("fullName").asString());
+                            apartmentUnit.setSellerType(sellerValue.get("type").asString());
                             apartmentUnit.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
                             apartmentUnit.setSellerSalutation(sellerValue.get("salutation").asString());
                         }

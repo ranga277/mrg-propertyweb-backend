@@ -602,6 +602,7 @@ public class DAOCommercial implements IDAOCommercial {
 
                         if (!sellerValue.isNull()) {
                             commercial.setSellerName(sellerValue.get("fullName").asString());
+                            commercial.setSellerType(sellerValue.get("type").asString());
                             commercial.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
                             commercial.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
@@ -827,6 +828,7 @@ public class DAOCommercial implements IDAOCommercial {
                         commercial = DAODataFillUtil.getCommercial(commercialValue, propertyValue);
                         if (!sellerValue.isNull()) {
                             commercial.setSellerName(sellerValue.get("fullName").asString());
+                            commercial.setSellerType(sellerValue.get("type").asString());
                             commercial.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
                             commercial.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
