@@ -109,28 +109,17 @@ public class StaffManager implements IStaffManager {
             String type = InputValidatorUtil.validateStringProperty("Type", staff.getType());
             staff.setType(type);
 
-            if (staff.getOtherContactNumbers() == null) {
-                staff.setOtherContactNumbers(new JsonArray());
-            }
-            if (staff.getEmails() == null) {
-                staff.setEmails(new JsonArray());
-            }
             if (staff.getType().equals(DataUtil.STAFF_TYPE_BDE)) {
 
-                ArrayList<String> propertyClasses = staff.getPropertyClasses();
+                String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", staff.getPropertyClass()).toUpperCase();
+                staff.setPropertyClass(propertyClass);
 
-                if (propertyClasses == null || propertyClasses.isEmpty()) {
-                    throw new InvalidInputException("Invalid input data. Property Classes are Empty.");
-                }
-
-                //String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", staff.getPropertyClass()).toUpperCase();
-                //staff.setPropertyClass(propertyClass);
                 String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", staff.getTransactionType()).toUpperCase();
                 staff.setTransactionType(transactionType);
+                if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
+                    throw new InvalidInputException("Invalid Property Class.");
+                }
 
-//                if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
-//                    throw new InvalidInputException("Invalid Property Class.");
-//                }
                 if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT)) {
                     throw new InvalidInputException("Invalid Transaction Type.");
                 }
@@ -147,7 +136,7 @@ public class StaffManager implements IStaffManager {
                 staff.setWholeCountry(false);
                 staff.setPriceRangeMax(0);
                 staff.setPriceRangeMin(0);
-                staff.setPropertyClasses(new ArrayList<>());
+                staff.setPropertyClass("");
                 staff.setTransactionType("");
                 staff.setCategories(new ArrayList<>());
             }
@@ -226,29 +215,18 @@ public class StaffManager implements IStaffManager {
 
             String type = InputValidatorUtil.validateStringProperty("Type", staff.getType());
             staff.setType(type);
-            if (staff.getOtherContactNumbers() == null) {
-                staff.setOtherContactNumbers(new JsonArray());
-            }
 
-            if (staff.getEmails() == null) {
-                staff.setEmails(new JsonArray());
-            }
             if (staff.getType().equals(DataUtil.STAFF_TYPE_BDE)) {
 
-                ArrayList<String> propertyClasses = staff.getPropertyClasses();
-
-                if (propertyClasses == null || propertyClasses.isEmpty()) {
-                    throw new InvalidInputException("Invalid input data. Property Classes are Empty.");
-                }
-                //String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", staff.getPropertyClass()).toUpperCase();
-                //staff.setPropertyClass(propertyClass);
+                String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", staff.getPropertyClass()).toUpperCase();
+                staff.setPropertyClass(propertyClass);
 
                 String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", staff.getTransactionType()).toUpperCase();
                 staff.setTransactionType(transactionType);
+                if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
+                    throw new InvalidInputException("Invalid Property Class.");
+                }
 
-//                if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
-//                    throw new InvalidInputException("Invalid Property Class.");
-//                }
                 if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT)) {
                     throw new InvalidInputException("Invalid Transaction Type.");
                 }
@@ -265,7 +243,7 @@ public class StaffManager implements IStaffManager {
                 staff.setWholeCountry(false);
                 staff.setPriceRangeMax(0);
                 staff.setPriceRangeMin(0);
-                staff.setPropertyClasses(new ArrayList<>());
+                staff.setPropertyClass("");
                 staff.setTransactionType("");
                 staff.setCategories(new ArrayList<>());
             }

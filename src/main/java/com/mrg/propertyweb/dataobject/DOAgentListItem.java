@@ -29,8 +29,7 @@ public class DOAgentListItem {
     private double priceRangeMax;
     private boolean wholeCountry;
     private ArrayList<String> categories = new ArrayList<>();
-    private ArrayList<String> propertyClasses = new ArrayList<>();
-    //private String propertyClass;
+    private String propertyClass;
     private String transactionType;
     private String status;
     private boolean staff;
@@ -158,12 +157,12 @@ public class DOAgentListItem {
         this.categories = categories;
     }
 
-    public ArrayList<String> getPropertyClasses() {
-        return propertyClasses;
+    public String getPropertyClass() {
+        return propertyClass;
     }
 
-    public void setPropertyClasses(ArrayList<String> propertyClasses) {
-        this.propertyClasses = propertyClasses;
+    public void setPropertyClass(String propertyClass) {
+        this.propertyClass = propertyClass;
     }
 
     public String getTransactionType() {

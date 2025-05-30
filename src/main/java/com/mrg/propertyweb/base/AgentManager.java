@@ -96,12 +96,6 @@ public class AgentManager implements IAgentManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            ArrayList<String> propertyClasses = agent.getPropertyClasses();
-
-            if (propertyClasses == null || propertyClasses.isEmpty()) {
-                throw new InvalidInputException("Invalid input data. Property Classes are Empty.");
-            }
-
             ArrayList<String> categories = agent.getCategories();
 
             if (categories == null || categories.isEmpty()) {
@@ -114,8 +108,9 @@ public class AgentManager implements IAgentManager {
             String mobileNumber = InputValidatorUtil.validateStringProperty("Mobile Number", agent.getMobileNumber());
             agent.setMobileNumber(mobileNumber);
 
-            // String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", agent.getWhatsAppNumber());
+           // String whatsAppNumber = InputValidatorUtil.validateStringProperty("WhatsApp Number", agent.getWhatsAppNumber());
             //agent.setWhatsAppNumber(whatsAppNumber);
+
 //            if (agent.getEmails() != null && !agent.getEmails().isEmpty()) {
 //                for (String email : agent.getEmails()) {
 //                    if (!InputValidatorUtil.isValidEmail(email)) {
@@ -123,6 +118,7 @@ public class AgentManager implements IAgentManager {
 //                    }
 //                }
 //            }
+
             String address = InputValidatorUtil.fillDefaultPropertyValues(agent.getAddress());
             agent.setAddress(address);
 
@@ -132,14 +128,16 @@ public class AgentManager implements IAgentManager {
             String idType = InputValidatorUtil.fillDefaultPropertyValues(agent.getIdType());
             agent.setIdType(idType);
 
-//            String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", agent.getPropertyClass()).toUpperCase();
-//            agent.setPropertyClass(propertyClass);
+            String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", agent.getPropertyClass()).toUpperCase();
+            agent.setPropertyClass(propertyClass);
+
             String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", agent.getTransactionType()).toUpperCase();
             agent.setTransactionType(transactionType);
 
-//            if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
-//                throw new InvalidInputException("Invalid Property Class.");
-//            }
+            if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
+                throw new InvalidInputException("Invalid Property Class.");
+            }
+
             if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT)) {
                 throw new InvalidInputException("Invalid Transaction Type.");
             }
@@ -157,12 +155,6 @@ public class AgentManager implements IAgentManager {
                 agent.setAllocateAreas(new JsonArray());
             }
 
-            if (agent.getEmails() == null) {
-                agent.setEmails(new JsonArray());
-            }
-            if (agent.getOtherContactNumbers() == null) {
-                agent.setOtherContactNumbers(new JsonArray());
-            }
             ArrayList<DODocument> documents = agent.getDocuments();
             if (documents == null || documents.isEmpty()) {
                 //throw new InvalidInputException("Invalid input data. document ids are Empty.");
@@ -219,12 +211,6 @@ public class AgentManager implements IAgentManager {
                 throw new DoesNotExistException("Agent does not exist. Agent Id : " + agentId);
             }
 
-            ArrayList<String> propertyClasses = agent.getPropertyClasses();
-
-            if (propertyClasses == null || propertyClasses.isEmpty()) {
-                throw new InvalidInputException("Invalid input data. Property Classes are Empty.");
-            }
-
             ArrayList<String> categories = agent.getCategories();
 
             if (categories == null || categories.isEmpty()) {
@@ -244,6 +230,7 @@ public class AgentManager implements IAgentManager {
 //                    }
 //                }
 //            }
+
             JsonArray contactNumbers = agent.getOtherContactNumbers();
             if (contactNumbers == null) {
                 contactNumbers = new JsonArray();
@@ -258,9 +245,7 @@ public class AgentManager implements IAgentManager {
 
             String idType = InputValidatorUtil.fillDefaultPropertyValues(agent.getIdType());
             agent.setIdType(idType);
-            if (agent.getEmails() == null) {
-                agent.setEmails(new JsonArray());
-            }
+
             if (!agentResult.getMobileNumber().equals(mobileNumber)) {
                 if (daoAgent.isExistsByMobileNumber(mobileNumber)) {
                     throw new AlreadyExistException("MobileNumber already exist. MobileNumber : " + mobileNumber);
@@ -273,14 +258,16 @@ public class AgentManager implements IAgentManager {
                 }
             }
 
-            //String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", agent.getPropertyClass()).toUpperCase();
-            //agent.setPropertyClass(propertyClass);
+            String propertyClass = InputValidatorUtil.validateStringProperty("Property Class", agent.getPropertyClass()).toUpperCase();
+            agent.setPropertyClass(propertyClass);
+
             String transactionType = InputValidatorUtil.validateStringProperty("Transaction Type", agent.getTransactionType()).toUpperCase();
             agent.setTransactionType(transactionType);
 
-//            if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
-//                throw new InvalidInputException("Invalid Property Class.");
-//            }
+            if (!propertyClass.equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_LAND) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_HOUSE) && !propertyClass.equals(DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY)) {
+                throw new InvalidInputException("Invalid Property Class.");
+            }
+
             if (!transactionType.equals(DataUtil.TRANSACTION_TYPE_SELL) && !transactionType.equals(DataUtil.TRANSACTION_TYPE_RENT)) {
                 throw new InvalidInputException("Invalid Transaction Type.");
             }
@@ -302,7 +289,7 @@ public class AgentManager implements IAgentManager {
             if (agent.getAllocateAreas() == null) {
                 agent.setAllocateAreas(new JsonArray());
             }
-
+            
             daoAgent.update(agent);
             DOAgent agentData = daoAgent.get(agentId);
 

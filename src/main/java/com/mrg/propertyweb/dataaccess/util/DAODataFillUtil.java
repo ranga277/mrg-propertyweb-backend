@@ -619,7 +619,7 @@ public class DAODataFillUtil {
         agent.setPriceRangeMin(getAsDouble(vData.get("priceRangeMin")));
         agent.setPriceRangeMax(getAsDouble(vData.get("priceRangeMax")));
         agent.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
-        agent.setPropertyClasses(getAsArrayList(vData.get("propertyClasses")));
+        agent.setPropertyClass(getAsString(vData.get("propertyClass")));
         agent.setCategories(getAsArrayList(vData.get("categories")));
         agent.setTransactionType(getAsString(vData.get("transactionType")));
         agent.setStatus(getAsString(vData.get("status")));
@@ -647,7 +647,7 @@ public class DAODataFillUtil {
         agent.setPriceRangeMin(getAsDouble(vData.get("priceRangeMin")));
         agent.setPriceRangeMax(getAsDouble(vData.get("priceRangeMax")));
         agent.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
-        agent.setPropertyClasses(getAsArrayList(vData.get("propertyClasses")));
+        agent.setPropertyClass(getAsString(vData.get("propertyClass")));
         agent.setCategories(getAsArrayList(vData.get("categories")));
         agent.setTransactionType(getAsString(vData.get("transactionType")));
         agent.setStatus(getAsString(vData.get("status")));
@@ -675,7 +675,7 @@ public class DAODataFillUtil {
         staff.setPriceRangeMin(getAsDouble(vData.get("priceRangeMin")));
         staff.setPriceRangeMax(getAsDouble(vData.get("priceRangeMax")));
         staff.setSameAsMobile(getAsBoolean(vData.get("sameAsMobile")));
-        staff.setPropertyClasses(getAsArrayList(vData.get("propertyClasses")));
+        staff.setPropertyClass(getAsString(vData.get("propertyClass")));
         staff.setCategories(getAsArrayList(vData.get("categories")));
         staff.setTransactionType(getAsString(vData.get("transactionType")));
         staff.setStatus(getAsString(vData.get("status")));

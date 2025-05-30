@@ -72,7 +72,7 @@ public class DAOStaff implements IDAOStaff {
             params.put("whatsAppNumber", staff.getWhatsAppNumber());
             params.put("otherContactNumbers", gson.toJson(staff.getOtherContactNumbers()));
             params.put("address", staff.getAddress());
-            params.put("propertyClasses", staff.getPropertyClasses());
+            params.put("propertyClass", staff.getPropertyClass());
             params.put("categories", staff.getCategories());
             params.put("transactionType", staff.getTransactionType());
             params.put("idNumber", staff.getIdNumber());
@@ -103,7 +103,7 @@ public class DAOStaff implements IDAOStaff {
                         + "address:$address,"
                         + "idNumber:$idNumber,"
                         + "idType:$idType,"
-                        + "propertyClasses:$propertyClasses,"
+                        + "propertyClass:$propertyClass,"
                         + "categories:$categories,"
                         + "transactionType:$transactionType,"
                         + "status:$status,"
@@ -130,7 +130,7 @@ public class DAOStaff implements IDAOStaff {
                         + "address:$address,"
                         + "idNumber:$idNumber,"
                         + "idType:$idType,"
-                        + "propertyClasses:$propertyClasses,"
+                        + "propertyClass:$propertyClass,"
                         + "categories:$categories,"
                         + "transactionType:$transactionType,"
                         + "type:$type,"
@@ -204,7 +204,7 @@ public class DAOStaff implements IDAOStaff {
             params.put("whatsAppNumber", staff.getWhatsAppNumber());
             params.put("otherContactNumbers", gson.toJson(staff.getOtherContactNumbers()));
             params.put("address", staff.getAddress());
-            params.put("propertyClasses", staff.getPropertyClasses());
+            params.put("propertyClass", staff.getPropertyClass());
             params.put("categories", staff.getCategories());
             params.put("transactionType", staff.getTransactionType());
             params.put("idNumber", staff.getIdNumber());
@@ -228,7 +228,7 @@ public class DAOStaff implements IDAOStaff {
                     + "a.idNumber = $idNumber,"
                     + "a.idType = $idType,"
                     + "a.address = $address,"
-                    + "a.propertyClasses = $propertyClasses,"
+                    + "a.propertyClass = $propertyClass,"
                     + "a.categories = $categories,"
                     + "a.transactionType = $transactionType,"
                     + "a.priceRangeMin = $priceRangeMin,"
