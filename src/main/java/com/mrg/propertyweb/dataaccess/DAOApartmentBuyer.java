@@ -534,6 +534,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
                         if (!sellerValue.isNull()) {
                             apartmentUnitShare.setSellerName(sellerValue.get("fullName").asString());
+                            apartmentUnitShare.setSellerType(sellerValue.get("type").asString());
                             apartmentUnitShare.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
                             apartmentUnitShare.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
@@ -598,6 +599,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                         }
                         if (!sellerValue.isNull()) {
                             apartmentUnitShare.setSellerName(sellerValue.get("fullName").asString());
+                            apartmentUnitShare.setSellerType(sellerValue.get("type").asString());
                             apartmentUnitShare.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
                             apartmentUnitShare.setSellerSalutation(sellerValue.get("salutation").asString());
                         }

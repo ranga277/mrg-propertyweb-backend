@@ -21,6 +21,7 @@ public class DOProperty {
     private String prefix;
     private String sellerId;
     private String sellerName;
+    private String sellerType;
     private String sellerMobile;
     private String sellerSalutation;
     private String rentAgentId;
@@ -127,6 +128,14 @@ public class DOProperty {
 
     public void setSellerName(String sellerName) {
         this.sellerName = sellerName;
+    }
+
+    public String getSellerType() {
+        return sellerType;
+    }
+
+    public void setSellerType(String sellerType) {
+        this.sellerType = sellerType;
     }
 
     public String getSellerMobile() {

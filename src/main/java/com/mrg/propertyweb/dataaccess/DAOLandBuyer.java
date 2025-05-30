@@ -503,6 +503,7 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                         }
                         if (!sellerValue.isNull()) {
                             landShare.setSellerName(sellerValue.get("fullName").asString());
+                            landShare.setSellerType(sellerValue.get("type").asString());
                             landShare.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
                             landShare.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
@@ -562,6 +563,7 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                         }
                         if (!sellerValue.isNull()) {
                             landShare.setSellerName(sellerValue.get("fullName").asString());
+                            landShare.setSellerType(sellerValue.get("type").asString());
                             landShare.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
                             landShare.setSellerSalutation(sellerValue.get("salutation").asString());
                         }
