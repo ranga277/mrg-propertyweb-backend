@@ -13,5 +13,7 @@ public enum FilterOperator {
     STRING_NOT_EQUAL,
     LESS_THAN,
     GREATER_THAN,
+    LESS_THAN_EQUAL,
+    GREATER_THAN_EQUAL,
     CUSTOM
 }
