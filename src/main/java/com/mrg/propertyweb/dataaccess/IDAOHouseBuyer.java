@@ -26,7 +26,7 @@ public interface IDAOHouseBuyer {
 
     public boolean isExistsByBuyerRequirementId(String buyerRequirementId) throws CustomException;
 
-    public ArrayList<DOHouseShare> buyerRequirementMatchList(DOHouseBuyerRequirement houseBuyerRequirement) throws CustomException;
+    public ArrayList<DOHouseShare> buyerRequirementMatchList(DOHouseBuyerRequirement houseBuyerRequirement, int skip, int limit) throws CustomException;
 
     public ArrayList<DOHouseShare> buyerRequirementShareList(String buyerRequirementId) throws CustomException;
 
