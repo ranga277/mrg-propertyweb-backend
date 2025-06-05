@@ -26,7 +26,7 @@ public interface IDAOApartmentBuyer {
 
     public boolean isExistsByBuyerRequirementId(String buyerRequirementId) throws CustomException;
 
-    public ArrayList<DOApartmentUnitShare> buyerRequirementMatchList(DOApartmentBuyerRequirement apartmentBuyerRequirement) throws CustomException;
+    public ArrayList<DOApartmentUnitShare> buyerRequirementMatchList(DOApartmentBuyerRequirement apartmentBuyerRequirement, int skip, int limit) throws CustomException;
 
     public ArrayList<DOApartmentUnitShare> buyerRequirementShareList(String buyerRequirementId) throws CustomException;
 

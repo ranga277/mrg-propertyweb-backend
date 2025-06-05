@@ -580,7 +580,9 @@ public class DAOBuyer implements IDAOBuyer {
                 }
             }
 
-            queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
+            if (limit > 0) {
+                queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
+            }
 
             try (Session session = dbFactory.getSession()) {
 

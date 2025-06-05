@@ -355,7 +355,7 @@ public class DAOLandBuyer implements IDAOLandBuyer {
     }
 
     @Override
-    public ArrayList<DOLandShare> buyerRequirementMatchList(DOLandBuyerRequirement landBuyerRequirement) throws CustomException {
+    public ArrayList<DOLandShare> buyerRequirementMatchList(DOLandBuyerRequirement landBuyerRequirement, int skip, int limit) throws CustomException {
         try {
 
             String queryString = "  MATCH (l:Land)-[HAS_PROPERTY]-> (p:Property) ";
@@ -471,6 +471,8 @@ public class DAOLandBuyer implements IDAOLandBuyer {
             }
 
             queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + landBuyerRequirement.getBuyerRequirementId() + "'} ) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(osi:SellInformation) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ori:RentInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId})  RETURN DISTINCT l,p,r,s,osi,ori,ra,sa";
+
+            queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
 
             System.out.println("---------------------------------------queryString---------------------------------------------------------------");
             System.out.println(queryString);

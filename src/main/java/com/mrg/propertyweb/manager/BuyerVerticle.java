@@ -225,11 +225,13 @@ public class BuyerVerticle extends AbstractVerticle {
     }
 
     private JsonArray buyerRequirementMatchListById(JsonObject request) throws CustomException {
-        return buyerManager.buyerRequirementMatchList(request.getString("buyerRequirementId"));
+        DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
+        return buyerManager.buyerRequirementMatchList(request.getString("buyerRequirementId"), listRequest.getSkip(), listRequest.getLimit());
     }
 
     private JsonArray buyerRequirementMatchList(JsonObject request) throws CustomException {
-        return buyerManager.buyerRequirementMatchList(request);
+        DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
+        return buyerManager.buyerRequirementMatchList(request, listRequest.getSkip(), listRequest.getLimit());
     }
 
     private JsonObject buyerRequirementShare(JsonObject request) throws CustomException {

@@ -164,19 +164,23 @@ public interface IBuyerManager {
      * get buyer requirement match list
      *
      * @param buyerRequirementId
+     * @param skip
+     * @param limit
      * @return search list
      * @throws CustomException
      */
-    public JsonArray buyerRequirementMatchList(String buyerRequirementId) throws CustomException;
+    public JsonArray buyerRequirementMatchList(String buyerRequirementId, int skip, int limit) throws CustomException;
 
     /**
      * get buyer requirement match list
      *
      * @param buyerRequirement
+     * @param skip
+     * @param limit
      * @return search list
      * @throws CustomException
      */
-    public JsonArray buyerRequirementMatchList(JsonObject buyerRequirement) throws CustomException;
+    public JsonArray buyerRequirementMatchList(JsonObject buyerRequirement, int skip, int limit) throws CustomException;
 
     /**
      * get buyer requirement share list

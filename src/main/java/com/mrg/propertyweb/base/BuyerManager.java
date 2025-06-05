@@ -783,9 +783,9 @@ public class BuyerManager implements IBuyerManager {
             if (skip <= 0) {
                 skip = 0;
             }
-            if (limit <= 0) {
-                limit = 20;
-            }
+//            if (limit <= 0) {
+//                limit = 0;
+//            }
 
             buyerId = InputValidatorUtil.validateStringProperty("Buyer Id", buyerId);
 
@@ -830,7 +830,7 @@ public class BuyerManager implements IBuyerManager {
     }
 
     @Override
-    public JsonArray buyerRequirementMatchList(String buyerRequirementId) throws CustomException {
+    public JsonArray buyerRequirementMatchList(String buyerRequirementId, int skip, int limit) throws CustomException {
         daoBuyer = daoFactory.getBuyerDAO();
         IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
         IDAOHouseBuyer daoHouseBuyer = daoFactory.getHouseBuyerDAO();
@@ -844,21 +844,28 @@ public class BuyerManager implements IBuyerManager {
                 throw new DoesNotExistException("Buyer Requirement Id does not exist. Buyer Requirement Id : " + buyerRequirementId);
             }
 
+            if (skip <= 0) {
+                skip = 0;
+            }
+            if (limit <= 0) {
+                limit = 20;
+            }
+
             JsonArray result = new JsonArray();
             switch (buyerRequirement.getPropertyClass()) {
                 case DataUtil.PROPERTY_CLASS_APARTMENT: {
                     DOApartmentBuyerRequirement apartmentBuyerRequirement = daoApartmentBuyer.getBuyerRequirement(buyerRequirementId);
-                    result = new JsonArray(gson.toJson(daoApartmentBuyer.buyerRequirementMatchList(apartmentBuyerRequirement)));
+                    result = new JsonArray(gson.toJson(daoApartmentBuyer.buyerRequirementMatchList(apartmentBuyerRequirement, skip, limit)));
                     break;
                 }
                 case DataUtil.PROPERTY_CLASS_HOUSE: {
                     DOHouseBuyerRequirement houseBuyerRequirement = daoHouseBuyer.getBuyerRequirement(buyerRequirementId);
-                    result = new JsonArray(gson.toJson(daoHouseBuyer.buyerRequirementMatchList(houseBuyerRequirement)));
+                    result = new JsonArray(gson.toJson(daoHouseBuyer.buyerRequirementMatchList(houseBuyerRequirement, skip, limit)));
                     break;
                 }
                 case DataUtil.PROPERTY_CLASS_LAND:
                     DOLandBuyerRequirement landBuyerRequirement = daoLandBuyer.getBuyerRequirement(buyerRequirementId);
-                    result = new JsonArray(gson.toJson(daoLandBuyer.buyerRequirementMatchList(landBuyerRequirement)));
+                    result = new JsonArray(gson.toJson(daoLandBuyer.buyerRequirementMatchList(landBuyerRequirement, skip, limit)));
                     break;
 
                 case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
@@ -881,7 +888,7 @@ public class BuyerManager implements IBuyerManager {
     }
 
     @Override
-    public JsonArray buyerRequirementMatchList(JsonObject buyerRequirement) throws CustomException {
+    public JsonArray buyerRequirementMatchList(JsonObject buyerRequirement, int skip, int limit) throws CustomException {
         daoBuyer = daoFactory.getBuyerDAO();
         IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
         IDAOHouseBuyer daoHouseBuyer = daoFactory.getHouseBuyerDAO();
@@ -891,23 +898,28 @@ public class BuyerManager implements IBuyerManager {
             if (buyerRequirement == null) {
                 throw new InvalidInputException("Invalid input data");
             }
-
+            if (skip <= 0) {
+                skip = 0;
+            }
+            if (limit <= 0) {
+                limit = 20;
+            }
             String propertyClass = buyerRequirement.getString("propertyClass");
 
             JsonArray result = new JsonArray();
             switch (propertyClass) {
                 case DataUtil.PROPERTY_CLASS_APARTMENT: {
                     DOApartmentBuyerRequirement apartmentBuyerRequirement = gson.fromJson(buyerRequirement.encode(), DOApartmentBuyerRequirement.class);
-                    result = new JsonArray(gson.toJson(daoApartmentBuyer.buyerRequirementMatchList(apartmentBuyerRequirement)));
+                    result = new JsonArray(gson.toJson(daoApartmentBuyer.buyerRequirementMatchList(apartmentBuyerRequirement, skip, limit)));
                     break;
                 }
                 case DataUtil.PROPERTY_CLASS_HOUSE:
                     DOHouseBuyerRequirement houseBuyerRequirement = gson.fromJson(buyerRequirement.encode(), DOHouseBuyerRequirement.class);
-                    result = new JsonArray(gson.toJson(daoHouseBuyer.buyerRequirementMatchList(houseBuyerRequirement)));
+                    result = new JsonArray(gson.toJson(daoHouseBuyer.buyerRequirementMatchList(houseBuyerRequirement, skip, limit)));
                     break;
                 case DataUtil.PROPERTY_CLASS_LAND:
                     DOLandBuyerRequirement landBuyerRequirement = gson.fromJson(buyerRequirement.encode(), DOLandBuyerRequirement.class);
-                    result = new JsonArray(gson.toJson(daoLandBuyer.buyerRequirementMatchList(landBuyerRequirement)));
+                    result = new JsonArray(gson.toJson(daoLandBuyer.buyerRequirementMatchList(landBuyerRequirement, skip, limit)));
                     break;
                 case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
                     throw new NotImplementedException();
