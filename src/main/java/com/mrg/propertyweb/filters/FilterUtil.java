@@ -48,6 +48,12 @@ public class FilterUtil {
                 case GREATER_THAN:
                     pClause += " > " + pFilter.getValue() + " ";
                     break;
+                case LESS_THAN_EQUAL:
+                    pClause += " <= " + pFilter.getValue() + " ";
+                    break;
+                case GREATER_THAN_EQUAL:
+                    pClause += " >= " + pFilter.getValue() + " ";
+                    break;
                 case CONTAINS:
                     if (!(pFilter.getValue() == null || pFilter.getValue().toString().isEmpty())) {
                         pClause = " lower(" + pClause + ") CONTAINS ('" + pFilter.getValue().toString().toLowerCase() + "') ";
