@@ -847,9 +847,9 @@ public class BuyerManager implements IBuyerManager {
             if (skip <= 0) {
                 skip = 0;
             }
-            if (limit <= 0) {
-                limit = 20;
-            }
+//            if (limit <= 0) {
+//                limit = 20;
+//            }
 
             JsonArray result = new JsonArray();
             switch (buyerRequirement.getPropertyClass()) {
