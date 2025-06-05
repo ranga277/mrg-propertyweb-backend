@@ -255,6 +255,12 @@ public class FilterUtil {
             List<String> optionalList = Arrays.asList(optional);
             for (int i = 0; i < filterData.size(); i++) {
                 f = filterData.get(i);
+                if (f.value == null) {
+                    continue;
+                }
+                if (f.value.toString().isEmpty()) {
+                    continue;
+                }
                 temp = generatePropertyClause(refs, optionalList, f);
                 if (temp == null) {
                     continue;
@@ -273,6 +279,13 @@ public class FilterUtil {
                     //check with group name
                     for (int j = i + 1; j < filterData.size(); j++) {
                         g = filterData.get(j);
+
+                        if (g.value == null) {
+                            continue;
+                        }
+                        if (g.value.toString().isEmpty()) {
+                            continue;
+                        }
 
                         if (f.getGroup().equals(g.getGroup())) {
                             //grouped
