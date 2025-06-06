@@ -70,6 +70,7 @@ public class BuyerHandler {
         subRouter.delete("/buyer_requirement/:buyerRequirementId").handler(ctx -> authorize(ctx, "buyer_requirement_delete")).handler(this::handleBuyerRequirementDelete);
         subRouter.post("/buyer_requirement/search").handler(ctx -> authorize(ctx, "buyer_requirement_search")).handler(this::handleBuyerRequirementMatchList);
         subRouter.post("/buyer_requirement/:buyerRequirementId/search").handler(ctx -> authorize(ctx, "buyer_requirement_search")).handler(this::handleBuyerRequirementMatchListById);
+        subRouter.post("/buyer_requirement/:buyerRequirementId/search_count").handler(ctx -> authorize(ctx, "buyer_requirement_search_count")).handler(this::handleBuyerRequirementMatchCount);
         subRouter.put("/buyer_requirement/:buyerRequirementId/share").handler(ctx -> authorize(ctx, "buyer_requirement_share")).handler(this::handleBuyerRequirementShare);
         subRouter.put("/buyer_requirement/:buyerRequirementId/share/:pid").handler(ctx -> authorize(ctx, "buyer_requirement_share_interest")).handler(this::handleBuyerRequirementShareInterest);
         subRouter.post("/buyer_requirement/:buyerRequirementId/share/list").handler(ctx -> authorize(ctx, "buyer_requirement_share_list")).handler(this::handleBuyerRequirementShareList);
@@ -141,6 +142,9 @@ public class BuyerHandler {
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
                 break;
             case "buyer_requirement_search":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
+                break;
+            case "buyer_requirement_search_count":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE));
                 break;
             case "buyer_requirement_share":
@@ -456,7 +460,7 @@ public class BuyerHandler {
     private void handleBuyerRequirementMatchListById(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
-        JsonObject reqObj = ctx.body().asJsonObject();
+        JsonObject reqObj = new JsonObject();
         reqObj.put("buyerRequirementId", buyerRequirementId);
         JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.match_list_by_id", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
@@ -472,6 +476,27 @@ public class BuyerHandler {
             }
         });
 
+    }
+
+    private void handleBuyerRequirementMatchCount(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("buyerRequirementId", buyerRequirementId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.match_count", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
     }
 
     private void handleBuyerRequirementMatchList(RoutingContext ctx) {
