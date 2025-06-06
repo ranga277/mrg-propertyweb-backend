@@ -888,6 +888,56 @@ public class BuyerManager implements IBuyerManager {
     }
 
     @Override
+    public DOListCountResult buyerRequirementMatchCount(String buyerRequirementId) throws CustomException {
+        daoBuyer = daoFactory.getBuyerDAO();
+        IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();
+        IDAOHouseBuyer daoHouseBuyer = daoFactory.getHouseBuyerDAO();
+        IDAOLandBuyer daoLandBuyer = daoFactory.getLandBuyerDAO();
+        DOListCountResult countResult = new DOListCountResult();
+        try {
+
+            buyerRequirementId = InputValidatorUtil.validateStringProperty("Buyer Requirement Id", buyerRequirementId);
+
+            DOBuyerRequirement buyerRequirement = daoBuyer.getBuyerRequirement(buyerRequirementId);
+            if (buyerRequirement == null) {
+                throw new DoesNotExistException("Buyer Requirement Id does not exist. Buyer Requirement Id : " + buyerRequirementId);
+            }
+
+            switch (buyerRequirement.getPropertyClass()) {
+                case DataUtil.PROPERTY_CLASS_APARTMENT: {
+                    DOApartmentBuyerRequirement apartmentBuyerRequirement = daoApartmentBuyer.getBuyerRequirement(buyerRequirementId);
+                    countResult.setCount(daoApartmentBuyer.buyerRequirementMatchCount(apartmentBuyerRequirement));
+                    break;
+                }
+                case DataUtil.PROPERTY_CLASS_HOUSE: {
+                    DOHouseBuyerRequirement houseBuyerRequirement = daoHouseBuyer.getBuyerRequirement(buyerRequirementId);
+                    countResult.setCount(daoHouseBuyer.buyerRequirementMatchCount(houseBuyerRequirement));
+                    break;
+                }
+                case DataUtil.PROPERTY_CLASS_LAND:
+                    DOLandBuyerRequirement landBuyerRequirement = daoLandBuyer.getBuyerRequirement(buyerRequirementId);
+                    countResult.setCount(daoLandBuyer.buyerRequirementMatchCount(landBuyerRequirement));
+                    break;
+
+                case DataUtil.PROPERTY_CLASS_COMMERCIAL_PROPERTY:
+                    throw new NotImplementedException();
+//                    break;
+                default:
+                    throw new InvalidInputException("Invalid property class. Property Class : " + buyerRequirement.getPropertyClass());
+            }
+
+            return countResult;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
     public JsonArray buyerRequirementMatchList(JsonObject buyerRequirement, int skip, int limit) throws CustomException {
         daoBuyer = daoFactory.getBuyerDAO();
         IDAOApartmentBuyer daoApartmentBuyer = daoFactory.getApartmentBuyerDAO();

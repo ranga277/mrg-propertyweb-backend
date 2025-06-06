@@ -172,6 +172,16 @@ public interface IBuyerManager {
     public JsonArray buyerRequirementMatchList(String buyerRequirementId, int skip, int limit) throws CustomException;
 
     /**
+     *
+     * get buyer requirement match count
+     *
+     * @param buyerRequirementId
+     * @return buyer requirement count
+     * @throws CustomException
+     */
+    public DOListCountResult buyerRequirementMatchCount(String buyerRequirementId) throws CustomException;
+
+    /**
      * get buyer requirement match list
      *
      * @param buyerRequirement

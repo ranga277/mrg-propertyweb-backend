@@ -28,6 +28,8 @@ public interface IDAOLandBuyer {
 
     public ArrayList<DOLandShare> buyerRequirementMatchList(DOLandBuyerRequirement landBuyerRequirement, int skip, int limit) throws CustomException;
 
+    public int buyerRequirementMatchCount(DOLandBuyerRequirement landBuyerRequirement) throws CustomException;
+
     public ArrayList<DOLandShare> buyerRequirementShareList(String buyerRequirementId) throws CustomException;
 
 }

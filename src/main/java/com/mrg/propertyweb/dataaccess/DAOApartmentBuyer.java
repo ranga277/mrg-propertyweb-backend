@@ -503,7 +503,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                 queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
             }
 
-            System.out.println("---------------------------------------queryString---------------------------------------------------------------");
+            System.out.println("---------------------------------------search query String---------------------------------------------------------------");
             System.out.println(queryString);
             System.out.println("---------------------------------------end---------------------------------------------------------------");
 
@@ -558,6 +558,169 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                         list.add(apartmentUnitShare);
                     }
                     return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public int buyerRequirementMatchCount(DOApartmentBuyerRequirement apartmentBuyerRequirement) throws CustomException {
+        try {
+
+            String queryString = "MATCH (au:ApartmentUnit)-[HAS_PROPERTY]-> (p:Property)";
+            String locationString = "";
+            String afterQuery = "";
+
+            ArrayList<String> rentOrSell = new ArrayList<>();
+            switch (apartmentBuyerRequirement.getTransactionType()) {
+                case DataUtil.TRANSACTION_TYPE_BUY:
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
+                    //rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
+
+                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(si:SellInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
+                    if (apartmentBuyerRequirement.isBudgetFilter()) {
+
+                        if (apartmentBuyerRequirement.getBudgetMin() > 0) {
+                            queryString += " and coalesce(si.price,0)  >=" + apartmentBuyerRequirement.getBudgetMin();
+                        }
+
+                        if (apartmentBuyerRequirement.getBudgetMax() > 0) {
+                            queryString += " and coalesce(si.price,0) <=" + apartmentBuyerRequirement.getBudgetMax();
+                        }
+                    }
+
+                    break;
+                case DataUtil.TRANSACTION_TYPE_RENT:
+                    rentOrSell.add(DataUtil.TRANSACTION_TYPE_RENT);
+                    //rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
+                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ri:RentInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
+                    if (apartmentBuyerRequirement.isBudgetFilter()) {
+
+                        if (apartmentBuyerRequirement.getBudgetMin() > 0) {
+                            queryString += " and coalesce(ri.rentFee,0) >=" + apartmentBuyerRequirement.getBudgetMin();
+                        }
+
+                        if (apartmentBuyerRequirement.getBudgetMax() > 0) {
+                            queryString += " and coalesce(ri.rentFee, 0) <=" + apartmentBuyerRequirement.getBudgetMax();
+                        }
+                    }
+
+                    if (apartmentBuyerRequirement.isForeignersOnly()) {
+                        queryString += " and ri.onlyForeigners = true ";
+                    }
+                    break;
+                default:
+                    throw new InvalidInputException("Invalid Transaction Type. Transaction Type : " + apartmentBuyerRequirement.getTransactionType());
+
+            }
+
+            if (apartmentBuyerRequirement.isSqftAreaFilter()) {
+
+                if (apartmentBuyerRequirement.getSqftAreaMin() > 0) {
+                    queryString += " and au.unitAreaSqft >=" + apartmentBuyerRequirement.getSqftAreaMin();
+                }
+
+                if (apartmentBuyerRequirement.getSqftAreaMax() > 0) {
+                    queryString += " and au.unitAreaSqft <=" + apartmentBuyerRequirement.getSqftAreaMax();
+                }
+            }
+
+            if (!apartmentBuyerRequirement.getAge().isEmpty()) {
+                int age = getIntValue(apartmentBuyerRequirement.getAge());
+                int year = Year.now().getValue() - (age + 2);
+                queryString += " and au.yearOfConstruction > " + year;
+            }
+
+            if (apartmentBuyerRequirement.isNoOfRoomsFilter()) {
+                queryString += " and au.noOfRooms =" + apartmentBuyerRequirement.getNoOfRooms();
+            }
+
+            if (apartmentBuyerRequirement.isNoOfParkingsFilter()) {
+                queryString += " and au.noOfParkings =" + apartmentBuyerRequirement.getNoOfParkings();
+            }
+
+            if (apartmentBuyerRequirement.isNoOfAttachedBathroomsFilter()) {
+                queryString += " and au.noOfAttachedBathrooms =" + apartmentBuyerRequirement.getNoOfAttachedBathrooms();
+            }
+
+            if (apartmentBuyerRequirement.isMaidsRoom()) {
+                queryString += " and au.maidRoom =" + apartmentBuyerRequirement.isMaidsRoom();
+            }
+            if (apartmentBuyerRequirement.isMaidToiletAndBathroom()) {
+                queryString += " and au.maidToiletAndBathroom =" + apartmentBuyerRequirement.isMaidToiletAndBathroom();
+            }
+
+            if (!apartmentBuyerRequirement.getCondition().isEmpty()) {
+                queryString += " and au.condition in " + gson.toJson(apartmentBuyerRequirement.getCondition());
+            }
+            if (!apartmentBuyerRequirement.getUnitDirection().isEmpty()) {
+                queryString += " and au.unitDirection in " + gson.toJson(apartmentBuyerRequirement.getUnitDirection());
+            }
+            if (!apartmentBuyerRequirement.getFurnishing().isEmpty()) {
+                queryString += " and au.furniture in " + gson.toJson(apartmentBuyerRequirement.getFurnishing());
+            }
+            if (!apartmentBuyerRequirement.getOccupation().isEmpty()) {
+                queryString += " and au.occupation in " + gson.toJson(apartmentBuyerRequirement.getOccupation());
+            }
+            if (!apartmentBuyerRequirement.getViews().isEmpty()) {
+                queryString += " and any(views in " + gson.toJson(apartmentBuyerRequirement.getViews()) + " where views in au.views)";
+            }
+
+            if (!rentOrSell.isEmpty()) {
+                queryString += " and p.rentOrSell in " + gson.toJson(rentOrSell);
+            }
+
+            if (!apartmentBuyerRequirement.getCategories().isEmpty()) {
+                queryString += " and any(ca in " + gson.toJson(apartmentBuyerRequirement.getCategories()) + " where ca in p.categories)";
+            }
+
+            if (apartmentBuyerRequirement.getPreferedProjectId() != null && !apartmentBuyerRequirement.getPreferedProjectId().isEmpty() && !apartmentBuyerRequirement.isLookForOther()) {
+                queryString += " and au.projectId = '" + apartmentBuyerRequirement.getPreferedProjectId() + "' ";
+            } else {
+                if (!apartmentBuyerRequirement.getAcceptableLocations().isEmpty()) {
+
+                    for (DOLocation acceptableLocation : apartmentBuyerRequirement.getAcceptableLocations()) {
+                        locationString += " , point({latitude: " + acceptableLocation.getLatitude() + ", longitude: " + acceptableLocation.getLongitude() + "})";
+                    }
+                    locationString = locationString.replaceFirst(",", " WITH [") + "] AS centers ";
+
+                    if (apartmentBuyerRequirement.getPreferedProjectId() != null && !apartmentBuyerRequirement.getPreferedProjectId().isEmpty()) {
+
+                        afterQuery = " WITH au, p, centers WHERE ( ANY(center IN centers WHERE point.distance(point({latitude: p.locationLatitude, longitude: p.locationLongitude}), center) <= " + apartmentBuyerRequirement.getAcceptableLocations().get(0).getRadius() * 1000 + ") OR au.projectId = '" + apartmentBuyerRequirement.getPreferedProjectId() + "')";
+
+                    } else {
+                        afterQuery = " UNWIND centers AS center WITH au,p, center, point.distance(point({latitude: p.locationLatitude, longitude: p.locationLongitude}), center) AS distance "
+                                + " WHERE distance <=  " + apartmentBuyerRequirement.getAcceptableLocations().get(0).getRadius() * 1000 + " ";
+
+                    }
+
+                }
+            }
+
+            queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + apartmentBuyerRequirement.getBuyerRequirementId() + "'} ) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(osi:SellInformation) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ori:RentInformation) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) RETURN COUNT(DISTINCT p) AS propertyCount";
+
+            System.out.println("---------------------------------------search count query String---------------------------------------------------------------");
+            System.out.println(queryString);
+            System.out.println("---------------------------------------end---------------------------------------------------------------");
+
+            try (Session session = dbFactory.getSession()) {
+
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    int count = 0;
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        count = vData.asInt();
+                        break;
+                    }
+                    return count;
                 });
             }
 
@@ -644,4 +807,5 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
         }
         return v;
     }
+
 }

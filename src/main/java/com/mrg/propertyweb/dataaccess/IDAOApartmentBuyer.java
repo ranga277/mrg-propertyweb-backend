@@ -28,6 +28,8 @@ public interface IDAOApartmentBuyer {
 
     public ArrayList<DOApartmentUnitShare> buyerRequirementMatchList(DOApartmentBuyerRequirement apartmentBuyerRequirement, int skip, int limit) throws CustomException;
 
+    public int buyerRequirementMatchCount(DOApartmentBuyerRequirement apartmentBuyerRequirement) throws CustomException;
+
     public ArrayList<DOApartmentUnitShare> buyerRequirementShareList(String buyerRequirementId) throws CustomException;
 
 }
