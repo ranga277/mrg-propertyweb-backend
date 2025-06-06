@@ -460,7 +460,7 @@ public class BuyerHandler {
     private void handleBuyerRequirementMatchListById(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
-        JsonObject reqObj = new JsonObject();
+        JsonObject reqObj = ctx.body().asJsonObject();
         reqObj.put("buyerRequirementId", buyerRequirementId);
         JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.match_list_by_id", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
