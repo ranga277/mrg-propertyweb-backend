@@ -954,9 +954,9 @@ public class DAOHouse implements IDAOHouse {
         try {
 
             String label = "House";
-            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH h,p,s,sa,ra,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName,p.createdBy as createdBy WHERE p.deleted = false ";
+            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(ri:RentInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH h,p,ri,si,s,sa,ra,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName,p.createdBy as createdBy WHERE p.deleted = false ";
 
-            String[] values = {"h", "p", "s", "sa", "ra"};
+            String[] values = {"h", "p", "ri", "si", "s", "sa", "ra"};
             String[] optional = {"sellerName", "rentAgentName", "sellAgentName", "createdBy"};
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
@@ -965,7 +965,7 @@ public class DAOHouse implements IDAOHouse {
             if (!whereClause.isEmpty()) {
                 queryString = queryString + " AND " + whereClause;
             }
-            queryString = queryString + " RETURN h,p,s,sa,ra ";
+            queryString = queryString + " RETURN h,p,ri,si,s,sa,ra ";
 
             String odrStr = "";
             if (orderFields != null && !orderFields.isEmpty()) {
@@ -996,6 +996,8 @@ public class DAOHouse implements IDAOHouse {
 
                         Value propertyValue = record.get("p");
                         Value houseValue = record.get("h");
+                        Value rentInformation = record.get("ri");
+                        Value sellInformation = record.get("si");
                         Value sellerValue = record.get("s");
                         Value sellAgentValue = record.get("sa");
                         Value rentAgentValue = record.get("ra");
@@ -1011,11 +1013,16 @@ public class DAOHouse implements IDAOHouse {
                             house.setSellAgentSalutation(sellAgentValue.get("salutation").asString());
                             house.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
                         }
-
                         if (!rentAgentValue.isNull()) {
                             house.setRentAgentName(rentAgentValue.get("fullName").asString());
                             house.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
                             house.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
+                        }
+                        if (!rentInformation.isNull()) {
+                            house.setRentInformation(DAODataFillUtil.getRentInformation(rentInformation));
+                        }
+                        if (!sellInformation.isNull()) {
+                            house.setSellInformation(DAODataFillUtil.getSellInformation(sellInformation));
                         }
                         list.add(house);
                     }
@@ -1045,9 +1052,9 @@ public class DAOHouse implements IDAOHouse {
 
             String whereClause = "";
             String label = "House";
-            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,s,s.fullName as sellerName,p.createdBy as createdBy WHERE p.deleted = false ";
+            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(ri:RentInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,ri,si,s,s.fullName as sellerName,p.createdBy as createdBy WHERE p.deleted = false ";
 
-            String[] values = {"h", "p", "s"};
+            String[] values = {"h", "p", "ri", "si", "s"};
             String[] optional = {"sellerName", "createdBy"};
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
