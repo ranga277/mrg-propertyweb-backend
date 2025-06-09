@@ -794,6 +794,7 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("wordingApproved", false);
                     checklist.put("artworkApproved", false);
                     checklist.put("quotationApproved", false);
+                    checklist.put("readyToPublish", false);
                     checklist.put("orderGiven", false);
                     checklist.put("installed", false);
                     checklist.put("emailed", false);
@@ -825,6 +826,7 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("contentApproved", false);
                     checklist.put("photographsSelected", false);
                     checklist.put("artworkApproved", false);
+                    checklist.put("readyToPublish", false);
                     checklist.put("orderGiven", false);
                     checklist.put("distributionPlanFinished", false);
                     checklist.put("distributionStarted", false);
@@ -859,6 +861,8 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("wordingApproved", false);
                     checklist.put("photographsSelected", false);
                     checklist.put("artworkApproved", false);
+                    checklist.put("readyToPublish", false);
+                    checklist.put("published", false);
                     checklist.put("paidAndConfirmed", false);
                     checklist.put("emailed", false);
                     checklist.put("campaignEnded", false);
@@ -879,6 +883,8 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("contentApproved", false);
                     checklist.put("photographsSelected", false);
                     checklist.put("durationFrequencySet", false);
+                    checklist.put("readyToPublish", false);
+                    checklist.put("published", false);
                     checklist.put("campaignStarted", false);
                     checklist.put("campaignBoosted", false);
                     checklist.put("emailed", false);
@@ -893,6 +899,8 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("photographsSelected", false);
                     checklist.put("conversionTrackingSet", false);
                     checklist.put("keywordTargetingSet", false);
+                    checklist.put("readyToPublish", false);
+                    checklist.put("published", false);
                     checklist.put("campaignStarted", false);
                     checklist.put("emailed", false);
                     checklist.put("soldStatusUpdated", false);
@@ -1102,6 +1110,7 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("wordingApproved", false);
                     checklist.put("artworkApproved", false);
                     checklist.put("quotationApproved", false);
+                    checklist.put("readyToPublish", false);
                     checklist.put("orderGiven", false);
                     checklist.put("installed", false);
                     checklist.put("emailed", false);
@@ -1133,6 +1142,7 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("contentApproved", false);
                     checklist.put("photographsSelected", false);
                     checklist.put("artworkApproved", false);
+                    checklist.put("readyToPublish", false);
                     checklist.put("orderGiven", false);
                     checklist.put("distributionPlanFinished", false);
                     checklist.put("distributionStarted", false);
@@ -1167,6 +1177,8 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("wordingApproved", false);
                     checklist.put("photographsSelected", false);
                     checklist.put("artworkApproved", false);
+                    checklist.put("readyToPublish", false);
+                    checklist.put("published", false);
                     checklist.put("paidAndConfirmed", false);
                     checklist.put("emailed", false);
                     checklist.put("campaignEnded", false);
@@ -1187,6 +1199,8 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("contentApproved", false);
                     checklist.put("photographsSelected", false);
                     checklist.put("durationFrequencySet", false);
+                    checklist.put("readyToPublish", false);
+                    checklist.put("published", false);
                     checklist.put("campaignStarted", false);
                     checklist.put("campaignBoosted", false);
                     checklist.put("emailed", false);
@@ -1201,6 +1215,8 @@ public class PropertyManager implements IPropertyManager {
                     checklist.put("photographsSelected", false);
                     checklist.put("conversionTrackingSet", false);
                     checklist.put("keywordTargetingSet", false);
+                    checklist.put("readyToPublish", false);
+                    checklist.put("published", false);
                     checklist.put("campaignStarted", false);
                     checklist.put("emailed", false);
                     checklist.put("soldStatusUpdated", false);
