@@ -824,9 +824,9 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
         try {
 
             String label = "ApartmentUnit ";
-            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)  OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH au,p,pr,s,ra,sa,pr.name AS projectName,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName,p.createdBy as createdBy  WHERE p.deleted = false ";
+            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(ri:RentInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)  OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH au,p,ri,si,pr,s,ra,sa,pr.name AS projectName,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName,p.createdBy as createdBy  WHERE p.deleted = false ";
 
-            String[] values = {"au", "p", "pr", "s", "sa", "ra"};
+            String[] values = {"au", "p", "ri", "si", "pr", "s", "sa", "ra"};
             String[] optional = {"projectName", "sellerName", "rentAgentName", "sellAgentName", "createdBy"};
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
@@ -835,7 +835,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             if (!whereClause.isEmpty()) {
                 queryString = queryString + " AND " + whereClause;
             }
-            queryString = queryString + " RETURN au,p,s,pr,sa,ra ";
+            queryString = queryString + " RETURN au,p,ri,si,s,pr,sa,ra ";
 
             String odrStr = "";
             if (orderFields != null && !orderFields.isEmpty()) {
@@ -866,6 +866,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
 
                         // Extract property and apartment unit nodes
                         Value propertyValue = record.get("p");
+                        Value rentInformation = record.get("ri");
+                        Value sellInformation = record.get("si");
                         Value apartmentUnitValue = record.get("au");
                         Value apartmentProjectValue = record.get("pr");
                         Value sellerValue = record.get("s");
@@ -891,6 +893,12 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                             apartmentUnit.setRentAgentName(rentAgentValue.get("fullName").asString());
                             apartmentUnit.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
                             apartmentUnit.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
+                        }
+                        if (!rentInformation.isNull()) {
+                            apartmentUnit.setRentInformation(DAODataFillUtil.getRentInformation(rentInformation));
+                        }
+                        if (!sellInformation.isNull()) {
+                            apartmentUnit.setSellInformation(DAODataFillUtil.getSellInformation(sellInformation));
                         }
                         list.add(apartmentUnit);
                     }
@@ -920,9 +928,9 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
 
             String whereClause = "";
             String label = "ApartmentUnit ";
-            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH au,p,pr,s,pr.name AS projectName,s.fullName as sellerName,p.createdBy as createdBy WHERE p.deleted = false ";
+            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(ri:RentInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH au,p,ri,si,pr,s,pr.name AS projectName,s.fullName as sellerName,p.createdBy as createdBy WHERE p.deleted = false ";
 
-            String[] values = {"au", "p", "pr", "s"};
+            String[] values = {"au", "p", "ri", "si", "pr", "s"};
             String[] optional = {"projectName", "sellerName", "createdBy"};
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
