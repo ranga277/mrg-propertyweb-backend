@@ -237,6 +237,12 @@ public class FilterUtil {
                 return property + " < " + pFilter.getValue() + " ";
             case GREATER_THAN:
                 return property + " > " + pFilter.getValue() + " ";
+
+            case LESS_THAN_EQUAL:
+                return property + " <= " + pFilter.getValue() + " ";
+
+            case GREATER_THAN_EQUAL:
+                return property + " >= " + pFilter.getValue() + " ";
             case CONTAINS:
                 String value = pFilter.getValue() != null ? pFilter.getValue().toString() : null;
                 if (value == null || value.isEmpty()) {
