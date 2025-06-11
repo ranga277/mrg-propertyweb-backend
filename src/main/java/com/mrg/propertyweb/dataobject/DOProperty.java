@@ -42,6 +42,7 @@ public class DOProperty {
     private String district;
     private boolean isLocationCanShare;
     private String previewImageUrl;
+    private String obsoleteURL;
     private double locationLatitude;
     private double locationLongitude;
     private String locationCity;
@@ -296,6 +297,14 @@ public class DOProperty {
 
     public void setPreviewImageUrl(String previewImageUrl) {
         this.previewImageUrl = previewImageUrl;
+    }
+
+    public String getObsoleteURL() {
+        return obsoleteURL;
+    }
+
+    public void setObsoleteURL(String obsoleteURL) {
+        this.obsoleteURL = obsoleteURL;
     }
 
     public double getLocationLatitude() {

@@ -155,6 +155,7 @@ public class DAODataFillUtil {
         house.setOwners(getAsString(vProperty.get("owners")));
         house.setNote(getAsString(vProperty.get("note")));
         house.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
+        house.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
         house.setManagementFee(getAsInt(vProperty.get("managementFee")));
         house.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
         house.setExclusive(getAsBoolean(vProperty.get("exclusive")));
@@ -253,6 +254,7 @@ public class DAODataFillUtil {
         houseShare.setOwners(getAsString(vProperty.get("owners")));
         houseShare.setNote(getAsString(vProperty.get("note")));
         houseShare.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
+        houseShare.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
         houseShare.setManagementFee(getAsInt(vProperty.get("managementFee")));
         houseShare.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
         houseShare.setExclusive(getAsBoolean(vProperty.get("exclusive")));
@@ -365,6 +367,7 @@ public class DAODataFillUtil {
         apartmentUnit.setOwners(getAsString(vProperty.get("owners")));
         apartmentUnit.setNote(getAsString(vProperty.get("note")));
         apartmentUnit.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
+        apartmentUnit.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
         apartmentUnit.setManagementFee(getAsInt(vProperty.get("managementFee")));
         apartmentUnit.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
         apartmentUnit.setExclusive(getAsBoolean(vProperty.get("exclusive")));
@@ -437,6 +440,7 @@ public class DAODataFillUtil {
         apartmentUnit.setOwners(getAsString(vProperty.get("owners")));
         apartmentUnit.setNote(getAsString(vProperty.get("note")));
         apartmentUnit.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
+        apartmentUnit.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
         apartmentUnit.setManagementFee(getAsInt(vProperty.get("managementFee")));
         apartmentUnit.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
         apartmentUnit.setExclusive(getAsBoolean(vProperty.get("exclusive")));
@@ -962,6 +966,7 @@ public class DAODataFillUtil {
         property.setOwners(getAsString(vProperty.get("owners")));
         property.setNote(getAsString(vProperty.get("note")));
         property.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
+        property.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
         property.setManagementFee(getAsInt(vProperty.get("managementFee")));
         property.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
         property.setExclusive(getAsBoolean(vProperty.get("exclusive")));
@@ -1176,6 +1181,7 @@ public class DAODataFillUtil {
         land.setOwners(getAsString(vProperty.get("owners")));
         land.setNote(getAsString(vProperty.get("note")));
         land.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
+        land.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
         land.setManagementFee(getAsInt(vProperty.get("managementFee")));
         land.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
         land.setExclusive(getAsBoolean(vProperty.get("exclusive")));
@@ -1277,6 +1283,7 @@ public class DAODataFillUtil {
         land.setOwners(getAsString(vProperty.get("owners")));
         land.setNote(getAsString(vProperty.get("note")));
         land.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
+        land.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
         land.setManagementFee(getAsInt(vProperty.get("managementFee")));
         land.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
         land.setExclusive(getAsBoolean(vProperty.get("exclusive")));
@@ -1429,6 +1436,7 @@ public class DAODataFillUtil {
         commercial.setOwners(getAsString(vProperty.get("owners")));
         commercial.setNote(getAsString(vProperty.get("note")));
         commercial.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
+        commercial.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
         commercial.setManagementFee(getAsInt(vProperty.get("managementFee")));
         commercial.setRentOrSell(getAsString(vProperty.get("rentOrSell")));
         commercial.setExclusive(getAsBoolean(vProperty.get("exclusive")));
