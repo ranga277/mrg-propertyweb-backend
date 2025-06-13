@@ -226,7 +226,7 @@ public class PropertyVerticle extends AbstractVerticle {
     }
 
     private JsonObject propertyClone(JsonObject request) throws CustomException {
-        JsonObject result = propertyManager.propertyClone(request.getString("userId"), request.getString("pid"));
+        JsonObject result = propertyManager.propertyClone(request.getString("userId"), request.getString("pid"), request.getLong("availableAt"));
         return result;
     }
 

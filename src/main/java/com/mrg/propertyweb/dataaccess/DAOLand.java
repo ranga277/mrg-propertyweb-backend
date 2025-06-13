@@ -61,6 +61,11 @@ public class DAOLand implements IDAOLand {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
+
+            if (land.getAvailableAt() == 0) {
+                land.setAvailableAt(currentTime);
+            }
+
             String id = UUID.randomUUID().toString();
 
             Map<String, Object> params = new HashMap<>();
@@ -117,6 +122,7 @@ public class DAOLand implements IDAOLand {
             params.put("exclusive", land.isExclusive());
             params.put("sameAsOwner", land.isSameAsOwner());
             params.put("isLocationCanShare", land.isIsLocationCanShare());
+            params.put("availableAt", land.getAvailableAt());
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
             params.put("permittedUse", land.getPermittedUse());
@@ -219,6 +225,7 @@ public class DAOLand implements IDAOLand {
                     + "inspectionArrangements:$inspectionArrangements, "
                     + "sourceType:$sourceType,"
                     + "sourceData:$sourceData,"
+                    + "availableAt:$availableAt, "
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
                     + "updatedAt:0, "

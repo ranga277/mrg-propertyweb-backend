@@ -164,6 +164,7 @@ public class DAODataFillUtil {
         house.setStatus(getAsString(vProperty.get("status")));
         house.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         house.setCreatedBy(getAsString(vProperty.get("createdBy")));
+        house.setAvailableAt(getAsLong(vProperty.get("availableAt")));
         house.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
         house.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
         house.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
@@ -262,6 +263,7 @@ public class DAODataFillUtil {
         houseShare.setStatus(getAsString(vProperty.get("status")));
         houseShare.setData(getAsJsonObject(vProperty.get("data")));
         houseShare.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        houseShare.setAvailableAt(getAsLong(vProperty.get("availableAt")));
         houseShare.setCreatedBy(getAsString(vProperty.get("createdBy")));
         houseShare.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
         houseShare.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
@@ -375,6 +377,7 @@ public class DAODataFillUtil {
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
         apartmentUnit.setData(getAsJsonObject(vProperty.get("data")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        apartmentUnit.setAvailableAt(getAsLong(vProperty.get("availableAt")));
         apartmentUnit.setCreatedBy(getAsString(vProperty.get("createdBy")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
         apartmentUnit.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
@@ -448,6 +451,7 @@ public class DAODataFillUtil {
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
         apartmentUnit.setData(getAsJsonObject(vProperty.get("data")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        apartmentUnit.setAvailableAt(getAsLong(vProperty.get("availableAt")));
         apartmentUnit.setCreatedBy(getAsString(vProperty.get("createdBy")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
         apartmentUnit.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
@@ -974,6 +978,7 @@ public class DAODataFillUtil {
         property.setStatus(getAsString(vProperty.get("status")));
         property.setData(getAsJsonObject(vProperty.get("data")));
         property.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        property.setAvailableAt(getAsLong(vProperty.get("availableAt")));
         property.setCreatedBy(getAsString(vProperty.get("createdBy")));
         property.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
@@ -1189,6 +1194,7 @@ public class DAODataFillUtil {
         land.setStatus(getAsString(vProperty.get("status")));
         land.setData(getAsJsonObject(vProperty.get("data")));
         land.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        land.setAvailableAt(getAsLong(vProperty.get("availableAt")));
         land.setCreatedBy(getAsString(vProperty.get("createdBy")));
         land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
@@ -1291,6 +1297,7 @@ public class DAODataFillUtil {
         land.setData(getAsJsonObject(vProperty.get("data")));
         land.setStatus(getAsString(vProperty.get("status")));
         land.setCreatedAt(getAsLong(vProperty.get("createdAt")));
+        land.setAvailableAt(getAsLong(vProperty.get("availableAt")));
         land.setCreatedBy(getAsString(vProperty.get("createdBy")));
         land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
         land.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));

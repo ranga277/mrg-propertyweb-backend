@@ -71,6 +71,7 @@ public class DOProperty {
     private String inspectionArrangements;
     private String sourceType;
     private JsonObject sourceData;
+    private long availableAt;
     private long createdAt;
     private String createdBy;
     private long updatedAt;
@@ -529,6 +530,14 @@ public class DOProperty {
 
     public void setSourceData(JsonObject sourceData) {
         this.sourceData = sourceData;
+    }
+
+    public long getAvailableAt() {
+        return availableAt;
+    }
+
+    public void setAvailableAt(long availableAt) {
+        this.availableAt = availableAt;
     }
 
     public long getCreatedAt() {

@@ -70,6 +70,10 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
 
             long currentTime = Instant.now().getEpochSecond();
 
+            if (apartmentUnit.getAvailableAt() == 0) {
+                apartmentUnit.setAvailableAt(currentTime);
+            }
+
             Map<String, Object> params = new HashMap<>();
             params.put("pid", id);
             params.put("propertyId", propertyId);
@@ -115,6 +119,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("sameAsOwner", apartmentUnit.isSameAsOwner());
             params.put("isLocationCanShare", apartmentUnit.isIsLocationCanShare());
             params.put("status", DataUtil.STATUS_REGISTERED);
+            params.put("availableAt", apartmentUnit.getAvailableAt());
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
             params.put("yearOfConstruction", apartmentUnit.getYearOfConstruction());
@@ -181,6 +186,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "previewImageUrl:$previewImageUrl,"
                     + "managementFee:$managementFee,"
                     + "rentOrSell:$rentOrSell,"
+                    + "availableAt:$availableAt, "
                     + "createdAt:$createdAt,"
                     + "createdBy:$createdBy, "
                     + "exclusive: $exclusive,"
