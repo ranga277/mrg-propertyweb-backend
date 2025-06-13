@@ -1789,7 +1789,7 @@ public class PropertyManager implements IPropertyManager {
     }
 
     @Override
-    public JsonObject propertyClone(String userId, String pid) throws CustomException {
+    public JsonObject propertyClone(String userId, String pid, long availableAt) throws CustomException {
         daoProperty = daoFactory.getPropertyDAO();
         IDAOApartmentUnit daoApartment = daoFactory.getApartmentUnitDAO();
         IDAOHouse daoHouse = daoFactory.getHouseDAO();
@@ -1813,12 +1813,14 @@ public class PropertyManager implements IPropertyManager {
                 case DataUtil.PROPERTY_CLASS_APARTMENT:
                     DOApartmentUnit apartmentUnit = daoApartment.get(pid);
                     apartmentUnit.setPropertyId(propertyId);
+                    apartmentUnit.setAvailableAt(availableAt);
                     id = daoApartment.create(userId, apartmentUnit, null);
                     result = new JsonObject(gson.toJson(daoApartment.get(id)));
                     break;
                 case DataUtil.PROPERTY_CLASS_HOUSE:
                     DOHouse house = daoHouse.get(pid);
                     house.setPropertyId(propertyId);
+                    house.setAvailableAt(availableAt);
                     for (DOHouseFloor floor : house.getFloors()) {
                         noOfBathrooms += floor.getNoOfAttachedBathrooms();
                         noOfRooms += floor.getNoOfBedRooms();
@@ -1830,6 +1832,7 @@ public class PropertyManager implements IPropertyManager {
                 case DataUtil.PROPERTY_CLASS_LAND:
                     DOLand land = daoLand.get(pid);
                     land.setPropertyId(propertyId);
+                    land.setAvailableAt(availableAt);
                     land.setStatus(DataUtil.STATUS_REGISTERED);
                     id = daoLand.create(userId, land, null);
                     result = new JsonObject(gson.toJson(daoLand.get(id)));

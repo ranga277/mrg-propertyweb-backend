@@ -223,7 +223,7 @@ public class PropertyHandler {
         HttpServerResponse response = ctx.response();
         String pid = ctx.request().getParam("pid");
         String userId = ctx.queryParams().get("userId");
-        JsonObject reqObj = new JsonObject();
+        JsonObject reqObj = ctx.body().asJsonObject();
         reqObj.put("userId", userId);
         reqObj.put("pid", pid);
         JsonObject msg = EventBusMessageUtil.buildMessage("property.clone", reqObj);

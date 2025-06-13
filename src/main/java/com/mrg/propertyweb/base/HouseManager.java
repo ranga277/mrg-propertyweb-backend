@@ -563,7 +563,7 @@ public class HouseManager implements IHouseManager {
                 limit = 20;
             }
 
-            return daoHouse.list(skip, limit, filterData, orderFields, isDescending);
+            return daoHouse.advancedFilterList(skip, limit, filterData, orderFields, isDescending);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -589,7 +589,7 @@ public class HouseManager implements IHouseManager {
         DOListCountResult countResult = new DOListCountResult();
         try {
 
-            countResult.setCount(daoHouse.count(filterData));
+            countResult.setCount(daoHouse.advancedFilterCount(filterData));
 
             return countResult;
 

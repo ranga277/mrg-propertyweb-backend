@@ -32,4 +32,7 @@ public interface IDAOHouse {
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
 
+    public ArrayList<DOHouse> advancedFilterList(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+
+    public int advancedFilterCount(List<DOPropertyFilter> filterData) throws CustomException;
 }

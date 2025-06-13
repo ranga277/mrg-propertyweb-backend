@@ -17,6 +17,7 @@ import com.mrg.propertyweb.dataobject.DOHouse;
 import com.mrg.propertyweb.dataobject.DOHouseFloor;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
+import com.mrg.propertyweb.filters.AdvancedFilterUtil;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
@@ -64,6 +65,10 @@ public class DAOHouse implements IDAOHouse {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
+
+            if (house.getAvailableAt() == 0) {
+                house.setAvailableAt(currentTime);
+            }
 
             String id = UUID.randomUUID().toString();
 
@@ -156,6 +161,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("aestheticDesignFeatures", house.getAestheticDesignFeatures());
             params.put("inspectionArrangements", house.getInspectionArrangements());
             params.put("createdAt", currentTime);
+            params.put("availableAt", house.getAvailableAt());
             params.put("createdBy", userId);
             params.put("yearOfConstruction", house.getYearOfConstruction());
             params.put("sourceType", house.getSourceType());
@@ -253,6 +259,7 @@ public class DAOHouse implements IDAOHouse {
                     + "inspectionArrangements:$inspectionArrangements, "
                     + "sourceType:$sourceType,"
                     + "sourceData:$sourceData,"
+                    + "availableAt:$availableAt, "
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
                     + "updatedAt:0, "
@@ -1058,6 +1065,141 @@ public class DAOHouse implements IDAOHouse {
             String[] optional = {"sellerName", "createdBy"};
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
+            }
+
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " AND " + whereClause;
+            }
+
+            queryString = queryString + " RETURN count(h) as count ";
+
+            try (Session session = dbFactory.getSession()) {
+
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    int count = 0;
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        count = vData.asInt();
+                        break;
+                    }
+                    return count;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+
+    }
+
+    @Override
+    public ArrayList<DOHouse> advancedFilterList(int skip, int limit, List<DOPropertyFilter> filterData,
+            ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+
+        try {
+
+            String label = "House";
+            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(ri:RentInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH h,p,ri,si,s,sa,ra WHERE p.deleted = false ";
+
+            String whereClause = "";
+            if (filterData != null && !filterData.isEmpty()) {
+                whereClause = AdvancedFilterUtil.generateWhereClause((ArrayList<DOPropertyFilter>) filterData);
+            }
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " AND " + whereClause;
+            }
+            queryString = queryString + " RETURN h,p,ri,si,s,sa,ra ";
+
+            if (orderFields != null && !orderFields.isEmpty()) {
+                String orderStr = String.join(",", orderFields);
+                queryString = queryString + "ORDER BY " + orderStr;
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            } else {
+                queryString = queryString + "ORDER BY h.pid";
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            }
+
+            queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
+
+            logger.debug("--------------------------query-----------------------------------------");
+            logger.debug(queryString);
+            logger.debug("---------------------------------------------------------------------------");
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<DOHouse> list = new ArrayList<>();
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    DOHouse house;
+
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Record record = result.next();
+
+                        Value propertyValue = record.get("p");
+                        Value houseValue = record.get("h");
+                        Value rentInformation = record.get("ri");
+                        Value sellInformation = record.get("si");
+                        Value sellerValue = record.get("s");
+                        Value sellAgentValue = record.get("sa");
+                        Value rentAgentValue = record.get("ra");
+                        house = DAODataFillUtil.getHouse(houseValue, propertyValue);
+                        if (!sellerValue.isNull()) {
+                            house.setSellerName(sellerValue.get("fullName").asString());
+                            house.setSellerType(sellerValue.get("type").asString());
+                            house.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
+                            house.setSellerSalutation(sellerValue.get("salutation").asString());
+                        }
+                        if (!sellAgentValue.isNull()) {
+                            house.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            house.setSellAgentSalutation(sellAgentValue.get("salutation").asString());
+                            house.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
+                        }
+                        if (!rentAgentValue.isNull()) {
+                            house.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            house.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
+                            house.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
+                        }
+                        if (!rentInformation.isNull()) {
+                            house.setRentInformation(DAODataFillUtil.getRentInformation(rentInformation));
+                        }
+                        if (!sellInformation.isNull()) {
+                            house.setSellInformation(DAODataFillUtil.getSellInformation(sellInformation));
+                        }
+                        list.add(house);
+                    }
+                    return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public int advancedFilterCount(List<DOPropertyFilter> filterData) throws CustomException {
+
+        try {
+
+            String whereClause = "";
+            String label = "House";
+            String queryString = "MATCH (h:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(ri:RentInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH h,p,ri,si,s WHERE p.deleted = false ";
+
+            if (filterData != null && !filterData.isEmpty()) {
+                whereClause = AdvancedFilterUtil.generateWhereClause((ArrayList<DOPropertyFilter>) filterData);
             }
 
             if (!whereClause.isEmpty()) {

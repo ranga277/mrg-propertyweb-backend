@@ -125,9 +125,10 @@ public interface IPropertyManager {
      *
      * @param userId
      * @param pid
+     * @param availableAt
      * @return
      * @throws CustomException
      */
-    public JsonObject propertyClone(String userId,String pid) throws CustomException;
+    public JsonObject propertyClone(String userId,String pid,long availableAt) throws CustomException;
 
 }
