@@ -468,7 +468,7 @@ public class LandManager implements ILandManager {
                 limit = 20;
             }
 
-            return daoLand.list(skip, limit, filterData, orderFields, isDescending);
+            return daoLand.advancedFilterList(skip, limit, filterData, orderFields, isDescending);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -494,7 +494,7 @@ public class LandManager implements ILandManager {
         DOListCountResult countResult = new DOListCountResult();
         try {
 
-            countResult.setCount(daoLand.count(filterData));
+            countResult.setCount(daoLand.advancedFilterCount(filterData));
 
             return countResult;
 

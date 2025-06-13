@@ -18,7 +18,7 @@ import java.util.List;
  */
 public interface IDAOLand {
 
-    public String create(String userId ,DOLand land, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException;
+    public String create(String userId, DOLand land, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException;
 
     public void update(DOLand land) throws CustomException;
 
@@ -31,5 +31,9 @@ public interface IDAOLand {
     public ArrayList<DOLand> list(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
+
+    public ArrayList<DOLand> advancedFilterList(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+
+    public int advancedFilterCount(List<DOPropertyFilter> filterData) throws CustomException;
 
 }

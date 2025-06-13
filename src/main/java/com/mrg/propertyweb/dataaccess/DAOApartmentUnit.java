@@ -17,6 +17,7 @@ import com.mrg.propertyweb.dataobject.DOApartmentUnitParking;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
+import com.mrg.propertyweb.filters.AdvancedFilterUtil;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
@@ -940,6 +941,143 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             String[] optional = {"projectName", "sellerName", "createdBy"};
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = FilterUtil.generateWhereClause(values, optional, (ArrayList<DOPropertyFilter>) filterData);
+            }
+
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " AND " + whereClause;
+            }
+
+            queryString = queryString + " RETURN count(au) as count ";
+
+            try (Session session = dbFactory.getSession()) {
+
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    int count = 0;
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        count = vData.asInt();
+                        break;
+                    }
+                    return count;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+
+    }
+
+    @Override
+    public ArrayList<DOApartmentUnit> advancedFilterList(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+        try {
+
+            String label = "ApartmentUnit ";
+            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(ri:RentInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller)  OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) WITH au,p,ri,si,pr,s,ra,sa,pr.name AS projectName,s.fullName as sellerName,ra.fullName as rentAgentName,sa.fullName as sellAgentName,p.createdBy as createdBy  WHERE p.deleted = false ";
+
+            String whereClause = "";
+            if (filterData != null && !filterData.isEmpty()) {
+                whereClause = AdvancedFilterUtil.generateWhereClause((ArrayList<DOPropertyFilter>) filterData);
+            }
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " AND " + whereClause;
+            }
+            queryString = queryString + " RETURN au,p,ri,si,s,pr,sa,ra ";
+
+            if (orderFields != null && !orderFields.isEmpty()) {
+                String orderStr = String.join(",", orderFields);
+                queryString = queryString + "ORDER BY " + orderStr;
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            } else {
+                queryString = queryString + "ORDER BY au.pid";
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            }
+
+            queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
+            logger.debug("--------------------------query-----------------------------------------");
+            logger.debug(queryString);
+            logger.debug("---------------------------------------------------------------------------");
+
+            try (Session session = dbFactory.getSession()) {
+
+                ArrayList<DOApartmentUnit> list = new ArrayList<>();
+
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    DOApartmentUnit apartmentUnit = null;
+
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Record record = result.next();
+
+                        // Extract property and apartment unit nodes
+                        Value propertyValue = record.get("p");
+                        Value rentInformation = record.get("ri");
+                        Value sellInformation = record.get("si");
+                        Value apartmentUnitValue = record.get("au");
+                        Value apartmentProjectValue = record.get("pr");
+                        Value sellerValue = record.get("s");
+                        Value sellAgentValue = record.get("sa");
+                        Value rentAgentValue = record.get("ra");
+                        apartmentUnit = DAODataFillUtil.getApartmentUnit(apartmentUnitValue, propertyValue);
+                        if (!apartmentProjectValue.isNull()) {
+                            apartmentUnit.setProjectName(apartmentProjectValue.get("name").asString());
+                        }
+                        if (!sellerValue.isNull()) {
+                            apartmentUnit.setSellerName(sellerValue.get("fullName").asString());
+                            apartmentUnit.setSellerType(sellerValue.get("type").asString());
+                            apartmentUnit.setSellerMobile(sellerValue.get("primaryContactNumber").asString());
+                            apartmentUnit.setSellerSalutation(sellerValue.get("salutation").asString());
+                        }
+                        if (!sellAgentValue.isNull()) {
+                            apartmentUnit.setSellAgentName(sellAgentValue.get("fullName").asString());
+                            apartmentUnit.setSellAgentSalutation(sellAgentValue.get("salutation").asString());
+                            apartmentUnit.setSellAgentMobile(sellAgentValue.get("mobileNumber").asString());
+                        }
+
+                        if (!rentAgentValue.isNull()) {
+                            apartmentUnit.setRentAgentName(rentAgentValue.get("fullName").asString());
+                            apartmentUnit.setRentAgentSalutation(rentAgentValue.get("salutation").asString());
+                            apartmentUnit.setRentAgetMobile(rentAgentValue.get("mobileNumber").asString());
+                        }
+                        if (!rentInformation.isNull()) {
+                            apartmentUnit.setRentInformation(DAODataFillUtil.getRentInformation(rentInformation));
+                        }
+                        if (!sellInformation.isNull()) {
+                            apartmentUnit.setSellInformation(DAODataFillUtil.getSellInformation(sellInformation));
+                        }
+                        list.add(apartmentUnit);
+                    }
+                    return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public int advancedFilterCount(List<DOPropertyFilter> filterData) throws CustomException {
+        try {
+
+            String whereClause = "";
+            String label = "ApartmentUnit ";
+            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(ri:RentInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH au,p,ri,si,pr,s,pr WHERE p.deleted = false ";
+            if (filterData != null && !filterData.isEmpty()) {
+                whereClause = AdvancedFilterUtil.generateWhereClause((ArrayList<DOPropertyFilter>) filterData);
             }
 
             if (!whereClause.isEmpty()) {

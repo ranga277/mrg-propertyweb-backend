@@ -34,4 +34,8 @@ public interface IDAOApartmentUnit {
 
     public int count(List<DOPropertyFilter> filterData) throws CustomException;
 
+    public ArrayList<DOApartmentUnit> advancedFilterList(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+
+    public int advancedFilterCount(List<DOPropertyFilter> filterData) throws CustomException;
+
 }
