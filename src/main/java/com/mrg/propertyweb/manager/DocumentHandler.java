@@ -205,7 +205,7 @@ public class DocumentHandler {
             }
             JsonObject msg = EventBusMessageUtil.buildMessage("document.create", reqObj);
             final String fileName = uploadedFileName;
-            vertx.eventBus().request(EB_ADDRESS, msg, res -> {
+            vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
                 if (res.succeeded()) {
                     JsonObject msgResult = (JsonObject) res.result().body();
                     if (msgResult.getBoolean("success")) {
@@ -430,7 +430,7 @@ public class DocumentHandler {
                 reqObj.put("contentType", contentType);
                 reqObj.put("mediaType", mediaType);
                 JsonObject msg = EventBusMessageUtil.buildMessage("document.upload", reqObj);
-                vertx.eventBus().request(EB_ADDRESS, msg, res -> {
+                vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
                     if (res.succeeded()) {
                         JsonObject msgResult = (JsonObject) res.result().body();
                         if (msgResult.getBoolean("success")) {
