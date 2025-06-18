@@ -942,6 +942,7 @@ public class DAODataFillUtil {
         location.setDsDivision(getAsString(vData.get("dsDivision")));
         location.setProvince(getAsString(vData.get("province")));
         location.setDistrict(getAsString(vData.get("district")));
+        location.setName(getAsString(vData.get("name")));
 
         return location;
     }
