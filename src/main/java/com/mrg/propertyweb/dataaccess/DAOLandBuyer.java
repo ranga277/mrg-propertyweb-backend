@@ -124,9 +124,22 @@ public class DAOLandBuyer implements IDAOLandBuyer {
 
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
                 for (DOLocation location : buyerRequirement.getAcceptableLocations()) {
+                    if (location.getName() == null) {
+                        location.setName("");
+                    }
+                    if (location.getProvince() == null) {
+                        location.setProvince("");
+                    }
+                    if (location.getDistrict() == null) {
+                        location.setDistrict("");
+                    }
+                    if (location.getDsDivision() == null) {
+                        location.setDsDivision("");
+                    }
                     qString += ",(br) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   "
                             + "{latitude:" + location.getLatitude()
                             + ", longitude:" + location.getLongitude()
+                            + ", name:'" + location.getName() + "'"
                             + ", province:'" + location.getProvince() + "'"
                             + ", district:'" + location.getDistrict() + "'"
                             + ", dsDivision:'" + location.getDsDivision() + "'"
@@ -233,9 +246,22 @@ public class DAOLandBuyer implements IDAOLandBuyer {
 
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
                 for (DOLocation location : buyerRequirement.getAcceptableLocations()) {
+                    if (location.getName() == null) {
+                        location.setName("");
+                    }
+                    if (location.getProvince() == null) {
+                        location.setProvince("");
+                    }
+                    if (location.getDistrict() == null) {
+                        location.setDistrict("");
+                    }
+                    if (location.getDsDivision() == null) {
+                        location.setDsDivision("");
+                    }
                     qString += ",(br) -[:" + DAOCommonDataUtil.R_LOCATION + "]->(:Location   "
                             + "{latitude:" + location.getLatitude()
                             + ", longitude:" + location.getLongitude()
+                            + ", name:'" + location.getName() + "'"
                             + ", province:'" + location.getProvince() + "'"
                             + ", district:'" + location.getDistrict() + "'"
                             + ", dsDivision:'" + location.getDsDivision() + "'"

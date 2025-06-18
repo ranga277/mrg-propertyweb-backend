@@ -13,6 +13,7 @@ import java.util.ArrayList;
  */
 public class DOLocation {
 
+    private String name;
     private double latitude;
     private double longitude;
     private String dsDivision;
@@ -20,6 +21,14 @@ public class DOLocation {
     private String district;
     private double radius;
     private ArrayList<String> cities = new ArrayList<>();
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
 
     public double getLatitude() {
         return latitude;
@@ -77,5 +86,4 @@ public class DOLocation {
         this.cities = cities;
     }
 
-    
 }
