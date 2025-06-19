@@ -1814,6 +1814,7 @@ public class PropertyManager implements IPropertyManager {
                     DOApartmentUnit apartmentUnit = daoApartment.get(pid);
                     apartmentUnit.setPropertyId(propertyId);
                     apartmentUnit.setAvailableAt(availableAt);
+                    apartmentUnit.setStatus(DataUtil.STATUS_READY_TO_SELL);
                     id = daoApartment.create(userId, apartmentUnit, null);
                     result = new JsonObject(gson.toJson(daoApartment.get(id)));
                     break;
@@ -1825,7 +1826,7 @@ public class PropertyManager implements IPropertyManager {
                         noOfBathrooms += floor.getNoOfAttachedBathrooms();
                         noOfRooms += floor.getNoOfBedRooms();
                     }
-                    house.setStatus(DataUtil.STATUS_REGISTERED);
+                    house.setStatus(DataUtil.STATUS_READY_TO_SELL);
                     id = daoHouse.create(userId, house, null, noOfRooms, noOfBathrooms);
                     result = new JsonObject(gson.toJson(daoHouse.get(id)));
                     break;
@@ -1833,7 +1834,7 @@ public class PropertyManager implements IPropertyManager {
                     DOLand land = daoLand.get(pid);
                     land.setPropertyId(propertyId);
                     land.setAvailableAt(availableAt);
-                    land.setStatus(DataUtil.STATUS_REGISTERED);
+                    land.setStatus(DataUtil.STATUS_READY_TO_SELL);
                     id = daoLand.create(userId, land, null);
                     result = new JsonObject(gson.toJson(daoLand.get(id)));
                     break;
