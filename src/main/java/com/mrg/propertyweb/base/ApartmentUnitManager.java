@@ -232,6 +232,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
 
             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, apartmentUnit.getRentOrSell());
 
+            apartmentUnit.setStatus(DataUtil.STATUS_REGISTERED);
             String pid = daoApartment.create(userId, apartmentUnit, predefinedDocuments);
 
             DOApartmentUnit propertyData = daoApartment.get(pid);

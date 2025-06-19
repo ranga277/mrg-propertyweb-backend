@@ -1814,6 +1814,7 @@ public class PropertyManager implements IPropertyManager {
                     DOApartmentUnit apartmentUnit = daoApartment.get(pid);
                     apartmentUnit.setPropertyId(propertyId);
                     apartmentUnit.setAvailableAt(availableAt);
+                    apartmentUnit.setStatus(DataUtil.STATUS_READY_TO_SELL);
                     id = daoApartment.create(userId, apartmentUnit, null);
                     result = new JsonObject(gson.toJson(daoApartment.get(id)));
                     break;

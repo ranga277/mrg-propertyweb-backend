@@ -119,7 +119,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("exclusive", apartmentUnit.isExclusive());
             params.put("sameAsOwner", apartmentUnit.isSameAsOwner());
             params.put("isLocationCanShare", apartmentUnit.isIsLocationCanShare());
-            params.put("status", DataUtil.STATUS_REGISTERED);
+            params.put("status", apartmentUnit.getStatus());
             params.put("availableAt", apartmentUnit.getAvailableAt());
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
