@@ -141,7 +141,9 @@ public class HouseHandler {
 
     private void handleUpdateHouse(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
+        String userId = ctx.queryParams().get("userId");
         JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("userId", userId);
         JsonObject msg = EventBusMessageUtil.buildMessage("house.update", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
