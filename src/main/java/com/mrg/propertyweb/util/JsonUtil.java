@@ -90,6 +90,16 @@ public class JsonUtil {
             land.setDsDivision(house.getDsDivision());
             land.setIsLocationCanShare(house.isIsLocationCanShare());
 
+            land.setLocationVerified(house.isLocationVerified());
+            land.setData(house.getData());
+            land.setSourceData(house.getSourceData());
+            land.setSourceType(house.getSolarType());
+            land.setUnaccompaniedViewingPermitted(house.isUnaccompaniedViewingPermitted());
+            land.setUniqueSellingProposition(house.getUniqueSellingProposition());
+            land.setTechnicalBrandedFeatures(house.getTechnicalBrandedFeatures());
+            land.setAestheticDesignFeatures(house.getAestheticDesignFeatures());
+            land.setInspectionArrangements(house.getInspectionArrangements());
+
         }
 
         return land;
@@ -143,6 +153,16 @@ public class JsonUtil {
             house.setUtilityAndTechnology(new com.google.gson.JsonArray());
             house.setAdditionalFeatures(new com.google.gson.JsonArray());
             house.setOutdoorAndInfrastructure(new com.google.gson.JsonArray());
+
+            house.setLocationVerified(land.isLocationVerified());
+            house.setData(land.getData());
+            house.setSourceData(land.getSourceData());
+            house.setSourceType(land.getSourceType());
+            house.setUnaccompaniedViewingPermitted(land.isUnaccompaniedViewingPermitted());
+            house.setUniqueSellingProposition(land.getUniqueSellingProposition());
+            house.setTechnicalBrandedFeatures(land.getTechnicalBrandedFeatures());
+            house.setAestheticDesignFeatures(land.getAestheticDesignFeatures());
+            house.setInspectionArrangements(land.getInspectionArrangements());
 
         }
 
