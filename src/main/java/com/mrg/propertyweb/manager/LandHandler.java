@@ -141,7 +141,9 @@ public class LandHandler {
 
     private void handleUpdateLand(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
+        String userId = ctx.queryParams().get("userId");
         JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("userId", userId);
         JsonObject msg = EventBusMessageUtil.buildMessage("land.update", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {

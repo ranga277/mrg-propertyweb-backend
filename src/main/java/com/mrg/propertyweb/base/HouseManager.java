@@ -252,7 +252,7 @@ public class HouseManager implements IHouseManager {
                 land.setPrefix(landPrefix);
                 String landPropertyId = DAOIDGenerator.getId("land", landPrefix, DataUtil.FORMAT_5);
                 land.setPropertyId(landPropertyId);
-                String referencePid = daoLand.create(userId, land, new ArrayList<DOPredefinedDocument>());
+                String referencePid = daoLand.create(userId, land, new ArrayList<>());
                 house.setReferencePid(referencePid);
                 house.setReferencePropertyId(landPropertyId);
             }
@@ -280,7 +280,7 @@ public class HouseManager implements IHouseManager {
      * @throws CustomException
      */
     @Override
-    public DOHouse update(DOHouse house) throws CustomException {
+    public DOHouse update(String userId, DOHouse house) throws CustomException {
 
         daoHouse = daoFactory.getHouseDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
@@ -292,6 +292,7 @@ public class HouseManager implements IHouseManager {
                 throw new InvalidInputException("Invalid input data");
             }
             String prefix = "";
+            String landPrefix = "";
             String pid = InputValidatorUtil.validateStringProperty("Pid", house.getPid());
             house.setPid(pid);
 
@@ -311,18 +312,19 @@ public class HouseManager implements IHouseManager {
                 house.setSourceData(new com.google.gson.JsonObject());
             }
             switch (rentOrSell) {
-
                 case DataUtil.TRANSACTION_TYPE_SELL:
                     if (house.getSellInformation() == null) {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
                     prefix = DataUtil.PREFIX_HOUSE_SELL;
+                    landPrefix = DataUtil.PREFIX_LAND_SELL;
                     break;
                 case DataUtil.TRANSACTION_TYPE_RENT:
                     if (house.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
                     prefix = DataUtil.PREFIX_HOUSE_RENT;
+                    landPrefix = DataUtil.PREFIX_LAND_RENT;
                     break;
                 /*case DataUtil.TRANSACTION_TYPE_BOTH:
                     if (house.getRentInformation() == null) {
@@ -462,6 +464,25 @@ public class HouseManager implements IHouseManager {
             for (DOHouseFloor floor : house.getFloors()) {
                 noOfBathrooms += floor.getNoOfAttachedBathrooms();
                 noOfRooms += floor.getNoOfBedRooms();
+            }
+
+            if (house.isHouseAtLandValue()) {
+                if (!houseData.isHouseAtLandValue()) {
+                    IDAOLand daoLand = daoFactory.getLandDAO();
+                    DOLand land = JsonUtil.convertHouseToLand(house);
+                    land.setStatus(DataUtil.STATUS_INCOMPLETED);
+                    land.setPropertyClass(DataUtil.PROPERTY_CLASS_LAND);
+                    land.setPrefix(landPrefix);
+                    String landPropertyId = DAOIDGenerator.getId("land", landPrefix, DataUtil.FORMAT_5);
+                    land.setPropertyId(landPropertyId);
+                    String referencePid = daoLand.create(userId, land, new ArrayList<>());
+                    house.setReferencePid(referencePid);
+                    house.setReferencePropertyId(landPropertyId);
+                }
+            } else {
+                if (houseData.isHouseAtLandValue()) {
+                    throw new InvalidInputException("Invalid House At Land Value.");
+                }
             }
 
             daoHouse.update(house, noOfRooms, noOfBathrooms);

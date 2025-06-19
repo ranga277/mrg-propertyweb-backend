@@ -103,13 +103,13 @@ public class HouseVerticle extends AbstractVerticle {
 
     private JsonObject houseCreate(JsonObject request) throws CustomException {
         DOHouse house = gson.fromJson(request.encode(), DOHouse.class);
-        DOHouse result = houseManager.create(request.getString("userId"),house);
+        DOHouse result = houseManager.create(request.getString("userId"), house);
         return new JsonObject(gson.toJson(result));
     }
 
     private JsonObject houseUpdate(JsonObject request) throws CustomException {
         DOHouse updateRequest = gson.fromJson(request.encode(), DOHouse.class);
-        DOHouse house = houseManager.update(updateRequest);
+        DOHouse house = houseManager.update(request.getString("userId"), updateRequest);
         JsonObject result = new JsonObject(gson.toJson(house));
         return result;
     }

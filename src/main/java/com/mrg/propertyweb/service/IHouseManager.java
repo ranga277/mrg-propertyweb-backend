@@ -26,16 +26,17 @@ public interface IHouseManager {
      * @return property details
      * @throws CustomException
      */
-    public DOHouse create(String userId,DOHouse house) throws CustomException;
+    public DOHouse create(String userId, DOHouse house) throws CustomException;
 
     /**
      * Update house
      *
+     * @param userId
      * @param house
      * @return property details
      * @throws CustomException
      */
-    public DOHouse update(DOHouse house) throws CustomException;
+    public DOHouse update(String userId, DOHouse house) throws CustomException;
 
     /**
      * get House details

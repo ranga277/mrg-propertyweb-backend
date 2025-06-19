@@ -110,7 +110,7 @@ public class LandVerticle extends AbstractVerticle {
 
     private JsonObject landUpdate(JsonObject request) throws CustomException {
         DOLand updateRequest = gson.fromJson(request.encode(), DOLand.class);
-        DOLand land = landManager.update(updateRequest);
+        DOLand land = landManager.update(request.getString("userId"),updateRequest);
         JsonObject result = new JsonObject(gson.toJson(land));
         return result;
     }

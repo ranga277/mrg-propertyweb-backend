@@ -205,7 +205,7 @@ public class LandManager implements ILandManager {
                 house.setPrefix(housePrefix);
                 String housePropertyId = DAOIDGenerator.getId("house", housePrefix, DataUtil.FORMAT_5);
                 house.setPropertyId(housePropertyId);
-                String referencePid = daoHouse.create(userId, house, new ArrayList<DOPredefinedDocument>(), 0, 0);
+                String referencePid = daoHouse.create(userId, house, new ArrayList<>(), 0, 0);
                 land.setReferencePid(referencePid);
                 land.setReferencePropertyId(housePropertyId);
             }
@@ -233,7 +233,7 @@ public class LandManager implements ILandManager {
      * @throws CustomException
      */
     @Override
-    public DOLand update(DOLand land) throws CustomException {
+    public DOLand update(String userId, DOLand land) throws CustomException {
 
         daoLand = daoFactory.getLandDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
@@ -245,6 +245,7 @@ public class LandManager implements ILandManager {
                 throw new InvalidInputException("Invalid input data");
             }
             String prefix = "";
+            String housePrefix = "";
             String pid = InputValidatorUtil.validateStringProperty("Pid", land.getPid());
             land.setPid(pid);
 
@@ -269,12 +270,14 @@ public class LandManager implements ILandManager {
                         throw new InvalidInputException("Invalid Sell Information.");
                     }
                     prefix = DataUtil.PREFIX_LAND_SELL;
+                    housePrefix = DataUtil.PREFIX_HOUSE_SELL;
                     break;
                 case DataUtil.TRANSACTION_TYPE_RENT:
                     if (land.getRentInformation() == null) {
                         throw new InvalidInputException("Invalid Rent Information.");
                     }
                     prefix = DataUtil.PREFIX_LAND_RENT;
+                    housePrefix = DataUtil.PREFIX_HOUSE_RENT;
                     break;
                 /*case DataUtil.TRANSACTION_TYPE_BOTH:
                     if (land.getRentInformation() == null) {
@@ -367,6 +370,26 @@ public class LandManager implements ILandManager {
 
                 }
             }
+
+            if (land.isHouseAtLandValue()) {
+                if (!landData.isHouseAtLandValue()) {
+                    IDAOHouse daoHouse = daoFactory.getHouseDAO();
+                    DOHouse house = JsonUtil.convertLandToHouse(land);
+                    house.setStatus(DataUtil.STATUS_INCOMPLETED);
+                    house.setPropertyClass(DataUtil.PROPERTY_CLASS_HOUSE);
+                    house.setPrefix(housePrefix);
+                    String housePropertyId = DAOIDGenerator.getId("house", housePrefix, DataUtil.FORMAT_5);
+                    house.setPropertyId(housePropertyId);
+                    String referencePid = daoHouse.create(userId, house, new ArrayList<>(), 0, 0);
+                    land.setReferencePid(referencePid);
+                    land.setReferencePropertyId(housePropertyId);
+                }
+            } else {
+                if (landData.isHouseAtLandValue()) {
+                    throw new InvalidInputException("Invalid House At Land Value.");
+                }
+            }
+
             daoLand.update(land);
 
             if (land.getStatus().equals(DataUtil.STATUS_INCOMPLETED)) {
