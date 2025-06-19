@@ -424,6 +424,8 @@ public class DAOHouse implements IDAOHouse {
             params.put("pid", house.getPid());
             params.put("name", house.getName());
             params.put("propertyId", house.getPropertyId());
+            params.put("referencePid", house.getReferencePid());
+            params.put("referencePropertyId", house.getReferencePropertyId());
             params.put("addressAssessmentNo", house.getAddressAssessmentNo());
             params.put("addressStreetName", house.getAddressStreetName());
             params.put("addressTown", house.getAddressTown());
@@ -573,6 +575,8 @@ public class DAOHouse implements IDAOHouse {
                     + "h.inspectionPersonContact = $inspectionPersonContact, "
                     + "p.sellerId = $sellerId, "
                     + "p.propertyId = $propertyId,"
+                    + "p.referencePid = $referencePid,"
+                    + "p.referencePropertyId = $referencePropertyId,"
                     + "p.locationLatitude = $locationLatitude, "
                     + "p.locationLongitude = $locationLongitude, "
                     + "p.locationCity = $locationCity, "

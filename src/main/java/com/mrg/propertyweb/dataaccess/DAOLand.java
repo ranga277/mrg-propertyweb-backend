@@ -380,6 +380,8 @@ public class DAOLand implements IDAOLand {
             Map<String, Object> params = new HashMap<>();
             params.put("pid", land.getPid());
             params.put("propertyId", land.getPropertyId());
+            params.put("referencePid", land.getReferencePid());
+            params.put("referencePropertyId", land.getReferencePropertyId());
             params.put("name", land.getName());
             params.put("addressAssessmentNo", land.getAddressAssessmentNo());
             params.put("addressStreetName", land.getAddressStreetName());
@@ -510,6 +512,8 @@ public class DAOLand implements IDAOLand {
                     + "l.inspectionInstruction = $inspectionInstruction, "
                     + "p.sellerId = $sellerId, "
                     + "p.propertyId = $propertyId,"
+                    + "p.referencePid = $referencePid,"
+                    + "p.referencePropertyId = $referencePropertyId,"
                     + "p.locationLatitude = $locationLatitude, "
                     + "p.locationLongitude = $locationLongitude, "
                     + "p.locationCity = $locationCity, "
