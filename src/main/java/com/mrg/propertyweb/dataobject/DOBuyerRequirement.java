@@ -18,6 +18,7 @@ public class DOBuyerRequirement {
     private String name;
     private String propertyClass;
     private ArrayList<String> categories = new ArrayList<>();
+    private ArrayList<DODocument> attachments = new ArrayList<>();
     private String transactionType;
     private boolean locationVerified;
     private boolean recommended;
@@ -62,6 +63,14 @@ public class DOBuyerRequirement {
 
     public void setCategories(ArrayList<String> categories) {
         this.categories = categories;
+    }
+
+    public ArrayList<DODocument> getAttachments() {
+        return attachments;
+    }
+
+    public void setAttachments(ArrayList<DODocument> attachments) {
+        this.attachments = attachments;
     }
 
     public String getTransactionType() {
