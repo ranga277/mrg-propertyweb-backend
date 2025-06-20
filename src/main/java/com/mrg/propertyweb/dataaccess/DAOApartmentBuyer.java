@@ -11,6 +11,7 @@ import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOApartmentUnitShare;
+import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.DatabaseException;
@@ -127,6 +128,10 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + "maidToiletAndBathroom:$maidToiletAndBathroom"
                     + "})";
 
+            for (DODocument attachment : buyerRequirement.getAttachments()) {
+                qString += " WITH br MATCH (d:Document {documentId: '" + attachment.getDocumentId() + "'}) CREATE (br)-[:" + DAOCommonDataUtil.R_ATTACHMENT + "]->(d)";
+            }
+
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
                 for (DOLocation location : buyerRequirement.getAcceptableLocations()) {
                     if (location.getName() == null) {
@@ -214,7 +219,9 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
             String deleteQString = "MATCH (br:BuyerRequirement {buyerRequirementId:'" + buyerRequirement.getBuyerRequirementId() + "'})"
                     + " OPTIONAL MATCH (br) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]-(abr:ApartmentBuyerRequirement)"
+                    + " OPTIONAL MATCH (br) -[r_d:" + DAOCommonDataUtil.R_ATTACHMENT + "]-(d:Document)"
                     + " OPTIONAL MATCH (br) -[:" + DAOCommonDataUtil.R_LOCATION + "]-(l:Location)"
+                    + " DELETE r_d "
                     + " DETACH DELETE abr,l";
 
             String qString = "MATCH (br:BuyerRequirement {"
@@ -252,6 +259,9 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + "maidsRoom:$maidsRoom,"
                     + "maidToiletAndBathroom:$maidToiletAndBathroom"
                     + "} )";
+            for (DODocument attachment : buyerRequirement.getAttachments()) {
+                qString += " WITH br MATCH (d:Document {documentId: '" + attachment.getDocumentId() + "'}) CREATE (br)-[:" + DAOCommonDataUtil.R_ATTACHMENT + "]->(d)";
+            }
 
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
                 for (DOLocation location : buyerRequirement.getAcceptableLocations()) {
@@ -333,6 +343,12 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                                 Value vData = result.next().fields().get(0).value();
                                 apartmentBuyerRequirement.getAcceptableLocations().add(DAODataFillUtil.getLocation(vData));
                             }
+                        }
+                        String queryStringAttachment = "MATCH (br:BuyerRequirement {buyerRequirementId: '" + buyerRequirementId + "'}) -[:" + DAOCommonDataUtil.R_ATTACHMENT + "]-(d:Document) RETURN d ORDER BY d.createdAt";
+                        Result resultAttachment = (Result) tx.run(queryStringAttachment);
+                        while (resultAttachment.hasNext()) {
+                            Value vData = resultAttachment.next().fields().get(0).value();
+                            apartmentBuyerRequirement.getAttachments().add(DAODataFillUtil.getDocument(vData));
                         }
                     }
 

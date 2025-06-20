@@ -517,6 +517,7 @@ public class BuyerManager implements IBuyerManager {
                     if (!daoBuyer.isExistsById(buyerId)) {
                         throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
                     }
+                    validateDocuments(apartmentBuyerRequirement.getAttachments());
                     String buyerRequirementId = daoApartmentBuyer.createBuyerRequirement(apartmentBuyerRequirement);
                     result = new JsonObject(gson.toJson(daoApartmentBuyer.getBuyerRequirement(buyerRequirementId)));
                     break;
@@ -527,6 +528,7 @@ public class BuyerManager implements IBuyerManager {
                     if (!daoBuyer.isExistsById(buyerId)) {
                         throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
                     }
+                    validateDocuments(houseBuyerRequirement.getAttachments());
                     String buyerRequirementId = daoHouseBuyer.createBuyerRequirement(houseBuyerRequirement);
                     result = new JsonObject(gson.toJson(daoHouseBuyer.getBuyerRequirement(buyerRequirementId)));
                     break;
@@ -538,6 +540,7 @@ public class BuyerManager implements IBuyerManager {
                     if (!daoBuyer.isExistsById(buyerId)) {
                         throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
                     }
+                    validateDocuments(landBuyerRequirement.getAttachments());
                     String buyerRequirementId = daoLandBuyer.createBuyerRequirement(landBuyerRequirement);
                     result = new JsonObject(gson.toJson(daoLandBuyer.getBuyerRequirement(buyerRequirementId)));
                     break;
@@ -606,6 +609,7 @@ public class BuyerManager implements IBuyerManager {
                     if (!daoBuyer.isExistsById(buyerId)) {
                         throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
                     }
+                    validateDocuments(apartmentBuyerRequirement.getAttachments());
 
                     String buyerRequirementId = InputValidatorUtil.validateStringProperty("Buyer Requirement Id", apartmentBuyerRequirement.getBuyerRequirementId());
                     if (!daoApartmentBuyer.isExistsByBuyerRequirementId(buyerRequirementId)) {
@@ -623,6 +627,8 @@ public class BuyerManager implements IBuyerManager {
                     if (!daoBuyer.isExistsById(buyerId)) {
                         throw new DoesNotExistException("Buyer Id does not exist. Buyer Id : " + buyerId);
                     }
+
+                    validateDocuments(houseBuyerRequirement.getAttachments());
 
                     String buyerRequirementId = InputValidatorUtil.validateStringProperty("Buyer Requirement Id", houseBuyerRequirement.getBuyerRequirementId());
                     if (!daoHouseBuyer.isExistsByBuyerRequirementId(buyerRequirementId)) {
@@ -643,6 +649,8 @@ public class BuyerManager implements IBuyerManager {
                     if (!daoLandBuyer.isExistsByBuyerRequirementId(buyerRequirementId)) {
                         throw new DoesNotExistException("Buyer Requirement Id does not exist. Buyer Requirement Id : " + buyerRequirementId);
                     }
+
+                    validateDocuments(landBuyerRequirement.getAttachments());
 
                     daoLandBuyer.updateBuyerRequirement(landBuyerRequirement);
                     result = new JsonObject(gson.toJson(daoLandBuyer.getBuyerRequirement(buyerRequirementId)));
@@ -1099,6 +1107,25 @@ public class BuyerManager implements IBuyerManager {
             logger.error(ex.getMessage());
             throw new UnknownException(ex.getMessage());
         }
+    }
+
+    private void validateDocuments(ArrayList<DODocument> documents) throws CustomException {
+
+        if (documents != null && !documents.isEmpty()) {
+
+            IDAODocument daoDocument = daoFactory.getDocumentDAO();
+
+            for (DODocument document : documents) {
+                String documentId = InputValidatorUtil.validateStringProperty("Document Id", document.getDocumentId());
+                document.setDocumentId(documentId);
+
+                if (!daoDocument.isExistsById(documentId)) {
+                    throw new DoesNotExistException("Document Id does not exist. Document Id : " + documentId);
+                }
+            }
+
+        }
+
     }
 
 }

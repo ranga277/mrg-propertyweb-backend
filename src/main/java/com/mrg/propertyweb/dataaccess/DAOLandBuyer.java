@@ -8,6 +8,7 @@ package com.mrg.propertyweb.dataaccess;
 import com.google.gson.Gson;
 import com.mrg.propertyweb.dataaccess.util.DAOCommonDataUtil;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOLandBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOLandShare;
@@ -121,7 +122,9 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                     + "boundaries:$boundaries,"
                     + "soilCondition:$soilCondition"
                     + "})";
-
+            for (DODocument attachment : buyerRequirement.getAttachments()) {
+                qString += " WITH br MATCH (d:Document {documentId: '" + attachment.getDocumentId() + "'}) CREATE (br)-[:" + DAOCommonDataUtil.R_ATTACHMENT + "]->(d)";
+            }
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
                 for (DOLocation location : buyerRequirement.getAcceptableLocations()) {
                     if (location.getName() == null) {
@@ -174,7 +177,9 @@ public class DAOLandBuyer implements IDAOLandBuyer {
 
             String deleteQString = "MATCH (br:BuyerRequirement {buyerRequirementId:'" + buyerRequirement.getBuyerRequirementId() + "'})"
                     + " OPTIONAL MATCH (br) -[:" + DAOCommonDataUtil.R_BUYER_REQUIREMENT + "]-(abr:LandBuyerRequirement)"
+                    + " OPTIONAL MATCH (br) -[r_d:" + DAOCommonDataUtil.R_ATTACHMENT + "]-(d:Document)"
                     + " OPTIONAL MATCH (br) -[:" + DAOCommonDataUtil.R_LOCATION + "]-(l:Location)"
+                    + " DELETE r_d "
                     + " DETACH DELETE abr,l";
 
             Map<String, Object> params = new HashMap<>();
@@ -243,6 +248,10 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                     + "boundaries:$boundaries,"
                     + "soilCondition:$soilCondition"
                     + "})";
+
+            for (DODocument attachment : buyerRequirement.getAttachments()) {
+                qString += " WITH br MATCH (d:Document {documentId: '" + attachment.getDocumentId() + "'}) CREATE (br)-[:" + DAOCommonDataUtil.R_ATTACHMENT + "]->(d)";
+            }
 
             if (!buyerRequirement.getAcceptableLocations().isEmpty()) {
                 for (DOLocation location : buyerRequirement.getAcceptableLocations()) {
@@ -324,6 +333,13 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                                 Value vData = result.next().fields().get(0).value();
                                 landBuyerRequirement.getAcceptableLocations().add(DAODataFillUtil.getLocation(vData));
                             }
+                        }
+
+                        String queryStringAttachment = "MATCH (br:BuyerRequirement {buyerRequirementId: '" + buyerRequirementId + "'}) -[:" + DAOCommonDataUtil.R_ATTACHMENT + "]-(d:Document) RETURN d ORDER BY d.createdAt";
+                        Result resultAttachment = (Result) tx.run(queryStringAttachment);
+                        while (resultAttachment.hasNext()) {
+                            Value vData = resultAttachment.next().fields().get(0).value();
+                            landBuyerRequirement.getAttachments().add(DAODataFillUtil.getDocument(vData));
                         }
                     }
 
