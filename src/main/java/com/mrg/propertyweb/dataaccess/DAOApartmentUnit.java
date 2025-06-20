@@ -410,6 +410,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("technicalBrandedFeatures", apartmentUnit.getTechnicalBrandedFeatures());
             params.put("aestheticDesignFeatures", apartmentUnit.getAestheticDesignFeatures());
             params.put("inspectionArrangements", apartmentUnit.getInspectionArrangements());
+            params.put("availableAt", apartmentUnit.getAvailableAt());
             params.put("sourceType", apartmentUnit.getSourceType());
             params.put("sourceData", gson.toJson(apartmentUnit.getSourceData()));
 
@@ -484,6 +485,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.technicalBrandedFeatures = $technicalBrandedFeatures, "
                     + "p.aestheticDesignFeatures = $aestheticDesignFeatures, "
                     + "p.inspectionArrangements = $inspectionArrangements, "
+                    + "p.availableAt = $availableAt, "
                     + "p.sourceType = $sourceType, "
                     + "p.sourceData = $sourceData, "
                     + "p.updatedAt = $updatedAt";

@@ -458,6 +458,7 @@ public class DAOLand implements IDAOLand {
             params.put("technicalBrandedFeatures", land.getTechnicalBrandedFeatures());
             params.put("aestheticDesignFeatures", land.getAestheticDesignFeatures());
             params.put("inspectionArrangements", land.getInspectionArrangements());
+            params.put("availableAt", land.getAvailableAt());
             params.put("sourceType", land.getSourceType());
             params.put("sourceData", gson.toJson(land.getSourceData()));
 
@@ -547,6 +548,7 @@ public class DAOLand implements IDAOLand {
                     + "p.technicalBrandedFeatures = $technicalBrandedFeatures, "
                     + "p.aestheticDesignFeatures = $aestheticDesignFeatures, "
                     + "p.inspectionArrangements = $inspectionArrangements, "
+                    + "p.availableAt = $availableAt, "
                     + "p.sourceType = $sourceType, "
                     + "p.sourceData = $sourceData, "
                     + "p.updatedAt = $updatedAt";
