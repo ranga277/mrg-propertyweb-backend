@@ -508,6 +508,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("technicalBrandedFeatures", house.getTechnicalBrandedFeatures());
             params.put("aestheticDesignFeatures", house.getAestheticDesignFeatures());
             params.put("inspectionArrangements", house.getInspectionArrangements());
+            params.put("availableAt", house.getAvailableAt());
             params.put("sourceType", house.getSourceType());
             params.put("sourceData", gson.toJson(house.getSourceData()));
 
@@ -611,6 +612,7 @@ public class DAOHouse implements IDAOHouse {
                     + "p.technicalBrandedFeatures = $technicalBrandedFeatures, "
                     + "p.aestheticDesignFeatures = $aestheticDesignFeatures, "
                     + "p.inspectionArrangements = $inspectionArrangements, "
+                    + "p.availableAt = $availableAt, "
                     + "p.sourceType = $sourceType, "
                     + "p.sourceData = $sourceData, "
                     + "p.updatedAt = $updatedAt";
