@@ -1008,6 +1008,8 @@ public class PropertyManager implements IPropertyManager {
             if (!promotion.containsKey("publisingCost")) {
                 throw new DoesNotExistException("publisingCost does not exist.");
             }
+
+            /*
             if (promotion.containsKey("checklist")) {
                 promotion.remove("checklist");
             }
@@ -1226,8 +1228,7 @@ public class PropertyManager implements IPropertyManager {
                 break;
                 default:
                     throw new InvalidInputException("Invalid Promotion Type. Promotion Type : " + promotionType);
-            }
-
+            }*/
             if (promotion.containsKey("adContent")) {
                 JsonObject adContent = promotion.getJsonObject("adContent");
                 if (adContent != null) {
@@ -1259,6 +1260,12 @@ public class PropertyManager implements IPropertyManager {
                     }
                 }
             }
+
+            com.google.gson.JsonObject currentPromotion = daoPromotion.getPromotion(pid, promotionId);
+
+            com.google.gson.JsonObject currentChecklist = currentPromotion.getAsJsonObject("checklist");
+
+            JsonObject checklist = new JsonObject(gson.toJson(currentChecklist));
 
             promotion.put("checklist", checklist);
 
