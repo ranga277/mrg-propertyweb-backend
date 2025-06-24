@@ -205,6 +205,7 @@ public class LandManager implements ILandManager {
                 house.setPrefix(housePrefix);
                 String housePropertyId = DAOIDGenerator.getId("house", housePrefix, DataUtil.FORMAT_5);
                 house.setPropertyId(housePropertyId);
+                house.setHouseAtLandValue(true);
                 String referencePid = daoHouse.create(userId, house, new ArrayList<>(), 0, 0);
                 land.setReferencePid(referencePid);
                 land.setReferencePropertyId(housePropertyId);
@@ -380,6 +381,7 @@ public class LandManager implements ILandManager {
                     house.setPrefix(housePrefix);
                     String housePropertyId = DAOIDGenerator.getId("house", housePrefix, DataUtil.FORMAT_5);
                     house.setPropertyId(housePropertyId);
+                    house.setHouseAtLandValue(true);
                     String referencePid = daoHouse.create(userId, house, new ArrayList<>(), 0, 0);
                     land.setReferencePid(referencePid);
                     land.setReferencePropertyId(housePropertyId);
