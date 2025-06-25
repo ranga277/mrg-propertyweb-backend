@@ -531,7 +531,7 @@ public class DAOPromotion implements IDAOPromotion {
 
             if (promotion.containsKey("comment")) {
                 params.put("comment", promotion.getString("comment"));
-                qString += "p.comment:$comment,";
+                qString += "p.comment = $comment,";
             }
 
             qString += "p.updatedAt = $updatedAt";
