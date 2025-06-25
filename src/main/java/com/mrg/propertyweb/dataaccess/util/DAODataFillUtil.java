@@ -1010,6 +1010,7 @@ public class DAODataFillUtil {
         promotion.addProperty("promotionType", promotionType);
         promotion.addProperty("designCost", getAsDouble(vData.get("designCost")));
         promotion.addProperty("publisingCost", getAsDouble(vData.get("publisingCost")));
+        promotion.addProperty("comment", getAsString(vData.get("comment")));
 
         switch (promotionType) {
             case DataUtil.PROMOTION_PAPER_ADVERTISEMENT: {

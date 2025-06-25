@@ -375,6 +375,11 @@ public class DAOPromotion implements IDAOPromotion {
                 }
             }
 
+            if (promotion.containsKey("comment")) {
+                params.put("comment", promotion.getString("comment"));
+                qString += "comment:$comment,";
+            }
+
             qString = qString
                     + "createdAt:$createdAt,"
                     + "updatedAt:0, "
@@ -522,6 +527,11 @@ public class DAOPromotion implements IDAOPromotion {
                     params.put("finalAdImages", finalAdImages.encode());
                     qString += "p.finalAdImages = $finalAdImages,";
                 }
+            }
+
+            if (promotion.containsKey("comment")) {
+                params.put("comment", promotion.getString("comment"));
+                qString += "comment:$comment,";
             }
 
             qString += "p.updatedAt = $updatedAt";
