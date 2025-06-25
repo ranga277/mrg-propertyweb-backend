@@ -911,6 +911,8 @@ public class PropertyManager implements IPropertyManager {
                 default:
                     throw new InvalidInputException("Invalid Promotion Type. Promotion Type : " + promotionType);
             }
+            
+//            checklist.put("comment", false);
             promotion.put("checklist", checklist);
 
             if (promotion.containsKey("adContent")) {
