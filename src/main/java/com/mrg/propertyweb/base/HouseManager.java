@@ -489,6 +489,10 @@ public class HouseManager implements IHouseManager {
 
             daoHouse.update(house, noOfRooms, noOfBathrooms);
 
+            if (house.getStatus().equals(DataUtil.STATUS_INCOMPLETED)) {
+                daoProperty.setStatus(pid, DataUtil.STATUS_REGISTERED);
+            }
+
             DOHouse propertyData = daoHouse.get(pid);
 
             return propertyData;
