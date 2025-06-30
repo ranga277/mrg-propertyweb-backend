@@ -539,6 +539,7 @@ public class DAOHouse implements IDAOHouse {
                     + "h.houseAreaSqft = $houseAreaSqft, "
                     + "h.landAreaPerch = $landAreaPerch, "
                     + "h.houseDirection = $houseDirection, "
+                    + "h.noOfBedrooms = $noOfBedrooms, "
                     + "h.noOfFloors = $noOfFloors, "
                     + "h.noOfCoveredParkings = $noOfCoveredParkings, "
                     + "h.noOfUnCoveredParkings = $noOfUnCoveredParkings, "
