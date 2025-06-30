@@ -121,6 +121,6 @@ public interface ICommunicationTrailManager {
      * @return  Agent Recording
      * @throws CustomException 
      */
-    public DOAgentCallRecording agentRecordingAttach(String recordingId, boolean attach) throws CustomException;
-    
+
+    public DOAgentCallRecording agentRecordingAttach(String recordingId, boolean attach, String type) throws CustomException;
 }

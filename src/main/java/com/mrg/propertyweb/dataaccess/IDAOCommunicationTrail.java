@@ -44,6 +44,6 @@ public interface IDAOCommunicationTrail {
 
     public boolean isAgentCallRecordingExists(String agentCallRecordingId) throws CustomException;
 
-    public boolean agentCallRecordingAttach(String agentCallRecordingId, boolean attach) throws CustomException;
+    public boolean agentCallRecordingAttach(String agentCallRecordingId, boolean attach, String type) throws CustomException;
 
 }
