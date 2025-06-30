@@ -1494,6 +1494,7 @@ public class DAODataFillUtil {
         callRecording.setContactName(getAsString(vData.get("contactName")));
         callRecording.setMobileNumber(getAsString(vData.get("mobileNumber")));
         callRecording.setNote(getAsString(vData.get("note")));
+        callRecording.setType(getAsString(vData.get("type")));
         callRecording.setRecording(getAsString(vData.get("recording")));
         callRecording.setIgnored(getAsBoolean(vData.get("ignored")));
         callRecording.setAttached(getAsBoolean(vData.get("attached")));

@@ -703,10 +703,10 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
      * @throws CustomException
      */
     @Override
-    public boolean agentCallRecordingAttach(String agentCallRecordingId, boolean attach) throws CustomException {
+    public boolean agentCallRecordingAttach(String agentCallRecordingId, boolean attach, String type) throws CustomException {
         boolean isAttached = false;
         try {
-            String queryString = "MATCH (cr:AgentCallRecording {recordingId:'" + agentCallRecordingId + "'}) SET cr.attached = " + attach + " RETURN cr";
+            String queryString = "MATCH (cr:AgentCallRecording {recordingId:'" + agentCallRecordingId + "'}) SET cr.attached = " + attach + ", cr.type = '" + type + "' RETURN cr";
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);

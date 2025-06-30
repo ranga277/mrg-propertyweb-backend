@@ -17,6 +17,7 @@ public class DOAgentCallRecording {
     private String contactName;
     private String recording;
     private String note;
+    private String type;
     private boolean ignored;
     private boolean attached;
     private int callDuration;
@@ -70,6 +71,10 @@ public class DOAgentCallRecording {
     public void setNote(String note) {
         this.note = note;
     }
+
+    public String getType() {return type;}
+
+    public void setType(String type) {this.type = type;}
 
     public boolean isIgnored() {
         return ignored;

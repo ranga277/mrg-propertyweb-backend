@@ -434,7 +434,7 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
      * @throws CustomException
      */
     @Override
-    public DOAgentCallRecording agentRecordingAttach(String recordingId, boolean attach) throws CustomException {
+    public DOAgentCallRecording agentRecordingAttach(String recordingId, boolean attach, String type) throws CustomException {
         daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
         try {
 
@@ -443,7 +443,7 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
                 throw new DoesNotExistException("Recording Id does not exist. Recording Id : " + recordingId);
             }
 
-            daoCommunicationTrail.agentCallRecordingAttach(recordingId, attach);
+            daoCommunicationTrail.agentCallRecordingAttach(recordingId, attach, type);
             return daoCommunicationTrail.getAgentCallRecording(recordingId);
 
         } catch (CustomException ex) {
