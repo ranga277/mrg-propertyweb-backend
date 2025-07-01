@@ -855,6 +855,7 @@ public class DAODataFillUtil {
         rentInformation.setMinimumTermMonths(getAsInt(vData.get("minimumTermMonths")));
         rentInformation.setOnlyForeigners(getAsBoolean(vData.get("onlyForeigners")));
         rentInformation.setRentFee(getAsInt(vData.get("rentFee")));
+        rentInformation.setInvoiceFee(getAsDouble(vData.get("invoiceFee")));
         rentInformation.setRentInAdvanceMonth(getAsInt(vData.get("rentInAdvanceMonth")));
         rentInformation.setSecurityDeposit(getAsInt(vData.get("securityDeposit")));
         rentInformation.setNegotiable(getAsBoolean(vData.get("negotiable")));

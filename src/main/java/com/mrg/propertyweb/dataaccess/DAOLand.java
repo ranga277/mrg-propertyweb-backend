@@ -270,6 +270,7 @@ public class DAOLand implements IDAOLand {
                 params.put("rentInAdvanceMonthRI", land.getRentInformation().getRentInAdvanceMonth());
                 params.put("securityDepositRI", land.getRentInformation().getSecurityDeposit());
                 params.put("rentFeeRI", land.getRentInformation().getRentFee());
+                params.put("invoiceFeeRI", land.getRentInformation().getInvoiceFee());
                 params.put("includeManagementFeeRI", land.getRentInformation().isIncludeManagementFee());
                 params.put("managementFeeRI", land.getRentInformation().getManagementFee());
                 params.put("negotiableRI", land.getRentInformation().isNegotiable());
@@ -284,6 +285,7 @@ public class DAOLand implements IDAOLand {
                         + "rentInAdvanceMonth:$rentInAdvanceMonthRI, "
                         + "securityDeposit:$securityDepositRI, "
                         + "rentFee:$rentFeeRI, "
+                        + "invoiceFee:$invoiceFeeRI,"
                         + "includeManagementFee:$includeManagementFeeRI, "
                         + "managementFee:$managementFeeRI, "
                         + "negotiable:$negotiableRI, "
@@ -588,6 +590,7 @@ public class DAOLand implements IDAOLand {
                 params.put("rentInAdvanceMonthRI", land.getRentInformation().getRentInAdvanceMonth());
                 params.put("securityDepositRI", land.getRentInformation().getSecurityDeposit());
                 params.put("rentFeeRI", land.getRentInformation().getRentFee());
+                params.put("invoiceFeeRI", land.getRentInformation().getInvoiceFee());
                 params.put("includeManagementFeeRI", land.getRentInformation().isIncludeManagementFee());
                 params.put("negotiableRI", land.getRentInformation().isNegotiable());
                 params.put("includingSinkingFundRI", land.getRentInformation().isIncludingSinkingFund());
@@ -601,6 +604,7 @@ public class DAOLand implements IDAOLand {
                         + "rentInAdvanceMonth:$rentInAdvanceMonthRI, "
                         + "securityDeposit:$securityDepositRI, "
                         + "rentFee:$rentFeeRI, "
+                        + "invoiceFee:$invoiceFeeRI,"
                         + "includeManagementFee:$includeManagementFeeRI, "
                         + "negotiable:$negotiableRI, "
                         + "includingSinkingFund:$includingSinkingFundRI, "
