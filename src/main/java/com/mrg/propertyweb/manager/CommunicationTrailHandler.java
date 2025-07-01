@@ -61,10 +61,13 @@ public class CommunicationTrailHandler {
         subRouter.delete(mountPoint + "/:communicationTrailId").handler(ctx -> authorize(ctx, "delete")).handler(this::handleDeleteCommunicationTrail);
         subRouter.post(mountPoint + "/list").handler(ctx -> authorize(ctx, "list")).handler(this::handleCommunicationTrailList);
         subRouter.post(mountPoint + "/count").handler(ctx -> authorize(ctx, "count")).handler(this::handleCommunicationTrailCount);
-        subRouter.post(mountPoint + "/property/:propertyId/list").handler(ctx -> authorize(ctx, "property_list")).handler(this::handlePropertyCommunicationTrail);
+        subRouter.post(mountPoint + "/property/:propertyId/list").handler(ctx -> authorize(ctx, "property_list")).handler(this::handleCommunicationTrailPropertyList);
+        subRouter.post(mountPoint + "/property/:propertyId/count").handler(ctx -> authorize(ctx, "property_count")).handler(this::handleCommunicationTrailPropertyCount);
 
         subRouter.post(mountPoint + "/recording/:agentId/").handler(ctx -> authorize(ctx, "recording_upload")).handler(this::handleCommunicationTrailRecordingUpload);
         subRouter.post(mountPoint + "/recording/:agentId/list").handler(ctx -> authorize(ctx, "recording_list")).handler(this::handleCommunicationTrailRecordingList);
+        subRouter.post(mountPoint + "/recording/:agentId/count").handler(ctx -> authorize(ctx, "recording_count")).handler(this::handleCommunicationTrailRecordingCount);
+
         subRouter.put(mountPoint + "/recording/:recordingId/attach").handler(ctx -> authorize(ctx, "recording_attach")).handler(this::handleCommunicationTrailRecordingAttach);
 
     }
@@ -110,12 +113,14 @@ public class CommunicationTrailHandler {
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
             case "property_list":
+            case "property_count":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
             case "recording_upload":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
             case "recording_list":
+            case "recording_count":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
             case "recording_attach":
@@ -260,17 +265,38 @@ public class CommunicationTrailHandler {
         });
     }
 
-    private void handlePropertyCommunicationTrail(RoutingContext ctx) {
+    private void handleCommunicationTrailPropertyList(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         JsonObject reqObj = ctx.body().asJsonObject();
         String propertyId = ctx.request().getParam("propertyId");
         reqObj.put("propertyId", propertyId);
-        JsonObject msg = EventBusMessageUtil.buildMessage("communication_trail.property", reqObj);
+        JsonObject msg = EventBusMessageUtil.buildMessage("communication_trail.property_list", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
                 JsonObject msgResult = (JsonObject) res.result().body();
                 if (msgResult.getBoolean("success")) {
                     response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handleCommunicationTrailPropertyCount(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        String propertyId = ctx.request().getParam("propertyId");
+        reqObj.put("propertyId", propertyId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("communication_trail.property_count", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
                 } else {
                     ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
                 }
@@ -398,6 +424,27 @@ public class CommunicationTrailHandler {
                 JsonObject msgResult = (JsonObject) res.result().body();
                 if (msgResult.getBoolean("success")) {
                     response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handleCommunicationTrailRecordingCount(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        String agentId = ctx.request().getParam("agentId");
+        reqObj.put("agentId", agentId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("communication_trail.recording_count", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
                 } else {
                     ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
                 }

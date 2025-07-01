@@ -13,6 +13,7 @@ import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
 import com.mrg.propertyweb.dataobject.DOAgentCallRecording;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
 import com.mrg.propertyweb.dataobject.DODocument;
+import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
@@ -498,6 +499,46 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
         }
     }
 
+    @Override
+    public int countByProperty(String propertyId, List<DOPropertyFilter> filterData) throws CustomException {
+        try {
+
+            String label = "CommunicationTrail";
+            String queryString = "MATCH (a:" + label + ") WHERE a.deleted = false and a.propertyId= '" + propertyId + "' ";
+
+            String whereClause = "";
+            if (filterData != null && !filterData.isEmpty()) {
+                whereClause = FilterUtil.generateWhereClause("a", (ArrayList<DOPropertyFilter>) filterData);
+            }
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " AND " + whereClause;
+            }
+
+            queryString = queryString + " RETURN count(a) as count ";
+
+            try (Session session = dbFactory.getSession()) {
+
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    int count = 0;
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        count = vData.asInt();
+                        break;
+                    }
+                    return count;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
     /**
      * Agent Recording Upload
      *
@@ -598,6 +639,8 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
      * Agent Call Recording List
      *
      * @param agentId
+     * @param skip
+     * @param limit
      * @param filterData
      * @param orderFields
      * @param isDescending
@@ -605,7 +648,7 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOAgentCallRecording> agentCallRecordingList(String agentId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+    public ArrayList<DOAgentCallRecording> agentCallRecordingList(String agentId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         try {
 
@@ -637,7 +680,7 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
                     queryString += " DESC";
                 }
             }
-//            queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
+            queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
 
             try (Session session = dbFactory.getSession()) {
 
@@ -653,6 +696,50 @@ public class DAOCommunicationTrail implements IDAOCommunicationTrail {
                         list.add(agentCallRecording);
                     }
                     return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public int agentCallRecordingCount(String agentId, List<DOPropertyFilter> filterData) throws CustomException {
+        try {
+
+            String label = "AgentCallRecording";
+            String queryString = "MATCH (cr:" + label + ") WHERE cr.deleted = false ";
+
+            if (!agentId.equals(DataUtil.TYPE_ALL)) {
+                queryString += " and cr.agentId = '" + agentId + "' ";
+            }
+
+            String whereClause = "";
+            if (filterData != null && !filterData.isEmpty()) {
+                whereClause = FilterUtil.generateWhereClause("cr", (ArrayList<DOPropertyFilter>) filterData);
+            }
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " AND " + whereClause;
+            }
+
+            queryString = queryString + " RETURN count(cr) as count ";
+
+            try (Session session = dbFactory.getSession()) {
+
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    int count = 0;
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        count = vData.asInt();
+                        break;
+                    }
+                    return count;
                 });
             }
 

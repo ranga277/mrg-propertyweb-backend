@@ -333,6 +333,29 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
         }
     }
 
+    @Override
+    public DOListCountResult countByProperty(String propertyId, List<DOPropertyFilter> filterData) throws CustomException {
+        daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
+        IDAOProperty daoProperty = daoFactory.getPropertyDAO();
+        DOListCountResult countResult = new DOListCountResult();
+        try {
+
+            propertyId = InputValidatorUtil.validateStringProperty("Property Id", propertyId);
+            if (!daoProperty.isExistsById(propertyId)) {
+                throw new DoesNotExistException("Property Id does not exist. Property Id : " + propertyId);
+            }
+            countResult.setCount(daoCommunicationTrail.countByProperty(propertyId, filterData));
+            return countResult;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
     /**
      * Agent Recording Upload
      *
@@ -402,7 +425,7 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
      * @throws CustomException
      */
     @Override
-    public ArrayList<DOAgentCallRecording> agentRecordingList(String agentId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+    public ArrayList<DOAgentCallRecording> agentRecordingList(String agentId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
         daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
         IDAOAgent daoAgent = daoFactory.getAgentDAO();
@@ -414,7 +437,40 @@ public class CommunicationTrailManager implements ICommunicationTrailManager {
                     throw new DoesNotExistException("Agent Id does not exist. Agent Id : " + agentId);
                 }
             }
-            return daoCommunicationTrail.agentCallRecordingList(agentId, filterData, orderFields, isDescending);
+
+            if (skip <= 0) {
+                skip = 0;
+            }
+            if (limit <= 0) {
+                limit = 20;
+            }
+
+            return daoCommunicationTrail.agentCallRecordingList(agentId, skip, limit, filterData, orderFields, isDescending);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOListCountResult agentRecordingCount(String agentId, List<DOPropertyFilter> filterData) throws CustomException {
+        daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
+        IDAOAgent daoAgent = daoFactory.getAgentDAO();
+        DOListCountResult countResult = new DOListCountResult();
+        try {
+
+            agentId = InputValidatorUtil.validateStringProperty("Agent Id", agentId);
+            if (!agentId.equals(DataUtil.TYPE_ALL)) {
+                if (!daoAgent.isExistsById(agentId)) {
+                    throw new DoesNotExistException("Agent Id does not exist. Agent Id : " + agentId);
+                }
+            }
+            countResult.setCount(daoCommunicationTrail.agentCallRecordingCount(agentId, filterData));
+            return countResult;
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
