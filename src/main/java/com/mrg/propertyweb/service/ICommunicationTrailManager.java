@@ -78,7 +78,7 @@ public interface ICommunicationTrailManager {
     public DOListCountResult count(List<DOPropertyFilter> filterData) throws CustomException;
 
     /**
-     * get CommunicationTrail list by Project Id
+     * get CommunicationTrail list by property Id
      *
      * @param propertyId
      * @param filterData
@@ -88,6 +88,16 @@ public interface ICommunicationTrailManager {
      * @throws CustomException
      */
     public ArrayList<DOCommunicationTrail> listByProperty(String propertyId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+
+    /**
+     * get CommunicationTrail count by property Id
+     *
+     * @param propertyId
+     * @param filterData
+     * @return
+     * @throws CustomException
+     */
+    public DOListCountResult countByProperty(String propertyId, List<DOPropertyFilter> filterData) throws CustomException;
 
     /**
      * Agent Recording Upload
@@ -105,22 +115,34 @@ public interface ICommunicationTrailManager {
      * Agent Recording List
      *
      * @param agentId
+     * @param skip
+     * @param limit
      * @param filterData
      * @param orderFields
      * @param isDescending
      * @return Agent Recording List
      * @throws CustomException
      */
-    public ArrayList<DOAgentCallRecording> agentRecordingList(String agentId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+    public ArrayList<DOAgentCallRecording> agentRecordingList(String agentId,int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
-    
+    /**
+     * get Recording count by Agent Id
+     *
+     * @param agentId
+     * @param filterData
+     * @return
+     * @throws CustomException
+     */
+    public DOListCountResult agentRecordingCount(String agentId, List<DOPropertyFilter> filterData) throws CustomException;
+
     /**
      * Agent Recording Attach
+     *
      * @param recordingId
      * @param attach
-     * @return  Agent Recording
-     * @throws CustomException 
+     * @param type
+     * @return Agent Recording
+     * @throws CustomException
      */
-
     public DOAgentCallRecording agentRecordingAttach(String recordingId, boolean attach, String type) throws CustomException;
 }

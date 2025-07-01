@@ -91,14 +91,20 @@ public class CommunicationTrailVerticle extends AbstractVerticle {
                 case "communication_trail.list":
                     result = communicationTrailList(req.getJsonObject("data"));
                     break;
-                case "communication_trail.property":
+                case "communication_trail.property_list":
                     result = communicationTrailPropertyList(req.getJsonObject("data"));
+                    break;
+                case "communication_trail.property_count":
+                    result = communicationTrailPropertyCount(req.getJsonObject("data"));
                     break;
                 case "communication_trail.recording_upload":
                     result = communicationTrailRecordingUpload(req.getJsonObject("data"));
                     break;
                 case "communication_trail.recording_list":
                     result = communicationTrailRecordingList(req.getJsonObject("data"));
+                    break;
+                case "communication_trail.recording_count":
+                    result = communicationTrailRecordingCount(req.getJsonObject("data"));
                     break;
                 case "communication_trail.recording_attach":
                     result = communicationTrailRecordingAttach(req.getJsonObject("data"));
@@ -156,6 +162,12 @@ public class CommunicationTrailVerticle extends AbstractVerticle {
         return new JsonArray(gson.toJson(result));
     }
 
+    private JsonObject communicationTrailPropertyCount(JsonObject request) throws CustomException {
+        DOCountRequest countRequest = gson.fromJson(request.encode(), DOCountRequest.class);
+        DOListCountResult result = communicationTrailManager.countByProperty(request.getString("propertyId", ""), countRequest.getFilterData());
+        return new JsonObject(gson.toJson(result));
+    }
+
     private JsonObject communicationTrailRecordingUpload(JsonObject request) throws CustomException {
         DOAgentCallRecording agentCallRecording = gson.fromJson(request.encode(), DOAgentCallRecording.class);
         DOAgentCallRecording result = communicationTrailManager.agentRecordingUpload(agentCallRecording, request.getString("uploadedFileName"), request.getString("contentType"), request.getString("fileName"));
@@ -164,8 +176,14 @@ public class CommunicationTrailVerticle extends AbstractVerticle {
 
     private JsonArray communicationTrailRecordingList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
-        ArrayList<DOAgentCallRecording> result = communicationTrailManager.agentRecordingList(request.getString("agentId", ""), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
+        ArrayList<DOAgentCallRecording> result = communicationTrailManager.agentRecordingList(request.getString("agentId", ""), listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject communicationTrailRecordingCount(JsonObject request) throws CustomException {
+        DOCountRequest countRequest = gson.fromJson(request.encode(), DOCountRequest.class);
+        DOListCountResult result = communicationTrailManager.agentRecordingCount(request.getString("agentId", ""), countRequest.getFilterData());
+        return new JsonObject(gson.toJson(result));
     }
 
     private JsonObject communicationTrailRecordingAttach(JsonObject request) throws CustomException {

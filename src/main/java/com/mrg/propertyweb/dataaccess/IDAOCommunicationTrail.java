@@ -9,6 +9,7 @@ import com.mrg.propertyweb.dataobject.DOAgentCallRecording;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOCommunicationTrail;
+import com.mrg.propertyweb.dataobject.DOListCountResult;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,10 +41,14 @@ public interface IDAOCommunicationTrail {
 
     public DOAgentCallRecording getAgentCallRecording(String agentCallRecordingId) throws CustomException;
 
-    public ArrayList<DOAgentCallRecording> agentCallRecordingList(String agentId, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+    public ArrayList<DOAgentCallRecording> agentCallRecordingList(String agentId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     public boolean isAgentCallRecordingExists(String agentCallRecordingId) throws CustomException;
 
     public boolean agentCallRecordingAttach(String agentCallRecordingId, boolean attach, String type) throws CustomException;
+
+    public int countByProperty(String propertyId, List<DOPropertyFilter> filterData) throws CustomException;
+
+    public int agentCallRecordingCount(String agentId, List<DOPropertyFilter> filterData) throws CustomException;
 
 }
