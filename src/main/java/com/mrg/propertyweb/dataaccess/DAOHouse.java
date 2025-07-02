@@ -1243,4 +1243,35 @@ public class DAOHouse implements IDAOHouse {
 
     }
 
+    @Override
+    public void updateReference(DOHouse house) throws CustomException {
+        try {
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("pid", house.getPid());
+            params.put("referencePid", house.getReferencePid());
+            params.put("referencePropertyId", house.getReferencePropertyId());
+
+            String qString = "MATCH (p:Property {pid:$pid}) "
+                    + "SET p.referencePid = $referencePid,"
+                    + "p.referencePropertyId = $referencePropertyId";
+
+            final String queryString = qString;
+            try (Session session = dbFactory.getSession()) {
+
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
 }

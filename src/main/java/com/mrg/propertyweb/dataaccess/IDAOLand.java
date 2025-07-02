@@ -22,6 +22,8 @@ public interface IDAOLand {
 
     public void update(DOLand land) throws CustomException;
 
+    public void updateReference(DOLand land) throws CustomException;
+
     public DOLand get(String pid) throws CustomException;
 
     public boolean delete(String pid) throws CustomException;

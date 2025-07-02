@@ -35,4 +35,6 @@ public interface IDAOHouse {
     public ArrayList<DOHouse> advancedFilterList(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     public int advancedFilterCount(List<DOPropertyFilter> filterData) throws CustomException;
+
+    public void updateReference(DOHouse house) throws CustomException;
 }
