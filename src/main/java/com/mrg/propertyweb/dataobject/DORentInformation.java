@@ -23,6 +23,7 @@ public class DORentInformation {
     private boolean includingSinkingFund;
     private int sinkingFund;
     private String managementFeeType;
+    private double invoiceFee;
 
     public String getPaymentStatus() {
         return paymentStatus;
@@ -118,6 +119,14 @@ public class DORentInformation {
 
     public void setManagementFeeType(String managementFeeType) {
         this.managementFeeType = managementFeeType;
+    }
+
+    public double getInvoiceFee() {
+        return invoiceFee;
+    }
+
+    public void setInvoiceFee(double invoiceFee) {
+        this.invoiceFee = invoiceFee;
     }
 
 }

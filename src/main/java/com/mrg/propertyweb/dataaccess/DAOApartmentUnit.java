@@ -250,6 +250,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                 params.put("rentInAdvanceMonthRI", apartmentUnit.getRentInformation().getRentInAdvanceMonth());
                 params.put("securityDepositRI", apartmentUnit.getRentInformation().getSecurityDeposit());
                 params.put("rentFeeRI", apartmentUnit.getRentInformation().getRentFee());
+                params.put("invoiceFeeRI", apartmentUnit.getRentInformation().getInvoiceFee());
                 params.put("includeManagementFeeRI", apartmentUnit.getRentInformation().isIncludeManagementFee());
                 params.put("managementFeeRI", apartmentUnit.getRentInformation().getManagementFee());
                 params.put("negotiableRI", apartmentUnit.getRentInformation().isNegotiable());
@@ -264,6 +265,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         + "rentInAdvanceMonth:$rentInAdvanceMonthRI,"
                         + "securityDeposit:$securityDepositRI,"
                         + "rentFee:$rentFeeRI,"
+                        + "invoiceFee:$invoiceFeeRI,"
                         + "includeManagementFee:$includeManagementFeeRI,"
                         + "managementFee:$managementFeeRI,"
                         + "negotiable:$negotiableRI,"
@@ -527,6 +529,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                 params.put("rentInAdvanceMonthRI", apartmentUnit.getRentInformation().getRentInAdvanceMonth());
                 params.put("securityDepositRI", apartmentUnit.getRentInformation().getSecurityDeposit());
                 params.put("rentFeeRI", apartmentUnit.getRentInformation().getRentFee());
+                params.put("invoiceFeeRI", apartmentUnit.getRentInformation().getInvoiceFee());
                 params.put("includeManagementFeeRI", apartmentUnit.getRentInformation().isIncludeManagementFee());
                 params.put("managementFeeRI", apartmentUnit.getRentInformation().getManagementFee());
                 params.put("negotiableRI", apartmentUnit.getRentInformation().isNegotiable());
@@ -541,6 +544,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         + "rentInAdvanceMonth:$rentInAdvanceMonthRI,"
                         + "securityDeposit:$securityDepositRI,"
                         + "rentFee:$rentFeeRI,"
+                        + "invoiceFee:$invoiceFeeRI,"
                         + "includeManagementFee:$includeManagementFeeRI,"
                         + "managementFee:$managementFeeRI,"
                         + "negotiable:$negotiableRI,"

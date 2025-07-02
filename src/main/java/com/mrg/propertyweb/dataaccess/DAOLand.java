@@ -270,6 +270,7 @@ public class DAOLand implements IDAOLand {
                 params.put("rentInAdvanceMonthRI", land.getRentInformation().getRentInAdvanceMonth());
                 params.put("securityDepositRI", land.getRentInformation().getSecurityDeposit());
                 params.put("rentFeeRI", land.getRentInformation().getRentFee());
+                params.put("invoiceFeeRI", land.getRentInformation().getInvoiceFee());
                 params.put("includeManagementFeeRI", land.getRentInformation().isIncludeManagementFee());
                 params.put("managementFeeRI", land.getRentInformation().getManagementFee());
                 params.put("negotiableRI", land.getRentInformation().isNegotiable());
@@ -284,6 +285,7 @@ public class DAOLand implements IDAOLand {
                         + "rentInAdvanceMonth:$rentInAdvanceMonthRI, "
                         + "securityDeposit:$securityDepositRI, "
                         + "rentFee:$rentFeeRI, "
+                        + "invoiceFee:$invoiceFeeRI,"
                         + "includeManagementFee:$includeManagementFeeRI, "
                         + "managementFee:$managementFeeRI, "
                         + "negotiable:$negotiableRI, "
@@ -588,6 +590,7 @@ public class DAOLand implements IDAOLand {
                 params.put("rentInAdvanceMonthRI", land.getRentInformation().getRentInAdvanceMonth());
                 params.put("securityDepositRI", land.getRentInformation().getSecurityDeposit());
                 params.put("rentFeeRI", land.getRentInformation().getRentFee());
+                params.put("invoiceFeeRI", land.getRentInformation().getInvoiceFee());
                 params.put("includeManagementFeeRI", land.getRentInformation().isIncludeManagementFee());
                 params.put("negotiableRI", land.getRentInformation().isNegotiable());
                 params.put("includingSinkingFundRI", land.getRentInformation().isIncludingSinkingFund());
@@ -601,6 +604,7 @@ public class DAOLand implements IDAOLand {
                         + "rentInAdvanceMonth:$rentInAdvanceMonthRI, "
                         + "securityDeposit:$securityDepositRI, "
                         + "rentFee:$rentFeeRI, "
+                        + "invoiceFee:$invoiceFeeRI,"
                         + "includeManagementFee:$includeManagementFeeRI, "
                         + "negotiable:$negotiableRI, "
                         + "includingSinkingFund:$includingSinkingFundRI, "
@@ -1152,6 +1156,37 @@ public class DAOLand implements IDAOLand {
                     }
                     return count;
                 });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void updateReference(DOLand land) throws CustomException {
+        try {
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("pid", land.getPid());
+            params.put("referencePid", land.getReferencePid());
+            params.put("referencePropertyId", land.getReferencePropertyId());
+
+            String qString = "MATCH (p:Property {pid:$pid}) "
+                    + "SET p.referencePid = $referencePid,"
+                    + "p.referencePropertyId = $referencePropertyId";
+
+            final String queryString = qString;
+            try (Session session = dbFactory.getSession()) {
+
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+
             }
 
         } catch (CustomException ex) {

@@ -65,6 +65,7 @@ public class HouseManager implements IHouseManager {
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
         IDAOProperty daoProperty = daoFactory.getPropertyDAO();
+        IDAOLand daoLand = daoFactory.getLandDAO();
         try {
             if (house == null) {
                 throw new InvalidInputException("Invalid input data");
@@ -245,7 +246,7 @@ public class HouseManager implements IHouseManager {
             house.setStatus(DataUtil.STATUS_REGISTERED);
 
             if (house.isHouseAtLandValue()) {
-                IDAOLand daoLand = daoFactory.getLandDAO();
+
                 DOLand land = JsonUtil.convertHouseToLand(house);
                 land.setStatus(DataUtil.STATUS_INCOMPLETED);
                 land.setPropertyClass(DataUtil.PROPERTY_CLASS_LAND);
@@ -261,6 +262,13 @@ public class HouseManager implements IHouseManager {
             String pid = daoHouse.create(userId, house, predefinedDocuments, noOfRooms, noOfBathrooms);
 
             DOHouse propertyData = daoHouse.get(pid);
+
+            if (house.isHouseAtLandValue()) {
+                DOLand landData = daoLand.get(propertyData.getReferencePid());
+                landData.setReferencePid(pid);
+                landData.setReferencePropertyId(propertyData.getPropertyId());
+                daoLand.updateReference(landData);
+            }
 
             return propertyData;
 
@@ -477,6 +485,9 @@ public class HouseManager implements IHouseManager {
                     String landPropertyId = DAOIDGenerator.getId("land", landPrefix, DataUtil.FORMAT_5);
                     land.setPropertyId(landPropertyId);
                     land.setHouseAtLandValue(true);
+                    land.setReferencePid(pid);
+                    land.setReferencePropertyId(house.getPropertyId());
+
                     String referencePid = daoLand.create(userId, land, new ArrayList<>());
                     house.setReferencePid(referencePid);
                     house.setReferencePropertyId(landPropertyId);

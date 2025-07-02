@@ -221,6 +221,7 @@ public class DAOCommercial implements IDAOCommercial {
                 params.put("rentInAdvanceMonthRI", commercial.getRentInformation().getRentInAdvanceMonth());
                 params.put("securityDepositRI", commercial.getRentInformation().getSecurityDeposit());
                 params.put("rentFeeRI", commercial.getRentInformation().getRentFee());
+                params.put("invoiceFeeRI", commercial.getRentInformation().getInvoiceFee());
                 params.put("includeManagementFeeRI", commercial.getRentInformation().isIncludeManagementFee());
                 params.put("managementFeeRI", commercial.getRentInformation().getManagementFee());
                 params.put("negotiableRI", commercial.getRentInformation().isNegotiable());
@@ -235,6 +236,7 @@ public class DAOCommercial implements IDAOCommercial {
                         + "rentInAdvanceMonth:$rentInAdvanceMonthRI, "
                         + "securityDeposit:$securityDepositRI, "
                         + "rentFee:$rentFeeRI, "
+                        + "invoiceFee:$invoiceFeeRI,"
                         + "includeManagementFee:$includeManagementFeeRI, "
                         + "managementFee:$managementFeeRI, "
                         + "negotiable:$negotiableRI, "
@@ -483,6 +485,7 @@ public class DAOCommercial implements IDAOCommercial {
                 params.put("rentInAdvanceMonthRI", commercial.getRentInformation().getRentInAdvanceMonth());
                 params.put("securityDepositRI", commercial.getRentInformation().getSecurityDeposit());
                 params.put("rentFeeRI", commercial.getRentInformation().getRentFee());
+                params.put("invoiceFeeRI", commercial.getRentInformation().getInvoiceFee());
                 params.put("includeManagementFeeRI", commercial.getRentInformation().isIncludeManagementFee());
                 params.put("negotiableRI", commercial.getRentInformation().isNegotiable());
                 params.put("includingSinkingFundRI", commercial.getRentInformation().isIncludingSinkingFund());
@@ -496,6 +499,7 @@ public class DAOCommercial implements IDAOCommercial {
                         + "rentInAdvanceMonth:$rentInAdvanceMonthRI, "
                         + "securityDeposit:$securityDepositRI, "
                         + "rentFee:$rentFeeRI, "
+                        + "invoiceFee:$invoiceFeeRI,"
                         + "includeManagementFee:$includeManagementFeeRI, "
                         + "negotiable:$negotiableRI, "
                         + "includingSinkingFund:$includingSinkingFundRI, "
