@@ -15,6 +15,8 @@ public class DOHouseFloor {
     private int noOfBedRooms;
     private int noOfAttachedBathrooms;
     private int noOfACs;
+    private int noOfCommonBathrooms;
+    private String others;
 
     public String getName() {
         return name;
@@ -54,6 +56,22 @@ public class DOHouseFloor {
 
     public void setNoOfACs(int noOfACs) {
         this.noOfACs = noOfACs;
+    }
+
+    public int getNoOfCommonBathrooms() {
+        return noOfCommonBathrooms;
+    }
+
+    public void setNoOfCommonBathrooms(int noOfCommonBathrooms) {
+        this.noOfCommonBathrooms = noOfCommonBathrooms;
+    }
+
+    public String getOthers() {
+        return others;
+    }
+
+    public void setOthers(String others) {
+        this.others = others;
     }
 
 }
