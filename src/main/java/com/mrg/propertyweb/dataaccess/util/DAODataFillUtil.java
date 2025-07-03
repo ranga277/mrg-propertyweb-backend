@@ -342,7 +342,9 @@ public class DAODataFillUtil {
         houseFloor.setGround(getAsString(vData.get("ground")));
         houseFloor.setNoOfBedRooms(getAsInt(vData.get("noOfBedRooms")));
         houseFloor.setNoOfAttachedBathrooms(getAsInt(vData.get("noOfAttachedBathrooms")));
+        houseFloor.setNoOfCommonBathrooms(getAsInt(vData.get("noOfCommonBathrooms")));
         houseFloor.setNoOfACs(getAsInt(vData.get("noOfACs")));
+        houseFloor.setOthers(getAsString(vData.get("others")));
         return houseFloor;
     }
 

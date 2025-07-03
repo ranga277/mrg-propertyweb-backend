@@ -374,7 +374,10 @@ public class DAOHouse implements IDAOHouse {
 
             if (!house.getFloors().isEmpty()) {
                 for (DOHouseFloor floor : house.getFloors()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(:HouseFloor  {name:'" + floor.getName() + "', ground:'" + floor.getGround() + "', noOfBedRooms:" + floor.getNoOfBedRooms() + ", noOfAttachedBathrooms:" + floor.getNoOfAttachedBathrooms() + ", noOfACs:" + floor.getNoOfACs() + "} )";
+                    if (floor.getOthers() == null) {
+                        floor.setOthers("");
+                    }
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(:HouseFloor  {name:'" + floor.getName() + "', ground:'" + floor.getGround() + "', noOfBedRooms:" + floor.getNoOfBedRooms() + ", noOfAttachedBathrooms:" + floor.getNoOfAttachedBathrooms() + ", noOfCommonBathrooms:" + floor.getNoOfCommonBathrooms() + ", noOfACs:" + floor.getNoOfACs() + ", others:'" + floor.getOthers() + "'} )";
                 }
             }
 
@@ -712,7 +715,10 @@ public class DAOHouse implements IDAOHouse {
 
             if (!house.getFloors().isEmpty()) {
                 for (DOHouseFloor floor : house.getFloors()) {
-                    qString += ",(h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(:HouseFloor  {name:'" + floor.getName() + "', ground:'" + floor.getGround() + "', noOfBedRooms:" + floor.getNoOfBedRooms() + ", noOfAttachedBathrooms:" + floor.getNoOfAttachedBathrooms() + ", noOfACs:" + floor.getNoOfACs() + "} )";
+                    if (floor.getOthers() == null) {
+                        floor.setOthers("");
+                    }
+                    qString += ",(h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(:HouseFloor  {name:'" + floor.getName() + "', ground:'" + floor.getGround() + "', noOfBedRooms:" + floor.getNoOfBedRooms() + ", noOfAttachedBathrooms:" + floor.getNoOfAttachedBathrooms() + ", noOfCommonBathrooms:" + floor.getNoOfCommonBathrooms() + ", noOfACs:" + floor.getNoOfACs() + ", others:'" + floor.getOthers() + "'} )";
                 }
             }
 

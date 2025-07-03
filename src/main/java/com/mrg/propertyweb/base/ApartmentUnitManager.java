@@ -524,7 +524,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
                 limit = 20;
             }
 
-            return daoApartment.list(skip, limit, filterData, orderFields, isDescending);
+            return daoApartment.advancedFilterList(skip, limit, filterData, orderFields, isDescending);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -550,7 +550,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
         DOListCountResult countResult = new DOListCountResult();
         try {
 
-            countResult.setCount(daoApartment.count(filterData));
+            countResult.setCount(daoApartment.advancedFilterCount(filterData));
 
             return countResult;
 
