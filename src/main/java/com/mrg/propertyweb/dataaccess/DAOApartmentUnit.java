@@ -1081,7 +1081,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
 
             String whereClause = "";
             String label = "ApartmentUnit ";
-            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(ri:RentInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH au,p,ri,si,pr,s,pr WHERE p.deleted = false ";
+            String queryString = "MATCH (au:" + label + ")-[HAS_PROPERTY]-> (p:Property) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_RENT_INFORMATION + "]->(ri:RentInformation) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELL_INFORMATION + "]->(si:SellInformation) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) WITH au,p,ri,si,pr,s WHERE p.deleted = false ";
             if (filterData != null && !filterData.isEmpty()) {
                 whereClause = AdvancedFilterUtil.generateWhereClause((ArrayList<DOPropertyFilter>) filterData);
             }
