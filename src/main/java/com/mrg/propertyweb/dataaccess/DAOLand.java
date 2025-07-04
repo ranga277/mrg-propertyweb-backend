@@ -147,6 +147,7 @@ public class DAOLand implements IDAOLand {
             params.put("inspectionArrangements", land.getInspectionArrangements());
             params.put("sourceType", land.getSourceType());
             params.put("sourceData", gson.toJson(land.getSourceData()));
+            params.put("keyIsAvailable", land.isKeyIsAvailable());
 
             String qString = "CREATE (l:Land {"
                     + "pid:$pid, "
@@ -209,6 +210,7 @@ public class DAOLand implements IDAOLand {
                     + "rentOrSell:$rentOrSell, "
                     + "exclusive:$exclusive, "
                     + "sameAsOwner: $sameAsOwner,"
+                    + "keyIsAvailable:$keyIsAvailable,"
                     + "isLocationCanShare: $isLocationCanShare,"
                     + "commissionAgreementStatus:$commissionAgreementStatus, "
                     + "propertyInspectionStatus:$propertyInspectionStatus, "
@@ -463,6 +465,7 @@ public class DAOLand implements IDAOLand {
             params.put("availableAt", land.getAvailableAt());
             params.put("sourceType", land.getSourceType());
             params.put("sourceData", gson.toJson(land.getSourceData()));
+            params.put("keyIsAvailable", land.isKeyIsAvailable());
 
             String deleteQString = "MATCH (l:Land {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
@@ -535,6 +538,7 @@ public class DAOLand implements IDAOLand {
                     + "p.rentOrSell = $rentOrSell, "
                     + "p.exclusive = $exclusive, "
                     + "p.sameAsOwner = $sameAsOwner, "
+                    + "p.keyIsAvailable = $keyIsAvailable, "
                     + "p.isLocationCanShare = $isLocationCanShare, "
                     + "p.commissionAgreementStatus = $commissionAgreementStatus, "
                     + "p.propertyInspectionStatus = $propertyInspectionStatus, "

@@ -356,6 +356,7 @@ public class DAODataFillUtil {
         apartmentUnit.setReferencePid(getAsString(vProperty.get("referencePid")));
         apartmentUnit.setReferencePropertyId(getAsString(vProperty.get("referencePropertyId")));
         apartmentUnit.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
+        apartmentUnit.setKeyIsAvailable(getAsBoolean(vProperty.get("keyIsAvailable")));
         apartmentUnit.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         apartmentUnit.setCategories(getAsArrayList(vProperty.get("categories")));
         apartmentUnit.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -433,6 +434,7 @@ public class DAODataFillUtil {
         apartmentUnit.setReferencePid(getAsString(vProperty.get("referencePid")));
         apartmentUnit.setReferencePropertyId(getAsString(vProperty.get("referencePropertyId")));
         apartmentUnit.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
+        apartmentUnit.setKeyIsAvailable(getAsBoolean(vProperty.get("keyIsAvailable")));
         apartmentUnit.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         apartmentUnit.setCategories(getAsArrayList(vProperty.get("categories")));
         apartmentUnit.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -1176,6 +1178,7 @@ public class DAODataFillUtil {
         land.setReferencePid(getAsString(vProperty.get("referencePid")));
         land.setReferencePropertyId(getAsString(vProperty.get("referencePropertyId")));
         land.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
+        land.setKeyIsAvailable(getAsBoolean(vProperty.get("keyIsAvailable")));
         land.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         land.setCategories(getAsArrayList(vProperty.get("categories")));
         land.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -1279,6 +1282,7 @@ public class DAODataFillUtil {
         land.setReferencePid(getAsString(vProperty.get("referencePid")));
         land.setReferencePropertyId(getAsString(vProperty.get("referencePropertyId")));
         land.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
+        land.setKeyIsAvailable(getAsBoolean(vProperty.get("keyIsAvailable")));
         land.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         land.setCategories(getAsArrayList(vProperty.get("categories")));
         land.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
@@ -1433,6 +1437,7 @@ public class DAODataFillUtil {
         commercial.setPid(getAsString(vProperty.get("pid")));
         commercial.setPropertyId(getAsString(vProperty.get("propertyId")));
         commercial.setSameAsOwner(getAsBoolean(vProperty.get("sameAsOwner")));
+        commercial.setKeyIsAvailable(getAsBoolean(vProperty.get("keyIsAvailable")));
         commercial.setPropertyClass(getAsString(vProperty.get("propertyClass")));
         commercial.setCategories(getAsArrayList(vProperty.get("categories")));
         commercial.setLocationLatitude(getAsDouble(vProperty.get("locationLatitude")));
