@@ -140,6 +140,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("inspectionArrangements", apartmentUnit.getInspectionArrangements());
             params.put("sourceType", apartmentUnit.getSourceType());
             params.put("sourceData", gson.toJson(apartmentUnit.getSourceData()));
+            params.put("keyIsAvailable", apartmentUnit.isKeyIsAvailable());
 
             String qString = "CREATE (au:ApartmentUnit {"
                     + "pid:$pid,"
@@ -192,6 +193,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "createdBy:$createdBy, "
                     + "exclusive: $exclusive,"
                     + "sameAsOwner: $sameAsOwner,"
+                    + "keyIsAvailable:$keyIsAvailable,"
                     + "isLocationCanShare: $isLocationCanShare,"
                     + "commissionAgreementStatus:$commissionAgreementStatus, "
                     + "propertyInspectionStatus:$propertyInspectionStatus, "
@@ -415,6 +417,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("availableAt", apartmentUnit.getAvailableAt());
             params.put("sourceType", apartmentUnit.getSourceType());
             params.put("sourceData", gson.toJson(apartmentUnit.getSourceData()));
+            params.put("keyIsAvailable", apartmentUnit.isKeyIsAvailable());
 
             String deleteQString = "MATCH (au:ApartmentUnit {pid:$pid})-[HAS_PROPERTY]-> (pr:Property) "
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_PARKING + "]-(p:ApartmentUnitParking)"
@@ -472,6 +475,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.rentOrSell = $rentOrSell,"
                     + "p.exclusive = $exclusive, "
                     + "p.sameAsOwner = $sameAsOwner, "
+                    + "p.keyIsAvailable = $keyIsAvailable, "
                     + "p.isLocationCanShare = $isLocationCanShare, "
                     + "p.commissionAgreementStatus = $commissionAgreementStatus, "
                     + "p.propertyInspectionStatus = $propertyInspectionStatus, "
