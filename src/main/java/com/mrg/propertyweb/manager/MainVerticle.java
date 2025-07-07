@@ -129,6 +129,11 @@ public class MainVerticle extends AbstractVerticle {
                 options2,
                 CommonVerticle.class.getName()
         ));
+        list.add(VerticleDeployHelper.deployHelper(
+                vertx,
+                options2,
+                AppointmentVerticle.class.getName()
+        ));
         CompositeFuture.all(list)
                 .onComplete(
                         result -> {

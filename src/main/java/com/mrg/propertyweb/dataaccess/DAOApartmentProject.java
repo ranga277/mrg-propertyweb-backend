@@ -64,6 +64,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
             params.put("name", project.getName());
             params.put("company", project.getCompany());
             params.put("address", project.getAddress());
+            params.put("addressTown", project.getAddressTown());
             params.put("contractor", project.getContractor());
             params.put("additionalNotes", project.getAdditionalNotes());
             params.put("garbageCollection", project.getGarbageCollection());
@@ -96,6 +97,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                     + "name:$name,"
                     + "company:$company,"
                     + "address:$address,"
+                    + "addressTown:$addressTown,"
                     + "contractor:$contractor,"
                     + "additionalNotes:$additionalNotes,"
                     + "garbageCollection:$garbageCollection,"
@@ -159,6 +161,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
             params.put("name", project.getName());
             params.put("company", project.getCompany());
             params.put("address", project.getAddress());
+            params.put("addressTown", project.getAddressTown());
             params.put("contractor", project.getContractor());
             params.put("additionalNotes", project.getAdditionalNotes());
             params.put("garbageCollection", project.getGarbageCollection());
@@ -187,6 +190,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                     + "ap.name = $name,"
                     + "ap.company = $company,"
                     + "ap.address = $address,"
+                    + "ap.addressTown = $addressTown,"
                     + "ap.contractor = $contractor,"
                     + "ap.additionalNotes = $additionalNotes,"
                     + "ap.garbageCollection = $garbageCollection,"
