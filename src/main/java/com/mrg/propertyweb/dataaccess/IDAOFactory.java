@@ -47,4 +47,6 @@ public interface IDAOFactory {
 
     public IDAOCommon getCommonDAO();
 
+    public IDAOAppointment getAppointmentDAO();
+
 }

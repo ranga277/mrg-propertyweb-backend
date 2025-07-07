@@ -16,6 +16,7 @@ public class DOProjectListItem {
     private String name;
     private String company;
     private String address;
+    private String addressTown;
     private double locationLatitude;
     private double locationLongitude;
     private String locationCity;
@@ -64,6 +65,14 @@ public class DOProjectListItem {
 
     public void setAddress(String address) {
         this.address = address;
+    }
+
+    public String getAddressTown() {
+        return addressTown;
+    }
+
+    public void setAddressTown(String addressTown) {
+        this.addressTown = addressTown;
     }
 
     public double getLocationLatitude() {

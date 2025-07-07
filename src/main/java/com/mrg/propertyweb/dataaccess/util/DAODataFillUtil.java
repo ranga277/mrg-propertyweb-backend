@@ -6,6 +6,7 @@
 package com.mrg.propertyweb.dataaccess.util;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.reflect.TypeToken;
 import com.mrg.propertyweb.dataobject.*;
 import com.mrg.propertyweb.util.DataUtil;
@@ -730,6 +731,7 @@ public class DAODataFillUtil {
         project.setType(getAsString(vData.get("type")));
         project.setCompany(getAsString(vData.get("company")));
         project.setAddress(getAsString(vData.get("address")));
+        project.setAddressTown(getAsString(vData.get("addressTown")));
         project.setName(getAsString(vData.get("name")));
         project.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
         project.setLocationLongitude(getAsDouble(vData.get("locationLongitude")));
@@ -749,6 +751,7 @@ public class DAODataFillUtil {
         project.setType(getAsString(vData.get("type")));
         project.setCompany(getAsString(vData.get("company")));
         project.setAddress(getAsString(vData.get("address")));
+        project.setAddressTown(getAsString(vData.get("addressTown")));
         project.setName(getAsString(vData.get("name")));
         project.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
         project.setLocationLongitude(getAsDouble(vData.get("locationLongitude")));
@@ -785,6 +788,7 @@ public class DAODataFillUtil {
         project.setType(getAsString(vData.get("type")));
         project.setCompany(getAsString(vData.get("company")));
         project.setAddress(getAsString(vData.get("address")));
+        project.setAddressTown(getAsString(vData.get("addressTown")));
         project.setName(getAsString(vData.get("name")));
         project.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
         project.setLocationLongitude(getAsDouble(vData.get("locationLongitude")));
@@ -1537,6 +1541,26 @@ public class DAODataFillUtil {
         promotionPlan.setCreatedAt(getAsLong(vData.get("createdAt")));
         promotionPlan.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return promotionPlan;
+    }
+
+    public static DOAppointment getAppointment(Value vData) {
+        DOAppointment appointment = new DOAppointment();
+        appointment.setCalendarId(getAsString(vData.get("calendarId")));
+        appointment.setPropertyId(getAsString(vData.get("propertyId")));
+        appointment.setSummary(getAsString(vData.get("summary")));
+        appointment.setDescription(getAsString(vData.get("description")));
+        appointment.setTimeZone(getAsString(vData.get("timeZone")));
+        appointment.setStartDateTime(getAsLong(vData.get("startDateTime")));
+        appointment.setEndDateTime(getAsLong(vData.get("endDateTime")));
+        appointment.setLocation(getAsString(vData.get("location")));
+        appointment.setAttendees(getAsJsonArray(vData.get("attendees")));
+        appointment.setEventType(getAsString(vData.get("eventType")));
+        appointment.setCreator(getAsString(vData.get("creator")));
+        appointment.setOrganizer(getAsString(vData.get("organizer")));
+        appointment.setRoleType(getAsString(vData.get("roleType")));
+        appointment.setAppointmentType(getAsString(vData.get("appointmentType")));
+        appointment.setCreatedAt(getAsLong(vData.get("createdAt")));
+        return appointment;
     }
 
 }
