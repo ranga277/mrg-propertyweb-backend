@@ -109,6 +109,7 @@ public class DAOLand implements IDAOLand {
             params.put("province", land.getProvince());
             params.put("district", land.getDistrict());
             params.put("status", land.getStatus());
+            params.put("promotionPlanStatus", DataUtil.STATUS_NEW);
             params.put("propertyClass", land.getPropertyClass());
             params.put("categories", land.getCategories());
             params.put("sellerId", land.getSellerId());
@@ -199,6 +200,7 @@ public class DAOLand implements IDAOLand {
                     + "district:$district,"
                     + "dsDivision:$dsDivision,"
                     + "status:$status, "
+                    + "promotionPlanStatus:$promotionPlanStatus,"
                     + "propertyClass:$propertyClass, "
                     + "categories:$categories, "
                     + "sellerId:$sellerId, "

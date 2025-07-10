@@ -77,6 +77,7 @@ public class DAOPromotion implements IDAOPromotion {
             params.put("promotionDeadline", promotionPlan.getPromotionDeadline());
             params.put("promotionBudget", promotionPlan.getPromotionBudget());
             params.put("promotionTypes", gson.toJson(promotionPlan.getPromotionTypes()));
+            params.put("status", DataUtil.STATUS_PENDING);
             params.put("createdAt", currentTime);
 
             String queryString = "CREATE (pp:PromotionPlan {"
@@ -85,6 +86,7 @@ public class DAOPromotion implements IDAOPromotion {
                     + "promotionDeadline: $promotionDeadline,"
                     + "promotionBudget:$promotionBudget,"
                     + "promotionTypes:$promotionTypes,"
+                    + "status:$status,"
                     + "createdAt : $createdAt,"
                     + "updatedAt : 0,"
                     + "deleted : false"
@@ -225,6 +227,35 @@ public class DAOPromotion implements IDAOPromotion {
                         list.add(promotionPlan);
                     }
                     return list;
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public int promotionPlanCount(String pid) throws CustomException {
+        try {
+
+            String queryString = "MATCH (p:PromotionPlan) WHERE p.deleted = false and p.pid ='" + pid + "' RETURN count(p) as count";
+
+            try (Session session = dbFactory.getSession()) {
+
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    int count = 0;
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        count = vData.asInt();
+                        break;
+                    }
+                    return count;
                 });
             }
 
@@ -832,6 +863,56 @@ public class DAOPromotion implements IDAOPromotion {
                     return checklist;
                 });
             }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void updatePromotionPlanStatus(String promotionPlanId, String status) throws CustomException {
+        try {
+            Map<String, Object> params = new HashMap<>();
+            params.put("promotionPlanId", promotionPlanId);
+            params.put("status", status);
+            String queryString = "MATCH (a:PromotionPlan {promotionPlanId:$promotionPlanId}) SET "
+                    + "a.status = $status";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void updatePropertyPromotionPlanStatus(String pid, String status) throws CustomException {
+        try {
+            Map<String, Object> params = new HashMap<>();
+            params.put("pid", pid);
+            params.put("promotionPlanStatus", status);
+            String queryString = "MATCH (a:Property {pid:$pid}) SET "
+                    + "a.promotionPlanStatus = $promotionPlanStatus";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+
+            }
+
         } catch (CustomException ex) {
             throw ex;
         } catch (Exception ex) {

@@ -132,6 +132,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("province", house.getProvince());
             params.put("district", house.getDistrict());
             params.put("status", house.getStatus());
+            params.put("promotionPlanStatus", DataUtil.STATUS_NEW);
             params.put("propertyClass", house.getPropertyClass());
             params.put("categories", house.getCategories());
             params.put("sellerId", house.getSellerId());
@@ -229,6 +230,7 @@ public class DAOHouse implements IDAOHouse {
                     + "district:$district,"
                     + "dsDivision:$dsDivision,"
                     + "status:$status, "
+                    + "promotionPlanStatus:$promotionPlanStatus,"
                     + "propertyClass:$propertyClass, "
                     + "categories:$categories, "
                     + "sellerId:$sellerId, "

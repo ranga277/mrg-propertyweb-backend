@@ -55,6 +55,7 @@ public class DOProperty {
     private DOSellInformation sellInformation;
     private ArrayList<DODocument> documents = new ArrayList<>();
     private String status;
+    private String promotionPlanStatus;
     private String commissionAgreementStatus;
     private String propertyInspectionStatus;
     private String commissionAgreementInformedMethod;
@@ -402,6 +403,14 @@ public class DOProperty {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getPromotionPlanStatus() {
+        return promotionPlanStatus;
+    }
+
+    public void setPromotionPlanStatus(String promotionPlanStatus) {
+        this.promotionPlanStatus = promotionPlanStatus;
     }
 
     public String getCommissionAgreementStatus() {

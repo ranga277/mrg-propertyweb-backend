@@ -71,6 +71,8 @@ public interface IPropertyManager {
 
     public void deletePromotionPlan(String promotionPlanId) throws CustomException;
 
+    public void donePromotionPlan(String promotionPlanId, boolean done) throws CustomException;
+
     public ArrayList<DOPromotionPlan> promotionPlanList(String pid) throws CustomException;
 
     public com.google.gson.JsonObject createPromotion(String pid, JsonObject promotion) throws CustomException;
@@ -129,6 +131,6 @@ public interface IPropertyManager {
      * @return
      * @throws CustomException
      */
-    public JsonObject propertyClone(String userId,String pid,long availableAt) throws CustomException;
+    public JsonObject propertyClone(String userId, String pid, long availableAt) throws CustomException;
 
 }

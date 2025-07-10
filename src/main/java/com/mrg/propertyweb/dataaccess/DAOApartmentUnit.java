@@ -120,6 +120,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("sameAsOwner", apartmentUnit.isSameAsOwner());
             params.put("isLocationCanShare", apartmentUnit.isIsLocationCanShare());
             params.put("status", apartmentUnit.getStatus());
+            params.put("promotionPlanStatus", DataUtil.STATUS_NEW);
             params.put("availableAt", apartmentUnit.getAvailableAt());
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
@@ -177,6 +178,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "district:$district,"
                     + "dsDivision:$dsDivision,"
                     + "status:$status,"
+                    + "promotionPlanStatus:$promotionPlanStatus,"
                     + "propertyClass:$propertyClass,"
                     + "categories:$categories,"
                     + "sellerId:$sellerId,"
