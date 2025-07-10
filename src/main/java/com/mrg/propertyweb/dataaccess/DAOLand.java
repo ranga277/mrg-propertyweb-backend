@@ -131,6 +131,7 @@ public class DAOLand implements IDAOLand {
             params.put("pricePerPerch", land.getPricePerPerch());
             params.put("totalValue", land.getTotalValue());
             params.put("houseAtLandValue", land.isHouseAtLandValue());
+            params.put("houseAvailable", land.isHouseAvailable());
             params.put("commissionAgreementStatus", land.getCommissionAgreementStatus());
             params.put("propertyInspectionStatus", land.getPropertyInspectionStatus());
             params.put("propertyInspectionInformedMethod", land.getCommissionAgreementInformedMethod());
@@ -180,6 +181,7 @@ public class DAOLand implements IDAOLand {
                     + "pricePerPerch:$pricePerPerch, "
                     + "totalValue:$totalValue, "
                     + "houseAtLandValue:$houseAtLandValue, "
+                    + "houseAvailable:$houseAvailable, "
                     + "utilitiesAndInfrastructure:$utilitiesAndInfrastructure, "
                     + "inspectionPersonName:$inspectionPersonName, "
                     + "inspectionPersonContact:$inspectionPersonContact, "
@@ -271,6 +273,7 @@ public class DAOLand implements IDAOLand {
                 params.put("minimumTermMonthsRI", land.getRentInformation().getMinimumTermMonths());
                 params.put("rentInAdvanceMonthRI", land.getRentInformation().getRentInAdvanceMonth());
                 params.put("securityDepositRI", land.getRentInformation().getSecurityDeposit());
+                params.put("securityDepositMonthsRI", land.getRentInformation().getSecurityDepositMonths());
                 params.put("rentFeeRI", land.getRentInformation().getRentFee());
                 params.put("invoiceFeeRI", land.getRentInformation().getInvoiceFee());
                 params.put("includeManagementFeeRI", land.getRentInformation().isIncludeManagementFee());
@@ -286,6 +289,7 @@ public class DAOLand implements IDAOLand {
                         + "minimumTermMonths:$minimumTermMonthsRI, "
                         + "rentInAdvanceMonth:$rentInAdvanceMonthRI, "
                         + "securityDeposit:$securityDepositRI, "
+                        + "securityDepositMonths:$securityDepositMonthsRI,"
                         + "rentFee:$rentFeeRI, "
                         + "invoiceFee:$invoiceFeeRI,"
                         + "includeManagementFee:$includeManagementFeeRI, "
@@ -448,6 +452,7 @@ public class DAOLand implements IDAOLand {
             params.put("pricePerPerch", land.getPricePerPerch());
             params.put("totalValue", land.getTotalValue());
             params.put("houseAtLandValue", land.isHouseAtLandValue());
+            params.put("houseAvailable", land.isHouseAvailable());
             params.put("commissionAgreementStatus", land.getCommissionAgreementStatus());
             params.put("propertyInspectionStatus", land.getPropertyInspectionStatus());
             params.put("propertyInspectionInformedMethod", land.getCommissionAgreementInformedMethod());
@@ -512,6 +517,7 @@ public class DAOLand implements IDAOLand {
                     + "l.pricePerPerch = $pricePerPerch, "
                     + "l.totalValue = $totalValue, "
                     + "l.houseAtLandValue = $houseAtLandValue, "
+                    + "l.houseAvailable = $houseAvailable, "
                     + "l.utilitiesAndInfrastructure = $utilitiesAndInfrastructure, "
                     + "l.inspectionPersonName = $inspectionPersonName, "
                     + "l.inspectionPersonContact = $inspectionPersonContact, "
@@ -593,6 +599,7 @@ public class DAOLand implements IDAOLand {
                 params.put("minimumTermMonthsRI", land.getRentInformation().getMinimumTermMonths());
                 params.put("rentInAdvanceMonthRI", land.getRentInformation().getRentInAdvanceMonth());
                 params.put("securityDepositRI", land.getRentInformation().getSecurityDeposit());
+                params.put("securityDepositMonthsRI", land.getRentInformation().getSecurityDepositMonths());
                 params.put("rentFeeRI", land.getRentInformation().getRentFee());
                 params.put("invoiceFeeRI", land.getRentInformation().getInvoiceFee());
                 params.put("includeManagementFeeRI", land.getRentInformation().isIncludeManagementFee());
@@ -607,6 +614,7 @@ public class DAOLand implements IDAOLand {
                         + "minimumTermMonths:$minimumTermMonthsRI, "
                         + "rentInAdvanceMonth:$rentInAdvanceMonthRI, "
                         + "securityDeposit:$securityDepositRI, "
+                        + "securityDepositMonths:$securityDepositMonthsRI,"
                         + "rentFee:$rentFeeRI, "
                         + "invoiceFee:$invoiceFeeRI,"
                         + "includeManagementFee:$includeManagementFeeRI, "

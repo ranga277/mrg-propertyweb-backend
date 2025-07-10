@@ -212,6 +212,7 @@ public class DAODataFillUtil {
         house.setViews(getAsArrayList(vHouse.get("views")));
         house.setFurniture(getAsString(vHouse.get("furniture")));
         house.setHouseAtLandValue(getAsBoolean(vHouse.get("houseAtLandValue")));
+        house.setLandAvailable(getAsBoolean(vHouse.get("landAvailable")));
 
         house.setLivingAndCommonAreas(getAsJsonArray(vHouse.get("livingAndCommonAreas")));
         house.setBedroomsAndBathrooms(getAsJsonArray(vHouse.get("bedroomsAndBathrooms")));
@@ -294,6 +295,7 @@ public class DAODataFillUtil {
         houseShare.setHouseDirection(getAsString(vHouse.get("houseDirection")));
         houseShare.setNoOfFloors(getAsInt(vHouse.get("noOfFloors")));
         houseShare.setHouseAtLandValue(getAsBoolean(vHouse.get("houseAtLandValue")));
+        houseShare.setLandAvailable(getAsBoolean(vHouse.get("landAvailable")));
 
         houseShare.setNoOfBedrooms(getAsInt(vHouse.get("noOfBedrooms")));
         houseShare.setNoOfACs(getAsInt(vHouse.get("noOfACs")));
@@ -866,6 +868,7 @@ public class DAODataFillUtil {
         rentInformation.setInvoiceFee(getAsDouble(vData.get("invoiceFee")));
         rentInformation.setRentInAdvanceMonth(getAsInt(vData.get("rentInAdvanceMonth")));
         rentInformation.setSecurityDeposit(getAsInt(vData.get("securityDeposit")));
+        rentInformation.setSecurityDepositMonths(getAsInt(vData.get("securityDepositMonths")));
         rentInformation.setNegotiable(getAsBoolean(vData.get("negotiable")));
         rentInformation.setIncludingSinkingFund(getAsBoolean(vData.get("includingSinkingFund")));
         rentInformation.setSinkingFund(getAsInt(vData.get("sinkingFund")));
@@ -1275,6 +1278,7 @@ public class DAODataFillUtil {
         land.setPricePerPerch(getAsDouble(vLand.get("pricePerPerch")));
         land.setTotalValue(getAsDouble(vLand.get("totalValue")));
         land.setHouseAtLandValue(getAsBoolean(vLand.get("houseAtLandValue")));
+        land.setHouseAvailable(getAsBoolean(vLand.get("houseAvailable")));
 
         return land;
     }
@@ -1378,7 +1382,7 @@ public class DAODataFillUtil {
         land.setPricePerPerch(getAsDouble(vLand.get("pricePerPerch")));
         land.setTotalValue(getAsDouble(vLand.get("totalValue")));
         land.setHouseAtLandValue(getAsBoolean(vLand.get("houseAtLandValue")));
-
+        land.setHouseAvailable(getAsBoolean(vLand.get("houseAvailable")));
         if (!shareData.isNull()) {
             land.setShare(true);
             land.setShareInterestStatus(getAsString(shareData.get("state")));

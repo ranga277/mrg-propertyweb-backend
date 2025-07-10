@@ -112,7 +112,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("noOfRooms", noOfRooms);
             params.put("noOfBathrooms", noOfBathrooms);
             params.put("houseAtLandValue", house.isHouseAtLandValue());
-
+            params.put("landAvailable", house.isLandAvailable());
             params.put("livingAndCommonAreas", gson.toJson(house.getLivingAndCommonAreas()));
             params.put("bedroomsAndBathrooms", gson.toJson(house.getBedroomsAndBathrooms()));
             params.put("kitchenAndDining", gson.toJson(house.getKitchenAndDining()));
@@ -200,6 +200,7 @@ public class DAOHouse implements IDAOHouse {
                     + "roadWidth:$roadWidth, "
                     + "application:$application, "
                     + "houseAtLandValue:$houseAtLandValue, "
+                    + "landAvailable:$landAvailable, "
                     + "views:$views, "
                     + "yearOfConstruction:$yearOfConstruction, "
                     + "noOfRooms:$noOfRooms, "
@@ -302,6 +303,7 @@ public class DAOHouse implements IDAOHouse {
                 params.put("minimumTermMonthsRI", house.getRentInformation().getMinimumTermMonths());
                 params.put("rentInAdvanceMonthRI", house.getRentInformation().getRentInAdvanceMonth());
                 params.put("securityDepositRI", house.getRentInformation().getSecurityDeposit());
+                params.put("securityDepositMonthsRI", house.getRentInformation().getSecurityDepositMonths());
                 params.put("rentFeeRI", house.getRentInformation().getRentFee());
                 params.put("invoiceFeeRI", house.getRentInformation().getInvoiceFee());
                 params.put("includeManagementFeeRI", house.getRentInformation().isIncludeManagementFee());
@@ -317,6 +319,7 @@ public class DAOHouse implements IDAOHouse {
                         + "minimumTermMonths:$minimumTermMonthsRI, "
                         + "rentInAdvanceMonth:$rentInAdvanceMonthRI, "
                         + "securityDeposit:$securityDepositRI, "
+                        + "securityDepositMonths:$securityDepositMonthsRI,"
                         + "rentFee:$rentFeeRI, "
                         + "invoiceFee:$invoiceFeeRI,"
                         + "includeManagementFee:$includeManagementFeeRI, "
@@ -505,6 +508,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("promotionDeadline", house.getPromotionDeadline());
             params.put("yearOfConstruction", house.getYearOfConstruction());
             params.put("houseAtLandValue", house.isHouseAtLandValue());
+            params.put("landAvailable", house.isLandAvailable());
             params.put("data", gson.toJson(house.getData()));
             params.put("locationVerified", house.isLocationVerified());
             params.put("recommended", house.isRecommended());
@@ -555,6 +559,7 @@ public class DAOHouse implements IDAOHouse {
                     + "h.roadWidth = $roadWidth, "
                     + "h.application = $application, "
                     + "h.houseAtLandValue = $houseAtLandValue, "
+                    + "h.landAvailable = $landAvailable, "
                     + "h.views = $views, "
                     + "h.yearOfConstruction = $yearOfConstruction, "
                     + "h.noOfRooms = $noOfRooms, "
@@ -657,6 +662,7 @@ public class DAOHouse implements IDAOHouse {
                 params.put("minimumTermMonthsRI", house.getRentInformation().getMinimumTermMonths());
                 params.put("rentInAdvanceMonthRI", house.getRentInformation().getRentInAdvanceMonth());
                 params.put("securityDepositRI", house.getRentInformation().getSecurityDeposit());
+                params.put("securityDepositMonthsRI", house.getRentInformation().getSecurityDepositMonths());
                 params.put("rentFeeRI", house.getRentInformation().getRentFee());
                 params.put("invoiceFeeRI", house.getRentInformation().getInvoiceFee());
                 params.put("includeManagementFeeRI", house.getRentInformation().isIncludeManagementFee());
@@ -672,6 +678,7 @@ public class DAOHouse implements IDAOHouse {
                         + "minimumTermMonths:$minimumTermMonthsRI, "
                         + "rentInAdvanceMonth:$rentInAdvanceMonthRI, "
                         + "securityDeposit:$securityDepositRI, "
+                        + "securityDepositMonths:$securityDepositMonthsRI,"
                         + "rentFee:$rentFeeRI, "
                         + "invoiceFee:$invoiceFeeRI,"
                         + "includeManagementFee:$includeManagementFeeRI, "

@@ -16,6 +16,7 @@ public class DORentInformation {
     private int minimumTermMonths;
     private int rentInAdvanceMonth;
     private int securityDeposit;
+    private int securityDepositMonths;
     private int rentFee;
     private boolean includeManagementFee;
     private int managementFee;
@@ -63,6 +64,14 @@ public class DORentInformation {
 
     public void setSecurityDeposit(int securityDeposit) {
         this.securityDeposit = securityDeposit;
+    }
+
+    public int getSecurityDepositMonths() {
+        return securityDepositMonths;
+    }
+
+    public void setSecurityDepositMonths(int securityDepositMonths) {
+        this.securityDepositMonths = securityDepositMonths;
     }
 
     public int getRentFee() {

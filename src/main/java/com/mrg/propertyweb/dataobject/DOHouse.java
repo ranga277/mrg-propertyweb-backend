@@ -68,6 +68,7 @@ public class DOHouse extends DOProperty {
     private String inspectionPersonContact;
     private String inspectionInstruction;
     private boolean houseAtLandValue;
+    private boolean landAvailable;
 
     public String getName() {
         return name;
@@ -484,5 +485,14 @@ public class DOHouse extends DOProperty {
     public void setHouseAtLandValue(boolean houseAtLandValue) {
         this.houseAtLandValue = houseAtLandValue;
     }
+
+    public boolean isLandAvailable() {
+        return landAvailable;
+    }
+
+    public void setLandAvailable(boolean landAvailable) {
+        this.landAvailable = landAvailable;
+    }
+    
 
 }
