@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.neo4j.driver.Result;
@@ -49,10 +50,11 @@ public class DAOAppointment implements IDAOAppointment {
     public String create(DOAppointment appointment) throws CustomException {
 
         try {
-
+            String id = UUID.randomUUID().toString();
             long currentTime = Instant.now().getEpochSecond();
 
             Map<String, Object> params = new HashMap<>();
+            params.put("appointmentId", id);
             params.put("calendarId", appointment.getCalendarId());
             params.put("propertyId", appointment.getPropertyId());
             params.put("summary", appointment.getSummary());
@@ -70,6 +72,7 @@ public class DAOAppointment implements IDAOAppointment {
             params.put("createdAt", currentTime);
 
             String queryString = "CREATE (a:Appointment {"
+                    + "appointmentId:$appointmentId,"
                     + "calendarId:$calendarId,"
                     + "propertyId:$propertyId,"
                     + "summary:$summary,"
@@ -93,7 +96,7 @@ public class DAOAppointment implements IDAOAppointment {
 
             }
 
-            return appointment.getCalendarId();
+            return id;
 
         } catch (CustomException ex) {
             throw ex;
@@ -114,6 +117,7 @@ public class DAOAppointment implements IDAOAppointment {
         try {
 
             Map<String, Object> params = new HashMap<>();
+            params.put("appointmentId", appointment.getAppointmentId());
             params.put("calendarId", appointment.getCalendarId());
             params.put("summary", appointment.getSummary());
             params.put("description", appointment.getDescription());
@@ -128,7 +132,8 @@ public class DAOAppointment implements IDAOAppointment {
             params.put("roleType", appointment.getRoleType());
             params.put("appointmentType", appointment.getAppointmentType());
 
-            String queryString = "MATCH (a:Appointment {calendarId:$calendarId}) SET "
+            String queryString = "MATCH (a:Appointment {appointmentId:$appointmentId}) SET "
+                    + "a.calendarId = $calendarId,"
                     + "a.summary = $summary,"
                     + "a.description = $description,"
                     + "a.timeZone = $timeZone,"
@@ -162,14 +167,14 @@ public class DAOAppointment implements IDAOAppointment {
     /**
      * Appointment details get
      *
-     * @param calendarId
+     * @param appointmentId
      * @return Appointment details
      * @throws CustomException
      */
     @Override
-    public DOAppointment get(String calendarId) throws CustomException {
+    public DOAppointment get(String appointmentId) throws CustomException {
         try {
-            String queryString = "MATCH (a:Appointment) WHERE a.calendarId = '" + calendarId + "' RETURN a";
+            String queryString = "MATCH (a:Appointment) WHERE a.appointmentId = '" + appointmentId + "' RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
@@ -195,13 +200,13 @@ public class DAOAppointment implements IDAOAppointment {
     /**
      * Appointment delete
      *
-     * @param calendarId
+     * @param appointmentId
      * @throws CustomException
      */
     @Override
-    public void delete(String calendarId) throws CustomException {
+    public void delete(String appointmentId) throws CustomException {
         try {
-            String queryString = "MATCH (a:Appointment {calendarId:'" + calendarId + "'}) DELETE a";
+            String queryString = "MATCH (a:Appointment {appointmentId:'" + appointmentId + "'}) DELETE a";
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(queryString);
@@ -221,14 +226,14 @@ public class DAOAppointment implements IDAOAppointment {
      * Appointment is exists by calendarId
      *
      *
-     * @param calendarId
+     * @param appointmentId
      * @return isExist or not
      * @throws CustomException
      */
     @Override
-    public boolean isExistsById(String calendarId) throws CustomException {
+    public boolean isExistsById(String appointmentId) throws CustomException {
         try {
-            String queryString = "MATCH (a:Appointment) WHERE a.calendarId = '" + calendarId + "' RETURN a";
+            String queryString = "MATCH (a:Appointment) WHERE a.appointmentId = '" + appointmentId + "' RETURN a";
 
             try (Session session = dbFactory.getSession()) {
                 return session.executeRead(tx -> {
@@ -284,7 +289,7 @@ public class DAOAppointment implements IDAOAppointment {
                     queryString += " DESC";
                 }
             } else {
-                queryString = queryString + "ORDER BY a.calendarId";
+                queryString = queryString + "ORDER BY a.createdAt";
                 if (isDescending) {
                     queryString += " DESC";
                 }

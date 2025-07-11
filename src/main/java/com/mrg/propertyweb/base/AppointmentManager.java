@@ -109,11 +109,11 @@ public class AppointmentManager implements IAppointmentManager {
                 throw new InvalidInputException("Invalid input data");
             }
 
-            String calendarId = InputValidatorUtil.validateStringProperty("Calendar Id", appointment.getCalendarId());
-            appointment.setCalendarId(calendarId);
+            String appointmentId = InputValidatorUtil.validateStringProperty("Appointment Id", appointment.getAppointmentId());
+            appointment.setAppointmentId(appointmentId);
 
-            if (!daoAppointment.isExistsById(calendarId)) {
-                throw new DoesNotExistException("Calendar Id does not exist. Calendar Id : " + calendarId);
+            if (!daoAppointment.isExistsById(appointmentId)) {
+                throw new DoesNotExistException("Appointment Id does not exist. Appointment Id : " + appointmentId);
             }
 
             JsonArray attendees = appointment.getAttendees();
@@ -129,7 +129,7 @@ public class AppointmentManager implements IAppointmentManager {
             appointment.setDescription(description);
 
             daoAppointment.update(appointment);
-            DOAppointment appointmentData = daoAppointment.get(calendarId);
+            DOAppointment appointmentData = daoAppointment.get(appointmentId);
 
             return appointmentData;
 
@@ -145,23 +145,23 @@ public class AppointmentManager implements IAppointmentManager {
     /**
      * get Appointment details
      *
-     * @param calendarId
+     * @param appointmentId
      * @return appointment details
      * @throws CustomException
      */
     @Override
-    public DOAppointment get(String calendarId) throws CustomException {
+    public DOAppointment get(String appointmentId) throws CustomException {
 
         daoAppointment = daoFactory.getAppointmentDAO();
         try {
 
-            calendarId = InputValidatorUtil.validateStringProperty("Calendar Id", calendarId);
+            appointmentId = InputValidatorUtil.validateStringProperty("Appointment Id", appointmentId);
 
-            if (!daoAppointment.isExistsById(calendarId)) {
-                throw new DoesNotExistException("Calendar Id does not exist. Calendar Id : " + calendarId);
+            if (!daoAppointment.isExistsById(appointmentId)) {
+                throw new DoesNotExistException("Appointment Id does not exist. Appointment Id : " + appointmentId);
             }
 
-            return daoAppointment.get(calendarId);
+            return daoAppointment.get(appointmentId);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -175,21 +175,21 @@ public class AppointmentManager implements IAppointmentManager {
     /**
      * delete appointment
      *
-     * @param calendarId
+     * @param appointmentId
      * @throws CustomException
      */
     @Override
-    public void delete(String calendarId) throws CustomException {
+    public void delete(String appointmentId) throws CustomException {
 
         daoAppointment = daoFactory.getAppointmentDAO();
         try {
 
-            calendarId = InputValidatorUtil.validateStringProperty("Calendar Id", calendarId);
+            appointmentId = InputValidatorUtil.validateStringProperty("Appointment Id", appointmentId);
 
-            if (!daoAppointment.isExistsById(calendarId)) {
-                throw new DoesNotExistException("Calendar Id does not exist. Calendar Id : " + calendarId);
+            if (!daoAppointment.isExistsById(appointmentId)) {
+                throw new DoesNotExistException("Appointment Id does not exist. Appointment Id : " + appointmentId);
             }
-            daoAppointment.delete(calendarId);
+            daoAppointment.delete(appointmentId);
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

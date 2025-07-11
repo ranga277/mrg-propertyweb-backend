@@ -116,13 +116,13 @@ public class AppointmentVerticle extends AbstractVerticle {
     }
 
     private JsonObject appointmentGet(JsonObject request) throws CustomException {
-        DOAppointment appointment = appointmentManager.get(request.getString("calendarId"));
+        DOAppointment appointment = appointmentManager.get(request.getString("appointmentId"));
         JsonObject result = new JsonObject(gson.toJson(appointment));
         return result;
     }
 
     private JsonObject appointmentDelete(JsonObject request) throws CustomException {
-        appointmentManager.delete(request.getString("calendarId"));
+        appointmentManager.delete(request.getString("appointmentId"));
         return new JsonObject();
     }
 

@@ -51,8 +51,8 @@ public class AppointmentHandler {
 
         subRouter.post(mountPoint + "/").handler(ctx -> authorize(ctx, "create")).handler(this::handleCreateAppointment);
         subRouter.put(mountPoint + "/").handler(ctx -> authorize(ctx, "update")).handler(this::handleUpdateAppointment);
-        subRouter.get(mountPoint + "/:calendarId").handler(ctx -> authorize(ctx, "get")).handler(this::handleGetAppointment);
-        subRouter.delete(mountPoint + "/:calendarId").handler(ctx -> authorize(ctx, "delete")).handler(this::handleDeleteAppointment);
+        subRouter.get(mountPoint + "/:appointmentId").handler(ctx -> authorize(ctx, "get")).handler(this::handleGetAppointment);
+        subRouter.delete(mountPoint + "/:appointmentId").handler(ctx -> authorize(ctx, "delete")).handler(this::handleDeleteAppointment);
         subRouter.post(mountPoint + "/list").handler(ctx -> authorize(ctx, "list")).handler(this::handleAppointmentList);
         subRouter.post(mountPoint + "/count").handler(ctx -> authorize(ctx, "count")).handler(this::handleAppointmentCount);
     }
@@ -159,9 +159,9 @@ public class AppointmentHandler {
 
     private void handleGetAppointment(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
-        String calendarId = ctx.request().getParam("calendarId");
+        String appointmentId = ctx.request().getParam("appointmentId");
         JsonObject reqObj = new JsonObject();
-        reqObj.put("calendarId", calendarId);
+        reqObj.put("appointmentId", appointmentId);
         JsonObject msg = EventBusMessageUtil.buildMessage("appointment.get", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {
@@ -180,9 +180,9 @@ public class AppointmentHandler {
 
     private void handleDeleteAppointment(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
-        String calendarId = ctx.request().getParam("calendarId");
+        String appointmentId = ctx.request().getParam("appointmentId");
         JsonObject reqObj = new JsonObject();
-        reqObj.put("calendarId", calendarId);
+        reqObj.put("appointmentId", appointmentId);
         JsonObject msg = EventBusMessageUtil.buildMessage("appointment.delete", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
             if (res.succeeded()) {

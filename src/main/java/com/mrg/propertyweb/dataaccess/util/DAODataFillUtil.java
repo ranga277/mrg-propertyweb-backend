@@ -1557,6 +1557,7 @@ public class DAODataFillUtil {
 
     public static DOAppointment getAppointment(Value vData) {
         DOAppointment appointment = new DOAppointment();
+        appointment.setAppointmentId(getAsString(vData.get("appointmentId")));
         appointment.setCalendarId(getAsString(vData.get("calendarId")));
         appointment.setPropertyId(getAsString(vData.get("propertyId")));
         appointment.setSummary(getAsString(vData.get("summary")));
