@@ -120,6 +120,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("sameAsOwner", apartmentUnit.isSameAsOwner());
             params.put("isLocationCanShare", apartmentUnit.isIsLocationCanShare());
             params.put("status", apartmentUnit.getStatus());
+            params.put("promotionPlanStatus", DataUtil.STATUS_NEW);
             params.put("availableAt", apartmentUnit.getAvailableAt());
             params.put("createdAt", currentTime);
             params.put("createdBy", userId);
@@ -177,6 +178,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "district:$district,"
                     + "dsDivision:$dsDivision,"
                     + "status:$status,"
+                    + "promotionPlanStatus:$promotionPlanStatus,"
                     + "propertyClass:$propertyClass,"
                     + "categories:$categories,"
                     + "sellerId:$sellerId,"
@@ -251,6 +253,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                 params.put("minimumTermMonthsRI", apartmentUnit.getRentInformation().getMinimumTermMonths());
                 params.put("rentInAdvanceMonthRI", apartmentUnit.getRentInformation().getRentInAdvanceMonth());
                 params.put("securityDepositRI", apartmentUnit.getRentInformation().getSecurityDeposit());
+                params.put("securityDepositMonthsRI", apartmentUnit.getRentInformation().getSecurityDepositMonths());
                 params.put("rentFeeRI", apartmentUnit.getRentInformation().getRentFee());
                 params.put("invoiceFeeRI", apartmentUnit.getRentInformation().getInvoiceFee());
                 params.put("includeManagementFeeRI", apartmentUnit.getRentInformation().isIncludeManagementFee());
@@ -266,6 +269,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         + "minimumTermMonths:$minimumTermMonthsRI,"
                         + "rentInAdvanceMonth:$rentInAdvanceMonthRI,"
                         + "securityDeposit:$securityDepositRI,"
+                        + "securityDepositMonths:$securityDepositMonthsRI,"
                         + "rentFee:$rentFeeRI,"
                         + "invoiceFee:$invoiceFeeRI,"
                         + "includeManagementFee:$includeManagementFeeRI,"
@@ -532,6 +536,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                 params.put("minimumTermMonthsRI", apartmentUnit.getRentInformation().getMinimumTermMonths());
                 params.put("rentInAdvanceMonthRI", apartmentUnit.getRentInformation().getRentInAdvanceMonth());
                 params.put("securityDepositRI", apartmentUnit.getRentInformation().getSecurityDeposit());
+                params.put("securityDepositMonthsRI", apartmentUnit.getRentInformation().getSecurityDepositMonths());
                 params.put("rentFeeRI", apartmentUnit.getRentInformation().getRentFee());
                 params.put("invoiceFeeRI", apartmentUnit.getRentInformation().getInvoiceFee());
                 params.put("includeManagementFeeRI", apartmentUnit.getRentInformation().isIncludeManagementFee());
@@ -547,6 +552,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                         + "minimumTermMonths:$minimumTermMonthsRI,"
                         + "rentInAdvanceMonth:$rentInAdvanceMonthRI,"
                         + "securityDeposit:$securityDepositRI,"
+                        + "securityDepositMonths:$securityDepositMonthsRI,"
                         + "rentFee:$rentFeeRI,"
                         + "invoiceFee:$invoiceFeeRI,"
                         + "includeManagementFee:$includeManagementFeeRI,"

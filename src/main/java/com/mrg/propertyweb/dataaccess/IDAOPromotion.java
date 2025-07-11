@@ -26,7 +26,9 @@ public interface IDAOPromotion {
 
     public void promotionPlanDelete(String promotionPlanId) throws CustomException;
 
-    public ArrayList<DOPromotionPlan> promotionPlanList(String promotionPlanId) throws CustomException;
+    public ArrayList<DOPromotionPlan> promotionPlanList(String pid) throws CustomException;
+
+    public int promotionPlanCount(String pid) throws CustomException;
 
     public String createPromotion(String pid, JsonObject promotion) throws CustomException;
 
@@ -51,5 +53,9 @@ public interface IDAOPromotion {
     public double getPromotionTotalCost(String pid) throws CustomException;
 
     public com.google.gson.JsonObject getPromotionChecklist(String pid, String promotionId) throws CustomException;
+
+    public void updatePromotionPlanStatus(String promotionPlanId, String status) throws CustomException;
+
+    public void updatePropertyPromotionPlanStatus(String pid, String status) throws CustomException;
 
 }

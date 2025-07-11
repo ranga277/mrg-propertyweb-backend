@@ -67,6 +67,8 @@ public class PropertyHandler {
         subRouter.post(mountPoint + "/:pid/promotion_plan/").handler(ctx -> authorize(ctx, "promotion_plan_create")).handler(this::handlePromotionPlanCreate);
         subRouter.get(mountPoint + "/:pid/promotion_plan/:promotionPlanId").handler(ctx -> authorize(ctx, "promotion_plan_get")).handler(this::handlePromotionPlanGet);
         subRouter.put(mountPoint + "/:pid/promotion_plan/").handler(ctx -> authorize(ctx, "promotion_plan_update")).handler(this::handlePromotionPlanUpdate);
+        subRouter.put(mountPoint + "/:pid/promotion_plan/:promotionPlanId/done").handler(ctx -> authorize(ctx, "promotion_plan_done")).handler(this::handlePromotionPlanDone);
+
         subRouter.post(mountPoint + "/:pid/promotion_plan/list").handler(ctx -> authorize(ctx, "promotion_list")).handler(this::handlePromotionPlanList);
         subRouter.delete(mountPoint + "/:pid/promotion_plan/:promotionPlanId").handler(ctx -> authorize(ctx, "promotion_list")).handler(this::handlePromotionPlanDelete);
 
@@ -667,6 +669,30 @@ public class PropertyHandler {
                 JsonObject msgResult = (JsonObject) res.result().body();
                 if (msgResult.getBoolean("success")) {
                     response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+
+    private void handlePromotionPlanDone(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+
+        String pid = ctx.request().getParam("pid");
+        String promotionPlanId = ctx.request().getParam("promotionPlanId");
+        JsonObject reqObj = ctx.body().asJsonObject();
+        reqObj.put("pid", pid);
+        reqObj.put("promotionPlanId", promotionPlanId);
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.promotion_plan_done", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.setStatusCode(204).end();
                 } else {
                     ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
                 }

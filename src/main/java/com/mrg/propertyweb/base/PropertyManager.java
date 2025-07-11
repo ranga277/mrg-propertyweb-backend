@@ -557,6 +557,8 @@ public class PropertyManager implements IPropertyManager {
             }
             String promotionPlanId = daoPromotion.promotionPlanCreate(promotionPlan);
 
+            daoPromotion.updatePropertyPromotionPlanStatus(pid, DataUtil.STATUS_PENDING);
+
             return daoPromotion.promotionPlanGet(promotionPlanId);
 
         } catch (CustomException ex) {
@@ -620,7 +622,43 @@ public class PropertyManager implements IPropertyManager {
             if (!daoPromotion.isExistsByPromotionPlanId(promotionPlanId)) {
                 throw new DoesNotExistException("PromotionPlan does not exist. promotionPlanId : " + promotionPlanId);
             }
+            DOPromotionPlan promotionPlan = daoPromotion.promotionPlanGet(promotionPlanId);
+
             daoPromotion.promotionPlanDelete(promotionPlanId);
+
+            int count = daoPromotion.promotionPlanCount(promotionPlan.getPid());
+            if (count > 0) {
+                daoPromotion.updatePropertyPromotionPlanStatus(promotionPlan.getPid(), DataUtil.STATUS_DONE);
+            } else {
+                daoPromotion.updatePropertyPromotionPlanStatus(promotionPlan.getPid(), DataUtil.STATUS_NEW);
+            }
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void donePromotionPlan(String promotionPlanId, boolean done) throws CustomException {
+        IDAOPromotion daoPromotion = daoFactory.getPromotionDAO();
+        try {
+            promotionPlanId = InputValidatorUtil.validateStringProperty("promotionPlanId", promotionPlanId);
+            if (!daoPromotion.isExistsByPromotionPlanId(promotionPlanId)) {
+                throw new DoesNotExistException("PromotionPlan does not exist. promotionPlanId : " + promotionPlanId);
+            }
+            DOPromotionPlan promotionPlan = daoPromotion.promotionPlanGet(promotionPlanId);
+
+            if (done) {
+                daoPromotion.updatePromotionPlanStatus(promotionPlanId, DataUtil.STATUS_DONE);
+                daoPromotion.updatePropertyPromotionPlanStatus(promotionPlan.getPid(), DataUtil.STATUS_DONE);
+            } else {
+                daoPromotion.updatePromotionPlanStatus(promotionPlanId, DataUtil.STATUS_INPROGRESS);
+                daoPromotion.updatePropertyPromotionPlanStatus(promotionPlan.getPid(), DataUtil.STATUS_INPROGRESS);
+            }
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());
@@ -682,6 +720,11 @@ public class PropertyManager implements IPropertyManager {
 
             if (!daoPromotion.isExistsByPromotionPlanId(promotionPlanId)) {
                 throw new DoesNotExistException("PromotionPlan does not exist. promotionPlanId : " + promotionPlanId);
+            }
+
+            DOPromotionPlan promotionPlan = daoPromotion.promotionPlanGet(promotionPlanId);
+            if (promotionPlan.getStatus().equals(DataUtil.STATUS_DONE)) {
+                throw new InvalidInputException("Action not allowed");
             }
 
             String promotionType = promotion.getString("promotionType");
@@ -911,7 +954,7 @@ public class PropertyManager implements IPropertyManager {
                 default:
                     throw new InvalidInputException("Invalid Promotion Type. Promotion Type : " + promotionType);
             }
-            
+
 //            checklist.put("comment", false);
             promotion.put("checklist", checklist);
 
@@ -948,6 +991,10 @@ public class PropertyManager implements IPropertyManager {
             }
 
             String promotionId = daoPromotion.createPromotion(pid, promotion);
+            if (promotionPlan.getStatus().equals(DataUtil.STATUS_PENDING)) {
+                daoPromotion.updatePromotionPlanStatus(promotionPlanId, DataUtil.STATUS_INPROGRESS);
+                daoPromotion.updatePropertyPromotionPlanStatus(pid, DataUtil.STATUS_INPROGRESS);
+            }
 
             return daoPromotion.getPromotion(pid, promotionId);
 

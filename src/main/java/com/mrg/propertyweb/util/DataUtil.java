@@ -28,6 +28,8 @@ public class DataUtil {
     public final static String STATUS_SOLD = "SOLD";
     public final static String STATUS_REJECTED = "REJECTED";
     public final static String STATUS_ACCEPTED = "ACCEPTED";
+    public final static String STATUS_DONE = "DONE";
+    public final static String STATUS_INPROGRESS = "INPROGRESS";
 
     public final static String STATUS_INTERESTED = "INTERESTED";
     public final static String STATUS_NOT_INTERESTED = "NOT_INTERESTED";
@@ -120,6 +122,5 @@ public class DataUtil {
     public final static String APPLICATION_HOUSE_LAND = "House @ Land Value";
 
     public final static String TYPE_ALL = "ALL";
-
 
 }

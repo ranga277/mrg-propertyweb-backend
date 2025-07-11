@@ -123,6 +123,10 @@ public class PropertyVerticle extends AbstractVerticle {
                 case "property.promotion_plan_delete":
                     result = deletePromotionPlan(req.getJsonObject("data"));
                     break;
+                case "property.promotion_plan_done":
+                    result = donePromotionPlan(req.getJsonObject("data"));
+                    break;
+
                 case "property.promotion_plan_get":
                     result = getPromotionPlan(req.getJsonObject("data"));
                     break;
@@ -255,6 +259,15 @@ public class PropertyVerticle extends AbstractVerticle {
 
     private JsonObject deletePromotionPlan(JsonObject request) throws CustomException {
         propertyManager.deletePromotionPlan(request.getString("promotionPlanId"));
+        return new JsonObject();
+    }
+
+    private JsonObject donePromotionPlan(JsonObject request) throws CustomException {
+        boolean done = false;
+        if (request.containsKey("done")) {
+            done = request.getBoolean("done");
+        }
+        propertyManager.donePromotionPlan(request.getString("promotionPlanId"), done);
         return new JsonObject();
     }
 

@@ -53,6 +53,7 @@ public class DOLand extends DOProperty {
     private double pricePerPerch;
     private double totalValue;
     private boolean houseAtLandValue;
+    private boolean houseAvailable;
 
     public String getName() {
         return name;
@@ -372,6 +373,14 @@ public class DOLand extends DOProperty {
 
     public void setHouseAtLandValue(boolean houseAtLandValue) {
         this.houseAtLandValue = houseAtLandValue;
+    }
+
+    public boolean isHouseAvailable() {
+        return houseAvailable;
+    }
+
+    public void setHouseAvailable(boolean houseAvailable) {
+        this.houseAvailable = houseAvailable;
     }
 
 }

@@ -163,6 +163,7 @@ public class DAODataFillUtil {
         house.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         house.setData(getAsJsonObject(vProperty.get("data")));
         house.setStatus(getAsString(vProperty.get("status")));
+        house.setPromotionPlanStatus(getAsString(vProperty.get("promotionPlanStatus")));
         house.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         house.setCreatedBy(getAsString(vProperty.get("createdBy")));
         house.setAvailableAt(getAsLong(vProperty.get("availableAt")));
@@ -212,6 +213,7 @@ public class DAODataFillUtil {
         house.setViews(getAsArrayList(vHouse.get("views")));
         house.setFurniture(getAsString(vHouse.get("furniture")));
         house.setHouseAtLandValue(getAsBoolean(vHouse.get("houseAtLandValue")));
+        house.setLandAvailable(getAsBoolean(vHouse.get("landAvailable")));
 
         house.setLivingAndCommonAreas(getAsJsonArray(vHouse.get("livingAndCommonAreas")));
         house.setBedroomsAndBathrooms(getAsJsonArray(vHouse.get("bedroomsAndBathrooms")));
@@ -262,6 +264,7 @@ public class DAODataFillUtil {
         houseShare.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         houseShare.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         houseShare.setStatus(getAsString(vProperty.get("status")));
+        houseShare.setPromotionPlanStatus(getAsString(vProperty.get("promotionPlanStatus")));
         houseShare.setData(getAsJsonObject(vProperty.get("data")));
         houseShare.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         houseShare.setAvailableAt(getAsLong(vProperty.get("availableAt")));
@@ -294,6 +297,7 @@ public class DAODataFillUtil {
         houseShare.setHouseDirection(getAsString(vHouse.get("houseDirection")));
         houseShare.setNoOfFloors(getAsInt(vHouse.get("noOfFloors")));
         houseShare.setHouseAtLandValue(getAsBoolean(vHouse.get("houseAtLandValue")));
+        houseShare.setLandAvailable(getAsBoolean(vHouse.get("landAvailable")));
 
         houseShare.setNoOfBedrooms(getAsInt(vHouse.get("noOfBedrooms")));
         houseShare.setNoOfACs(getAsInt(vHouse.get("noOfACs")));
@@ -379,6 +383,7 @@ public class DAODataFillUtil {
         apartmentUnit.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         apartmentUnit.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
+        apartmentUnit.setPromotionPlanStatus(getAsString(vProperty.get("promotionPlanStatus")));
         apartmentUnit.setData(getAsJsonObject(vProperty.get("data")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         apartmentUnit.setAvailableAt(getAsLong(vProperty.get("availableAt")));
@@ -454,6 +459,7 @@ public class DAODataFillUtil {
         apartmentUnit.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         apartmentUnit.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         apartmentUnit.setStatus(getAsString(vProperty.get("status")));
+        apartmentUnit.setPromotionPlanStatus(getAsString(vProperty.get("promotionPlanStatus")));
         apartmentUnit.setData(getAsJsonObject(vProperty.get("data")));
         apartmentUnit.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         apartmentUnit.setAvailableAt(getAsLong(vProperty.get("availableAt")));
@@ -866,6 +872,7 @@ public class DAODataFillUtil {
         rentInformation.setInvoiceFee(getAsDouble(vData.get("invoiceFee")));
         rentInformation.setRentInAdvanceMonth(getAsInt(vData.get("rentInAdvanceMonth")));
         rentInformation.setSecurityDeposit(getAsInt(vData.get("securityDeposit")));
+        rentInformation.setSecurityDepositMonths(getAsInt(vData.get("securityDepositMonths")));
         rentInformation.setNegotiable(getAsBoolean(vData.get("negotiable")));
         rentInformation.setIncludingSinkingFund(getAsBoolean(vData.get("includingSinkingFund")));
         rentInformation.setSinkingFund(getAsInt(vData.get("sinkingFund")));
@@ -986,6 +993,7 @@ public class DAODataFillUtil {
         property.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         property.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         property.setStatus(getAsString(vProperty.get("status")));
+        property.setPromotionPlanStatus(getAsString(vProperty.get("promotionPlanStatus")));
         property.setData(getAsJsonObject(vProperty.get("data")));
         property.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         property.setAvailableAt(getAsLong(vProperty.get("availableAt")));
@@ -1204,6 +1212,7 @@ public class DAODataFillUtil {
         land.setExclusive(getAsBoolean(vProperty.get("exclusive")));
         land.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         land.setStatus(getAsString(vProperty.get("status")));
+        land.setPromotionPlanStatus(getAsString(vProperty.get("promotionPlanStatus")));
         land.setData(getAsJsonObject(vProperty.get("data")));
         land.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         land.setAvailableAt(getAsLong(vProperty.get("availableAt")));
@@ -1275,6 +1284,7 @@ public class DAODataFillUtil {
         land.setPricePerPerch(getAsDouble(vLand.get("pricePerPerch")));
         land.setTotalValue(getAsDouble(vLand.get("totalValue")));
         land.setHouseAtLandValue(getAsBoolean(vLand.get("houseAtLandValue")));
+        land.setHouseAvailable(getAsBoolean(vLand.get("houseAvailable")));
 
         return land;
     }
@@ -1309,6 +1319,7 @@ public class DAODataFillUtil {
         land.setIsLocationCanShare(getAsBoolean(vProperty.get("isLocationCanShare")));
         land.setData(getAsJsonObject(vProperty.get("data")));
         land.setStatus(getAsString(vProperty.get("status")));
+        land.setPromotionPlanStatus(getAsString(vProperty.get("promotionPlanStatus")));
         land.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         land.setAvailableAt(getAsLong(vProperty.get("availableAt")));
         land.setCreatedBy(getAsString(vProperty.get("createdBy")));
@@ -1378,7 +1389,7 @@ public class DAODataFillUtil {
         land.setPricePerPerch(getAsDouble(vLand.get("pricePerPerch")));
         land.setTotalValue(getAsDouble(vLand.get("totalValue")));
         land.setHouseAtLandValue(getAsBoolean(vLand.get("houseAtLandValue")));
-
+        land.setHouseAvailable(getAsBoolean(vLand.get("houseAvailable")));
         if (!shareData.isNull()) {
             land.setShare(true);
             land.setShareInterestStatus(getAsString(shareData.get("state")));
@@ -1538,6 +1549,7 @@ public class DAODataFillUtil {
         promotionPlan.setPromotionBudget(getAsDouble(vData.get("promotionBudget")));
         promotionPlan.setPromotionTypes(getAsJsonObject(vData.get("promotionTypes")));
         promotionPlan.setPromotionDeadline(getAsLong(vData.get("promotionDeadline")));
+        promotionPlan.setStatus(getAsString(vData.get("status")));
         promotionPlan.setCreatedAt(getAsLong(vData.get("createdAt")));
         promotionPlan.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return promotionPlan;

@@ -15,6 +15,7 @@ public class DOPromotionPlan {
     private double promotionBudget;
     private double totalCost;
     private JsonObject promotionTypes;
+    private String status;
     private long createdAt;
     private long updatedAt;
     private JsonArray promotions;
@@ -73,6 +74,14 @@ public class DOPromotionPlan {
 
     public void setPromotions(JsonArray promotions) {
         this.promotions = promotions;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public long getCreatedAt() {
