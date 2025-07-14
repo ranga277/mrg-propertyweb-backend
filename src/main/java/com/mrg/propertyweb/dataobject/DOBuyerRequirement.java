@@ -19,6 +19,7 @@ public class DOBuyerRequirement {
     private String propertyClass;
     private ArrayList<String> categories = new ArrayList<>();
     private ArrayList<DODocument> attachments = new ArrayList<>();
+    private ArrayList<String> addressTowns = new ArrayList<>();
     private String transactionType;
     private boolean locationVerified;
     private boolean recommended;
@@ -73,6 +74,14 @@ public class DOBuyerRequirement {
         this.attachments = attachments;
     }
 
+    public ArrayList<String> getAddressTowns() {
+        return addressTowns;
+    }
+
+    public void setAddressTowns(ArrayList<String> addressTowns) {
+        this.addressTowns = addressTowns;
+    }
+
     public String getTransactionType() {
         return transactionType;
     }
@@ -112,5 +121,7 @@ public class DOBuyerRequirement {
     public void setUpdatedAt(long updatedAt) {
         this.updatedAt = updatedAt;
     }
+
+    
 
 }

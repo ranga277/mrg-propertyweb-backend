@@ -74,6 +74,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             params.put("furnishing", buyerRequirement.getFurnishing());
             params.put("occupation", buyerRequirement.getOccupation());
             params.put("views", buyerRequirement.getViews());
+            params.put("addressTowns", buyerRequirement.getAddressTowns());
             params.put("noOfRoomsFilter", buyerRequirement.isNoOfRoomsFilter());
             params.put("noOfRooms", buyerRequirement.getNoOfRooms());
             params.put("noOfAttachedBathroomsFilter", buyerRequirement.isNoOfAttachedBathroomsFilter());
@@ -118,6 +119,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + "furnishing:$furnishing,"
                     + "occupation:$occupation,"
                     + "views:$views,"
+                    + "addressTowns:$addressTowns,"
                     + "noOfRoomsFilter:$noOfRoomsFilter,"
                     + "noOfRooms:$noOfRooms,"
                     + "noOfAttachedBathroomsFilter:$noOfAttachedBathroomsFilter,"
@@ -205,6 +207,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             params.put("furnishing", buyerRequirement.getFurnishing());
             params.put("occupation", buyerRequirement.getOccupation());
             params.put("views", buyerRequirement.getViews());
+            params.put("addressTowns", buyerRequirement.getAddressTowns());
             params.put("noOfRoomsFilter", buyerRequirement.isNoOfRoomsFilter());
             params.put("noOfRooms", buyerRequirement.getNoOfRooms());
             params.put("noOfAttachedBathroomsFilter", buyerRequirement.isNoOfAttachedBathroomsFilter());
@@ -250,6 +253,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     + "furnishing:$furnishing,"
                     + "occupation:$occupation,"
                     + "views:$views,"
+                    + "addressTowns:$addressTowns,"
                     + "noOfRoomsFilter:$noOfRoomsFilter,"
                     + "noOfRooms:$noOfRooms,"
                     + "noOfAttachedBathroomsFilter:$noOfAttachedBathroomsFilter,"
@@ -507,6 +511,9 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             if (!apartmentBuyerRequirement.getViews().isEmpty()) {
                 queryString += " and any(views in " + gson.toJson(apartmentBuyerRequirement.getViews()) + " where views in au.views)";
             }
+//            if (!apartmentBuyerRequirement.getAddressTowns().isEmpty()) {
+//                queryString += " and au.addressTowns in " + gson.toJson(apartmentBuyerRequirement.getAddressTowns());
+//            }
 
             if (!rentOrSell.isEmpty()) {
                 queryString += " and p.rentOrSell in " + gson.toJson(rentOrSell);
@@ -713,6 +720,9 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             if (!apartmentBuyerRequirement.getViews().isEmpty()) {
                 queryString += " and any(views in " + gson.toJson(apartmentBuyerRequirement.getViews()) + " where views in au.views)";
             }
+//            if (!apartmentBuyerRequirement.getAddressTowns().isEmpty()) {
+//                queryString += " and au.addressTown in " + gson.toJson(apartmentBuyerRequirement.getAddressTowns());
+//            }
 
             if (!rentOrSell.isEmpty()) {
                 queryString += " and p.rentOrSell in " + gson.toJson(rentOrSell);
