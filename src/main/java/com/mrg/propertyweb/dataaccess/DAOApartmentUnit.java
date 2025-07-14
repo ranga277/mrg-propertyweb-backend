@@ -142,6 +142,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("sourceType", apartmentUnit.getSourceType());
             params.put("sourceData", gson.toJson(apartmentUnit.getSourceData()));
             params.put("keyIsAvailable", apartmentUnit.isKeyIsAvailable());
+            params.put("caRequired", apartmentUnit.isCaRequired());
 
             String qString = "CREATE (au:ApartmentUnit {"
                     + "pid:$pid,"
@@ -213,6 +214,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "inspectionArrangements:$inspectionArrangements, "
                     + "sourceType:$sourceType,"
                     + "sourceData:$sourceData,"
+                    + "caRequired:$caRequired,"
                     + "updatedAt:0,"
                     + "deleted:false"
                     + "} )";
@@ -422,6 +424,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("sourceType", apartmentUnit.getSourceType());
             params.put("sourceData", gson.toJson(apartmentUnit.getSourceData()));
             params.put("keyIsAvailable", apartmentUnit.isKeyIsAvailable());
+            params.put("caRequired", apartmentUnit.isCaRequired());
 
             String deleteQString = "MATCH (au:ApartmentUnit {pid:$pid})-[HAS_PROPERTY]-> (pr:Property) "
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_PARKING + "]-(p:ApartmentUnitParking)"
@@ -498,6 +501,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.availableAt = $availableAt, "
                     + "p.sourceType = $sourceType, "
                     + "p.sourceData = $sourceData, "
+                    + "p.caRequired = $caRequired, "
                     + "p.updatedAt = $updatedAt";
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && apartmentUnit.getSellInformation() != null) {

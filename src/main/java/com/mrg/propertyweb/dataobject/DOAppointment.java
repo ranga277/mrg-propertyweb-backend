@@ -13,6 +13,7 @@ import com.google.gson.JsonArray;
  */
 public class DOAppointment {
 
+    private String appointmentId;
     private String propertyId;
     private String calendarId;
     private String summary;
@@ -28,6 +29,14 @@ public class DOAppointment {
     private String roleType;
     private String appointmentType;
     private long createdAt;
+
+    public String getAppointmentId() {
+        return appointmentId;
+    }
+
+    public void setAppointmentId(String appointmentId) {
+        this.appointmentId = appointmentId;
+    }
 
     public String getPropertyId() {
         return propertyId;

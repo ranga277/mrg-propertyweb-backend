@@ -150,6 +150,7 @@ public class DAOLand implements IDAOLand {
             params.put("sourceType", land.getSourceType());
             params.put("sourceData", gson.toJson(land.getSourceData()));
             params.put("keyIsAvailable", land.isKeyIsAvailable());
+            params.put("caRequired", land.isCaRequired());
 
             String qString = "CREATE (l:Land {"
                     + "pid:$pid, "
@@ -232,6 +233,7 @@ public class DAOLand implements IDAOLand {
                     + "inspectionArrangements:$inspectionArrangements, "
                     + "sourceType:$sourceType,"
                     + "sourceData:$sourceData,"
+                    + "caRequired:$caRequired,"
                     + "availableAt:$availableAt, "
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
@@ -473,6 +475,7 @@ public class DAOLand implements IDAOLand {
             params.put("sourceType", land.getSourceType());
             params.put("sourceData", gson.toJson(land.getSourceData()));
             params.put("keyIsAvailable", land.isKeyIsAvailable());
+            params.put("caRequired", land.isCaRequired());
 
             String deleteQString = "MATCH (l:Land {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
@@ -565,6 +568,7 @@ public class DAOLand implements IDAOLand {
                     + "p.availableAt = $availableAt, "
                     + "p.sourceType = $sourceType, "
                     + "p.sourceData = $sourceData, "
+                    + "p.caRequired = $caRequired, "
                     + "p.updatedAt = $updatedAt";
 
             if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && land.getSellInformation() != null) {

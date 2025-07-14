@@ -167,6 +167,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("yearOfConstruction", house.getYearOfConstruction());
             params.put("sourceType", house.getSourceType());
             params.put("sourceData", gson.toJson(house.getSourceData()));
+            params.put("caRequired", house.isCaRequired());
 
             String qString = "CREATE (h:House {"
                     + "pid:$pid, "
@@ -262,6 +263,7 @@ public class DAOHouse implements IDAOHouse {
                     + "inspectionArrangements:$inspectionArrangements, "
                     + "sourceType:$sourceType,"
                     + "sourceData:$sourceData,"
+                    + "caRequired:$caRequired,"
                     + "availableAt:$availableAt, "
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
@@ -522,6 +524,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("availableAt", house.getAvailableAt());
             params.put("sourceType", house.getSourceType());
             params.put("sourceData", gson.toJson(house.getSourceData()));
+            params.put("caRequired", house.isCaRequired());
 
             String deleteQString = "MATCH (h:House {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
@@ -628,6 +631,7 @@ public class DAOHouse implements IDAOHouse {
                     + "p.availableAt = $availableAt, "
                     + "p.sourceType = $sourceType, "
                     + "p.sourceData = $sourceData, "
+                    + "p.caRequired = $caRequired, "
                     + "p.updatedAt = $updatedAt";
 
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && house.getSellInformation() != null) {
