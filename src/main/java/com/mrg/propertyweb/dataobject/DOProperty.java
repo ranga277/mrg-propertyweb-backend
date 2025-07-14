@@ -72,6 +72,7 @@ public class DOProperty {
     private String inspectionArrangements;
     private String sourceType;
     private JsonObject sourceData;
+    private boolean caRequired;
     private long availableAt;
     private long createdAt;
     private String createdBy;
@@ -539,6 +540,14 @@ public class DOProperty {
 
     public void setSourceData(JsonObject sourceData) {
         this.sourceData = sourceData;
+    }
+
+    public boolean isCaRequired() {
+        return caRequired;
+    }
+
+    public void setCaRequired(boolean caRequired) {
+        this.caRequired = caRequired;
     }
 
     public long getAvailableAt() {

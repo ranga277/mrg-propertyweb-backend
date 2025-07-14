@@ -183,6 +183,7 @@ public class DAODataFillUtil {
         house.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
         house.setSourceType(getAsString(vProperty.get("sourceType")));
         house.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
+        house.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
 
         house.setName(getAsString(vHouse.get("name")));
         house.setAddressAssessmentNo(getAsString(vHouse.get("addressAssessmentNo")));
@@ -285,6 +286,7 @@ public class DAODataFillUtil {
         houseShare.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
         houseShare.setSourceType(getAsString(vProperty.get("sourceType")));
         houseShare.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
+        houseShare.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
 
         houseShare.setName(getAsString(vHouse.get("name")));
         houseShare.setAddressAssessmentNo(getAsString(vHouse.get("addressAssessmentNo")));
@@ -404,6 +406,7 @@ public class DAODataFillUtil {
         apartmentUnit.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
         apartmentUnit.setSourceType(getAsString(vProperty.get("sourceType")));
         apartmentUnit.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
+        apartmentUnit.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
         apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
@@ -480,6 +483,7 @@ public class DAODataFillUtil {
         apartmentUnit.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
         apartmentUnit.setSourceType(getAsString(vProperty.get("sourceType")));
         apartmentUnit.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
+        apartmentUnit.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
         apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
@@ -1015,6 +1019,7 @@ public class DAODataFillUtil {
         property.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
         property.setSourceType(getAsString(vProperty.get("sourceType")));
         property.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
+        property.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
         return property;
     }
 
@@ -1234,6 +1239,7 @@ public class DAODataFillUtil {
         land.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
         land.setSourceType(getAsString(vProperty.get("sourceType")));
         land.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
+        land.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
 
         land.setName(getAsString(vLand.get("name")));
         land.setAddressAssessmentNo(getAsString(vLand.get("addressAssessmentNo")));
@@ -1339,6 +1345,7 @@ public class DAODataFillUtil {
         land.setInspectionArrangements(getAsString(vProperty.get("inspectionArrangements")));
         land.setSourceType(getAsString(vProperty.get("sourceType")));
         land.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
+        land.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
 
         land.setName(getAsString(vLand.get("name")));
         land.setAddressAssessmentNo(getAsString(vLand.get("addressAssessmentNo")));
