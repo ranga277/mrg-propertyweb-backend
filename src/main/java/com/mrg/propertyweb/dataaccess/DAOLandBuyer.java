@@ -78,6 +78,7 @@ public class DAOLandBuyer implements IDAOLandBuyer {
             params.put("noiseAndPopulation", buyerRequirement.getNoiseAndPopulation());
             params.put("level", buyerRequirement.getLevel());
             params.put("views", buyerRequirement.getViews());
+            params.put("addressTowns", buyerRequirement.getAddressTowns());
             params.put("accessRoad", buyerRequirement.getAccessRoad());
             params.put("utilitiesAndInfrastructure", buyerRequirement.getUtilitiesAndInfrastructure());
             params.put("boundaries", buyerRequirement.getBoundaries());
@@ -117,6 +118,7 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                     + "noiseAndPopulation:$noiseAndPopulation,"
                     + "level:$level,"
                     + "views:$views,"
+                    + "addressTowns:$addressTowns,"
                     + "accessRoad:$accessRoad,"
                     + "utilitiesAndInfrastructure:$utilitiesAndInfrastructure,"
                     + "boundaries:$boundaries,"
@@ -209,6 +211,7 @@ public class DAOLandBuyer implements IDAOLandBuyer {
             params.put("noiseAndPopulation", buyerRequirement.getNoiseAndPopulation());
             params.put("level", buyerRequirement.getLevel());
             params.put("views", buyerRequirement.getViews());
+            params.put("addressTowns", buyerRequirement.getAddressTowns());
             params.put("accessRoad", buyerRequirement.getAccessRoad());
             params.put("utilitiesAndInfrastructure", buyerRequirement.getUtilitiesAndInfrastructure());
             params.put("boundaries", buyerRequirement.getBoundaries());
@@ -243,6 +246,7 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                     + "noiseAndPopulation:$noiseAndPopulation,"
                     + "level:$level,"
                     + "views:$views,"
+                    + "addressTowns:$addressTowns,"
                     + "accessRoad:$accessRoad,"
                     + "utilitiesAndInfrastructure:$utilitiesAndInfrastructure,"
                     + "boundaries:$boundaries,"
@@ -478,6 +482,10 @@ public class DAOLandBuyer implements IDAOLandBuyer {
                 queryString += "and any(view in " + gson.toJson(landBuyerRequirement.getViews()) + " where view in l.views) ";
             }
 
+            if (!landBuyerRequirement.getAddressTowns().isEmpty()) {
+                queryString += " and l.addressTown in " + gson.toJson(landBuyerRequirement.getAddressTowns());
+            }
+
             if (!landBuyerRequirement.getAccessRoad().isEmpty()) {
                 queryString += " and l.accessRoad in " + gson.toJson(landBuyerRequirement.getAccessRoad());
             }
@@ -656,6 +664,9 @@ public class DAOLandBuyer implements IDAOLandBuyer {
             }
             if (!landBuyerRequirement.getViews().isEmpty()) {
                 queryString += "and any(view in " + gson.toJson(landBuyerRequirement.getViews()) + " where view in l.views) ";
+            }
+            if (!landBuyerRequirement.getAddressTowns().isEmpty()) {
+                queryString += " and l.addressTown in " + gson.toJson(landBuyerRequirement.getAddressTowns());
             }
 
             if (!landBuyerRequirement.getAccessRoad().isEmpty()) {

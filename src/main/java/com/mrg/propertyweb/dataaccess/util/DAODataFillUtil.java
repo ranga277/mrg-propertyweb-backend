@@ -940,6 +940,9 @@ public class DAODataFillUtil {
         List<String> views = vDataApartmentBuyerRequirement.get("views").asList(val -> val.asString());
         apartmentBuyerRequirement.setViews(new ArrayList<>(views));
 
+        List<String> addressTowns = vDataApartmentBuyerRequirement.get("addressTowns").asList(val -> val.asString());
+        apartmentBuyerRequirement.setAddressTowns(new ArrayList<>(addressTowns));
+
         apartmentBuyerRequirement.setNoOfRoomsFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("noOfRoomsFilter")));
         apartmentBuyerRequirement.setNoOfRooms(getAsInt(vDataApartmentBuyerRequirement.get("noOfRooms")));
         apartmentBuyerRequirement.setNoOfAttachedBathroomsFilter(getAsBoolean(vDataApartmentBuyerRequirement.get("noOfAttachedBathroomsFilter")));
@@ -1167,6 +1170,8 @@ public class DAODataFillUtil {
         houseBuyerRequirement.setHouseDirection(new ArrayList<>(houseDirection));
         List<String> views = vDataHouseBuyerRequirement.get("views").asList(val -> val.asString());
         houseBuyerRequirement.setViews(new ArrayList<>(views));
+        List<String> addressTowns = vDataHouseBuyerRequirement.get("addressTowns").asList(val -> val.asString());
+        houseBuyerRequirement.setAddressTowns(new ArrayList<>(addressTowns));
         List<String> accessRoad = vDataHouseBuyerRequirement.get("accessRoad").asList(val -> val.asString());
         houseBuyerRequirement.setAccessRoad(new ArrayList<>(accessRoad));
         List<String> furnishing = vDataHouseBuyerRequirement.get("furnishing").asList(val -> val.asString());
@@ -1442,6 +1447,8 @@ public class DAODataFillUtil {
         landBuyerRequirement.setLevel(new ArrayList<>(level));
         List<String> views = vDataLandBuyerRequirement.get("views").asList(val -> val.asString());
         landBuyerRequirement.setViews(new ArrayList<>(views));
+        List<String> addressTowns = vDataLandBuyerRequirement.get("addressTowns").asList(val -> val.asString());
+        landBuyerRequirement.setAddressTowns(new ArrayList<>(addressTowns));
         List<String> accessRoad = vDataLandBuyerRequirement.get("accessRoad").asList(val -> val.asString());
         landBuyerRequirement.setAccessRoad(new ArrayList<>(accessRoad));
         List<String> utilitiesAndInfrastructure = vDataLandBuyerRequirement.get("utilitiesAndInfrastructure").asList(val -> val.asString());

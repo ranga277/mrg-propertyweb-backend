@@ -80,6 +80,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             params.put("application", buyerRequirement.getApplication());
             params.put("houseDirection", buyerRequirement.getHouseDirection());
             params.put("views", buyerRequirement.getViews());
+            params.put("addressTowns", buyerRequirement.getAddressTowns());
             params.put("accessRoad", buyerRequirement.getAccessRoad());
             params.put("furnishing", buyerRequirement.getFurnishing());
             params.put("hotWater", buyerRequirement.isHotWater());
@@ -129,6 +130,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     + "application:$application,"
                     + "houseDirection:$houseDirection,"
                     + "views:$views,"
+                    + "addressTowns:$addressTowns,"
                     + "accessRoad:$accessRoad,"
                     + "furnishing:$furnishing,"
                     + "hotWater:$hotWater,"
@@ -229,6 +231,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             params.put("application", buyerRequirement.getApplication());
             params.put("houseDirection", buyerRequirement.getHouseDirection());
             params.put("views", buyerRequirement.getViews());
+            params.put("addressTowns", buyerRequirement.getAddressTowns());
             params.put("accessRoad", buyerRequirement.getAccessRoad());
             params.put("furnishing", buyerRequirement.getFurnishing());
             params.put("hotWater", buyerRequirement.isHotWater());
@@ -273,6 +276,7 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
                     + "application:$application,"
                     + "houseDirection:$houseDirection,"
                     + "views:$views,"
+                    + "addressTowns:$addressTowns,"
                     + "accessRoad:$accessRoad,"
                     + "furnishing:$furnishing,"
                     + "hotWater:$hotWater,"
@@ -562,7 +566,9 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
             if (!houseBuyerRequirement.getViews().isEmpty()) {
                 queryString += " and any(view in " + gson.toJson(houseBuyerRequirement.getViews()) + " where view in h.views) ";
             }
-
+            if (!houseBuyerRequirement.getAddressTowns().isEmpty()) {
+                queryString += " and h.addressTown in " + gson.toJson(houseBuyerRequirement.getAddressTowns());
+            }
             if (!houseBuyerRequirement.getAccessRoad().isEmpty()) {
                 queryString += " and h.accessRoad in " + gson.toJson(houseBuyerRequirement.getAccessRoad());
             }
@@ -791,6 +797,9 @@ public class DAOHouseBuyer implements IDAOHouseBuyer {
 
             if (!houseBuyerRequirement.getViews().isEmpty()) {
                 queryString += " and any(view in " + gson.toJson(houseBuyerRequirement.getViews()) + " where view in h.views) ";
+            }
+            if (!houseBuyerRequirement.getAddressTowns().isEmpty()) {
+                queryString += " and h.addressTown in " + gson.toJson(houseBuyerRequirement.getAddressTowns());
             }
 
             if (!houseBuyerRequirement.getAccessRoad().isEmpty()) {
