@@ -11,7 +11,9 @@ import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+import static com.mrg.propertyweb.dataaccess.util.DAODataFillUtil.getAsString;
 import com.mrg.propertyweb.dataobject.DODocument;
+import com.mrg.propertyweb.dataobject.DOFieldOfficer;
 import com.mrg.propertyweb.dataobject.DOStaff;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.filters.FilterUtil;
@@ -84,6 +86,7 @@ public class DAOStaff implements IDAOStaff {
             params.put("allocateAreas", gson.toJson(staff.getAllocateAreas()));
             params.put("allocateAreasSearch", allocateAreasSearchStr);
             params.put("staff", true);
+            params.put("fieldOfficer", staff.isFieldOfficer());
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
 
@@ -114,6 +117,7 @@ public class DAOStaff implements IDAOStaff {
                         + "allocateAreasSearch:$allocateAreasSearch,"
                         + "type:$type,"
                         + "staff:$staff,"
+                        + "fieldOfficer:$fieldOfficer,"
                         + "status:$status,"
                         + "createdAt : $createdAt,"
                         + "updatedAt : 0} ) RETURN a";
@@ -140,6 +144,7 @@ public class DAOStaff implements IDAOStaff {
                         + "wholeCountry:$wholeCountry,"
                         + "allocateAreas:$allocateAreas,"
                         + "allocateAreasSearch:$allocateAreasSearch,"
+                        + "fieldOfficer:$fieldOfficer,"
                         + "createdAt : $createdAt,"
                         + "updatedAt : 0} ) RETURN a";
             }
@@ -216,6 +221,7 @@ public class DAOStaff implements IDAOStaff {
             params.put("allocateAreas", gson.toJson(staff.getAllocateAreas()));
             params.put("allocateAreasSearch", allocateAreasSearchStr);
             params.put("type", staff.getType());
+            params.put("fieldOfficer", staff.isFieldOfficer());
             params.put("updatedAt", currentTime);
 
             String queryString = "MATCH (a:Staff {staffId:$staffId}) SET "
@@ -237,6 +243,7 @@ public class DAOStaff implements IDAOStaff {
                     + "a.allocateAreas = $allocateAreas,"
                     + "a.allocateAreasSearch = $allocateAreasSearch,"
                     + "a.type = $type,"
+                    + "a.fieldOfficer = $fieldOfficer,"
                     + "a.updatedAt = $updatedAt"
                     + " RETURN a";
 
@@ -711,6 +718,45 @@ public class DAOStaff implements IDAOStaff {
                     return sellerStatus;
                 });
             }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOFieldOfficer> fieldOfficerList() throws CustomException {
+        try {
+
+            try (Session session = dbFactory.getSession()) {
+                ArrayList<DOFieldOfficer> list = new ArrayList<>();
+                final String sqlStaff = "MATCH (s:Staff) where s.fieldOfficer = true and s.type <> 'BDE' RETURN s ORDER BY s.createdAt";
+                final String sqlAgent = "MATCH (a:Agent) where a.fieldOfficer = true RETURN a ORDER BY a.createdAt";
+                return session.executeRead(tx -> {
+                    Result resultStaff = (Result) tx.run(sqlStaff);
+                    Result resultAgent = (Result) tx.run(sqlAgent);
+                    while (resultStaff.hasNext()) {
+                        org.neo4j.driver.Record record = resultStaff.next();
+                        Value vDataStaff = record.get("s");
+                        DOFieldOfficer fo = new DOFieldOfficer();
+                        fo.setFullName(getAsString(vDataStaff.get("fullName")));
+                        fo.setMobileNumber(getAsString(vDataStaff.get("mobileNumber")));
+                        list.add(fo);
+                    }
+                    while (resultAgent.hasNext()) {
+                        org.neo4j.driver.Record record = resultAgent.next();
+                        Value vDataAgent = record.get("a");
+                        DOFieldOfficer fo = new DOFieldOfficer();
+                        fo.setFullName(getAsString(vDataAgent.get("fullName")));
+                        fo.setMobileNumber(getAsString(vDataAgent.get("mobileNumber")));
+                        list.add(fo);
+                    }
+                    return list;
+                });
+            }
+
         } catch (CustomException ex) {
             throw ex;
         } catch (Exception ex) {

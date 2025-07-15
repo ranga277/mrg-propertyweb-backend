@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.service;
 
+import com.mrg.propertyweb.dataobject.DOFieldOfficer;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOStaff;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
@@ -110,4 +111,10 @@ public interface IStaffManager {
      * @throws CustomException
      */
     public DOStatusDetail getStatus(String staffId) throws CustomException;
+
+    /**
+     *
+     * @return @throws CustomException
+     */
+    public ArrayList<DOFieldOfficer> fieldOfficerList() throws CustomException;
 }

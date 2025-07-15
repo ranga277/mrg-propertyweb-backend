@@ -59,6 +59,8 @@ public class StaffHandler {
         subRouter.post(mountPoint + "/count").handler(ctx -> authorize(ctx, "count")).handler(this::handleStaffCount);
         subRouter.put(mountPoint + "/:staffId/set_status").handler(ctx -> authorize(ctx, "set_status")).handler(this::handleStaffSetStatus);
         subRouter.get(mountPoint + "/:staffId/get_status").handler(ctx -> authorize(ctx, "get_status")).handler(this::handleStaffGetStatus);
+        subRouter.post(mountPoint + "/field_officer/list").handler(ctx -> authorize(ctx, "field_officer_list")).handler(this::handleFieldOfficerList);
+
     }
 
     public Router getSubRouter() {
@@ -105,6 +107,9 @@ public class StaffHandler {
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
             case "get_status":
+                result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
+                break;
+            case "field_officer_list":
                 result = (roles.contains(DataUtil.USER_ROLE_ADMIN) || roles.contains(DataUtil.USER_ROLE_FRANCHISEE) || roles.contains(DataUtil.USER_ROLE_STAFF));
                 break;
             default:
@@ -327,5 +332,24 @@ public class StaffHandler {
             }
         });
 
+    }
+
+    private void handleFieldOfficerList(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = new JsonObject();
+        JsonObject msg = EventBusMessageUtil.buildMessage("staff.field_officer_list", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
     }
 }
