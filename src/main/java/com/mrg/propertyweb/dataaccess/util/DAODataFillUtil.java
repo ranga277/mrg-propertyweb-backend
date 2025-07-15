@@ -6,7 +6,6 @@
 package com.mrg.propertyweb.dataaccess.util;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonArray;
 import com.google.gson.reflect.TypeToken;
 import com.mrg.propertyweb.dataobject.*;
 import com.mrg.propertyweb.util.DataUtil;
@@ -647,6 +646,7 @@ public class DAODataFillUtil {
         agent.setTransactionType(getAsString(vData.get("transactionType")));
         agent.setStatus(getAsString(vData.get("status")));
         agent.setStaff(getAsBoolean(vData.get("staff")));
+        agent.setFieldOfficer(getAsBoolean(vData.get("fieldOfficer")));
         agent.setCreatedAt(getAsLong(vData.get("createdAt")));
         agent.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         agent.setAllocateAreas(getAsJsonArray(vData.get("allocateAreas")));
@@ -675,6 +675,7 @@ public class DAODataFillUtil {
         agent.setTransactionType(getAsString(vData.get("transactionType")));
         agent.setStatus(getAsString(vData.get("status")));
         agent.setStaff(getAsBoolean(vData.get("staff")));
+        agent.setFieldOfficer(getAsBoolean(vData.get("fieldOfficer")));
         agent.setCreatedAt(getAsLong(vData.get("createdAt")));
         agent.setUpdatedAt(getAsLong(vData.get("updatedAt")));
         return agent;
@@ -702,6 +703,7 @@ public class DAODataFillUtil {
         staff.setCategories(getAsArrayList(vData.get("categories")));
         staff.setTransactionType(getAsString(vData.get("transactionType")));
         staff.setStatus(getAsString(vData.get("status")));
+        staff.setFieldOfficer(getAsBoolean(vData.get("fieldOfficer")));
         if (!isList) {
             staff.setAllocateAreas(getAsJsonArray(vData.get("allocateAreas")));
         }

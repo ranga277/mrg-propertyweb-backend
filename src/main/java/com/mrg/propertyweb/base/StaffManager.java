@@ -16,6 +16,7 @@ import com.mrg.propertyweb.dataaccess.Neo4jDbDAOFactory;
 import com.mrg.propertyweb.util.InputValidatorUtil;
 import com.mrg.propertyweb.dataaccess.IDAOFactory;
 import com.mrg.propertyweb.dataobject.DODocument;
+import com.mrg.propertyweb.dataobject.DOFieldOfficer;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.service.IStaffManager;
 import com.mrg.propertyweb.dataobject.DOStaff;
@@ -546,6 +547,21 @@ public class StaffManager implements IStaffManager {
             }
 
             return statusDetail;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOFieldOfficer> fieldOfficerList() throws CustomException {
+        daoStaff = daoFactory.getStaffDAO();
+        try {
+            return daoStaff.fieldOfficerList();
 
         } catch (CustomException ex) {
             logger.error(ex.getMessage());

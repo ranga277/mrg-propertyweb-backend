@@ -83,6 +83,7 @@ public class DAOAgent implements IDAOAgent {
             params.put("allocateAreas", gson.toJson(agent.getAllocateAreas()));
             params.put("allocateAreasSearch", allocateAreasSearchStr);
             params.put("staff", false);
+            params.put("fieldOfficer", agent.isFieldOfficer());
             params.put("status", DataUtil.STATUS_REGISTERED);
             params.put("createdAt", currentTime);
 
@@ -108,6 +109,7 @@ public class DAOAgent implements IDAOAgent {
                     + "allocateAreas:$allocateAreas,"
                     + "allocateAreasSearch:$allocateAreasSearch,"
                     + "staff:$staff,"
+                    + "fieldOfficer:$fieldOfficer,"
                     + "createdAt:$createdAt,"
                     + "updatedAt:0} )";
 
@@ -178,6 +180,7 @@ public class DAOAgent implements IDAOAgent {
             params.put("wholeCountry", agent.isWholeCountry());
             params.put("allocateAreas", gson.toJson(agent.getAllocateAreas()));
             params.put("allocateAreasSearch", allocateAreasSearchStr);
+            params.put("fieldOfficer", agent.isFieldOfficer());
             params.put("updatedAt", currentTime);
 
             String deleteQString = "MATCH (a:Agent {agentId:'" + agent.getAgentId() + "'})"
@@ -203,6 +206,7 @@ public class DAOAgent implements IDAOAgent {
                     + "a.wholeCountry = $wholeCountry,"
                     + "a.allocateAreas = $allocateAreas,"
                     + "a.allocateAreasSearch = $allocateAreasSearch,"
+                    + "a.fieldOfficer = $fieldOfficer,"
                     + "a.updatedAt = $updatedAt"
                     + " RETURN a";
 

@@ -13,6 +13,7 @@ import com.mrg.propertyweb.exceptions.UnknownException;
 import com.mrg.propertyweb.base.StaffManager;
 import com.mrg.propertyweb.dataobject.DOStaff;
 import com.mrg.propertyweb.dataobject.DOCountRequest;
+import com.mrg.propertyweb.dataobject.DOFieldOfficer;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dbmanager.DBManager;
@@ -103,6 +104,9 @@ public class StaffVerticle extends AbstractVerticle {
                 case "staff.get_status":
                     result = staffGetStatus(req.getJsonObject("data"));
                     break;
+                case "staff.field_officer_list":
+                    result = fieldOfficerList(req.getJsonObject("data"));
+                    break;
                 default:
                     throw new InvalidInputException("Invalid result");
             }
@@ -171,5 +175,10 @@ public class StaffVerticle extends AbstractVerticle {
         DOStatusDetail status = staffManager.getStatus(request.getString("staffId"));
         JsonObject result = new JsonObject(gson.toJson(status));
         return result;
+    }
+
+    private JsonArray fieldOfficerList(JsonObject request) throws CustomException {
+        ArrayList<DOFieldOfficer> result = staffManager.fieldOfficerList();
+        return new JsonArray(gson.toJson(result));
     }
 }

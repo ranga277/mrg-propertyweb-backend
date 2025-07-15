@@ -34,6 +34,7 @@ public class DOAgentListItem {
     private String status;
     private boolean staff;
     private boolean hasAccount;
+    private boolean fieldOfficer;
     private long createdAt;
     private long updatedAt;
 
@@ -195,6 +196,14 @@ public class DOAgentListItem {
 
     public void setHasAccount(boolean hasAccount) {
         this.hasAccount = hasAccount;
+    }
+
+    public boolean isFieldOfficer() {
+        return fieldOfficer;
+    }
+
+    public void setFieldOfficer(boolean fieldOfficer) {
+        this.fieldOfficer = fieldOfficer;
     }
 
     public long getCreatedAt() {

@@ -36,6 +36,7 @@ public class DOStaff {
     ArrayList<DODocument> documents = new ArrayList<>();
     private String status;
     private boolean hasAccount;
+    private boolean fieldOfficer;
     private long createdAt;
     private long updatedAt;
 
@@ -213,6 +214,14 @@ public class DOStaff {
 
     public void setHasAccount(boolean hasAccount) {
         this.hasAccount = hasAccount;
+    }
+
+    public boolean isFieldOfficer() {
+        return fieldOfficer;
+    }
+
+    public void setFieldOfficer(boolean fieldOfficer) {
+        this.fieldOfficer = fieldOfficer;
     }
 
     public long getCreatedAt() {
