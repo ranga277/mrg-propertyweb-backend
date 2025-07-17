@@ -85,8 +85,9 @@ public class DAOAppointment implements IDAOAppointment {
                     + "creator:$creator,"
                     + "organizer:$organizer,"
                     + "roleType:$roleType,"
+                    + "createdAt:$createdAt,"
                     + "appointmentType:$appointmentType,"
-                    + "attendees:$attendees } ) RETURN a";
+                    + "attendees:$attendees } )";
 
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
