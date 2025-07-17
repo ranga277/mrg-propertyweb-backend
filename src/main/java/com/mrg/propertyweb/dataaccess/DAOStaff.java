@@ -11,7 +11,6 @@ import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
-import static com.mrg.propertyweb.dataaccess.util.DAODataFillUtil.getAsString;
 import com.mrg.propertyweb.dataobject.DODocument;
 import com.mrg.propertyweb.dataobject.DOFieldOfficer;
 import com.mrg.propertyweb.dataobject.DOStaff;
@@ -741,16 +740,18 @@ public class DAOStaff implements IDAOStaff {
                         org.neo4j.driver.Record record = resultStaff.next();
                         Value vDataStaff = record.get("s");
                         DOFieldOfficer fo = new DOFieldOfficer();
-                        fo.setFullName(getAsString(vDataStaff.get("fullName")));
-                        fo.setMobileNumber(getAsString(vDataStaff.get("mobileNumber")));
+                        fo.setFullName(DAODataFillUtil.getAsString(vDataStaff.get("fullName")));
+                        fo.setMobileNumber(DAODataFillUtil.getAsString(vDataStaff.get("mobileNumber")));
+                        fo.setEmails(DAODataFillUtil.getAsJsonArray(vDataStaff.get("emails")));
                         list.add(fo);
                     }
                     while (resultAgent.hasNext()) {
                         org.neo4j.driver.Record record = resultAgent.next();
                         Value vDataAgent = record.get("a");
                         DOFieldOfficer fo = new DOFieldOfficer();
-                        fo.setFullName(getAsString(vDataAgent.get("fullName")));
-                        fo.setMobileNumber(getAsString(vDataAgent.get("mobileNumber")));
+                        fo.setFullName(DAODataFillUtil.getAsString(vDataAgent.get("fullName")));
+                        fo.setMobileNumber(DAODataFillUtil.getAsString(vDataAgent.get("mobileNumber")));
+                        fo.setEmails(DAODataFillUtil.getAsJsonArray(vDataAgent.get("emails")));
                         list.add(fo);
                     }
                     return list;

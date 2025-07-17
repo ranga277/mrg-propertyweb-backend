@@ -49,7 +49,7 @@ public class DAODataFillUtil {
         return value.isNull() ? new ArrayList<>() : value.asList(val -> val.asString());
     }
 
-    private static ArrayList<String> getAsArrayList(Value value) {
+    public static ArrayList<String> getAsArrayList(Value value) {
         if (value.isNull()) {
             return null;
         }
@@ -64,7 +64,7 @@ public class DAODataFillUtil {
         return gson.fromJson(value.asString(), com.google.gson.JsonObject.class);
     }
 
-    private static ArrayList<DODistance> getDistanceArrayList(Value value) {
+    public static ArrayList<DODistance> getDistanceArrayList(Value value) {
         if (value.isNull()) {
             return null;
         }
@@ -73,7 +73,7 @@ public class DAODataFillUtil {
                 }.getType());
     }
 
-    private static ArrayList<DOSelect> getSelectArrayList(Value value) {
+    public static ArrayList<DOSelect> getSelectArrayList(Value value) {
         if (value.isNull()) {
             return null;
         }
@@ -82,7 +82,7 @@ public class DAODataFillUtil {
                 }.getType());
     }
 
-    private static ArrayList<DOTower> getTowerArrayList(Value value) {
+    public static ArrayList<DOTower> getTowerArrayList(Value value) {
         if (value.isNull()) {
             return null;
         }
@@ -91,7 +91,7 @@ public class DAODataFillUtil {
                 }.getType());
     }
 
-    private static com.google.gson.JsonArray getAsJsonArray(Value value) {
+    public static com.google.gson.JsonArray getAsJsonArray(Value value) {
 
         if (value.isNull()) {
             return null;
