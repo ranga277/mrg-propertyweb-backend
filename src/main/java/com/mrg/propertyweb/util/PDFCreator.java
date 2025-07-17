@@ -252,8 +252,8 @@ public class PDFCreator extends PdfPageEventHelper {
             page2Paragraph4.setSpacingBefore(30f);
             document.add(page2Paragraph4);
 
-            // Sandumini Wanigasinghe, 
-            Paragraph page2Paragraph5 = new Paragraph("Sandumini Wanigasinghe,", FONT_13);
+            // RentAgentName, 
+            Paragraph page2Paragraph5 = new Paragraph(house.getRentAgentName() + ",", FONT_13);
             page2Paragraph5.setSpacingBefore(50f);
             document.add(page2Paragraph5);
 
@@ -769,8 +769,8 @@ public class PDFCreator extends PdfPageEventHelper {
             page2Paragraph4.setSpacingBefore(30f);
             document.add(page2Paragraph4);
 
-            // Sandumini Wanigasinghe, 
-            Paragraph page2Paragraph5 = new Paragraph("Sandumini Wanigasinghe,", FONT_13);
+            // RentAgentName, 
+            Paragraph page2Paragraph5 = new Paragraph(apartmentUnit.getRentAgentName() + ",", FONT_13);
             page2Paragraph5.setSpacingBefore(50f);
             document.add(page2Paragraph5);
 
@@ -1286,8 +1286,8 @@ public class PDFCreator extends PdfPageEventHelper {
             page2Paragraph4.setSpacingBefore(30f);
             document.add(page2Paragraph4);
 
-            // Sandumini Wanigasinghe, 
-            Paragraph page2Paragraph5 = new Paragraph("Sandumini Wanigasinghe,", FONT_13);
+            //RentAgentName, 
+            Paragraph page2Paragraph5 = new Paragraph(land.getRentAgentName() + ",", FONT_13);
             page2Paragraph5.setSpacingBefore(50f);
             document.add(page2Paragraph5);
 
