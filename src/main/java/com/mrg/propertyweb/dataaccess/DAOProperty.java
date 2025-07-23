@@ -646,7 +646,7 @@ public class DAOProperty implements IDAOProperty {
     public ArrayList<DOBuyer> buyerList(String pid) throws CustomException {
         try {
 
-            String queryString = "MATCH (br:BuyerRequirement)-[r:" + DAOCommonDataUtil.R_SHARE + "]->(p:Property{pid:'" + pid + "'}) MATCH (b:Buyer {buyerId: br.buyerId}) RETURN DISTINCT b";
+            String queryString = "MATCH (br:BuyerRequirement{deleted:false})-[r:" + DAOCommonDataUtil.R_SHARE + "]->(p:Property{pid:'" + pid + "'}) MATCH (b:Buyer {buyerId: br.buyerId}) RETURN DISTINCT b";
 
             try (Session session = dbFactory.getSession()) {
 
