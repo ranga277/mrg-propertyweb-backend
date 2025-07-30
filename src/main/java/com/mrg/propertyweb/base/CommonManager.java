@@ -185,6 +185,13 @@ public class CommonManager implements ICommonManager {
                 case "COMMISSION_AGREEMENT_PROTOCOL":
                 case "RENTAL_CA_WITHIN_THE_AREA":
                 case "RENTAL_CA_OUTSTATION":
+                case "SELL_POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
+                case "SELL_RENT_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -236,6 +243,13 @@ public class CommonManager implements ICommonManager {
                 case "COMMISSION_AGREEMENT_PROTOCOL":
                 case "RENTAL_CA_WITHIN_THE_AREA":
                 case "RENTAL_CA_OUTSTATION":
+                case "SELL_POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
+                case "SELL_RENT_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -289,6 +303,13 @@ public class CommonManager implements ICommonManager {
                 case "COMMISSION_AGREEMENT_PROTOCOL":
                 case "RENTAL_CA_WITHIN_THE_AREA":
                 case "RENTAL_CA_OUTSTATION":
+                case "SELL_POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
+                case "SELL_RENT_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -361,6 +382,13 @@ public class CommonManager implements ICommonManager {
                 case "COMMISSION_AGREEMENT_PROTOCOL":
                 case "RENTAL_CA_WITHIN_THE_AREA":
                 case "RENTAL_CA_OUTSTATION":
+                case "SELL_POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
+                case "SELL_RENT_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
+                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
