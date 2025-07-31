@@ -64,6 +64,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
             params.put("name", project.getName());
             params.put("company", project.getCompany());
             params.put("address", project.getAddress());
+            params.put("localAuthorityArea", project.getLocalAuthorityArea());
             params.put("addressTown", project.getAddressTown());
             params.put("contractor", project.getContractor());
             params.put("additionalNotes", project.getAdditionalNotes());
@@ -98,6 +99,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                     + "company:$company,"
                     + "address:$address,"
                     + "addressTown:$addressTown,"
+                    + "localAuthorityArea:$localAuthorityArea,"
                     + "contractor:$contractor,"
                     + "additionalNotes:$additionalNotes,"
                     + "garbageCollection:$garbageCollection,"
@@ -161,6 +163,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
             params.put("name", project.getName());
             params.put("company", project.getCompany());
             params.put("address", project.getAddress());
+            params.put("localAuthorityArea", project.getLocalAuthorityArea());
             params.put("addressTown", project.getAddressTown());
             params.put("contractor", project.getContractor());
             params.put("additionalNotes", project.getAdditionalNotes());
@@ -190,6 +193,7 @@ public class DAOApartmentProject implements IDAOApartmentProject {
                     + "ap.name = $name,"
                     + "ap.company = $company,"
                     + "ap.address = $address,"
+                    + "ap.localAuthorityArea = $localAuthorityArea, "
                     + "ap.addressTown = $addressTown,"
                     + "ap.contractor = $contractor,"
                     + "ap.additionalNotes = $additionalNotes,"

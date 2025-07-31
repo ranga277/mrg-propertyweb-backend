@@ -17,6 +17,7 @@ public class DOApartmentUnit extends DOProperty {
     private String projectName;
     private String addressTown;
     private String description;
+    private String localAuthorityArea;
     private String unitNo;
     private int noOfUnitsOnFloor;
     private String towerNoOrName;
@@ -73,6 +74,14 @@ public class DOApartmentUnit extends DOProperty {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getLocalAuthorityArea() {
+        return localAuthorityArea;
+    }
+
+    public void setLocalAuthorityArea(String localAuthorityArea) {
+        this.localAuthorityArea = localAuthorityArea;
     }
 
     public String getUnitNo() {

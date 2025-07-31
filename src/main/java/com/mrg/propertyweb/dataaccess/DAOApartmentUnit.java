@@ -81,6 +81,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("projectId", apartmentUnit.getProjectId());
             params.put("addressTown", apartmentUnit.getAddressTown());
             params.put("description", apartmentUnit.getDescription());
+            params.put("localAuthorityArea", apartmentUnit.getLocalAuthorityArea());
             params.put("unitNo", apartmentUnit.getUnitNo());
             params.put("noOfUnitsOnFloor", apartmentUnit.getNoOfUnitsOnFloor());
             params.put("towerNoOrName", apartmentUnit.getTowerNoOrName());
@@ -151,6 +152,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "projectId:$projectId,"
                     + "addressTown:$addressTown,"
                     + "description:$description,"
+                    + "localAuthorityArea:$localAuthorityArea,"
                     + "unitNo:$unitNo,"
                     + "noOfUnitsOnFloor:$noOfUnitsOnFloor,"
                     + "towerNoOrName:$towerNoOrName,"
@@ -370,6 +372,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("projectId", apartmentUnit.getProjectId());
             params.put("addressTown", apartmentUnit.getAddressTown());
             params.put("description", apartmentUnit.getDescription());
+            params.put("localAuthorityArea", apartmentUnit.getLocalAuthorityArea());
             params.put("unitNo", apartmentUnit.getUnitNo());
             params.put("noOfUnitsOnFloor", apartmentUnit.getNoOfUnitsOnFloor());
             params.put("towerNoOrName", apartmentUnit.getTowerNoOrName());
@@ -450,6 +453,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "au.unitNo = $unitNo,"
                     + "au.addressTown = $addressTown, "
                     + "au.description = $description, "
+                    + "au.localAuthorityArea = $localAuthorityArea, "
                     + "au.noOfUnitsOnFloor = $noOfUnitsOnFloor,"
                     + "au.towerNoOrName = $towerNoOrName,"
                     + "au.floorNo = $floorNo,"
