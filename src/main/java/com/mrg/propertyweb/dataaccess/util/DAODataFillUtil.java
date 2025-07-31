@@ -410,6 +410,7 @@ public class DAODataFillUtil {
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
         apartmentUnit.setAddressTown(getAsString(vApartmentUnit.get("addressTown")));
         apartmentUnit.setDescription(getAsString(vApartmentUnit.get("description")));
+        apartmentUnit.setLocalAuthorityArea(getAsString(vApartmentUnit.get("localAuthorityArea")));
         apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
         apartmentUnit.setNoOfUnitsOnFloor(getAsInt(vApartmentUnit.get("noOfUnitsOnFloor")));
         apartmentUnit.setTowerNoOrName(getAsString(vApartmentUnit.get("towerNoOrName")));
@@ -489,6 +490,7 @@ public class DAODataFillUtil {
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
         apartmentUnit.setAddressTown(getAsString(vApartmentUnit.get("addressTown")));
         apartmentUnit.setDescription(getAsString(vApartmentUnit.get("description")));
+        apartmentUnit.setLocalAuthorityArea(getAsString(vApartmentUnit.get("localAuthorityArea")));
         apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
         apartmentUnit.setNoOfUnitsOnFloor(getAsInt(vApartmentUnit.get("noOfUnitsOnFloor")));
         apartmentUnit.setTowerNoOrName(getAsString(vApartmentUnit.get("towerNoOrName")));
@@ -768,6 +770,7 @@ public class DAODataFillUtil {
         project.setCompany(getAsString(vData.get("company")));
         project.setAddress(getAsString(vData.get("address")));
         project.setAddressTown(getAsString(vData.get("addressTown")));
+        project.setLocalAuthorityArea(getAsString(vData.get("localAuthorityArea")));
         project.setName(getAsString(vData.get("name")));
         project.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
         project.setLocationLongitude(getAsDouble(vData.get("locationLongitude")));
@@ -804,6 +807,7 @@ public class DAODataFillUtil {
         project.setType(getAsString(vData.get("type")));
         project.setCompany(getAsString(vData.get("company")));
         project.setAddress(getAsString(vData.get("address")));
+        project.setLocalAuthorityArea(getAsString(vData.get("localAuthorityArea")));
         project.setAddressTown(getAsString(vData.get("addressTown")));
         project.setName(getAsString(vData.get("name")));
         project.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
