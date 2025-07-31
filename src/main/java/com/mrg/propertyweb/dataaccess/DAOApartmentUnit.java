@@ -79,6 +79,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("pid", id);
             params.put("propertyId", propertyId);
             params.put("projectId", apartmentUnit.getProjectId());
+            params.put("addressTown", apartmentUnit.getAddressTown());
+            params.put("description", apartmentUnit.getDescription());
             params.put("unitNo", apartmentUnit.getUnitNo());
             params.put("noOfUnitsOnFloor", apartmentUnit.getNoOfUnitsOnFloor());
             params.put("towerNoOrName", apartmentUnit.getTowerNoOrName());
@@ -147,6 +149,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             String qString = "CREATE (au:ApartmentUnit {"
                     + "pid:$pid,"
                     + "projectId:$projectId,"
+                    + "addressTown:$addressTown,"
+                    + "description:$description,"
                     + "unitNo:$unitNo,"
                     + "noOfUnitsOnFloor:$noOfUnitsOnFloor,"
                     + "towerNoOrName:$towerNoOrName,"
@@ -364,6 +368,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("pid", apartmentUnit.getPid());
             params.put("propertyId", apartmentUnit.getPropertyId());
             params.put("projectId", apartmentUnit.getProjectId());
+            params.put("addressTown", apartmentUnit.getAddressTown());
+            params.put("description", apartmentUnit.getDescription());
             params.put("unitNo", apartmentUnit.getUnitNo());
             params.put("noOfUnitsOnFloor", apartmentUnit.getNoOfUnitsOnFloor());
             params.put("towerNoOrName", apartmentUnit.getTowerNoOrName());
@@ -442,6 +448,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             String qString = "MATCH (au:ApartmentUnit {pid:$pid})-[HAS_PROPERTY]-> (p:Property) "
                     + "SET  au.projectId = $projectId,"
                     + "au.unitNo = $unitNo,"
+                    + "au.addressTown = $addressTown, "
+                    + "au.description = $description, "
                     + "au.noOfUnitsOnFloor = $noOfUnitsOnFloor,"
                     + "au.towerNoOrName = $towerNoOrName,"
                     + "au.floorNo = $floorNo,"

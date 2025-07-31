@@ -408,6 +408,8 @@ public class DAODataFillUtil {
         apartmentUnit.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
+        apartmentUnit.setAddressTown(getAsString(vApartmentUnit.get("addressTown")));
+        apartmentUnit.setDescription(getAsString(vApartmentUnit.get("description")));
         apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
         apartmentUnit.setNoOfUnitsOnFloor(getAsInt(vApartmentUnit.get("noOfUnitsOnFloor")));
         apartmentUnit.setTowerNoOrName(getAsString(vApartmentUnit.get("towerNoOrName")));
@@ -485,6 +487,8 @@ public class DAODataFillUtil {
         apartmentUnit.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
+        apartmentUnit.setAddressTown(getAsString(vApartmentUnit.get("addressTown")));
+        apartmentUnit.setDescription(getAsString(vApartmentUnit.get("description")));
         apartmentUnit.setUnitNo(getAsString(vApartmentUnit.get("unitNo")));
         apartmentUnit.setNoOfUnitsOnFloor(getAsInt(vApartmentUnit.get("noOfUnitsOnFloor")));
         apartmentUnit.setTowerNoOrName(getAsString(vApartmentUnit.get("towerNoOrName")));
