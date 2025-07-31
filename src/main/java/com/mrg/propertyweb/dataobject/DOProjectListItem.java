@@ -17,6 +17,7 @@ public class DOProjectListItem {
     private String company;
     private String address;
     private String addressTown;
+    private String localAuthorityArea;
     private double locationLatitude;
     private double locationLongitude;
     private String locationCity;
@@ -97,6 +98,14 @@ public class DOProjectListItem {
 
     public void setLocationCity(String locationCity) {
         this.locationCity = locationCity;
+    }
+
+    public String getLocalAuthorityArea() {
+        return localAuthorityArea;
+    }
+
+    public void setLocalAuthorityArea(String localAuthorityArea) {
+        this.localAuthorityArea = localAuthorityArea;
     }
 
     public String getDsDivision() {
