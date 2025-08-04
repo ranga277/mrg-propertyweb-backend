@@ -511,9 +511,9 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             if (!apartmentBuyerRequirement.getViews().isEmpty()) {
                 queryString += " and any(views in " + gson.toJson(apartmentBuyerRequirement.getViews()) + " where views in au.views)";
             }
-//            if (!apartmentBuyerRequirement.getAddressTowns().isEmpty()) {
-//                queryString += " and au.addressTowns in " + gson.toJson(apartmentBuyerRequirement.getAddressTowns());
-//            }
+            if (!apartmentBuyerRequirement.getAddressTowns().isEmpty()) {
+                queryString += " and au.addressTowns in " + gson.toJson(apartmentBuyerRequirement.getAddressTowns());
+            }
 
             if (!rentOrSell.isEmpty()) {
                 queryString += " and p.rentOrSell in " + gson.toJson(rentOrSell);
@@ -720,9 +720,9 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
             if (!apartmentBuyerRequirement.getViews().isEmpty()) {
                 queryString += " and any(views in " + gson.toJson(apartmentBuyerRequirement.getViews()) + " where views in au.views)";
             }
-//            if (!apartmentBuyerRequirement.getAddressTowns().isEmpty()) {
-//                queryString += " and au.addressTown in " + gson.toJson(apartmentBuyerRequirement.getAddressTowns());
-//            }
+            if (!apartmentBuyerRequirement.getAddressTowns().isEmpty()) {
+                queryString += " and au.addressTown in " + gson.toJson(apartmentBuyerRequirement.getAddressTowns());
+            }
 
             if (!rentOrSell.isEmpty()) {
                 queryString += " and p.rentOrSell in " + gson.toJson(rentOrSell);
