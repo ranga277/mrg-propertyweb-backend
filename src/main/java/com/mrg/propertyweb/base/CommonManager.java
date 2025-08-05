@@ -185,6 +185,8 @@ public class CommonManager implements ICommonManager {
                 case "COMMISSION_AGREEMENT_PROTOCOL":
                 case "RENTAL_CA_WITHIN_THE_AREA":
                 case "RENTAL_CA_OUTSTATION":
+                case "SELL_CA_WITHIN_THE_AREA":
+                case "SELL_CA_OUTSTATION":
                 case "SELL_POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
                 case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
                 case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
@@ -243,6 +245,8 @@ public class CommonManager implements ICommonManager {
                 case "COMMISSION_AGREEMENT_PROTOCOL":
                 case "RENTAL_CA_WITHIN_THE_AREA":
                 case "RENTAL_CA_OUTSTATION":
+                case "SELL_CA_WITHIN_THE_AREA":
+                case "SELL_CA_OUTSTATION":
                 case "SELL_POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
                 case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
                 case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
@@ -303,6 +307,8 @@ public class CommonManager implements ICommonManager {
                 case "COMMISSION_AGREEMENT_PROTOCOL":
                 case "RENTAL_CA_WITHIN_THE_AREA":
                 case "RENTAL_CA_OUTSTATION":
+                case "SELL_CA_WITHIN_THE_AREA":
+                case "SELL_CA_OUTSTATION":
                 case "SELL_POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
                 case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
                 case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
@@ -382,6 +388,8 @@ public class CommonManager implements ICommonManager {
                 case "COMMISSION_AGREEMENT_PROTOCOL":
                 case "RENTAL_CA_WITHIN_THE_AREA":
                 case "RENTAL_CA_OUTSTATION":
+                case "SELL_CA_WITHIN_THE_AREA":
+                case "SELL_CA_OUTSTATION":
                 case "SELL_POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
                 case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
                 case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
