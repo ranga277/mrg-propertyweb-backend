@@ -159,8 +159,7 @@ public class HouseManager implements IHouseManager {
             String ownership = InputValidatorUtil.fillDefaultPropertyValues(house.getOwnership());
             house.setOwnership(ownership);
 
-            String owners = InputValidatorUtil.fillDefaultPropertyValues(house.getOwners());
-            house.setOwners(owners);
+           
 
             String note = InputValidatorUtil.fillDefaultPropertyValues(house.getNote());
             house.setNote(note);
@@ -392,8 +391,7 @@ public class HouseManager implements IHouseManager {
             String ownership = InputValidatorUtil.fillDefaultPropertyValues(house.getOwnership());
             house.setOwnership(ownership);
 
-            String owners = InputValidatorUtil.fillDefaultPropertyValues(house.getOwners());
-            house.setOwners(owners);
+        
 
             String note = InputValidatorUtil.fillDefaultPropertyValues(house.getNote());
             house.setNote(note);

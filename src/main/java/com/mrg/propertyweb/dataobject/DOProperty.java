@@ -5,6 +5,7 @@
  */
 package com.mrg.propertyweb.dataobject;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 
@@ -32,8 +33,7 @@ public class DOProperty {
     private String sellAgentName;
     private String sellAgentSalutation;
     private String sellAgentMobile;
-    private String ownership;
-    private String owners;
+    private String ownership;   
     private String note;
     private String propertyClass;
     private ArrayList<String> categories = new ArrayList<>();
@@ -77,6 +77,9 @@ public class DOProperty {
     private long createdAt;
     private String createdBy;
     private long updatedAt;
+    private String promotionUser;
+    private String inspectionUser;
+    private JsonArray owners;
 
     public String getPid() {
         return pid;
@@ -230,13 +233,13 @@ public class DOProperty {
         this.ownership = ownership;
     }
 
-    public String getOwners() {
-        return owners;
-    }
+//    public String getOwners() {
+//        return owners;
+//    }
 
-    public void setOwners(String owners) {
-        this.owners = owners;
-    }
+//    public void setOwners(String owners) {
+//        this.owners = owners;
+//    }
 
     public String getNote() {
         return note;
@@ -580,6 +583,30 @@ public class DOProperty {
 
     public void setUpdatedAt(long updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public String getPromotionUser() {
+        return promotionUser;
+    }
+
+    public String getInspectionUser() {
+        return inspectionUser;
+    }
+
+    public JsonArray getOwners() {
+        return owners;
+    }
+
+    public void setOwners(JsonArray owners) {
+        this.owners = owners;
+    }
+
+    public void setPromotionUser(String promotionUser) {
+        this.promotionUser = promotionUser;
+    }
+
+    public void setInspectionUser(String inspectionUser) {
+        this.inspectionUser = inspectionUser;
     }
 
 }

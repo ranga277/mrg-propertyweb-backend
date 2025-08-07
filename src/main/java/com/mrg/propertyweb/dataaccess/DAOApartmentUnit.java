@@ -114,7 +114,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("rentAgentId", apartmentUnit.getRentAgentId());
             params.put("sellAgentId", apartmentUnit.getSellAgentId());
             params.put("ownership", apartmentUnit.getOwnership());
-            params.put("owners", apartmentUnit.getOwners());
+            params.put("owners", gson.toJson(apartmentUnit.getOwners()));
             params.put("note", apartmentUnit.getNote());
             params.put("previewImageUrl", apartmentUnit.getPreviewImageUrl());
             params.put("managementFee", apartmentUnit.getManagementFee());
@@ -146,6 +146,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("sourceData", gson.toJson(apartmentUnit.getSourceData()));
             params.put("keyIsAvailable", apartmentUnit.isKeyIsAvailable());
             params.put("caRequired", apartmentUnit.isCaRequired());
+            params.put("promotionUser", apartmentUnit.getPromotionUser());
+            params.put("inspectionUser", apartmentUnit.getInspectionUser());
 
             String qString = "CREATE (au:ApartmentUnit {"
                     + "pid:$pid,"
@@ -218,6 +220,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "technicalBrandedFeatures:$technicalBrandedFeatures, "
                     + "aestheticDesignFeatures:$aestheticDesignFeatures, "
                     + "inspectionArrangements:$inspectionArrangements, "
+                    + "promotionUser:$promotionUser, "
+                    + "inspectionUser:$inspectionUser, "
                     + "sourceType:$sourceType,"
                     + "sourceData:$sourceData,"
                     + "caRequired:$caRequired,"
@@ -405,7 +409,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("rentAgentId", apartmentUnit.getRentAgentId());
             params.put("sellAgentId", apartmentUnit.getSellAgentId());
             params.put("ownership", apartmentUnit.getOwnership());
-            params.put("owners", apartmentUnit.getOwners());
+            params.put("owners", gson.toJson(apartmentUnit.getOwners()));
             params.put("note", apartmentUnit.getNote());
             params.put("previewImageUrl", apartmentUnit.getPreviewImageUrl());
             params.put("managementFee", apartmentUnit.getManagementFee());
@@ -434,6 +438,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("sourceData", gson.toJson(apartmentUnit.getSourceData()));
             params.put("keyIsAvailable", apartmentUnit.isKeyIsAvailable());
             params.put("caRequired", apartmentUnit.isCaRequired());
+            params.put("promotionUser", apartmentUnit.getPromotionUser());
+            params.put("inspectionUser", apartmentUnit.getInspectionUser());
 
             String deleteQString = "MATCH (au:ApartmentUnit {pid:$pid})-[HAS_PROPERTY]-> (pr:Property) "
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_PARKING + "]-(p:ApartmentUnitParking)"
@@ -513,6 +519,8 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.availableAt = $availableAt, "
                     + "p.sourceType = $sourceType, "
                     + "p.sourceData = $sourceData, "
+                    + "p.promotionUser = $promotionUser, "
+                    + "p.inspectionUser = $inspectionUser, "
                     + "p.caRequired = $caRequired, "
                     + "p.updatedAt = $updatedAt";
 
