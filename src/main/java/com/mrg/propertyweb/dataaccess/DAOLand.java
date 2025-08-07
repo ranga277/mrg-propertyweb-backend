@@ -116,7 +116,7 @@ public class DAOLand implements IDAOLand {
             params.put("rentAgentId", land.getRentAgentId());
             params.put("sellAgentId", land.getSellAgentId());
             params.put("ownership", land.getOwnership());
-            params.put("owners", land.getOwners());
+            params.put("owners",gson.toJson(land.getOwners()));
             params.put("note", land.getNote());
             params.put("previewImageUrl", land.getPreviewImageUrl());
             params.put("managementFee", land.getManagementFee());
@@ -151,6 +151,9 @@ public class DAOLand implements IDAOLand {
             params.put("sourceData", gson.toJson(land.getSourceData()));
             params.put("keyIsAvailable", land.isKeyIsAvailable());
             params.put("caRequired", land.isCaRequired());
+            params.put("promotionUser", land.getPromotionUser());
+            params.put("inspectionUser", land.getInspectionUser());
+     
 
             String qString = "CREATE (l:Land {"
                     + "pid:$pid, "
@@ -235,6 +238,8 @@ public class DAOLand implements IDAOLand {
                     + "sourceData:$sourceData,"
                     + "caRequired:$caRequired,"
                     + "availableAt:$availableAt, "
+                    + "promotionUser:$promotionUser, "
+                    + "inspectionUser:$inspectionUser, "                   
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
                     + "updatedAt:0, "
@@ -440,7 +445,7 @@ public class DAOLand implements IDAOLand {
             params.put("rentAgentId", land.getRentAgentId());
             params.put("sellAgentId", land.getSellAgentId());
             params.put("ownership", land.getOwnership());
-            params.put("owners", land.getOwners());
+            params.put("owners", gson.toJson(land.getOwners()));
             params.put("note", land.getNote());
             params.put("propertyClass", land.getPropertyClass());
             params.put("categories", land.getCategories());
@@ -476,6 +481,9 @@ public class DAOLand implements IDAOLand {
             params.put("sourceData", gson.toJson(land.getSourceData()));
             params.put("keyIsAvailable", land.isKeyIsAvailable());
             params.put("caRequired", land.isCaRequired());
+            params.put("promotionUser", land.getPromotionUser());
+            params.put("inspectionUser", land.getInspectionUser());
+         
 
             String deleteQString = "MATCH (l:Land {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
@@ -565,6 +573,8 @@ public class DAOLand implements IDAOLand {
                     + "p.technicalBrandedFeatures = $technicalBrandedFeatures, "
                     + "p.aestheticDesignFeatures = $aestheticDesignFeatures, "
                     + "p.inspectionArrangements = $inspectionArrangements, "
+                    + "p.promotionUser = $promotionUser, "
+                    + "p.inspectionUser = $inspectionUser, "                   
                     + "p.availableAt = $availableAt, "
                     + "p.sourceType = $sourceType, "
                     + "p.sourceData = $sourceData, "

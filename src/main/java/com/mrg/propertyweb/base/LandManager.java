@@ -157,8 +157,7 @@ public class LandManager implements ILandManager {
             String ownership = InputValidatorUtil.fillDefaultPropertyValues(land.getOwnership());
             land.setOwnership(ownership);
 
-            String owners = InputValidatorUtil.fillDefaultPropertyValues(land.getOwners());
-            land.setOwners(owners);
+          
 
             String note = InputValidatorUtil.fillDefaultPropertyValues(land.getNote());
             land.setNote(note);
@@ -342,9 +341,7 @@ public class LandManager implements ILandManager {
             String ownership = InputValidatorUtil.fillDefaultPropertyValues(land.getOwnership());
             land.setOwnership(ownership);
 
-            String owners = InputValidatorUtil.fillDefaultPropertyValues(land.getOwners());
-            land.setOwners(owners);
-
+          
             String note = InputValidatorUtil.fillDefaultPropertyValues(land.getNote());
             land.setNote(note);
 

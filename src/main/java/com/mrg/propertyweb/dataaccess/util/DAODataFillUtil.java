@@ -152,7 +152,7 @@ public class DAODataFillUtil {
         house.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
         house.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
         house.setOwnership(getAsString(vProperty.get("ownership")));
-        house.setOwners(getAsString(vProperty.get("owners")));
+        house.setOwners(getAsJsonArray(vProperty.get("owners")));
         house.setNote(getAsString(vProperty.get("note")));
         house.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
         house.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
@@ -183,6 +183,8 @@ public class DAODataFillUtil {
         house.setSourceType(getAsString(vProperty.get("sourceType")));
         house.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         house.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
+        house.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
+        house.setPromotionUser(getAsString(vProperty.get("promotionUser")));
 
         house.setName(getAsString(vHouse.get("name")));
         house.setAddressAssessmentNo(getAsString(vHouse.get("addressAssessmentNo")));
@@ -255,7 +257,7 @@ public class DAODataFillUtil {
         houseShare.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
         houseShare.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
         houseShare.setOwnership(getAsString(vProperty.get("ownership")));
-        houseShare.setOwners(getAsString(vProperty.get("owners")));
+        houseShare.setOwners(getAsJsonArray(vProperty.get("owners")));
         houseShare.setNote(getAsString(vProperty.get("note")));
         houseShare.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
         houseShare.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
@@ -286,6 +288,8 @@ public class DAODataFillUtil {
         houseShare.setSourceType(getAsString(vProperty.get("sourceType")));
         houseShare.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         houseShare.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
+        houseShare.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
+        houseShare.setPromotionUser(getAsString(vProperty.get("promotionUser")));
 
         houseShare.setName(getAsString(vHouse.get("name")));
         houseShare.setAddressAssessmentNo(getAsString(vHouse.get("addressAssessmentNo")));
@@ -375,7 +379,7 @@ public class DAODataFillUtil {
         apartmentUnit.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
         apartmentUnit.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
         apartmentUnit.setOwnership(getAsString(vProperty.get("ownership")));
-        apartmentUnit.setOwners(getAsString(vProperty.get("owners")));
+        apartmentUnit.setOwners(getAsJsonArray(vProperty.get("owners")));
         apartmentUnit.setNote(getAsString(vProperty.get("note")));
         apartmentUnit.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
         apartmentUnit.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
@@ -406,6 +410,8 @@ public class DAODataFillUtil {
         apartmentUnit.setSourceType(getAsString(vProperty.get("sourceType")));
         apartmentUnit.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         apartmentUnit.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
+        apartmentUnit.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
+        apartmentUnit.setPromotionUser(getAsString(vProperty.get("promotionUser")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
         apartmentUnit.setAddressTown(getAsString(vApartmentUnit.get("addressTown")));
@@ -455,7 +461,7 @@ public class DAODataFillUtil {
         apartmentUnit.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
         apartmentUnit.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
         apartmentUnit.setOwnership(getAsString(vProperty.get("ownership")));
-        apartmentUnit.setOwners(getAsString(vProperty.get("owners")));
+        apartmentUnit.setOwners(getAsJsonArray(vProperty.get("owners")));
         apartmentUnit.setNote(getAsString(vProperty.get("note")));
         apartmentUnit.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
         apartmentUnit.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
@@ -486,6 +492,8 @@ public class DAODataFillUtil {
         apartmentUnit.setSourceType(getAsString(vProperty.get("sourceType")));
         apartmentUnit.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         apartmentUnit.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
+        apartmentUnit.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
+        apartmentUnit.setPromotionUser(getAsString(vProperty.get("promotionUser")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
         apartmentUnit.setAddressTown(getAsString(vApartmentUnit.get("addressTown")));
@@ -1001,7 +1009,7 @@ public class DAODataFillUtil {
         property.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
         property.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
         property.setOwnership(getAsString(vProperty.get("ownership")));
-        property.setOwners(getAsString(vProperty.get("owners")));
+        property.setOwners(getAsJsonArray(vProperty.get("owners")));
         property.setNote(getAsString(vProperty.get("note")));
         property.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
         property.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
@@ -1033,6 +1041,8 @@ public class DAODataFillUtil {
         property.setSourceType(getAsString(vProperty.get("sourceType")));
         property.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         property.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
+        property.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
+        property.setPromotionUser(getAsString(vProperty.get("promotionUser")));
         return property;
     }
 
@@ -1223,7 +1233,7 @@ public class DAODataFillUtil {
         land.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
         land.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
         land.setOwnership(getAsString(vProperty.get("ownership")));
-        land.setOwners(getAsString(vProperty.get("owners")));
+        land.setOwners(getAsJsonArray(vProperty.get("owners")));
         land.setNote(getAsString(vProperty.get("note")));
         land.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
         land.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
@@ -1255,6 +1265,8 @@ public class DAODataFillUtil {
         land.setSourceType(getAsString(vProperty.get("sourceType")));
         land.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         land.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
+        land.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
+        land.setPromotionUser(getAsString(vProperty.get("promotionUser")));
 
         land.setName(getAsString(vLand.get("name")));
         land.setAddressAssessmentNo(getAsString(vLand.get("addressAssessmentNo")));
@@ -1330,7 +1342,7 @@ public class DAODataFillUtil {
         land.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
         land.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
         land.setOwnership(getAsString(vProperty.get("ownership")));
-        land.setOwners(getAsString(vProperty.get("owners")));
+        land.setOwners(getAsJsonArray(vProperty.get("owners")));
         land.setNote(getAsString(vProperty.get("note")));
         land.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
         land.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
@@ -1361,6 +1373,8 @@ public class DAODataFillUtil {
         land.setSourceType(getAsString(vProperty.get("sourceType")));
         land.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         land.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
+        land.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
+        land.setPromotionUser(getAsString(vProperty.get("promotionUser")));
 
         land.setName(getAsString(vLand.get("name")));
         land.setAddressAssessmentNo(getAsString(vLand.get("addressAssessmentNo")));
@@ -1489,7 +1503,7 @@ public class DAODataFillUtil {
         commercial.setRentAgentId(getAsString(vProperty.get("rentAgentId")));
         commercial.setSellAgentId(getAsString(vProperty.get("sellAgentId")));
         commercial.setOwnership(getAsString(vProperty.get("ownership")));
-        commercial.setOwners(getAsString(vProperty.get("owners")));
+        commercial.setOwners(getAsJsonArray(vProperty.get("owners")));
         commercial.setNote(getAsString(vProperty.get("note")));
         commercial.setPreviewImageUrl(getAsString(vProperty.get("previewImageUrl")));
         commercial.setObsoleteURL(getAsString(vProperty.get("obsoleteURL")));
@@ -1502,6 +1516,8 @@ public class DAODataFillUtil {
         commercial.setCreatedAt(getAsLong(vProperty.get("createdAt")));
         commercial.setCreatedBy(getAsString(vProperty.get("createdBy")));
         commercial.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
+        commercial.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
+        commercial.setPromotionUser(getAsString(vProperty.get("promotionUser")));
 
         commercial.setName(getAsString(vCommercial.get("name")));
         commercial.setAddress(getAsString(vCommercial.get("address")));

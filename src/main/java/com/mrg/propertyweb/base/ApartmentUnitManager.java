@@ -161,8 +161,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             String ownership = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOwnership());
             apartmentUnit.setOwnership(ownership);
 
-            String owners = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOwners());
-            apartmentUnit.setOwners(owners);
+          
 
             String note = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getNote());
             apartmentUnit.setNote(note);
@@ -367,8 +366,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             String ownership = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOwnership());
             apartmentUnit.setOwnership(ownership);
 
-            String owners = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOwners());
-            apartmentUnit.setOwners(owners);
+          
 
             String note = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getNote());
             apartmentUnit.setNote(note);
