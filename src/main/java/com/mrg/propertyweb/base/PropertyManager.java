@@ -428,9 +428,9 @@ public class PropertyManager implements IPropertyManager {
                 if (propertyInspectionStatus.isEmpty()) {
                     throw new CustomException(522, "Action not allowed. Property Inspection Status is empty.", "ValidationFailed", "propertyInspectionStatus");
                 }
-                if (propertyGrade.isEmpty()) {
-                    throw new CustomException(522, "Action not allowed. Property Grade is empty.", "ValidationFailed", "propertyGrade");
-                }
+//                if (propertyGrade.isEmpty()) {
+//                    throw new CustomException(522, "Action not allowed. Property Grade is empty.", "ValidationFailed", "propertyGrade");
+//                }
                 if (!property.isLocationVerified()) {
                     throw new CustomException(522, "Action not allowed.  Location is not verified.", "ValidationFailed", "LocationVerified");
                 }
