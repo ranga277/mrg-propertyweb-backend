@@ -170,7 +170,6 @@ public class DAOHouse implements IDAOHouse {
             params.put("caRequired", house.isCaRequired());
             params.put("promotionUser", house.getPromotionUser());
             params.put("inspectionUser", house.getInspectionUser());
-          
 
             String qString = "CREATE (h:House {"
                     + "pid:$pid, "
@@ -269,7 +268,7 @@ public class DAOHouse implements IDAOHouse {
                     + "caRequired:$caRequired,"
                     + "availableAt:$availableAt, "
                     + "promotionUser:$promotionUser, "
-                    + "inspectionUser:$inspectionUser, "                    
+                    + "inspectionUser:$inspectionUser, "
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
                     + "updatedAt:0, "
@@ -534,10 +533,8 @@ public class DAOHouse implements IDAOHouse {
             params.put("sourceType", house.getSourceType());
             params.put("sourceData", gson.toJson(house.getSourceData()));
             params.put("caRequired", house.isCaRequired());
-             params.put("promotionUser", house.getPromotionUser());
+            params.put("promotionUser", house.getPromotionUser());
             params.put("inspectionUser", house.getInspectionUser());
-          
-                   
 
             String deleteQString = "MATCH (h:House {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
@@ -642,13 +639,12 @@ public class DAOHouse implements IDAOHouse {
                     + "p.aestheticDesignFeatures = $aestheticDesignFeatures, "
                     + "p.inspectionArrangements = $inspectionArrangements, "
                     + "p.availableAt = $availableAt, "
-                        + "p.promotionUser = $promotionUser, "
-                    + "p.inspectionUser = $inspectionUser, "                    
+                    + "p.promotionUser = $promotionUser, "
+                    + "p.inspectionUser = $inspectionUser, "
                     + "p.sourceType = $sourceType, "
                     + "p.sourceData = $sourceData, "
                     + "p.caRequired = $caRequired, "
                     + "p.updatedAt = $updatedAt";
-            
 
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && house.getSellInformation() != null) {
                 params.put("paymentStatusSI", house.getSellInformation().getPaymentStatus());
