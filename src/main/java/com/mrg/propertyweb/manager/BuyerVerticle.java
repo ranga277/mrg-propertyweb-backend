@@ -229,17 +229,19 @@ public class BuyerVerticle extends AbstractVerticle {
 
     private JsonArray buyerRequirementMatchListById(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
-        return buyerManager.buyerRequirementMatchList(request.getString("buyerRequirementId"), listRequest.getSkip(), listRequest.getLimit());
+        return buyerManager.buyerRequirementMatchList(request.getString("buyerRequirementId"), listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
     }
 
     private JsonObject buyerRequirementMatchCount(JsonObject request) throws CustomException {
-        DOListCountResult result = buyerManager.buyerRequirementMatchCount(request.getString("buyerRequirementId"));
+        DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
+        System.out.println(listRequest.getFilterData());
+        DOListCountResult result = buyerManager.buyerRequirementMatchCount(request.getString("buyerRequirementId"), listRequest.getFilterData());
         return new JsonObject(gson.toJson(result));
     }
 
     private JsonArray buyerRequirementMatchList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
-        return buyerManager.buyerRequirementMatchList(request, listRequest.getSkip(), listRequest.getLimit());
+        return buyerManager.buyerRequirementMatchList(request, listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
     }
 
     private JsonObject buyerRequirementShare(JsonObject request) throws CustomException {

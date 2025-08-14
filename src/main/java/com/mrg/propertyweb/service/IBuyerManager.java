@@ -166,20 +166,22 @@ public interface IBuyerManager {
      * @param buyerRequirementId
      * @param skip
      * @param limit
+     * @param filterData
      * @return search list
      * @throws CustomException
      */
-    public JsonArray buyerRequirementMatchList(String buyerRequirementId, int skip, int limit) throws CustomException;
+    public JsonArray buyerRequirementMatchList(String buyerRequirementId, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     /**
      *
      * get buyer requirement match count
      *
      * @param buyerRequirementId
+     * @param filterData
      * @return buyer requirement count
      * @throws CustomException
      */
-    public DOListCountResult buyerRequirementMatchCount(String buyerRequirementId) throws CustomException;
+    public DOListCountResult buyerRequirementMatchCount(String buyerRequirementId, List<DOPropertyFilter> filterData) throws CustomException;
 
     /**
      * get buyer requirement match list
@@ -187,10 +189,13 @@ public interface IBuyerManager {
      * @param buyerRequirement
      * @param skip
      * @param limit
+     * @param filterData
+     * @param orderFields
+     * @param isDescending
      * @return search list
      * @throws CustomException
      */
-    public JsonArray buyerRequirementMatchList(JsonObject buyerRequirement, int skip, int limit) throws CustomException;
+    public JsonArray buyerRequirementMatchList(JsonObject buyerRequirement, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     /**
      * get buyer requirement share list

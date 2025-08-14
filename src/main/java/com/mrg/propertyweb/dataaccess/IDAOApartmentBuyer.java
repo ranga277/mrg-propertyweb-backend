@@ -8,7 +8,9 @@ package com.mrg.propertyweb.dataaccess;
 import com.mrg.propertyweb.dataobject.DOApartmentBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOApartmentUnitShare;
 import com.mrg.propertyweb.exceptions.CustomException;
+import com.mrg.propertyweb.filters.DOPropertyFilter;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -26,9 +28,9 @@ public interface IDAOApartmentBuyer {
 
     public boolean isExistsByBuyerRequirementId(String buyerRequirementId) throws CustomException;
 
-    public ArrayList<DOApartmentUnitShare> buyerRequirementMatchList(DOApartmentBuyerRequirement apartmentBuyerRequirement, int skip, int limit) throws CustomException;
+    public ArrayList<DOApartmentUnitShare> buyerRequirementMatchList(DOApartmentBuyerRequirement apartmentBuyerRequirement, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
-    public int buyerRequirementMatchCount(DOApartmentBuyerRequirement apartmentBuyerRequirement) throws CustomException;
+    public int buyerRequirementMatchCount(DOApartmentBuyerRequirement apartmentBuyerRequirement, List<DOPropertyFilter> filterData) throws CustomException;
 
     public ArrayList<DOApartmentUnitShare> buyerRequirementShareList(String buyerRequirementId) throws CustomException;
 

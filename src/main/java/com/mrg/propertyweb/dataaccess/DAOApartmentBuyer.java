@@ -16,11 +16,15 @@ import com.mrg.propertyweb.dataobject.DOLocation;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.exceptions.InvalidInputException;
+import com.mrg.propertyweb.filters.AdvancedFilterUtil;
+import com.mrg.propertyweb.filters.DOPropertyFilter;
+import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
@@ -410,7 +414,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
     }
 
     @Override
-    public ArrayList<DOApartmentUnitShare> buyerRequirementMatchList(DOApartmentBuyerRequirement apartmentBuyerRequirement, int skip, int limit) throws CustomException {
+    public ArrayList<DOApartmentUnitShare> buyerRequirementMatchList(DOApartmentBuyerRequirement apartmentBuyerRequirement, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
         try {
 
             String queryString = "MATCH (au:ApartmentUnit)-[HAS_PROPERTY]-> (p:Property)";
@@ -423,7 +427,8 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
                     //rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
 
-                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(si:SellInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
+                    //  queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(si:SellInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
+                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(si:SellInformation)  WHERE p.deleted = false ";
                     if (apartmentBuyerRequirement.isBudgetFilter()) {
 
                         if (apartmentBuyerRequirement.getBudgetMin() > 0) {
@@ -439,7 +444,9 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                 case DataUtil.TRANSACTION_TYPE_RENT:
                     rentOrSell.add(DataUtil.TRANSACTION_TYPE_RENT);
                     //rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
-                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ri:RentInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
+                    //queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ri:RentInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
+                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ri:RentInformation)  WHERE p.deleted = false ";
+
                     if (apartmentBuyerRequirement.isBudgetFilter()) {
 
                         if (apartmentBuyerRequirement.getBudgetMin() > 0) {
@@ -545,9 +552,31 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
 
                 }
             }
+            String whereClause = "";
+            if (filterData != null && !filterData.isEmpty()) {
+                whereClause = AdvancedFilterUtil.generateWhereClause((ArrayList<DOPropertyFilter>) filterData);
+            }
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " AND " + whereClause;
+            }
 
-            queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + apartmentBuyerRequirement.getBuyerRequirementId() + "'} ) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(osi:SellInformation) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ori:RentInformation) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId})  RETURN DISTINCT au,p,pr,r,ori,osi,s,ra,sa ORDER BY p.propertyId DESC";
+            queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + apartmentBuyerRequirement.getBuyerRequirementId() + "'} )" + " OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(osi:SellInformation) OPTIONAL MATCH (p)" + " -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ori:RentInformation) "
+                    + "OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH " + " (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) ";
 
+            queryString = queryString + "RETURN DISTINCT au,p,pr,r,ori,osi,s,ra,sa ";
+
+            if (orderFields != null && !orderFields.isEmpty()) {
+                String orderStr = String.join(",", orderFields);
+                queryString = queryString + "ORDER BY " + orderStr;
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            } else {
+                queryString = queryString + "ORDER BY p.propertyId";
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            }
             if (limit > 0) {
                 queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
             }
@@ -619,7 +648,7 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
     }
 
     @Override
-    public int buyerRequirementMatchCount(DOApartmentBuyerRequirement apartmentBuyerRequirement) throws CustomException {
+    public int buyerRequirementMatchCount(DOApartmentBuyerRequirement apartmentBuyerRequirement, List<DOPropertyFilter> filterData) throws CustomException {
         try {
 
             String queryString = "MATCH (au:ApartmentUnit)-[HAS_PROPERTY]-> (p:Property)";
@@ -632,7 +661,9 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     rentOrSell.add(DataUtil.TRANSACTION_TYPE_SELL);
                     //rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
 
-                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(si:SellInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
+//                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(si:SellInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
+                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(si:SellInformation) WHERE p.deleted = false ";
+
                     if (apartmentBuyerRequirement.isBudgetFilter()) {
 
                         if (apartmentBuyerRequirement.getBudgetMin() > 0) {
@@ -648,7 +679,10 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                 case DataUtil.TRANSACTION_TYPE_RENT:
                     rentOrSell.add(DataUtil.TRANSACTION_TYPE_RENT);
                     //rentOrSell.add(DataUtil.TRANSACTION_TYPE_BOTH);
-                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ri:RentInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
+
+//                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ri:RentInformation) WHERE p.deleted = false and p.status IN ['" + DataUtil.STATUS_READY_TO_SELL + "', '" + DataUtil.STATUS_SALE_CONFIRMED + "'] ";
+                    queryString = queryString + " MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ri:RentInformation) WHERE p.deleted = false ";
+
                     if (apartmentBuyerRequirement.isBudgetFilter()) {
 
                         if (apartmentBuyerRequirement.getBudgetMin() > 0) {
@@ -753,6 +787,13 @@ public class DAOApartmentBuyer implements IDAOApartmentBuyer {
                     }
 
                 }
+            }
+            String whereClause = "";
+            if (filterData != null && !filterData.isEmpty()) {
+                whereClause = AdvancedFilterUtil.generateWhereClause((ArrayList<DOPropertyFilter>) filterData);
+            }
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " AND " + whereClause;
             }
 
             queryString = locationString + queryString + afterQuery + " OPTIONAL MATCH (p) -[r:R_SHARE]-(br:BuyerRequirement{buyerRequirementId:'" + apartmentBuyerRequirement.getBuyerRequirementId() + "'} ) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_SELL_INFORMATION + "]-(osi:SellInformation) OPTIONAL MATCH (p) -[:" + DAOCommonDataUtil.R_RENT_INFORMATION + "]-(ori:RentInformation) OPTIONAL MATCH (au)-[" + DAOCommonDataUtil.R_PROJECT + "]->(pr:ApartmentProject) OPTIONAL MATCH (p)-[" + DAOCommonDataUtil.R_SELLER + "]->(s:Seller) OPTIONAL MATCH (sa:Agent {agentId: p.sellAgentId}) OPTIONAL MATCH (ra:Agent {agentId: p.rentAgentId}) RETURN COUNT(DISTINCT p) AS propertyCount";
