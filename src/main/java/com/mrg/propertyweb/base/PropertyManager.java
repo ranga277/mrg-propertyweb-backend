@@ -411,7 +411,7 @@ public class PropertyManager implements IPropertyManager {
 
                 String commissionAgreementStatus = InputValidatorUtil.fillDefaultPropertyValues(property.getCommissionAgreementStatus());
                 String propertyInspectionStatus = InputValidatorUtil.fillDefaultPropertyValues(property.getPropertyInspectionStatus());
-                String propertyGrade = InputValidatorUtil.fillDefaultPropertyValues(property.getPropertyGrade());
+//                String propertyGrade = InputValidatorUtil.fillDefaultPropertyValues(property.getPropertyGrade());
                 //double promotionalTargetBudget = property.getPromotionalTargetBudget();
                 //long promotionDeadline = property.getPromotionDeadline();
 

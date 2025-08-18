@@ -481,7 +481,7 @@ public class BuyerHandler {
     private void handleBuyerRequirementMatchCount(RoutingContext ctx) {
         HttpServerResponse response = ctx.response();
         String buyerRequirementId = ctx.request().getParam("buyerRequirementId");
-        JsonObject reqObj = new JsonObject();
+        JsonObject reqObj = ctx.body().asJsonObject();
         reqObj.put("buyerRequirementId", buyerRequirementId);
         JsonObject msg = EventBusMessageUtil.buildMessage("buyer_requirement.match_count", reqObj);
         vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {

@@ -5,10 +5,14 @@
  */
 package com.mrg.propertyweb.dataaccess;
 
+import com.mrg.propertyweb.dataobject.DOHouseBuyerRequirement;
+import com.mrg.propertyweb.dataobject.DOHouseShare;
 import com.mrg.propertyweb.dataobject.DOLandBuyerRequirement;
 import com.mrg.propertyweb.dataobject.DOLandShare;
 import com.mrg.propertyweb.exceptions.CustomException;
+import com.mrg.propertyweb.filters.DOPropertyFilter;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -26,9 +30,9 @@ public interface IDAOLandBuyer {
 
     public boolean isExistsByBuyerRequirementId(String buyerRequirementId) throws CustomException;
 
-    public ArrayList<DOLandShare> buyerRequirementMatchList(DOLandBuyerRequirement landBuyerRequirement, int skip, int limit) throws CustomException;
+    public ArrayList<DOLandShare> buyerRequirementMatchList(DOLandBuyerRequirement landBuyerRequirement, int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
-    public int buyerRequirementMatchCount(DOLandBuyerRequirement landBuyerRequirement) throws CustomException;
+    public int buyerRequirementMatchCount(DOLandBuyerRequirement landBuyerRequirement, List<DOPropertyFilter> filterData) throws CustomException;
 
     public ArrayList<DOLandShare> buyerRequirementShareList(String buyerRequirementId) throws CustomException;
 
