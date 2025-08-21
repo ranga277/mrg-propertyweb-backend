@@ -20,7 +20,7 @@ public interface IDAOHouse {
 
     public String create(String userId, DOHouse house, ArrayList<DOPredefinedDocument> predefinedDocuments, int noOfRooms, int noOfBathrooms) throws CustomException;
 
-    public void update(DOHouse house, int noOfRooms, int noOfBathrooms) throws CustomException;
+    public void update(DOHouse house, int noOfRooms, int noOfBathrooms , ArrayList<DOPredefinedDocument> predefinedDocuments ) throws CustomException;
 
     public DOHouse get(String pid) throws CustomException;
 
