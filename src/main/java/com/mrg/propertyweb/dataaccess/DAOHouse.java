@@ -752,9 +752,10 @@ public class DAOHouse implements IDAOHouse {
             if (predefinedDocuments != null && !predefinedDocuments.isEmpty()) {
                 Set<String> existingDoc = new HashSet<>();
                 if (house.getDocuments() != null) {
+                    System.out.println(house.getDocuments());
                     for (int i = 0; i < house.getDocuments().size(); i++) {
                         DODocument doc = house.getDocuments().get(i);
-                        existingDoc.add(doc.getDocumentId());
+                        existingDoc.add(doc.getName());
                     }
                 }
               
