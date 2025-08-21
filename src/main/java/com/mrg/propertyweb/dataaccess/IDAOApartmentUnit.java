@@ -20,7 +20,7 @@ public interface IDAOApartmentUnit {
 
     public String create(String userId, DOApartmentUnit apartmentUnit, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException;
 
-    public void update(DOApartmentUnit apartmentUnit) throws CustomException;
+    public void update(DOApartmentUnit apartmentUnit, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException;
 
     public DOApartmentUnit get(String pid) throws CustomException;
 

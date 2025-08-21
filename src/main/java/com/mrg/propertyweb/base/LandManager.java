@@ -157,8 +157,6 @@ public class LandManager implements ILandManager {
             String ownership = InputValidatorUtil.fillDefaultPropertyValues(land.getOwnership());
             land.setOwnership(ownership);
 
-          
-
             String note = InputValidatorUtil.fillDefaultPropertyValues(land.getNote());
             land.setNote(note);
 
@@ -242,7 +240,7 @@ public class LandManager implements ILandManager {
      */
     @Override
     public DOLand update(String userId, DOLand land) throws CustomException {
-
+        String propertyClass = DataUtil.PROPERTY_CLASS_LAND;
         daoLand = daoFactory.getLandDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
@@ -341,7 +339,6 @@ public class LandManager implements ILandManager {
             String ownership = InputValidatorUtil.fillDefaultPropertyValues(land.getOwnership());
             land.setOwnership(ownership);
 
-          
             String note = InputValidatorUtil.fillDefaultPropertyValues(land.getNote());
             land.setNote(note);
 
@@ -376,6 +373,7 @@ public class LandManager implements ILandManager {
 
                 }
             }
+            ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, land.getRentOrSell());
 
             if (land.isHouseAtLandValue()) {
                 if (!landData.isHouseAtLandValue()) {
@@ -400,7 +398,7 @@ public class LandManager implements ILandManager {
                 }
             }
 
-            daoLand.update(land);
+            daoLand.update(land, predefinedDocuments);
 
             if (land.getStatus().equals(DataUtil.STATUS_INCOMPLETED)) {
                 daoProperty.setStatus(pid, DataUtil.STATUS_REGISTERED);

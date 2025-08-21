@@ -23,8 +23,10 @@ import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -365,10 +367,11 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
      * @throws CustomException
      */
     @Override
-    public void update(DOApartmentUnit apartmentUnit) throws CustomException {
+    public void update(DOApartmentUnit apartmentUnit ,ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
+            
 
             Map<String, Object> params = new HashMap<>();
             params.put("pid", apartmentUnit.getPid());
@@ -592,6 +595,25 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                 for (DOApartmentUnitParking apartmentUnitParking : apartmentUnit.getParkings()) {
                     qString += ",(au) -[:" + DAOCommonDataUtil.R_PARKING + "]->(:ApartmentUnitParking  {covered:'" + apartmentUnitParking.getCovered() + "', identification:'" + apartmentUnitParking.getIdentification() + "'} )";
                 }
+            }
+                 if (predefinedDocuments != null && !predefinedDocuments.isEmpty()) {
+                Set<String> existingDoc = new HashSet<>();
+                if (apartmentUnit.getDocuments() != null) {
+                    System.out.println(apartmentUnit.getDocuments());
+                    for (int i = 0; i < apartmentUnit.getDocuments().size(); i++) {
+                        DODocument doc = apartmentUnit.getDocuments().get(i);
+                        existingDoc.add(doc.getName());
+                    }
+                }
+
+                for (int i = 0; i < predefinedDocuments.size(); i++) {
+                    DOPredefinedDocument predefinedDocument = predefinedDocuments.get(i);
+                    if (!existingDoc.contains(predefinedDocument.getDocumentName())) {
+                        String preferedId = UUID.randomUUID().toString();
+                     qString += ",(au) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" +apartmentUnit.getPid() + "', remark:'', name:'" + predefinedDocument.getDocumentName() + "',description:'" + predefinedDocument.getDocumentDescription() + "',type:'" + predefinedDocument.getPropertyClass() + "_" + predefinedDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,predefined:true,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
+                    }
+                }
+
             }
 
             if (apartmentUnit.getDocuments() != null && !apartmentUnit.getDocuments().isEmpty()) {

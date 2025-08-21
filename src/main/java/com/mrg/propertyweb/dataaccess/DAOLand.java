@@ -22,8 +22,10 @@ import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -389,7 +391,7 @@ public class DAOLand implements IDAOLand {
      * @throws CustomException
      */
     @Override
-    public void update(DOLand land) throws CustomException {
+    public void update(DOLand land, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
@@ -669,6 +671,25 @@ public class DAOLand implements IDAOLand {
                 for (DODistance distance : land.getMetroStations()) {
                     qString += ",(l) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
                 }
+            }
+             if (predefinedDocuments != null && !predefinedDocuments.isEmpty()) {
+                Set<String> existingDoc = new HashSet<>();
+                if (land.getDocuments() != null) {
+                    System.out.println(land.getDocuments());
+                    for (int i = 0; i < land.getDocuments().size(); i++) {
+                        DODocument doc = land.getDocuments().get(i);
+                        existingDoc.add(doc.getName());
+                    }
+                }
+
+                for (int i = 0; i < predefinedDocuments.size(); i++) {
+                    DOPredefinedDocument predefinedDocument = predefinedDocuments.get(i);
+                    if (!existingDoc.contains(predefinedDocument.getDocumentName())) {
+                        String preferedId = UUID.randomUUID().toString();
+                       qString += ",(l) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" + land.getPid() + "', remark:'', name:'" + predefinedDocument.getDocumentName() + "',description:'" + predefinedDocument.getDocumentDescription() + "',type:'" + predefinedDocument.getPropertyClass() + "_" + predefinedDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,predefined:true,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
+                    }
+                }
+
             }
 
             if (!land.getDocuments().isEmpty()) {

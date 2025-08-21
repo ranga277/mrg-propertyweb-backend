@@ -20,7 +20,7 @@ public interface IDAOLand {
 
     public String create(String userId, DOLand land, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException;
 
-    public void update(DOLand land) throws CustomException;
+    public void update(DOLand land, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException;
 
     public void updateReference(DOLand land) throws CustomException;
 

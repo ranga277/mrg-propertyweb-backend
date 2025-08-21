@@ -261,8 +261,10 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
         IDAOApartmentProject daoApartmentProject = daoFactory.getApartmentProjectDAO();
+         IDAOProperty daoProperty = daoFactory.getPropertyDAO();
 
         try {
+             String propertyClass = DataUtil.PROPERTY_CLASS_APARTMENT;
 
             if (apartmentUnit == null) {
                 throw new InvalidInputException("Invalid input data");
@@ -381,6 +383,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
             //apartmentUnit.setViews(views);
             String occupation = InputValidatorUtil.fillDefaultPropertyValues(apartmentUnit.getOccupation());
             apartmentUnit.setOccupation(occupation);
+             ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, apartmentUnit.getRentOrSell());
 
             ArrayList<DODocument> layouts = apartmentUnit.getUnitLayouts();
             if (layouts != null && !layouts.isEmpty()) {
@@ -425,7 +428,7 @@ public class ApartmentUnitManager implements IApartmentUnitManager {
 
                 }
             }
-            daoApartment.update(apartmentUnit);
+            daoApartment.update(apartmentUnit, predefinedDocuments);
 
             return daoApartment.get(pid);
 

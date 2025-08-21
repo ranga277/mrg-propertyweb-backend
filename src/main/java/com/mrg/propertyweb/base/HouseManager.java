@@ -473,7 +473,7 @@ public class HouseManager implements IHouseManager {
                 noOfBathrooms += floor.getNoOfAttachedBathrooms();
                 noOfRooms += floor.getNoOfBedRooms();
             }
-  ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, house.getRentOrSell());
+            ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, house.getRentOrSell());
             if (house.isHouseAtLandValue()) {
                 if (!houseData.isHouseAtLandValue()) {
                     IDAOLand daoLand = daoFactory.getLandDAO();
