@@ -758,7 +758,7 @@ public class DAOHouse implements IDAOHouse {
                         existingDoc.add(doc.getName());
                     }
                 }
-              
+
                 for (int i = 0; i < predefinedDocuments.size(); i++) {
                     DOPredefinedDocument predefinedDocument = predefinedDocuments.get(i);
                     if (!existingDoc.contains(predefinedDocument.getDocumentName())) {
@@ -766,7 +766,7 @@ public class DAOHouse implements IDAOHouse {
                         qString += ",(h) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" + house.getPid() + "', remark:'', name:'" + predefinedDocument.getDocumentName() + "',description:'" + predefinedDocument.getDocumentDescription() + "',type:'" + predefinedDocument.getPropertyClass() + "_" + predefinedDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,predefined:true,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
                     }
                 }
-               
+
             }
 
             if (!house.getDocuments().isEmpty()) {
