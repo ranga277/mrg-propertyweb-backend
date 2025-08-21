@@ -23,8 +23,10 @@ import com.mrg.propertyweb.util.DataUtil;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -432,10 +434,11 @@ public class DAOHouse implements IDAOHouse {
      * @param house
      * @param noOfRooms
      * @param noOfBathrooms
+     * @param predefinedDocuments
      * @throws CustomException
      */
     @Override
-    public void update(DOHouse house, int noOfRooms, int noOfBathrooms) throws CustomException {
+    public void update(DOHouse house, int noOfRooms, int noOfBathrooms, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
@@ -745,6 +748,24 @@ public class DAOHouse implements IDAOHouse {
                     }
                     qString += ",(h) -[:" + DAOCommonDataUtil.R_FLOOR + "]->(:HouseFloor  {name:'" + floor.getName() + "', ground:'" + floor.getGround() + "', noOfBedRooms:" + floor.getNoOfBedRooms() + ", noOfAttachedBathrooms:" + floor.getNoOfAttachedBathrooms() + ", noOfCommonBathrooms:" + floor.getNoOfCommonBathrooms() + ", noOfACs:" + floor.getNoOfACs() + ", others:'" + floor.getOthers() + "'} )";
                 }
+            }
+            if (predefinedDocuments != null && !predefinedDocuments.isEmpty()) {
+                Set<String> existingDoc = new HashSet<>();
+                if (house.getDocuments() != null) {
+                    for (int i = 0; i < house.getDocuments().size(); i++) {
+                        DODocument doc = house.getDocuments().get(i);
+                        existingDoc.add(doc.getDocumentId());
+                    }
+                }
+              
+                for (int i = 0; i < predefinedDocuments.size(); i++) {
+                    DOPredefinedDocument predefinedDocument = predefinedDocuments.get(i);
+                    if (!existingDoc.contains(predefinedDocument.getDocumentName())) {
+                        String preferedId = UUID.randomUUID().toString();
+                        qString += ",(h) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" + house.getPid() + "', remark:'', name:'" + predefinedDocument.getDocumentName() + "',description:'" + predefinedDocument.getDocumentDescription() + "',type:'" + predefinedDocument.getPropertyClass() + "_" + predefinedDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,predefined:true,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
+                    }
+                }
+               
             }
 
             if (!house.getDocuments().isEmpty()) {

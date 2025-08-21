@@ -289,7 +289,8 @@ public class HouseManager implements IHouseManager {
      */
     @Override
     public DOHouse update(String userId, DOHouse house) throws CustomException {
-
+         
+        String propertyClass = DataUtil.PROPERTY_CLASS_HOUSE;
         daoHouse = daoFactory.getHouseDAO();
         IDAODocument daoDocument = daoFactory.getDocumentDAO();
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
@@ -472,7 +473,7 @@ public class HouseManager implements IHouseManager {
                 noOfBathrooms += floor.getNoOfAttachedBathrooms();
                 noOfRooms += floor.getNoOfBedRooms();
             }
-
+  ArrayList<DOPredefinedDocument> predefinedDocuments = daoProperty.predefinedDocumentListByClassAndType(propertyClass, house.getRentOrSell());
             if (house.isHouseAtLandValue()) {
                 if (!houseData.isHouseAtLandValue()) {
                     IDAOLand daoLand = daoFactory.getLandDAO();
@@ -496,7 +497,7 @@ public class HouseManager implements IHouseManager {
                 }
             }
 
-            daoHouse.update(house, noOfRooms, noOfBathrooms);
+            daoHouse.update(house, noOfRooms, noOfBathrooms, predefinedDocuments);
 
             if (house.getStatus().equals(DataUtil.STATUS_INCOMPLETED)) {
                 daoProperty.setStatus(pid, DataUtil.STATUS_REGISTERED);
