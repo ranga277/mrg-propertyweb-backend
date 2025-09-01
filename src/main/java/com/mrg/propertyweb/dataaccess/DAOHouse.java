@@ -150,6 +150,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("sameAsOwner", house.isSameAsOwner());
             params.put("isLocationCanShare", house.isIsLocationCanShare());
             params.put("commissionAgreementStatus", house.getCommissionAgreementStatus());
+            params.put("caStatusType", house.getCaStatusType());
             params.put("propertyInspectionStatus", house.getPropertyInspectionStatus());
             params.put("propertyInspectionInformedMethod", house.getCommissionAgreementInformedMethod());
             params.put("propertyGrade", house.getPropertyGrade());
@@ -170,6 +171,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("sourceType", house.getSourceType());
             params.put("sourceData", gson.toJson(house.getSourceData()));
             params.put("caRequired", house.isCaRequired());
+            params.put("caType", house.getCaType());
             params.put("promotionUser", house.getPromotionUser());
             params.put("inspectionUser", house.getInspectionUser());
 
@@ -252,6 +254,7 @@ public class DAOHouse implements IDAOHouse {
                     + "keyIsAvailable:$keyIsAvailable,"
                     + "isLocationCanShare: $isLocationCanShare,"
                     + "commissionAgreementStatus:$commissionAgreementStatus, "
+                    + "caStatusType:$caStatusType, "
                     + "propertyInspectionStatus:$propertyInspectionStatus, "
                     + "propertyInspectionInformedMethod:$propertyInspectionInformedMethod, "
                     + "propertyGrade:$propertyGrade, "
@@ -268,6 +271,7 @@ public class DAOHouse implements IDAOHouse {
                     + "sourceType:$sourceType,"
                     + "sourceData:$sourceData,"
                     + "caRequired:$caRequired,"
+                    + "caType:$caType,"
                     + "availableAt:$availableAt, "
                     + "promotionUser:$promotionUser, "
                     + "inspectionUser:$inspectionUser, "
@@ -516,6 +520,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("isLocationCanShare", house.isIsLocationCanShare());
             params.put("updatedAt", currentTime);
             params.put("commissionAgreementStatus", house.getCommissionAgreementStatus());
+            params.put("caStatusType", house.getCaType());
             params.put("propertyInspectionStatus", house.getPropertyInspectionStatus());
             params.put("propertyInspectionInformedMethod", house.getCommissionAgreementInformedMethod());
             params.put("propertyGrade", house.getPropertyGrade());
@@ -536,6 +541,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("sourceType", house.getSourceType());
             params.put("sourceData", gson.toJson(house.getSourceData()));
             params.put("caRequired", house.isCaRequired());
+            params.put("caType", house.getCaType());
             params.put("promotionUser", house.getPromotionUser());
             params.put("inspectionUser", house.getInspectionUser());
 
@@ -628,6 +634,7 @@ public class DAOHouse implements IDAOHouse {
                     + "p.keyIsAvailable = $keyIsAvailable, "
                     + "p.isLocationCanShare = $isLocationCanShare, "
                     + "p.commissionAgreementStatus = $commissionAgreementStatus, "
+                    + "p.caStatusType = $caStatusType, "
                     + "p.propertyInspectionStatus = $propertyInspectionStatus, "
                     + "p.propertyInspectionInformedMethod = $propertyInspectionInformedMethod, "
                     + "p.propertyGrade = $propertyGrade, "
@@ -647,6 +654,7 @@ public class DAOHouse implements IDAOHouse {
                     + "p.sourceType = $sourceType, "
                     + "p.sourceData = $sourceData, "
                     + "p.caRequired = $caRequired, "
+                    + "p.caType = $caType, "
                     + "p.updatedAt = $updatedAt";
 
             if ((house.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && house.getSellInformation() != null) {

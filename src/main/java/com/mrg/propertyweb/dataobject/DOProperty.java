@@ -33,7 +33,7 @@ public class DOProperty {
     private String sellAgentName;
     private String sellAgentSalutation;
     private String sellAgentMobile;
-    private String ownership;   
+    private String ownership;
     private String note;
     private String propertyClass;
     private ArrayList<String> categories = new ArrayList<>();
@@ -57,6 +57,7 @@ public class DOProperty {
     private String status;
     private String promotionPlanStatus;
     private String commissionAgreementStatus;
+    private String caStatusType;
     private String propertyInspectionStatus;
     private String commissionAgreementInformedMethod;
     private String propertyGrade;
@@ -73,6 +74,7 @@ public class DOProperty {
     private String sourceType;
     private JsonObject sourceData;
     private boolean caRequired;
+    private String caType;
     private long availableAt;
     private long createdAt;
     private String createdBy;
@@ -236,11 +238,9 @@ public class DOProperty {
 //    public String getOwners() {
 //        return owners;
 //    }
-
 //    public void setOwners(String owners) {
 //        this.owners = owners;
 //    }
-
     public String getNote() {
         return note;
     }
@@ -425,6 +425,14 @@ public class DOProperty {
         this.commissionAgreementStatus = commissionAgreementStatus;
     }
 
+    public String getCaStatusType() {
+        return caStatusType;
+    }
+
+    public void setCaStatusType(String caStatusType) {
+        this.caStatusType = caStatusType;
+    }
+
     public String getPropertyInspectionStatus() {
         return propertyInspectionStatus;
     }
@@ -551,6 +559,14 @@ public class DOProperty {
 
     public void setCaRequired(boolean caRequired) {
         this.caRequired = caRequired;
+    }
+
+    public String getCaType() {
+        return caType;
+    }
+
+    public void setCaType(String caType) {
+        this.caType = caType;
     }
 
     public long getAvailableAt() {
