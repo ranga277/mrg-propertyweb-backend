@@ -520,7 +520,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("isLocationCanShare", house.isIsLocationCanShare());
             params.put("updatedAt", currentTime);
             params.put("commissionAgreementStatus", house.getCommissionAgreementStatus());
-            params.put("caStatusType", house.getCaType());
+            params.put("caStatusType", house.getCaStatusType());
             params.put("propertyInspectionStatus", house.getPropertyInspectionStatus());
             params.put("propertyInspectionInformedMethod", house.getCommissionAgreementInformedMethod());
             params.put("propertyGrade", house.getPropertyGrade());
