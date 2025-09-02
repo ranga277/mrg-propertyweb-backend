@@ -136,6 +136,7 @@ public class DAOLand implements IDAOLand {
             params.put("houseAtLandValue", land.isHouseAtLandValue());
             params.put("houseAvailable", land.isHouseAvailable());
             params.put("commissionAgreementStatus", land.getCommissionAgreementStatus());
+            params.put("caStatusType", land.getCaStatusType());
             params.put("propertyInspectionStatus", land.getPropertyInspectionStatus());
             params.put("propertyInspectionInformedMethod", land.getCommissionAgreementInformedMethod());
             params.put("propertyGrade", land.getPropertyGrade());
@@ -153,6 +154,7 @@ public class DAOLand implements IDAOLand {
             params.put("sourceData", gson.toJson(land.getSourceData()));
             params.put("keyIsAvailable", land.isKeyIsAvailable());
             params.put("caRequired", land.isCaRequired());
+            params.put("caType", land.getCaType());
             params.put("promotionUser", land.getPromotionUser());
             params.put("inspectionUser", land.getInspectionUser());
      
@@ -223,6 +225,7 @@ public class DAOLand implements IDAOLand {
                     + "keyIsAvailable:$keyIsAvailable,"
                     + "isLocationCanShare: $isLocationCanShare,"
                     + "commissionAgreementStatus:$commissionAgreementStatus, "
+                    + "caStatusType:$caStatusType, "
                     + "propertyInspectionStatus:$propertyInspectionStatus, "
                     + "propertyInspectionInformedMethod:$propertyInspectionInformedMethod, "
                     + "propertyGrade:$propertyGrade, "
@@ -239,6 +242,7 @@ public class DAOLand implements IDAOLand {
                     + "sourceType:$sourceType,"
                     + "sourceData:$sourceData,"
                     + "caRequired:$caRequired,"
+                    + "caType:$caType, "
                     + "availableAt:$availableAt, "
                     + "promotionUser:$promotionUser, "
                     + "inspectionUser:$inspectionUser, "                   
@@ -465,6 +469,7 @@ public class DAOLand implements IDAOLand {
             params.put("houseAtLandValue", land.isHouseAtLandValue());
             params.put("houseAvailable", land.isHouseAvailable());
             params.put("commissionAgreementStatus", land.getCommissionAgreementStatus());
+            params.put("caStatusType", land.getCaStatusType());
             params.put("propertyInspectionStatus", land.getPropertyInspectionStatus());
             params.put("propertyInspectionInformedMethod", land.getCommissionAgreementInformedMethod());
             params.put("propertyGrade", land.getPropertyGrade());
@@ -483,6 +488,7 @@ public class DAOLand implements IDAOLand {
             params.put("sourceData", gson.toJson(land.getSourceData()));
             params.put("keyIsAvailable", land.isKeyIsAvailable());
             params.put("caRequired", land.isCaRequired());
+            params.put("caType", land.getCaType());
             params.put("promotionUser", land.getPromotionUser());
             params.put("inspectionUser", land.getInspectionUser());
          
@@ -562,6 +568,7 @@ public class DAOLand implements IDAOLand {
                     + "p.keyIsAvailable = $keyIsAvailable, "
                     + "p.isLocationCanShare = $isLocationCanShare, "
                     + "p.commissionAgreementStatus = $commissionAgreementStatus, "
+                    + "p.caStatusType= $caStatusType, "
                     + "p.propertyInspectionStatus = $propertyInspectionStatus, "
                     + "p.propertyInspectionInformedMethod = $propertyInspectionInformedMethod, "
                     + "p.propertyGrade = $propertyGrade, "
@@ -581,6 +588,7 @@ public class DAOLand implements IDAOLand {
                     + "p.sourceType = $sourceType, "
                     + "p.sourceData = $sourceData, "
                     + "p.caRequired = $caRequired, "
+                    + "p.caType = $caType, "
                     + "p.updatedAt = $updatedAt";
 
             if ((land.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && land.getSellInformation() != null) {

@@ -41,6 +41,7 @@ public class DOApartmentUnit extends DOProperty {
     private String occupation;
     private String inspectionPersonName;
     private String inspectionPersonContact;
+    private String inspectionInstruction;
     private ArrayList<String> views = new ArrayList<>();
     private long yearOfConstruction;
 
@@ -266,6 +267,14 @@ public class DOApartmentUnit extends DOProperty {
 
     public void setInspectionPersonContact(String inspectionPersonContact) {
         this.inspectionPersonContact = inspectionPersonContact;
+    }
+
+    public String getInspectionInstruction() {
+        return inspectionInstruction;
+    }
+
+    public void setInspectionInstruction(String inspectionInstruction) {
+        this.inspectionInstruction = inspectionInstruction;
     }
 
     public ArrayList<String> getViews() {

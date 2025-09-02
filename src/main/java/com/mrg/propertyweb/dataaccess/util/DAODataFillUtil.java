@@ -168,6 +168,7 @@ public class DAODataFillUtil {
         house.setAvailableAt(getAsLong(vProperty.get("availableAt")));
         house.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
         house.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
+        house.setCaStatusType(getAsString(vProperty.get("caStatusType")));
         house.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
         house.setCommissionAgreementInformedMethod(getAsString(vProperty.get("propertyInspectionInformedMethod")));
         house.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
@@ -183,6 +184,7 @@ public class DAODataFillUtil {
         house.setSourceType(getAsString(vProperty.get("sourceType")));
         house.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         house.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
+        house.setCaType(getAsString(vProperty.get("caType")));
         house.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
         house.setPromotionUser(getAsString(vProperty.get("promotionUser")));
 
@@ -273,6 +275,7 @@ public class DAODataFillUtil {
         houseShare.setCreatedBy(getAsString(vProperty.get("createdBy")));
         houseShare.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
         houseShare.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
+         houseShare.setCaStatusType(getAsString(vProperty.get("caStatusType")));
         houseShare.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
         houseShare.setCommissionAgreementInformedMethod(getAsString(vProperty.get("propertyInspectionInformedMethod")));
         houseShare.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
@@ -288,6 +291,7 @@ public class DAODataFillUtil {
         houseShare.setSourceType(getAsString(vProperty.get("sourceType")));
         houseShare.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         houseShare.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
+         houseShare.setCaType(getAsString(vProperty.get("caType")));
         houseShare.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
         houseShare.setPromotionUser(getAsString(vProperty.get("promotionUser")));
 
@@ -395,6 +399,7 @@ public class DAODataFillUtil {
         apartmentUnit.setCreatedBy(getAsString(vProperty.get("createdBy")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
         apartmentUnit.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
+        apartmentUnit.setCaStatusType(getAsString(vProperty.get("caStatusType")));
         apartmentUnit.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
         apartmentUnit.setCommissionAgreementInformedMethod(getAsString(vProperty.get("propertyInspectionInformedMethod")));
         apartmentUnit.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
@@ -410,6 +415,7 @@ public class DAODataFillUtil {
         apartmentUnit.setSourceType(getAsString(vProperty.get("sourceType")));
         apartmentUnit.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         apartmentUnit.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
+        apartmentUnit.setCaType(getAsString(vProperty.get("caType")));
         apartmentUnit.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
         apartmentUnit.setPromotionUser(getAsString(vProperty.get("promotionUser")));
 
@@ -437,6 +443,7 @@ public class DAODataFillUtil {
         apartmentUnit.setMaidToiletAndBathroom(getAsBoolean(vApartmentUnit.get("maidToiletAndBathroom")));
         apartmentUnit.setInspectionPersonName(getAsString(vApartmentUnit.get("inspectionPersonName")));
         apartmentUnit.setInspectionPersonContact(getAsString(vApartmentUnit.get("inspectionPersonContact")));
+        apartmentUnit.setInspectionInstruction(getAsString(vApartmentUnit.get("inspectionInstruction")));
         apartmentUnit.setOccupation(getAsString(vApartmentUnit.get("occupation")));
         apartmentUnit.setYearOfConstruction(getAsLong(vApartmentUnit.get("yearOfConstruction")));
 
@@ -477,6 +484,7 @@ public class DAODataFillUtil {
         apartmentUnit.setCreatedBy(getAsString(vProperty.get("createdBy")));
         apartmentUnit.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
         apartmentUnit.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
+        apartmentUnit.setCaStatusType(getAsString(vProperty.get("caStatusType")));
         apartmentUnit.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
         apartmentUnit.setCommissionAgreementInformedMethod(getAsString(vProperty.get("propertyInspectionInformedMethod")));
         apartmentUnit.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
@@ -492,6 +500,7 @@ public class DAODataFillUtil {
         apartmentUnit.setSourceType(getAsString(vProperty.get("sourceType")));
         apartmentUnit.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         apartmentUnit.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
+        apartmentUnit.setCaType(getAsString(vProperty.get("caType")));
         apartmentUnit.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
         apartmentUnit.setPromotionUser(getAsString(vProperty.get("promotionUser")));
 
@@ -519,6 +528,7 @@ public class DAODataFillUtil {
         apartmentUnit.setMaidToiletAndBathroom(getAsBoolean(vApartmentUnit.get("maidToiletAndBathroom")));
         apartmentUnit.setInspectionPersonName(getAsString(vApartmentUnit.get("inspectionPersonName")));
         apartmentUnit.setInspectionPersonContact(getAsString(vApartmentUnit.get("inspectionPersonContact")));
+        apartmentUnit.setInspectionInstruction(getAsString(vApartmentUnit.get("inspectionInstruction")));
         apartmentUnit.setOccupation(getAsString(vApartmentUnit.get("occupation")));
         apartmentUnit.setYearOfConstruction(getAsLong(vApartmentUnit.get("yearOfConstruction")));
         if (!shareData.isNull()) {
@@ -1026,6 +1036,7 @@ public class DAODataFillUtil {
         property.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         property.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
+        property.setCaStatusType(getAsString(vProperty.get("caStatusType")));
         property.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
         property.setCommissionAgreementInformedMethod(getAsString(vProperty.get("propertyInspectionInformedMethod")));
         property.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
@@ -1041,6 +1052,7 @@ public class DAODataFillUtil {
         property.setSourceType(getAsString(vProperty.get("sourceType")));
         property.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         property.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
+        property.setCaType(getAsString(vProperty.get("caType")));
         property.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
         property.setPromotionUser(getAsString(vProperty.get("promotionUser")));
         return property;
@@ -1250,6 +1262,7 @@ public class DAODataFillUtil {
         land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
 
         land.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
+        land.setCaStatusType(getAsString(vProperty.get("caStatusType")));
         land.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
         land.setCommissionAgreementInformedMethod(getAsString(vProperty.get("propertyInspectionInformedMethod")));
         land.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
@@ -1265,6 +1278,7 @@ public class DAODataFillUtil {
         land.setSourceType(getAsString(vProperty.get("sourceType")));
         land.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         land.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
+        land.setCaType(getAsString(vProperty.get("caType")));
         land.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
         land.setPromotionUser(getAsString(vProperty.get("promotionUser")));
 
@@ -1358,6 +1372,7 @@ public class DAODataFillUtil {
         land.setCreatedBy(getAsString(vProperty.get("createdBy")));
         land.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
         land.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
+        land.setCaStatusType(getAsString(vProperty.get("caStatusType")));
         land.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
         land.setCommissionAgreementInformedMethod(getAsString(vProperty.get("propertyInspectionInformedMethod")));
         land.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
@@ -1373,6 +1388,7 @@ public class DAODataFillUtil {
         land.setSourceType(getAsString(vProperty.get("sourceType")));
         land.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         land.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
+        land.setCaType(getAsString(vProperty.get("caType")));
         land.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
         land.setPromotionUser(getAsString(vProperty.get("promotionUser")));
 

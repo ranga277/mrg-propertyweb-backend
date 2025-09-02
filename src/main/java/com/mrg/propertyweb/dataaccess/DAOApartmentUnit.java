@@ -103,6 +103,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("maidToiletAndBathroom", apartmentUnit.isMaidToiletAndBathroom());
             params.put("inspectionPersonName", apartmentUnit.getInspectionPersonName());
             params.put("inspectionPersonContact", apartmentUnit.getInspectionPersonContact());
+             params.put("inspectionInstruction", apartmentUnit.getInspectionInstruction());
             params.put("occupation", apartmentUnit.getOccupation());
             params.put("locationLatitude", apartmentUnit.getLocationLatitude());
             params.put("locationLongitude", apartmentUnit.getLocationLongitude());
@@ -131,6 +132,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("createdBy", userId);
             params.put("yearOfConstruction", apartmentUnit.getYearOfConstruction());
             params.put("commissionAgreementStatus", apartmentUnit.getCommissionAgreementStatus());
+            params.put("caStatusType", apartmentUnit.getCaStatusType());
             params.put("propertyInspectionStatus", apartmentUnit.getPropertyInspectionStatus());
             params.put("propertyInspectionInformedMethod", apartmentUnit.getCommissionAgreementInformedMethod());
             params.put("propertyGrade", apartmentUnit.getPropertyGrade());
@@ -148,6 +150,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("sourceData", gson.toJson(apartmentUnit.getSourceData()));
             params.put("keyIsAvailable", apartmentUnit.isKeyIsAvailable());
             params.put("caRequired", apartmentUnit.isCaRequired());
+            params.put("caType", apartmentUnit.getCaType());
             params.put("promotionUser", apartmentUnit.getPromotionUser());
             params.put("inspectionUser", apartmentUnit.getInspectionUser());
 
@@ -177,6 +180,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "maidToiletAndBathroom:$maidToiletAndBathroom,"
                     + "inspectionPersonName:$inspectionPersonName,"
                     + "inspectionPersonContact:$inspectionPersonContact,"
+                    + "inspectionInstruction:$inspectionInstruction,"
                     + "occupation:$occupation"
                     + "})"
                     + " -[:HAS_PROPERTY]->(p:Property  {"
@@ -209,6 +213,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "keyIsAvailable:$keyIsAvailable,"
                     + "isLocationCanShare: $isLocationCanShare,"
                     + "commissionAgreementStatus:$commissionAgreementStatus, "
+                    + "caStatusType:$caStatusType, "
                     + "propertyInspectionStatus:$propertyInspectionStatus, "
                     + "propertyInspectionInformedMethod:$propertyInspectionInformedMethod, "
                     + "propertyGrade:$propertyGrade, "
@@ -227,6 +232,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "sourceType:$sourceType,"
                     + "sourceData:$sourceData,"
                     + "caRequired:$caRequired,"
+                    + "caType:$caType, "
                     + "updatedAt:0,"
                     + "deleted:false"
                     + "} )";
@@ -399,6 +405,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("maidToiletAndBathroom", apartmentUnit.isMaidToiletAndBathroom());
             params.put("inspectionPersonName", apartmentUnit.getInspectionPersonName());
             params.put("inspectionPersonContact", apartmentUnit.getInspectionPersonContact());
+            params.put("inspectionInstruction", apartmentUnit.getInspectionInstruction());
             params.put("occupation", apartmentUnit.getOccupation());
             params.put("locationLatitude", apartmentUnit.getLocationLatitude());
             params.put("locationLongitude", apartmentUnit.getLocationLongitude());
@@ -423,6 +430,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("updatedAt", currentTime);
             params.put("yearOfConstruction", apartmentUnit.getYearOfConstruction());
             params.put("commissionAgreementStatus", apartmentUnit.getCommissionAgreementStatus());
+            params.put("caStatusType", apartmentUnit.getCaStatusType());
             params.put("propertyInspectionStatus", apartmentUnit.getPropertyInspectionStatus());
             params.put("propertyInspectionInformedMethod", apartmentUnit.getCommissionAgreementInformedMethod());
             params.put("propertyGrade", apartmentUnit.getPropertyGrade());
@@ -441,6 +449,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("sourceData", gson.toJson(apartmentUnit.getSourceData()));
             params.put("keyIsAvailable", apartmentUnit.isKeyIsAvailable());
             params.put("caRequired", apartmentUnit.isCaRequired());
+            params.put("caType", apartmentUnit.getCaType());
             params.put("promotionUser", apartmentUnit.getPromotionUser());
             params.put("inspectionUser", apartmentUnit.getInspectionUser());
 
@@ -483,6 +492,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "au.inspectionPersonName = $inspectionPersonName,"
                     + "au.occupation = $occupation,"
                     + "au.inspectionPersonContact = $inspectionPersonContact,"
+                    + "au.inspectionInstruction=$inspectionInstruction,"
                     + "p.sellerId = $sellerId,"
                     + "p.propertyId = $propertyId,"
                     + "p.locationLatitude = $locationLatitude,"
@@ -506,6 +516,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.keyIsAvailable = $keyIsAvailable, "
                     + "p.isLocationCanShare = $isLocationCanShare, "
                     + "p.commissionAgreementStatus = $commissionAgreementStatus, "
+                    + "p.caStatusType = $caStatusType, "
                     + "p.propertyInspectionStatus = $propertyInspectionStatus, "
                     + "p.propertyInspectionInformedMethod = $propertyInspectionInformedMethod, "
                     + "p.propertyGrade = $propertyGrade, "
@@ -525,6 +536,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.promotionUser = $promotionUser, "
                     + "p.inspectionUser = $inspectionUser, "
                     + "p.caRequired = $caRequired, "
+                    + "p.caType = $caType, "
                     + "p.updatedAt = $updatedAt";
 
             if ((apartmentUnit.getRentOrSell().equals(DataUtil.TRANSACTION_TYPE_SELL)) && apartmentUnit.getSellInformation() != null) {
