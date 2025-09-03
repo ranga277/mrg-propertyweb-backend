@@ -80,6 +80,7 @@ public class CommonManager implements ICommonManager {
                 case "PROMOTION_WEB_PROMOTION_SITE_NAMES":
                 case "ADDITIONAL_DOCUMENTS":
                 case "CA_TYPE_LIST":
+                case "TASK_LABELS":
                 
                     break;
                 default:
@@ -198,6 +199,7 @@ public class CommonManager implements ICommonManager {
                 case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
                 case "ADDITIONAL_DOCUMENTS":
                 case "CA_TYPE_LIST":
+                case "TASK_LABELS":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
