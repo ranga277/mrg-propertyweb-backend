@@ -28,6 +28,8 @@ public class DOAppointment {
     private String organizer;
     private String roleType;
     private String appointmentType;
+    private String buyerMsg;
+    private String sellerMsg;
     private long createdAt;
 
     public String getAppointmentId() {
@@ -148,6 +150,22 @@ public class DOAppointment {
 
     public void setAppointmentType(String appointmentType) {
         this.appointmentType = appointmentType;
+    }
+
+    public String getBuyerMsg() {
+        return buyerMsg;
+    }
+
+    public String getSellerMsg() {
+        return sellerMsg;
+    }
+
+    public void setBuyerMsg(String buyerMsg) {
+        this.buyerMsg = buyerMsg;
+    }
+
+    public void setSellerMsg(String sellerMsg) {
+        this.sellerMsg = sellerMsg;
     }
 
     public long getCreatedAt() {

@@ -1628,7 +1628,8 @@ public class DAODataFillUtil {
         appointment.setOrganizer(getAsString(vData.get("organizer")));
         appointment.setRoleType(getAsString(vData.get("roleType")));
         appointment.setAppointmentType(getAsString(vData.get("appointmentType")));
-        appointment.setCreatedAt(getAsLong(vData.get("createdAt")));
+        appointment.setBuyerMsg(getAsString(vData.get("buyerMsg")));
+        appointment.setSellerMsg(getAsString(vData.get("sellerMsg")));
         return appointment;
     }
 

@@ -69,6 +69,8 @@ public class DAOAppointment implements IDAOAppointment {
             params.put("organizer", appointment.getOrganizer());
             params.put("roleType", appointment.getRoleType());
             params.put("appointmentType", appointment.getAppointmentType());
+            params.put("buyerMsg", appointment.getBuyerMsg());
+            params.put("sellerMsg", appointment.getSellerMsg());
             params.put("createdAt", currentTime);
 
             String queryString = "CREATE (a:Appointment {"
@@ -85,6 +87,8 @@ public class DAOAppointment implements IDAOAppointment {
                     + "creator:$creator,"
                     + "organizer:$organizer,"
                     + "roleType:$roleType,"
+                    + "buyerMsg:$buyerMsg,"
+                    + "sellerMsg:$sellerMsg,"
                     + "createdAt:$createdAt,"
                     + "appointmentType:$appointmentType,"
                     + "attendees:$attendees } )";
@@ -132,6 +136,8 @@ public class DAOAppointment implements IDAOAppointment {
             params.put("organizer", appointment.getOrganizer());
             params.put("roleType", appointment.getRoleType());
             params.put("appointmentType", appointment.getAppointmentType());
+            params.put("buyerMsg", appointment.getBuyerMsg());
+            params.put("sellerMsg", appointment.getSellerMsg());
 
             String queryString = "MATCH (a:Appointment {appointmentId:$appointmentId}) SET "
                     + "a.calendarId = $calendarId,"
@@ -146,6 +152,8 @@ public class DAOAppointment implements IDAOAppointment {
                     + "a.creator = $creator,"
                     + "a.organizer = $organizer,"
                     + "a.roleType = $roleType,"
+                     + "a.sellerMsg = $sellerMsg,"
+                    + "a.buyerMsg = $buyerMsg,"
                     + "a.appointmentType = $appointmentType,"
                     + "a.attendees = $attendees";
 
