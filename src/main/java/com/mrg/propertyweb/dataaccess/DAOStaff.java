@@ -740,18 +740,22 @@ public class DAOStaff implements IDAOStaff {
                         org.neo4j.driver.Record record = resultStaff.next();
                         Value vDataStaff = record.get("s");
                         DOFieldOfficer fo = new DOFieldOfficer();
+                        fo.setId(DAODataFillUtil.getAsString(vDataStaff.get("staffId")));
                         fo.setFullName(DAODataFillUtil.getAsString(vDataStaff.get("fullName")));
-                        fo.setMobileNumber(DAODataFillUtil.getAsString(vDataStaff.get("mobileNumber")));
+                        fo.setMobileNumber(DAODataFillUtil.getAsString(vDataStaff.get("mobileNumber")));                        
                         fo.setEmails(DAODataFillUtil.getAsJsonArray(vDataStaff.get("emails")));
+                        fo.setOfficerType("Staff");
                         list.add(fo);
                     }
                     while (resultAgent.hasNext()) {
                         org.neo4j.driver.Record record = resultAgent.next();
                         Value vDataAgent = record.get("a");
                         DOFieldOfficer fo = new DOFieldOfficer();
+                        fo.setId(DAODataFillUtil.getAsString(vDataAgent.get("agentId")));
                         fo.setFullName(DAODataFillUtil.getAsString(vDataAgent.get("fullName")));
                         fo.setMobileNumber(DAODataFillUtil.getAsString(vDataAgent.get("mobileNumber")));
                         fo.setEmails(DAODataFillUtil.getAsJsonArray(vDataAgent.get("emails")));
+                        fo.setOfficerType("Agent");
                         list.add(fo);
                     }
                     return list;
