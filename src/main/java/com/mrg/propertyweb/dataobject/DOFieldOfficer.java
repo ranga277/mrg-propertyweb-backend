@@ -13,6 +13,7 @@ public class DOFieldOfficer {
     private String mobileNumber;
     private String officerType;
     private JsonArray emails;
+    private String salutation;
 
     public String getId() {
         return id;
@@ -53,6 +54,13 @@ public class DOFieldOfficer {
     public void setOfficerType(String officerType) {
         this.officerType = officerType;
     }
-    
+
+    public String getSalutation() {
+        return salutation;
+    }
+
+    public void setSalutation(String salutation) {
+        this.salutation = salutation;
+    }
 
 }

@@ -742,7 +742,8 @@ public class DAOStaff implements IDAOStaff {
                         DOFieldOfficer fo = new DOFieldOfficer();
                         fo.setId(DAODataFillUtil.getAsString(vDataStaff.get("staffId")));
                         fo.setFullName(DAODataFillUtil.getAsString(vDataStaff.get("fullName")));
-                        fo.setMobileNumber(DAODataFillUtil.getAsString(vDataStaff.get("mobileNumber")));                        
+                        fo.setMobileNumber(DAODataFillUtil.getAsString(vDataStaff.get("mobileNumber")));
+                        fo.setSalutation(DAODataFillUtil.getAsString(vDataStaff.get("salutation")));  
                         fo.setEmails(DAODataFillUtil.getAsJsonArray(vDataStaff.get("emails")));
                         fo.setOfficerType("Staff");
                         list.add(fo);
@@ -754,6 +755,7 @@ public class DAOStaff implements IDAOStaff {
                         fo.setId(DAODataFillUtil.getAsString(vDataAgent.get("agentId")));
                         fo.setFullName(DAODataFillUtil.getAsString(vDataAgent.get("fullName")));
                         fo.setMobileNumber(DAODataFillUtil.getAsString(vDataAgent.get("mobileNumber")));
+                        fo.setSalutation(DAODataFillUtil.getAsString(vDataAgent.get("salutation")));
                         fo.setEmails(DAODataFillUtil.getAsJsonArray(vDataAgent.get("emails")));
                         fo.setOfficerType("Agent");
                         list.add(fo);
