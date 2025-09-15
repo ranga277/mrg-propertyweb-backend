@@ -12,6 +12,7 @@ import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOProperty;
+import com.mrg.propertyweb.dataobject.DOTask;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
 import java.util.ArrayList;
 import java.util.List;
@@ -74,4 +75,18 @@ public interface IDAOProperty {
 
     public ArrayList<DOWorkflow> getWorkflowList(String pid, String buyerId, String name) throws CustomException;
 
+    public String createTask(DOTask task) throws CustomException;
+
+    public DOTask getTask(String taskId) throws CustomException;
+
+    public String updateTask(DOTask task) throws CustomException;
+
+    public boolean isTaskExistsById(String id) throws CustomException;
+
+    public boolean deleteTask(String taskId) throws CustomException;
+
+    public ArrayList<DOTask> getTaskList(int skip, int limit, List<DOPropertyFilter> filterData,
+            ArrayList<String> orderFields, boolean isDescending) throws CustomException;
+
+    public int getTaskCount(List<DOPropertyFilter> filterData) throws CustomException;
 }

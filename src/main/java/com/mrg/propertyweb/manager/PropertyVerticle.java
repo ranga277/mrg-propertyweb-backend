@@ -19,6 +19,7 @@ import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOPromotionPlan;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
+import com.mrg.propertyweb.dataobject.DOTask;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.dbmanager.DBManager;
 import com.mrg.propertyweb.vertx.util.ErrorResponse;
@@ -54,6 +55,7 @@ public class PropertyVerticle extends AbstractVerticle {
                 JsonObject rest = new JsonObject()
                         .put("success", true)
                         .put("data", result);
+               
                 message.reply(rest);
             } catch (CustomException ex) {
                 logger.error(ex.getMessage());
@@ -166,6 +168,24 @@ public class PropertyVerticle extends AbstractVerticle {
                     break;
                 case "property.buyer_list":
                     result = buyerList(req.getJsonObject("data"));
+                    break;
+                case "property.create_task":
+                    result = createTask(req.getJsonObject("data"));
+                    break;
+                case "property.update_task":
+                    result = updateTask(req.getJsonObject("data"));
+                    break;
+                case "property.task_list":
+                    result = taskList(req.getJsonObject("data"));
+                    break;
+                case "property.task_count":
+                    result = taskCount(req.getJsonObject("data"));
+                    break;
+                case "property.task_get":
+                    result = getTask(req.getJsonObject("data"));
+                    break;
+                case "property.task_delete":
+                    result = deleteTask(req.getJsonObject("data"));
                     break;
 
                 default:
@@ -335,6 +355,42 @@ public class PropertyVerticle extends AbstractVerticle {
     private JsonArray buyerList(JsonObject request) throws CustomException {
         ArrayList<DOBuyer> result = propertyManager.buyerList(request.getString("pid"));
         return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject createTask(JsonObject request) throws CustomException {
+        DOTask task = gson.fromJson(request.encode(), DOTask.class);
+        DOTask result = propertyManager.createTask(task);
+        return new JsonObject(gson.toJson(result));
+    }
+
+    
+    
+    
+    private JsonObject updateTask(JsonObject request) throws CustomException {
+        DOTask task = gson.fromJson(request.encode(), DOTask.class);
+        DOTask result = propertyManager.updateTask(task);
+        return new JsonObject(gson.toJson(result));
+    }
+     private JsonObject deleteTask(JsonObject request) throws CustomException {
+       propertyManager.deleteTask(request.getString("taskId"));
+        return new JsonObject();
+    }
+      private JsonObject getTask(JsonObject request) throws CustomException {
+         DOTask task = propertyManager.getTask(request.getString("taskId"));
+        JsonObject result = new JsonObject(gson.toJson(task));
+        return result;
+    }
+       private JsonArray taskList(JsonObject request) throws CustomException {
+        DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
+        ArrayList<DOTask> result =  propertyManager.taskList(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
+        return new JsonArray(gson.toJson(result));
+    }
+
+        private JsonObject taskCount(JsonObject request) throws CustomException {
+        DOCountRequest countRequest = gson.fromJson(request.encode(), DOCountRequest.class);
+        DOListCountResult result =  propertyManager.taskCount(countRequest.getFilterData());
+          
+        return new JsonObject(gson.toJson(result));
     }
 
 }
