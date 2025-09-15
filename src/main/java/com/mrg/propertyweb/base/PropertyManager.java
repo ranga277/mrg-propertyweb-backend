@@ -2031,9 +2031,9 @@ public class PropertyManager implements IPropertyManager {
         try {
 
             String taskId = InputValidatorUtil.validateStringProperty("Task Id", id);
-//            if (!daoProperty.isTaskExistsById(taskId)) {
-//                throw new DoesNotExistException("Task Id does not exist. Task Id : " + taskId);
-//            }
+            if (!daoProperty.isTaskExistsById(taskId)) {
+                throw new DoesNotExistException("Task Id does not exist. Task Id : " + taskId);
+            }
 
             return daoProperty.getTask(taskId);
 
