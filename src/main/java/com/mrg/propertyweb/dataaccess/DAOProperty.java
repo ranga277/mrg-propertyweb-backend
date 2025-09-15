@@ -911,7 +911,7 @@ public class DAOProperty implements IDAOProperty {
             params.put("eventStartAt", task.getEventStartAt());
             params.put("createdAt", currentTime);
             params.put("updatedAt", 0);
-             params.put("deleteed", false);
+            params.put("deleted", false);
 
             String qString = "CREATE (t:Task {"
                     + "taskId:$taskId, "
