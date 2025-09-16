@@ -1959,6 +1959,13 @@ public class PropertyManager implements IPropertyManager {
             if (!daoProperty.isExistsById(pid)) {
                 throw new DoesNotExistException("Pid does not exist. pid : " + pid);
             }
+            if(task.getParentTaskId()!=null && !task.getParentTaskId().isEmpty() ){
+                if (!daoProperty.isTaskExistsById(task.getParentTaskId())) {
+                throw new DoesNotExistException("Parent Task Id does not exist. taskId : " + task.getParentTaskId());
+            }
+                
+            }
+           
             task.setPid(pid);
             String taskName = InputValidatorUtil.validateStringProperty("Task Name", task.getTaskName());
             task.setTaskName(taskName);

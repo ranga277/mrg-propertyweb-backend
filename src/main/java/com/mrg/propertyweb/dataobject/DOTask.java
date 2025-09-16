@@ -27,6 +27,8 @@ public class DOTask {
     private String calendar;
     private long eventStartAt;
      private List<DOTaskLabel> labelList = new ArrayList<>();
+     private String parentTaskId;
+     private List<DOTask> subTasks = new ArrayList<>();     
     private long createdAt;
     private long updatedAt;
 
@@ -140,6 +142,22 @@ public class DOTask {
 
     public void setLabelList(List<DOTaskLabel> labelList) {
         this.labelList = labelList;
+    }
+
+    public String getParentTaskId() {
+        return parentTaskId;
+    }
+
+    public List<DOTask> getSubTasks() {
+        return subTasks;
+    }
+
+    public void setParentTaskId(String parentTaskId) {
+        this.parentTaskId = parentTaskId;
+    }
+
+    public void setSubTasks(List<DOTask> subTasks) {
+        this.subTasks = subTasks;
     }
 
     public void setCreatedAt(long createdAt) {

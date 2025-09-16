@@ -912,7 +912,9 @@ public class DAOProperty implements IDAOProperty {
             params.put("createdAt", currentTime);
             params.put("updatedAt", 0);
             params.put("deleted", false);
+            params.put("parentTaskId", task.getParentTaskId()); // new field
 
+            // Create task node
             String qString = "CREATE (t:Task {"
                     + "taskId:$taskId, "
                     + "pid:$pid, "
@@ -931,6 +933,7 @@ public class DAOProperty implements IDAOProperty {
                     + "updatedAt:$updatedAt "
                     + "})";
 
+            // Labels
             if (task.getLabelList() != null && !task.getLabelList().isEmpty()) {
                 for (DOTaskLabel label : task.getLabelList()) {
                     qString += ",(t)-[:HAS_LABEL]->(:Label {label:'" + label.getLabel()
@@ -938,10 +941,19 @@ public class DAOProperty implements IDAOProperty {
                 }
             }
 
-            final String queryString = qString;
+            final String createTaskQuery = qString;
+
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
-                    tx.run(queryString, params);
+                    tx.run(createTaskQuery, params);
+
+                    // If it is a subtask, link it to parent
+                    if (task.getParentTaskId() != null && !task.getParentTaskId().isEmpty()) {
+                        String relationQuery = "MATCH (p:Task {taskId:$parentTaskId}), (t:Task {taskId:$taskId}) "
+                                + "CREATE (p)-[:HAS_SUBTASK]->(t)";
+                        tx.run(relationQuery, params);
+                    }
+
                     return null;
                 });
             }
@@ -973,11 +985,27 @@ public class DAOProperty implements IDAOProperty {
                     }
                     if (task != null) {
                         String labelQueryString = "MATCH (t:Task {taskId:'" + task.getTaskId() + "'}) -[:HAS_LABEL]-(l:Label) RETURN l ";
-                        result = (Result) tx.run(labelQueryString);
-                        while (result.hasNext()) {
-                            Value vData = result.next().fields().get(0).value();
+                       Result labelQueryResult = (Result) tx.run(labelQueryString);
+                        while (labelQueryResult.hasNext()) {
+                            Value vData = labelQueryResult.next().fields().get(0).value();
                             task.getLabelList().add(DAODataFillUtil.getLabel(vData));
                         }
+                        String subTaskQuery = "MATCH (t:Task {taskId:'" + task.getTaskId() + "'})-[:HAS_SUBTASK]->(s:Task) RETURN s";
+                        Result subTaskQueryResult = tx.run(subTaskQuery);
+                        while (subTaskQueryResult.hasNext()) {
+                            Value vSub = subTaskQueryResult.next().fields().get(0).value();
+                            DOTask subTask = DAODataFillUtil.getTask(vSub);
+
+                            String subLabelQuery = "MATCH (s:Task {taskId:'" + subTask.getTaskId() + "'})-[:HAS_LABEL]->(l:Label) RETURN l";
+                            Result subLabelResult = tx.run(subLabelQuery);
+                            while (subLabelResult.hasNext()) {
+                                Value vLabel = subLabelResult.next().fields().get(0).value();
+                                subTask.getLabelList().add(DAODataFillUtil.getLabel(vLabel));
+                            }
+
+                            task.getSubTasks().add(subTask);
+                        }
+
                     }
 
                     return task;
@@ -1099,7 +1127,7 @@ public class DAOProperty implements IDAOProperty {
                 whereClause = AdvancedFilterUtil.generateWhereClause((ArrayList<DOPropertyFilter>) filterData);
             }
             if (!whereClause.isEmpty()) {
-                queryString = queryString + " " + whereClause + " AND"; 
+                queryString = queryString + " " + whereClause + " AND";
             }
 
             queryString = queryString + " coalesce(t.deleted, false)= false RETURN DISTINCT t  ";
@@ -1144,6 +1172,22 @@ public class DAOProperty implements IDAOProperty {
                                 task.getLabelList().add(DAODataFillUtil.getLabel(vData));
                             }
 
+                            String subTaskQuery = "MATCH (t:Task {taskId:'" + task.getTaskId() + "'})-[:HAS_SUBTASK]->(s:Task) RETURN s";
+                           Result subTaskResult = tx.run(subTaskQuery);
+                            while (subTaskResult.hasNext()) {
+                                Value vSub = subTaskResult.next().fields().get(0).value();
+                                DOTask subTask = DAODataFillUtil.getTask(vSub);
+
+                                String subLabelQuery = "MATCH (s:Task {taskId:'" + subTask.getTaskId() + "'})-[:HAS_LABEL]->(l:Label) RETURN l";
+                                Result subLabelResult = tx.run(subLabelQuery);
+                                while (subLabelResult.hasNext()) {
+                                    Value vLabel = subLabelResult.next().fields().get(0).value();
+                                    subTask.getLabelList().add(DAODataFillUtil.getLabel(vLabel));
+                                }
+
+                                task.getSubTasks().add(subTask);
+                            }
+
                             taskList.add(task);
                         }
                     }
@@ -1170,7 +1214,7 @@ public class DAOProperty implements IDAOProperty {
                 whereClause = AdvancedFilterUtil.generateWhereClause((ArrayList<DOPropertyFilter>) filterData);
             }
             if (!whereClause.isEmpty()) {
-                queryString = queryString + " " + whereClause +" AND";
+                queryString = queryString + " " + whereClause + " AND";
             }
 
             queryString = queryString + " coalesce(t.deleted, false)= false RETURN count(DISTINCT t) as count ";
@@ -1230,7 +1274,7 @@ public class DAOProperty implements IDAOProperty {
         boolean isDeleted = false;
 
         try {
-            String queryString = "MATCH (t:Task {taskId: $taskId}) SET t.deleted = true RETURN t";
+            String queryString = "MATCH (t:Task {taskId:$taskId}) OPTIONAL MATCH (t)-[:HAS_SUBTASK*]->(sub) SET t.deleted = true, sub.deleted = true RETURN t";
             Map<String, Object> params = new HashMap<>();
             params.put("taskId", taskId);
 
