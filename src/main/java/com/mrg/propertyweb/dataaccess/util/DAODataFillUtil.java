@@ -1645,7 +1645,8 @@ public class DAODataFillUtil {
     task.setTaskComment(getAsString(vData.get("taskComment")));
     task.setCreateEvent(getAsBoolean(vData.get("createEvent")));
     task.setCalendar(getAsString(vData.get("calendar")));
-    task.setEventStartAt(getAsLong(vData.get("eventStartAt")));   
+    task.setEventStartAt(getAsLong(vData.get("eventStartAt")));
+    task.setParentTaskId(getAsString(vData.get("parentTaskId"))); 
     task.setCreatedAt(getAsLong(vData.get("createdAt")));
     task.setUpdatedAt(getAsLong(vData.get("updatedAt")));
     

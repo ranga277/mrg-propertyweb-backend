@@ -912,7 +912,7 @@ public class DAOProperty implements IDAOProperty {
             params.put("createdAt", currentTime);
             params.put("updatedAt", 0);
             params.put("deleted", false);
-            params.put("parentTaskId", task.getParentTaskId()); // new field
+            params.put("parentTaskId", task.getParentTaskId());
 
             // Create task node
             String qString = "CREATE (t:Task {"
@@ -928,6 +928,7 @@ public class DAOProperty implements IDAOProperty {
                     + "createEvent:$createEvent, "
                     + "calendar:$calendar, "
                     + "eventStartAt:$eventStartAt, "
+                    + "parentTaskId:$parentTaskId, "
                     + "deleted:$deleted, "
                     + "createdAt:$createdAt, "
                     + "updatedAt:$updatedAt "
@@ -985,7 +986,7 @@ public class DAOProperty implements IDAOProperty {
                     }
                     if (task != null) {
                         String labelQueryString = "MATCH (t:Task {taskId:'" + task.getTaskId() + "'}) -[:HAS_LABEL]-(l:Label) RETURN l ";
-                       Result labelQueryResult = (Result) tx.run(labelQueryString);
+                        Result labelQueryResult = (Result) tx.run(labelQueryString);
                         while (labelQueryResult.hasNext()) {
                             Value vData = labelQueryResult.next().fields().get(0).value();
                             task.getLabelList().add(DAODataFillUtil.getLabel(vData));
@@ -1060,6 +1061,7 @@ public class DAOProperty implements IDAOProperty {
             params.put("eventStartAt", task.getEventStartAt());
             params.put("createdAt", task.getCreatedAt());
             params.put("updatedAt", currentTime);
+            params.put("parentTaskId", task.getParentTaskId());
 
             String deleteQString = "MATCH (t:Task {taskId:$taskId}) OPTIONAL MATCH (t) -[r:HAS_LABEL]->(l:Label) DELETE r ";
 
@@ -1075,6 +1077,7 @@ public class DAOProperty implements IDAOProperty {
                     + "t.taskComment=$taskComment, "
                     + "t.createEvent=$createEvent, "
                     + "t.calendar=$calendar, "
+                    + "t.parentTaskId=$parentTaskId, "
                     + "t.eventStartAt=$eventStartAt, "
                     + "t.createdAt=$createdAt, "
                     + "t.updatedAt=$updatedAt ";
@@ -1173,7 +1176,7 @@ public class DAOProperty implements IDAOProperty {
                             }
 
                             String subTaskQuery = "MATCH (t:Task {taskId:'" + task.getTaskId() + "'})-[:HAS_SUBTASK]->(s:Task) RETURN s";
-                           Result subTaskResult = tx.run(subTaskQuery);
+                            Result subTaskResult = tx.run(subTaskQuery);
                             while (subTaskResult.hasNext()) {
                                 Value vSub = subTaskResult.next().fields().get(0).value();
                                 DOTask subTask = DAODataFillUtil.getTask(vSub);
