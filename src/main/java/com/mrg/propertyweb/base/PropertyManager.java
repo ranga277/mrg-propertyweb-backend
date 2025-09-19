@@ -42,6 +42,7 @@ import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOSeller;
 import com.mrg.propertyweb.dataobject.DOStatus;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
+import com.mrg.propertyweb.dataobject.DOTask;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.service.IPropertyManager;
 import com.mrg.propertyweb.util.DataUtil;
@@ -1942,6 +1943,181 @@ public class PropertyManager implements IPropertyManager {
         }
 
         return propertyId;
+    }
+
+    @Override
+    public DOTask createTask(DOTask task) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+
+        try {
+
+            if (task == null) {
+                throw new InvalidInputException("Invalid input request");
+            }
+
+            String pid = InputValidatorUtil.validateStringProperty("Pid", task.getPid());
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+            if(task.getParentTaskId()!=null && !task.getParentTaskId().isEmpty() ){
+                if (!daoProperty.isTaskExistsById(task.getParentTaskId())) {
+                throw new DoesNotExistException("Parent Task Id does not exist. taskId : " + task.getParentTaskId());
+            }
+                
+            }
+           
+            task.setPid(pid);
+            String taskName = InputValidatorUtil.validateStringProperty("Task Name", task.getTaskName());
+            task.setTaskName(taskName);
+
+            String taskAssignor = InputValidatorUtil.validateStringProperty("Task Assignor", task.getTaskAssignor());
+            task.setTaskAssignor(taskAssignor);
+
+            String taskAssignee = InputValidatorUtil.validateStringProperty("Task Assignee", task.getTaskAssignee());
+            task.setTaskAssignee(taskAssignee);
+
+            String taskId = daoProperty.createTask(task);
+
+            return daoProperty.getTask(taskId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOTask updateTask(DOTask task) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+
+        try {
+
+            if (task == null) {
+                throw new InvalidInputException("Invalid input request");
+            }
+            String taskId = InputValidatorUtil.validateStringProperty("Task Id", task.getTaskId());
+            if (!daoProperty.isTaskExistsById(taskId)) {
+                throw new DoesNotExistException("Task Id does not exist. Task Id : " + taskId);
+            }
+            task.setTaskId(taskId);
+
+            String pid = InputValidatorUtil.validateStringProperty("Pid", task.getPid());
+            if (!daoProperty.isExistsById(pid)) {
+                throw new DoesNotExistException("Pid does not exist. pid : " + pid);
+            }
+            task.setPid(pid);
+            String taskName = InputValidatorUtil.validateStringProperty("Task Name", task.getTaskName());
+            task.setTaskName(taskName);
+
+            String taskAssignor = InputValidatorUtil.validateStringProperty("Task Assignor", task.getTaskAssignor());
+            task.setTaskAssignor(taskAssignor);
+
+            String taskAssignee = InputValidatorUtil.validateStringProperty("Task Assignee", task.getTaskAssignee());
+            task.setTaskAssignee(taskAssignee);
+
+            String Id = daoProperty.updateTask(task);
+
+            return daoProperty.getTask(Id);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOTask getTask(String id) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+
+        try {
+
+            String taskId = InputValidatorUtil.validateStringProperty("Task Id", id);
+            if (!daoProperty.isTaskExistsById(taskId)) {
+                throw new DoesNotExistException("Task Id does not exist. Task Id : " + taskId);
+            }
+
+            return daoProperty.getTask(taskId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+    @Override
+    public void deleteTask(String id) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        try {
+            id = InputValidatorUtil.validateStringProperty("Task Id", id);
+
+            if (!daoProperty.isTaskExistsById(id)) {
+                throw new DoesNotExistException("Task Id does not exist. Task Id : " + id);
+            }
+
+            daoProperty.deleteTask(id);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+  
+ 
+    @Override
+    public ArrayList<DOTask> taskList(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+
+         daoProperty = daoFactory.getPropertyDAO();
+        try {
+
+            if (skip <= 0) {
+                skip = 0;
+            }
+            if (limit <= 0) {
+                limit = 20;
+            }
+
+            return daoProperty.getTaskList(skip, limit, filterData, orderFields, isDescending);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+
+    @Override
+    public DOListCountResult taskCount(List<DOPropertyFilter> filterData) throws CustomException {
+
+        daoProperty = daoFactory.getPropertyDAO();
+        DOListCountResult countResult = new DOListCountResult();
+        try {
+
+            countResult.setCount(daoProperty.getTaskCount(filterData));
+            
+
+            return countResult;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
     }
 
 }

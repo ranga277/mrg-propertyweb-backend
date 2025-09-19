@@ -1632,5 +1632,32 @@ public class DAODataFillUtil {
         appointment.setSellerMsg(getAsString(vData.get("sellerMsg")));
         return appointment;
     }
-
+    public static DOTask getTask(Value vData) {
+    DOTask task = new DOTask();
+    task.setTaskId(getAsString(vData.get("taskId")));
+    task.setPid(getAsString(vData.get("pid")));
+    task.setTaskName(getAsString(vData.get("taskName")));
+    task.setTaskAssignee(getAsString(vData.get("taskAssignee")));
+    task.setTaskAssignor(getAsString(vData.get("taskAssignor")));
+    task.setTaskAssignDate(getAsLong(vData.get("taskAssignDate")));
+    task.setTaskEndDate(getAsLong(vData.get("taskEndDate")));
+    task.setTaskAction(getAsString(vData.get("taskAction")));
+    task.setTaskComment(getAsString(vData.get("taskComment")));
+    task.setCreateEvent(getAsBoolean(vData.get("createEvent")));
+    task.setCalendar(getAsString(vData.get("calendar")));
+    task.setEventStartAt(getAsLong(vData.get("eventStartAt")));
+    task.setParentTaskId(getAsString(vData.get("parentTaskId"))); 
+    task.setCreatedAt(getAsLong(vData.get("createdAt")));
+    task.setUpdatedAt(getAsLong(vData.get("updatedAt")));
+    
+    return task;
+}
+public static DOTaskLabel getLabel(Value vData) {
+    DOTaskLabel label= new DOTaskLabel();
+    label.setLabel(getAsString(vData.get("label")));
+    label.setColor(getAsString(vData.get("color")));
+    
+    
+    return label;
+}
 }

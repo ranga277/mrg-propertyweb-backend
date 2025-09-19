@@ -83,6 +83,13 @@ public class PropertyHandler {
         subRouter.post(mountPoint + "/get_closest_agent").handler(ctx -> authorize(ctx, "get_closest_agent")).handler(this::handleGetClosestAgent);
         subRouter.post(mountPoint + "/:pid/buyer_list").handler(ctx -> authorize(ctx, "buyer_list")).handler(this::handlePropertyBuyerList);
 
+        subRouter.post(mountPoint + "/task/").handler(ctx -> authorize(ctx, "task")).handler(this::handlePropertySetTask);
+        subRouter.put(mountPoint + "/task/").handler(ctx -> authorize(ctx, "task")).handler(this::handlePropertyUpDateTask);
+        subRouter.post(mountPoint + "/task/list").handler(ctx -> authorize(ctx, "task")).handler(this::handlePropertyListTask);
+        subRouter.post(mountPoint + "/task/count").handler(ctx -> authorize(ctx, "task")).handler(this::handlePropertyCountTask);
+        subRouter.get(mountPoint + "/task/:id").handler(ctx -> authorize(ctx, "task")).handler(this::handlePropertyGetTask);
+        subRouter.delete(mountPoint + "/task/:id").handler(ctx -> authorize(ctx, "task")).handler(this::handlePropertyDeleteTask);
+
     }
 
     public Router getSubRouter() {
@@ -767,4 +774,127 @@ public class PropertyHandler {
             }
         });
     }
+
+    private void handlePropertySetTask(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.create_task", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handlePropertyUpDateTask(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.update_task", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handlePropertyListTask(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+    
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.task_list", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonArray("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handlePropertyGetTask(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String taskId = ctx.request().getParam("id");
+        System.out.println("gggfgf"+taskId);
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("taskId", taskId);
+
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.task_get", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handlePropertyDeleteTask(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        String taskId = ctx.request().getParam("id");
+        
+        JsonObject reqObj = new JsonObject();
+        reqObj.put("taskId", taskId);
+
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.task_delete", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+    }
+
+    private void handlePropertyCountTask(RoutingContext ctx) {
+        HttpServerResponse response = ctx.response();
+        JsonObject reqObj = ctx.body().asJsonObject();
+        JsonObject msg = EventBusMessageUtil.buildMessage("property.task_count", reqObj);
+        vertx.eventBus().request(EB_ADDRESS, msg, deliveryOptions, res -> {
+            if (res.succeeded()) {
+                JsonObject msgResult = (JsonObject) res.result().body();
+                if (msgResult.getBoolean("success")) {
+                 
+                    response.putHeader("content-type", "application/json").end(msgResult.getJsonObject("data").encodePrettily());
+                } else {
+                    ErrorResponse.errorResponse(ctx, msgResult.getJsonObject("fault"), 400);
+                }
+            } else {
+                logger.error(res.cause().getMessage());
+                ErrorResponse.internalError(ctx, res.cause());
+            }
+        });
+
+    }
+    
+    
 }

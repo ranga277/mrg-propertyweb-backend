@@ -16,8 +16,11 @@ import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOProperty;
+import com.mrg.propertyweb.dataobject.DOTask;
+import com.mrg.propertyweb.dataobject.DOTaskLabel;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.dbmanager.IDbFactory;
+import com.mrg.propertyweb.filters.AdvancedFilterUtil;
 import com.mrg.propertyweb.filters.FilterOperator;
 import com.mrg.propertyweb.filters.FilterUtil;
 import com.mrg.propertyweb.util.DataUtil;
@@ -884,6 +887,413 @@ public class DAOProperty implements IDAOProperty {
             logger.error(ex.getMessage());
             throw new DatabaseException(ex.getMessage());
         }
+    }
+
+    @Override
+
+    public String createTask(DOTask task) throws CustomException {
+        try {
+            long currentTime = Instant.now().getEpochSecond();
+            String id = UUID.randomUUID().toString();
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("taskId", id);
+            params.put("pid", task.getPid());
+            params.put("taskName", task.getTaskName());
+            params.put("taskAssignee", task.getTaskAssignee());
+            params.put("taskAssignor", task.getTaskAssignor());
+            params.put("taskAssignDate", task.getTaskAssignDate());
+            params.put("taskEndDate", task.getTaskEndDate());
+            params.put("taskAction", task.getTaskAction());
+            params.put("taskComment", task.getTaskComment());
+            params.put("createEvent", task.isCreateEvent());
+            params.put("calendar", task.getCalendar());
+            params.put("eventStartAt", task.getEventStartAt());
+            params.put("createdAt", currentTime);
+            params.put("updatedAt",currentTime);
+            params.put("deleted", false);
+            params.put("parentTaskId", task.getParentTaskId());
+
+            // Create task node
+            String qString = "CREATE (t:Task {"
+                    + "taskId:$taskId, "
+                    + "pid:$pid, "
+                    + "taskName:$taskName, "
+                    + "taskAssignee:$taskAssignee, "
+                    + "taskAssignor:$taskAssignor, "
+                    + "taskAssignDate:$taskAssignDate, "
+                    + "taskEndDate:$taskEndDate, "
+                    + "taskAction:$taskAction, "
+                    + "taskComment:$taskComment, "
+                    + "createEvent:$createEvent, "
+                    + "calendar:$calendar, "
+                    + "eventStartAt:$eventStartAt, "
+                    + "parentTaskId:$parentTaskId, "
+                    + "deleted:$deleted, "
+                    + "createdAt:$createdAt, "
+                    + "updatedAt:$updatedAt "
+                    + "})";
+
+            // Labels
+            if (task.getLabelList() != null && !task.getLabelList().isEmpty()) {
+                for (DOTaskLabel label : task.getLabelList()) {
+                    qString += ",(t)-[:HAS_LABEL]->(:Label {label:'" + label.getLabel()
+                            + "', color:'" + label.getColor() + "'})";
+                }
+            }
+
+            final String createTaskQuery = qString;
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(createTaskQuery, params);
+
+                    // If it is a subtask, link it to parent
+                    if (task.getParentTaskId() != null && !task.getParentTaskId().isEmpty()) {
+                        String relationQuery = "MATCH (p:Task {taskId:$parentTaskId}), (t:Task {taskId:$taskId}) "
+                                + "CREATE (p)-[:HAS_SUBTASK]->(t)";
+                        tx.run(relationQuery, params);
+                    }
+
+                    return null;
+                });
+            }
+
+            return id;
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOTask getTask(String id) throws CustomException {
+        try {
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("id", id);
+            String queryString = "MATCH (t:Task) WHERE t.taskId = $id  RETURN t";
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    DOTask task = null;
+
+                    Result result = tx.run(queryString, params);
+                    if (result.hasNext()) {
+                        Value vTask = result.next().fields().get(0).value();
+                        task = DAODataFillUtil.getTask(vTask);
+                    }
+                    if (task != null) {
+                        String labelQueryString = "MATCH (t:Task {taskId:'" + task.getTaskId() + "'}) -[:HAS_LABEL]-(l:Label) RETURN l ";
+                        Result labelQueryResult = (Result) tx.run(labelQueryString);
+                        while (labelQueryResult.hasNext()) {
+                            Value vData = labelQueryResult.next().fields().get(0).value();
+                            task.getLabelList().add(DAODataFillUtil.getLabel(vData));
+                        }
+                        String subTaskQuery = "MATCH (t:Task {taskId:'" + task.getTaskId() + "'})-[:HAS_SUBTASK]->(s:Task) RETURN s";
+                        Result subTaskQueryResult = tx.run(subTaskQuery);
+                        while (subTaskQueryResult.hasNext()) {
+                            Value vSub = subTaskQueryResult.next().fields().get(0).value();
+                            DOTask subTask = DAODataFillUtil.getTask(vSub);
+
+                            String subLabelQuery = "MATCH (s:Task {taskId:'" + subTask.getTaskId() + "'})-[:HAS_LABEL]->(l:Label) RETURN l";
+                            Result subLabelResult = tx.run(subLabelQuery);
+                            while (subLabelResult.hasNext()) {
+                                Value vLabel = subLabelResult.next().fields().get(0).value();
+                                subTask.getLabelList().add(DAODataFillUtil.getLabel(vLabel));
+                            }
+
+                            task.getSubTasks().add(subTask);
+                        }
+
+                    }
+
+                    return task;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public boolean isTaskExistsById(String id) throws CustomException {
+        try {
+            String queryString = "MATCH (t:Task ) WHERE t.taskId = '" + id + "' AND coalesce(t.deleted, false)= false RETURN t";
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public String updateTask(DOTask task) throws CustomException {
+        try {
+            long currentTime = Instant.now().getEpochSecond();
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("taskId", task.getTaskId());
+            params.put("pid", task.getPid());
+            params.put("taskName", task.getTaskName());
+            params.put("taskAssignee", task.getTaskAssignee());
+            params.put("taskAssignor", task.getTaskAssignor());
+            params.put("taskAssignDate", task.getTaskAssignDate());
+            params.put("taskEndDate", task.getTaskEndDate());
+            params.put("taskAction", task.getTaskAction());
+            params.put("taskComment", task.getTaskComment());
+            params.put("createEvent", task.isCreateEvent());
+            params.put("calendar", task.getCalendar());
+            params.put("eventStartAt", task.getEventStartAt());            
+            params.put("updatedAt", currentTime);
+            params.put("parentTaskId", task.getParentTaskId());
+
+            String deleteQString = "MATCH (t:Task {taskId:$taskId}) OPTIONAL MATCH (t) -[r:HAS_LABEL]->(l:Label) DELETE r ";
+
+            String qString = "MATCH (t:Task {taskId:$taskId})"
+                    + "SET t.pid=$pid, "
+                    + "t.askId=$taskId, "
+                    + "t.taskName=$taskName, "
+                    + "t.taskAssignee=$taskAssignee, "
+                    + "t.taskAssignor=$taskAssignor, "
+                    + "t.taskAssignDate=$taskAssignDate, "
+                    + "t.taskEndDate=$taskEndDate, "
+                    + "t.taskAction=$taskAction, "
+                    + "t.taskComment=$taskComment, "
+                    + "t.createEvent=$createEvent, "
+                    + "t.calendar=$calendar, "
+                    + "t.parentTaskId=$parentTaskId, "
+                    + "t.eventStartAt=$eventStartAt, "
+                    + "t.createdAt=$createdAt, "
+                    + "t.updatedAt=$updatedAt ";
+
+            if (task.getLabelList() != null && !task.getLabelList().isEmpty()) {
+                for (DOTaskLabel label : task.getLabelList()) {
+                    qString += "CREATE (t)-[:HAS_LABEL]->(:Label {label:'" + label.getLabel()
+                            + "', color:'" + label.getColor() + "'})";
+                }
+            }
+
+            final String queryString = qString;
+            logger.debug("--------------------------count query----------------------------------");
+            logger.debug(queryString);
+            logger.debug("---------------------------------------------------------------------------");
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(deleteQString, params);
+                    return null;
+                });
+
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+            }
+
+            return task.getTaskId();
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOTask> getTaskList(int skip, int limit, List<DOPropertyFilter> filterData,
+            ArrayList<String> orderFields, boolean isDescending) throws CustomException {
+        try {
+//            String label = "Task";
+//            String queryString = "MATCH (t:" + label + ")";
+            String queryString = "MATCH (t:Task) "
+                    + "OPTIONAL MATCH (t)-[:HAS_LABEL]->(l:Label) "
+                    + "WITH t,l WHERE";
+
+            String whereClause = "";
+            if (filterData != null && !filterData.isEmpty()) {
+                whereClause = AdvancedFilterUtil.generateWhereClause((ArrayList<DOPropertyFilter>) filterData);
+            }
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " " + whereClause + " AND";
+            }
+
+            queryString = queryString + " coalesce(t.deleted, false)= false RETURN DISTINCT t  ";
+
+            if (orderFields != null && !orderFields.isEmpty()) {
+                String orderStr = String.join(",", orderFields);
+                queryString = queryString + "ORDER BY " + orderStr;
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            } else {
+                queryString = queryString + "ORDER BY t.createdAt";
+                if (isDescending) {
+                    queryString += " DESC";
+                }
+            }
+
+            queryString = queryString + " SKIP " + skip + " LIMIT " + limit;
+
+            logger.debug("--------------------------query-----------------------------------------");
+            logger.debug(queryString);
+            logger.debug("---------------------------------------------------------------------------");
+
+            try (Session session = dbFactory.getSession()) {
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    ArrayList<DOTask> taskList = new ArrayList<>();
+
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vTask = result.next().fields().get(0).value();
+                        DOTask task = DAODataFillUtil.getTask(vTask);
+
+                        if (task != null) {
+                            String labelQueryString = "MATCH (t:Task {taskId:$taskId})-[:HAS_LABEL]-(l:Label) RETURN l";
+                            Map<String, Object> params = new HashMap<>();
+                            params.put("taskId", task.getTaskId());
+
+                            Result labelResult = tx.run(labelQueryString, params);
+                            while (labelResult.hasNext()) {
+                                Value vData = labelResult.next().fields().get(0).value();
+                                task.getLabelList().add(DAODataFillUtil.getLabel(vData));
+                            }
+
+                            String subTaskQuery = "MATCH (t:Task {taskId:'" + task.getTaskId() + "'})-[:HAS_SUBTASK]->(s:Task) RETURN s";
+                            Result subTaskResult = tx.run(subTaskQuery);
+                            while (subTaskResult.hasNext()) {
+                                Value vSub = subTaskResult.next().fields().get(0).value();
+                                DOTask subTask = DAODataFillUtil.getTask(vSub);
+
+                                String subLabelQuery = "MATCH (s:Task {taskId:'" + subTask.getTaskId() + "'})-[:HAS_LABEL]->(l:Label) RETURN l";
+                                Result subLabelResult = tx.run(subLabelQuery);
+                                while (subLabelResult.hasNext()) {
+                                    Value vLabel = subLabelResult.next().fields().get(0).value();
+                                    subTask.getLabelList().add(DAODataFillUtil.getLabel(vLabel));
+                                }
+
+                                task.getSubTasks().add(subTask);
+                            }
+
+                            taskList.add(task);
+                        }
+                    }
+                    return taskList;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public int getTaskCount(List<DOPropertyFilter> filterData) throws CustomException {
+        try {
+//            String label = "Task";
+//            String queryString = "MATCH (t:" + label + ")";
+            String queryString = "MATCH (t:Task) OPTIONAL MATCH (t)-[:HAS_LABEL]->(l:Label) WITH  t, l WHERE";
+
+            String whereClause = "";
+            if (filterData != null && !filterData.isEmpty()) {
+                whereClause = AdvancedFilterUtil.generateWhereClause((ArrayList<DOPropertyFilter>) filterData);
+            }
+            if (!whereClause.isEmpty()) {
+                queryString = queryString + " " + whereClause + " AND";
+            }
+
+            queryString = queryString + " coalesce(t.deleted, false)= false RETURN count(DISTINCT t) as count ";
+            logger.debug("--------------------------query-----------------------------------------");
+            logger.debug(queryString);
+            logger.debug("---------------------------------------------------------------------------");
+
+            try (Session session = dbFactory.getSession()) {
+
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    int count = 0;
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        count = vData.asInt();
+                        break;
+                    }
+                    System.out.println("count," + count);
+                    return count;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+//    @Override
+//    public boolean deleteTask(String taskId) throws CustomException {
+//        boolean isDeleted = false;
+//
+//        try {
+//            String queryString = "MATCH (t:Task {taskId: $taskId})-[:HAS_LABEL]->(l:Label) DETACH DELETE t, l";
+//            Map<String, Object> params = new HashMap<>();
+//            params.put("taskId", taskId);
+//
+//            try (Session session = dbFactory.getSession()) {
+//                session.executeWrite(tx -> {
+//                    tx.run(queryString, params);
+//                    return null;
+//                });
+//            }
+//            isDeleted = true;
+//        } catch (CustomException ex) {
+//            throw ex;
+//        } catch (Exception ex) {
+//            logger.error(ex.getMessage());
+//            throw new DatabaseException(ex.getMessage());
+//        }
+//        return isDeleted;
+//    }
+    @Override
+    public boolean deleteTask(String taskId) throws CustomException {
+        boolean isDeleted = false;
+
+        try {
+            String queryString = "MATCH (t:Task {taskId:$taskId}) OPTIONAL MATCH (t)-[:HAS_SUBTASK*]->(sub) SET t.deleted = true, sub.deleted = true RETURN t";
+            Map<String, Object> params = new HashMap<>();
+            params.put("taskId", taskId);
+
+            try (Session session = dbFactory.getSession()) {
+                isDeleted = session.executeWrite(tx -> {
+                    Result result = tx.run(queryString, params);
+                    return result.hasNext();
+                });
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+        return isDeleted;
     }
 
 }

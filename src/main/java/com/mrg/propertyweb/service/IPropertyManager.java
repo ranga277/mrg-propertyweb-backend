@@ -13,6 +13,7 @@ import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOPromotionPlan;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
+import com.mrg.propertyweb.dataobject.DOTask;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import io.vertx.core.json.JsonArray;
@@ -133,4 +134,29 @@ public interface IPropertyManager {
      */
     public JsonObject propertyClone(String userId, String pid, long availableAt) throws CustomException;
 
+    /**
+     *
+     * @param task
+     * @return
+     * @throws CustomException
+     */
+
+    public DOTask createTask(DOTask task) throws CustomException;
+
+    /**
+     *
+     * @param task
+     * @return
+     * @throws CustomException
+     */
+
+    public DOTask updateTask(DOTask task) throws CustomException;
+
+    public DOTask getTask(String id) throws CustomException;
+
+    public DOListCountResult taskCount(List<DOPropertyFilter> filterData) throws CustomException;
+
+    public void deleteTask(String id) throws CustomException;
+
+    public ArrayList<DOTask> taskList(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 }
