@@ -910,7 +910,7 @@ public class DAOProperty implements IDAOProperty {
             params.put("calendar", task.getCalendar());
             params.put("eventStartAt", task.getEventStartAt());
             params.put("createdAt", currentTime);
-            params.put("updatedAt", 0);
+            params.put("updatedAt",currentTime);
             params.put("deleted", false);
             params.put("parentTaskId", task.getParentTaskId());
 
@@ -1058,8 +1058,7 @@ public class DAOProperty implements IDAOProperty {
             params.put("taskComment", task.getTaskComment());
             params.put("createEvent", task.isCreateEvent());
             params.put("calendar", task.getCalendar());
-            params.put("eventStartAt", task.getEventStartAt());
-            params.put("createdAt", task.getCreatedAt());
+            params.put("eventStartAt", task.getEventStartAt());            
             params.put("updatedAt", currentTime);
             params.put("parentTaskId", task.getParentTaskId());
 
@@ -1142,7 +1141,7 @@ public class DAOProperty implements IDAOProperty {
                     queryString += " DESC";
                 }
             } else {
-                queryString = queryString + "ORDER BY t.taskId";
+                queryString = queryString + "ORDER BY t.createdAt";
                 if (isDescending) {
                     queryString += " DESC";
                 }
