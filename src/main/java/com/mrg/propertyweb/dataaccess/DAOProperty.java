@@ -1077,8 +1077,7 @@ public class DAOProperty implements IDAOProperty {
                     + "t.createEvent=$createEvent, "
                     + "t.calendar=$calendar, "
                     + "t.parentTaskId=$parentTaskId, "
-                    + "t.eventStartAt=$eventStartAt, "
-                    + "t.createdAt=$createdAt, "
+                    + "t.eventStartAt=$eventStartAt, "                   
                     + "t.updatedAt=$updatedAt ";
 
             if (task.getLabelList() != null && !task.getLabelList().isEmpty()) {
