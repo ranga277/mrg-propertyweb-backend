@@ -492,7 +492,7 @@ public class DAOLand implements IDAOLand {
             params.put("caType", land.getCaType());
             params.put("promotionUser", land.getPromotionUser());
             params.put("inspectionUser", land.getInspectionUser());
-            params.put("promotionPlanCompleteStatus", land.getPromotionPlanStatus());
+            params.put("promotionPlanCompleteStatus", land.isPromotionPlanCompleteStatus());
 
             String deleteQString = "MATCH (l:Land {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
