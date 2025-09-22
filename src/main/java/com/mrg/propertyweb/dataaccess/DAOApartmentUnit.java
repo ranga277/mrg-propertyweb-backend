@@ -453,7 +453,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("caType", apartmentUnit.getCaType());
             params.put("promotionUser", apartmentUnit.getPromotionUser());
             params.put("inspectionUser", apartmentUnit.getInspectionUser());
-            params.put("promotionPlanCompleteStatus", apartmentUnit.getPromotionPlanStatus());
+            params.put("promotionPlanCompleteStatus", apartmentUnit.isPromotionPlanCompleteStatus());
 
             String deleteQString = "MATCH (au:ApartmentUnit {pid:$pid})-[HAS_PROPERTY]-> (pr:Property) "
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_PARKING + "]-(p:ApartmentUnitParking)"

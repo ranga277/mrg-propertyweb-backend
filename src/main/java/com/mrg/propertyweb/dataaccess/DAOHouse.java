@@ -546,7 +546,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("caType", house.getCaType());
             params.put("promotionUser", house.getPromotionUser());
             params.put("inspectionUser", house.getInspectionUser());
-            params.put("promotionPlanCompleteStatus", house.getPromotionPlanStatus());
+            params.put("promotionPlanCompleteStatus", house.isPromotionPlanCompleteStatus());
             String deleteQString = "MATCH (h:House {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_TOWN + "]->(d2:Distance)"
