@@ -174,6 +174,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("caType", house.getCaType());
             params.put("promotionUser", house.getPromotionUser());
             params.put("inspectionUser", house.getInspectionUser());
+            params.put("promotionPlanCompleteStatus", false);
 
             String qString = "CREATE (h:House {"
                     + "pid:$pid, "
@@ -275,6 +276,7 @@ public class DAOHouse implements IDAOHouse {
                     + "availableAt:$availableAt, "
                     + "promotionUser:$promotionUser, "
                     + "inspectionUser:$inspectionUser, "
+                    + "promotionPlanCompleteStatus:$promotionPlanCompleteStatus"
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
                     + "updatedAt:0, "
@@ -544,7 +546,7 @@ public class DAOHouse implements IDAOHouse {
             params.put("caType", house.getCaType());
             params.put("promotionUser", house.getPromotionUser());
             params.put("inspectionUser", house.getInspectionUser());
-
+            params.put("promotionPlanCompleteStatus", house.getPromotionPlanStatus());
             String deleteQString = "MATCH (h:House {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
                     + " OPTIONAL MATCH (h) -[:" + DAOCommonDataUtil.R_TOWN + "]->(d2:Distance)"
@@ -651,6 +653,7 @@ public class DAOHouse implements IDAOHouse {
                     + "p.availableAt = $availableAt, "
                     + "p.promotionUser = $promotionUser, "
                     + "p.inspectionUser = $inspectionUser, "
+                    + "p.promotionPlanCompleteStatus= $promotionPlanCompleteStatus, "
                     + "p.sourceType = $sourceType, "
                     + "p.sourceData = $sourceData, "
                     + "p.caRequired = $caRequired, "

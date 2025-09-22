@@ -103,7 +103,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("maidToiletAndBathroom", apartmentUnit.isMaidToiletAndBathroom());
             params.put("inspectionPersonName", apartmentUnit.getInspectionPersonName());
             params.put("inspectionPersonContact", apartmentUnit.getInspectionPersonContact());
-             params.put("inspectionInstruction", apartmentUnit.getInspectionInstruction());
+            params.put("inspectionInstruction", apartmentUnit.getInspectionInstruction());
             params.put("occupation", apartmentUnit.getOccupation());
             params.put("locationLatitude", apartmentUnit.getLocationLatitude());
             params.put("locationLongitude", apartmentUnit.getLocationLongitude());
@@ -153,6 +153,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("caType", apartmentUnit.getCaType());
             params.put("promotionUser", apartmentUnit.getPromotionUser());
             params.put("inspectionUser", apartmentUnit.getInspectionUser());
+            params.put("promotionPlanCompleteStatus", false);
 
             String qString = "CREATE (au:ApartmentUnit {"
                     + "pid:$pid,"
@@ -229,6 +230,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "inspectionArrangements:$inspectionArrangements, "
                     + "promotionUser:$promotionUser, "
                     + "inspectionUser:$inspectionUser, "
+                    + "promotionPlanCompleteStatus:$promotionPlanCompleteStatus"
                     + "sourceType:$sourceType,"
                     + "sourceData:$sourceData,"
                     + "caRequired:$caRequired,"
@@ -373,11 +375,10 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
      * @throws CustomException
      */
     @Override
-    public void update(DOApartmentUnit apartmentUnit ,ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException {
+    public void update(DOApartmentUnit apartmentUnit, ArrayList<DOPredefinedDocument> predefinedDocuments) throws CustomException {
         try {
 
             long currentTime = Instant.now().getEpochSecond();
-            
 
             Map<String, Object> params = new HashMap<>();
             params.put("pid", apartmentUnit.getPid());
@@ -452,6 +453,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
             params.put("caType", apartmentUnit.getCaType());
             params.put("promotionUser", apartmentUnit.getPromotionUser());
             params.put("inspectionUser", apartmentUnit.getInspectionUser());
+            params.put("promotionPlanCompleteStatus", apartmentUnit.getPromotionPlanStatus());
 
             String deleteQString = "MATCH (au:ApartmentUnit {pid:$pid})-[HAS_PROPERTY]-> (pr:Property) "
                     + " OPTIONAL MATCH (au) -[:" + DAOCommonDataUtil.R_PARKING + "]-(p:ApartmentUnitParking)"
@@ -535,6 +537,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "p.sourceData = $sourceData, "
                     + "p.promotionUser = $promotionUser, "
                     + "p.inspectionUser = $inspectionUser, "
+                    + "p.promotionPlanCompleteStatus= $promotionPlanCompleteStatus, "
                     + "p.caRequired = $caRequired, "
                     + "p.caType = $caType, "
                     + "p.updatedAt = $updatedAt";
@@ -608,7 +611,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     qString += ",(au) -[:" + DAOCommonDataUtil.R_PARKING + "]->(:ApartmentUnitParking  {covered:'" + apartmentUnitParking.getCovered() + "', identification:'" + apartmentUnitParking.getIdentification() + "'} )";
                 }
             }
-                 if (predefinedDocuments != null && !predefinedDocuments.isEmpty()) {
+            if (predefinedDocuments != null && !predefinedDocuments.isEmpty()) {
                 Set<String> existingDoc = new HashSet<>();
                 if (apartmentUnit.getDocuments() != null) {
                     System.out.println(apartmentUnit.getDocuments());
@@ -622,7 +625,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     DOPredefinedDocument predefinedDocument = predefinedDocuments.get(i);
                     if (!existingDoc.contains(predefinedDocument.getDocumentName())) {
                         String preferedId = UUID.randomUUID().toString();
-                     qString += ",(au) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" +apartmentUnit.getPid() + "', remark:'', name:'" + predefinedDocument.getDocumentName() + "',description:'" + predefinedDocument.getDocumentDescription() + "',type:'" + predefinedDocument.getPropertyClass() + "_" + predefinedDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,predefined:true,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
+                        qString += ",(au) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" + apartmentUnit.getPid() + "', remark:'', name:'" + predefinedDocument.getDocumentName() + "',description:'" + predefinedDocument.getDocumentDescription() + "',type:'" + predefinedDocument.getPropertyClass() + "_" + predefinedDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,predefined:true,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
                     }
                 }
 

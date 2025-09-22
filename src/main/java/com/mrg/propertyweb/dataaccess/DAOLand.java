@@ -118,7 +118,7 @@ public class DAOLand implements IDAOLand {
             params.put("rentAgentId", land.getRentAgentId());
             params.put("sellAgentId", land.getSellAgentId());
             params.put("ownership", land.getOwnership());
-            params.put("owners",gson.toJson(land.getOwners()));
+            params.put("owners", gson.toJson(land.getOwners()));
             params.put("note", land.getNote());
             params.put("previewImageUrl", land.getPreviewImageUrl());
             params.put("managementFee", land.getManagementFee());
@@ -157,7 +157,7 @@ public class DAOLand implements IDAOLand {
             params.put("caType", land.getCaType());
             params.put("promotionUser", land.getPromotionUser());
             params.put("inspectionUser", land.getInspectionUser());
-     
+            params.put("promotionPlanCompleteStatus", false);
 
             String qString = "CREATE (l:Land {"
                     + "pid:$pid, "
@@ -245,7 +245,8 @@ public class DAOLand implements IDAOLand {
                     + "caType:$caType, "
                     + "availableAt:$availableAt, "
                     + "promotionUser:$promotionUser, "
-                    + "inspectionUser:$inspectionUser, "                   
+                    + "inspectionUser:$inspectionUser, "
+                    + "promotionPlanCompleteStatus:$promotionPlanCompleteStatus"
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
                     + "updatedAt:0, "
@@ -491,7 +492,7 @@ public class DAOLand implements IDAOLand {
             params.put("caType", land.getCaType());
             params.put("promotionUser", land.getPromotionUser());
             params.put("inspectionUser", land.getInspectionUser());
-         
+            params.put("promotionPlanCompleteStatus", land.getPromotionPlanStatus());
 
             String deleteQString = "MATCH (l:Land {pid:$pid}) -[HAS_PROPERTY]-> (pr:Property) "
                     + "OPTIONAL MATCH (l) -[:" + DAOCommonDataUtil.R_LANDMARK + "]-(d1:Distance)"
@@ -583,7 +584,8 @@ public class DAOLand implements IDAOLand {
                     + "p.aestheticDesignFeatures = $aestheticDesignFeatures, "
                     + "p.inspectionArrangements = $inspectionArrangements, "
                     + "p.promotionUser = $promotionUser, "
-                    + "p.inspectionUser = $inspectionUser, "                   
+                    + "p.inspectionUser = $inspectionUser, "
+                    + "p.promotionPlanCompleteStatus= $promotionPlanCompleteStatus, "
                     + "p.availableAt = $availableAt, "
                     + "p.sourceType = $sourceType, "
                     + "p.sourceData = $sourceData, "
@@ -680,7 +682,7 @@ public class DAOLand implements IDAOLand {
                     qString += ",(l) -[:" + DAOCommonDataUtil.R_METRO_STATION + "]->(:Distance  {name:'" + distance.getName() + "', distance:" + distance.getDistance() + "} )";
                 }
             }
-             if (predefinedDocuments != null && !predefinedDocuments.isEmpty()) {
+            if (predefinedDocuments != null && !predefinedDocuments.isEmpty()) {
                 Set<String> existingDoc = new HashSet<>();
                 if (land.getDocuments() != null) {
                     System.out.println(land.getDocuments());
@@ -694,7 +696,7 @@ public class DAOLand implements IDAOLand {
                     DOPredefinedDocument predefinedDocument = predefinedDocuments.get(i);
                     if (!existingDoc.contains(predefinedDocument.getDocumentName())) {
                         String preferedId = UUID.randomUUID().toString();
-                       qString += ",(l) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" + land.getPid() + "', remark:'', name:'" + predefinedDocument.getDocumentName() + "',description:'" + predefinedDocument.getDocumentDescription() + "',type:'" + predefinedDocument.getPropertyClass() + "_" + predefinedDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,predefined:true,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
+                        qString += ",(l) -[:" + DAOCommonDataUtil.R_DOCUMENT + "]->(:Document {documentId:'" + preferedId + "', referenceId:'" + land.getPid() + "', remark:'', name:'" + predefinedDocument.getDocumentName() + "',description:'" + predefinedDocument.getDocumentDescription() + "',type:'" + predefinedDocument.getPropertyClass() + "_" + predefinedDocument.getTransactionType() + "',status:'" + DataUtil.STATUS_NEW + "',accepted: false ,received:false,predefined:true,sortIndex:" + i + ", createdAt : " + currentTime + ", updatedAt : 0}  )";
                     }
                 }
 
