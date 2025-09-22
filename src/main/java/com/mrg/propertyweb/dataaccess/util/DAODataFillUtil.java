@@ -187,6 +187,7 @@ public class DAODataFillUtil {
         house.setCaType(getAsString(vProperty.get("caType")));
         house.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
         house.setPromotionUser(getAsString(vProperty.get("promotionUser")));
+        house.setPromotionPlanCompleteStatus(getAsBoolean(vProperty.get("promotionPlanCompleteStatus")));
 
         house.setName(getAsString(vHouse.get("name")));
         house.setAddressAssessmentNo(getAsString(vHouse.get("addressAssessmentNo")));
@@ -418,6 +419,7 @@ public class DAODataFillUtil {
         apartmentUnit.setCaType(getAsString(vProperty.get("caType")));
         apartmentUnit.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
         apartmentUnit.setPromotionUser(getAsString(vProperty.get("promotionUser")));
+        apartmentUnit.setPromotionPlanCompleteStatus(getAsBoolean(vProperty.get("promotionPlanCompleteStatus")));
 
         apartmentUnit.setProjectId(getAsString(vApartmentUnit.get("projectId")));
         apartmentUnit.setAddressTown(getAsString(vApartmentUnit.get("addressTown")));
@@ -1281,6 +1283,7 @@ public class DAODataFillUtil {
         land.setCaType(getAsString(vProperty.get("caType")));
         land.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
         land.setPromotionUser(getAsString(vProperty.get("promotionUser")));
+        land.setPromotionPlanCompleteStatus(getAsBoolean(vProperty.get("promotionPlanCompleteStatus")));
 
         land.setName(getAsString(vLand.get("name")));
         land.setAddressAssessmentNo(getAsString(vLand.get("addressAssessmentNo")));

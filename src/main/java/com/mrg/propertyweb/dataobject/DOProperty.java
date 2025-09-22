@@ -62,6 +62,7 @@ public class DOProperty {
     private String commissionAgreementInformedMethod;
     private String propertyGrade;
     private double promotionalTargetBudget;
+    private boolean promotionPlanCompleteStatus;
     private long promotionDeadline;
     private JsonObject data;
     private boolean locationVerified;
@@ -415,6 +416,14 @@ public class DOProperty {
 
     public void setPromotionPlanStatus(String promotionPlanStatus) {
         this.promotionPlanStatus = promotionPlanStatus;
+    }
+
+    public boolean isPromotionPlanCompleteStatus() {
+        return promotionPlanCompleteStatus;
+    }
+
+    public void setPromotionPlanCompleteStatus(boolean promotionPlanCompleteStatus) {
+        this.promotionPlanCompleteStatus = promotionPlanCompleteStatus;
     }
 
     public String getCommissionAgreementStatus() {
