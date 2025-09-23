@@ -230,7 +230,7 @@ public class DAOApartmentUnit implements IDAOApartmentUnit {
                     + "inspectionArrangements:$inspectionArrangements, "
                     + "promotionUser:$promotionUser, "
                     + "inspectionUser:$inspectionUser, "
-                    + "promotionPlanCompleteStatus:$promotionPlanCompleteStatus"
+                    + "promotionPlanCompleteStatus:$promotionPlanCompleteStatus, "
                     + "sourceType:$sourceType,"
                     + "sourceData:$sourceData,"
                     + "caRequired:$caRequired,"
