@@ -276,7 +276,7 @@ public class DAOHouse implements IDAOHouse {
                     + "availableAt:$availableAt, "
                     + "promotionUser:$promotionUser, "
                     + "inspectionUser:$inspectionUser, "
-                    + "promotionPlanCompleteStatus:$promotionPlanCompleteStatus"
+                    + "promotionPlanCompleteStatus:$promotionPlanCompleteStatus, "
                     + "createdAt:$createdAt, "
                     + "createdBy:$createdBy, "
                     + "updatedAt:0, "
