@@ -26,9 +26,10 @@ public class DOTask {
     private boolean createEvent;
     private String calendar;
     private long eventStartAt;
-     private List<DOTaskLabel> labelList = new ArrayList<>();
-     private String parentTaskId;
-     private List<DOTask> subTasks = new ArrayList<>();     
+    private List<DOTaskLabel> labelList = new ArrayList<>();
+    private String parentTaskId;
+    private List<DOTask> subTasks = new ArrayList<>();
+    private String propertyClass;
     private long createdAt;
     private long updatedAt;
 
@@ -158,6 +159,14 @@ public class DOTask {
 
     public void setSubTasks(List<DOTask> subTasks) {
         this.subTasks = subTasks;
+    }
+
+    public String getPropertyClass() {
+        return propertyClass;
+    }
+
+    public void setPropertyClass(String propertyClass) {
+        this.propertyClass = propertyClass;
     }
 
     public void setCreatedAt(long createdAt) {

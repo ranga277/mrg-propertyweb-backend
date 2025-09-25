@@ -11,11 +11,13 @@ import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.exceptions.DatabaseException;
 import com.mrg.propertyweb.dataaccess.util.DAODataFillUtil;
+
 import com.mrg.propertyweb.dataobject.DOActivity;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOBuyer;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOProperty;
+import com.mrg.propertyweb.dataobject.DOStaffTaskLabel;
 import com.mrg.propertyweb.dataobject.DOTask;
 import com.mrg.propertyweb.dataobject.DOTaskLabel;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
@@ -910,7 +912,7 @@ public class DAOProperty implements IDAOProperty {
             params.put("calendar", task.getCalendar());
             params.put("eventStartAt", task.getEventStartAt());
             params.put("createdAt", currentTime);
-            params.put("updatedAt",currentTime);
+            params.put("updatedAt", currentTime);
             params.put("deleted", false);
             params.put("parentTaskId", task.getParentTaskId());
 
@@ -947,6 +949,8 @@ public class DAOProperty implements IDAOProperty {
             try (Session session = dbFactory.getSession()) {
                 session.executeWrite(tx -> {
                     tx.run(createTaskQuery, params);
+                    String linkToPropertyQuery = " MATCH (p:Property {pid: $pid})  MATCH (t:Task {taskId: $taskId})  CREATE (p)-[:HAS_TASK]->(t) ;";
+                    tx.run(linkToPropertyQuery, params);
 
                     // If it is a subtask, link it to parent
                     if (task.getParentTaskId() != null && !task.getParentTaskId().isEmpty()) {
@@ -985,6 +989,15 @@ public class DAOProperty implements IDAOProperty {
                         task = DAODataFillUtil.getTask(vTask);
                     }
                     if (task != null) {
+
+                        String propertyQueryString = "MATCH (p:Property)-[:HAS_TASK]-(t:Task {taskId:'" + task.getTaskId() + "'}) RETURN p ";
+                        Result propertQueryResult = (Result) tx.run(propertyQueryString);
+                        while (propertQueryResult.hasNext()) {
+                            Value vData = propertQueryResult.next().fields().get(0).value();
+//                            task.setPid(vData.get("pid").isNull() ? null : vData.get("pid").asString());
+                            task.setPropertyClass(vData.get("propertyClass").isNull() ? null : vData.get("propertyClass").asString());
+
+                        }
                         String labelQueryString = "MATCH (t:Task {taskId:'" + task.getTaskId() + "'}) -[:HAS_LABEL]-(l:Label) RETURN l ";
                         Result labelQueryResult = (Result) tx.run(labelQueryString);
                         while (labelQueryResult.hasNext()) {
@@ -1058,15 +1071,14 @@ public class DAOProperty implements IDAOProperty {
             params.put("taskComment", task.getTaskComment());
             params.put("createEvent", task.isCreateEvent());
             params.put("calendar", task.getCalendar());
-            params.put("eventStartAt", task.getEventStartAt());            
+            params.put("eventStartAt", task.getEventStartAt());
             params.put("updatedAt", currentTime);
             params.put("parentTaskId", task.getParentTaskId());
 
             String deleteQString = "MATCH (t:Task {taskId:$taskId}) OPTIONAL MATCH (t) -[r:HAS_LABEL]->(l:Label) DELETE r ";
 
             String qString = "MATCH (t:Task {taskId:$taskId})"
-                    + "SET t.pid=$pid, "
-                    + "t.askId=$taskId, "
+                    + "SET t.taskName=$taskName , "//                  "
                     + "t.taskName=$taskName, "
                     + "t.taskAssignee=$taskAssignee, "
                     + "t.taskAssignor=$taskAssignor, "
@@ -1077,7 +1089,7 @@ public class DAOProperty implements IDAOProperty {
                     + "t.createEvent=$createEvent, "
                     + "t.calendar=$calendar, "
                     + "t.parentTaskId=$parentTaskId, "
-                    + "t.eventStartAt=$eventStartAt, "                   
+                    + "t.eventStartAt=$eventStartAt, "
                     + "t.updatedAt=$updatedAt ";
 
             if (task.getLabelList() != null && !task.getLabelList().isEmpty()) {
@@ -1121,7 +1133,8 @@ public class DAOProperty implements IDAOProperty {
 //            String queryString = "MATCH (t:" + label + ")";
             String queryString = "MATCH (t:Task) "
                     + "OPTIONAL MATCH (t)-[:HAS_LABEL]->(l:Label) "
-                    + "WITH t,l WHERE";
+                    + "OPTIONAL MATCH (p:Property)-[:HAS_TASK]->(t) "
+                    + "WITH t, l, p WHERE";
 
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
@@ -1163,6 +1176,15 @@ public class DAOProperty implements IDAOProperty {
                         DOTask task = DAODataFillUtil.getTask(vTask);
 
                         if (task != null) {
+
+                            String propertyQueryString = "MATCH (p:Property)-[:HAS_TASK]-(t:Task {taskId:'" + task.getTaskId() + "'}) RETURN p ";
+                            Result propertQueryResult = (Result) tx.run(propertyQueryString);
+                            while (propertQueryResult.hasNext()) {
+                                Value vData = propertQueryResult.next().fields().get(0).value();
+//                                task.setPid(vData.get("pid").isNull() ? null : vData.get("pid").asString());
+                                task.setPropertyClass(vData.get("propertyClass").isNull() ? null : vData.get("propertyClass").asString());
+
+                            }
                             String labelQueryString = "MATCH (t:Task {taskId:$taskId})-[:HAS_LABEL]-(l:Label) RETURN l";
                             Map<String, Object> params = new HashMap<>();
                             params.put("taskId", task.getTaskId());
@@ -1208,7 +1230,11 @@ public class DAOProperty implements IDAOProperty {
         try {
 //            String label = "Task";
 //            String queryString = "MATCH (t:" + label + ")";
-            String queryString = "MATCH (t:Task) OPTIONAL MATCH (t)-[:HAS_LABEL]->(l:Label) WITH  t, l WHERE";
+
+            String queryString = "MATCH (t:Task) "
+                    + "OPTIONAL MATCH (t)-[:HAS_LABEL]->(l:Label) "
+                    + "OPTIONAL MATCH (p:Property)-[:HAS_TASK]->(t) "
+                    + "WITH t, l, p WHERE";
 
             String whereClause = "";
             if (filterData != null && !filterData.isEmpty()) {
@@ -1293,6 +1319,221 @@ public class DAOProperty implements IDAOProperty {
             throw new DatabaseException(ex.getMessage());
         }
         return isDeleted;
+    }
+
+    @Override
+    public String addStaffTaskLabel(DOStaffTaskLabel staffTaskLabel) throws CustomException {
+        try {
+            long currentTime = Instant.now().getEpochSecond();
+            Map<String, Object> params = new HashMap<>();
+
+            params.put("staffId", staffTaskLabel.getStaffId());
+            params.put("labels", staffTaskLabel.getLabels());
+             params.put("createdAt", currentTime);
+            params.put("updatedAt", currentTime);
+
+            String queryString = "CREATE (s:StaffTaskLabel {staffId: $staffId, labels: $labels, createdAt: $createdAt, updatedAt: $updatedAt }) RETURN s";
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+
+            }
+
+            return staffTaskLabel.getStaffId();
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public String updateStaffTaskLabel(DOStaffTaskLabel staffTaskLabel) throws CustomException {
+        try {
+            Map<String, Object> params = new HashMap<>();
+        long currentTime = Instant.now().getEpochSecond();
+            params.put("staffId", staffTaskLabel.getStaffId());
+            params.put("labels", staffTaskLabel.getLabels());           
+            params.put("updatedAt", currentTime);
+
+            String qString = "MATCH (s:StaffTaskLabel {staffId: $staffId}) SET s.labels = $labels, s.updatedAt=$updatedAt  RETURN s";
+
+            final String queryString = qString;
+            logger.debug("--------------------------count query----------------------------------");
+            logger.debug(queryString);
+            logger.debug("---------------------------------------------------------------------------");
+
+            try (Session session = dbFactory.getSession()) {
+
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+            }
+             return staffTaskLabel.getStaffId();
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public DOStaffTaskLabel getStaffTaskLabel(String id) throws CustomException {
+        try {
+
+            Map<String, Object> params = new HashMap<>();
+            params.put("staffId", id);
+            String queryString = "MATCH (s:StaffTaskLabel {staffId: $staffId}) RETURN s";
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    DOStaffTaskLabel staffTaskLabel = null;
+
+                    Result result = tx.run(queryString, params);
+                    if (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        staffTaskLabel = DAODataFillUtil.getstaffTaskLabel(vData);
+
+                    }
+
+                    return staffTaskLabel;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public ArrayList<DOStaffTaskLabel> getStaffTaskLabelList(int skip, int limit) throws CustomException {
+        try {
+
+            String queryString = "MATCH (s:StaffTaskLabel) RETURN  s";
+
+            queryString = queryString +  " ORDER BY s.createdAt " + " SKIP " + skip + " LIMIT " + limit ;
+        
+            
+
+            logger.debug("--------------------------query-----------------------------------------");
+            logger.debug(queryString);
+            logger.debug("---------------------------------------------------------------------------");
+            
+
+            try (Session session = dbFactory.getSession()) {
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    ArrayList<DOStaffTaskLabel> staffTaskLabelList = new ArrayList<>();
+
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        DOStaffTaskLabel staffTaskLabel = DAODataFillUtil.getstaffTaskLabel(vData);
+
+                        staffTaskLabelList.add(staffTaskLabel);
+
+                    }
+                    return staffTaskLabelList;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public int getStaffTaskLabelCount() throws CustomException {
+        try {
+
+            String queryString = "MATCH (s:StaffTaskLabel) RETURN count(DISTINCT s) as count";
+
+            logger.debug("--------------------------query-----------------------------------------");
+            logger.debug(queryString);
+            logger.debug("---------------------------------------------------------------------------");
+
+            try (Session session = dbFactory.getSession()) {
+
+                final String sql = queryString;
+                return session.executeRead(tx -> {
+                    int count = 0;
+                    Result result = (Result) tx.run(sql);
+                    while (result.hasNext()) {
+                        Value vData = result.next().fields().get(0).value();
+                        count = vData.asInt();
+                        break;
+                    }
+                    System.out.println("count," + count);
+                    return count;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void deleteStaffTaskLabel(String id) throws CustomException {
+        try {
+            Map<String, Object> params = new HashMap<>();
+
+            params.put("staffId", id);
+
+            String qString = "MATCH (s:StaffTaskLabel {staffId: $staffId}) DETACH DELETE s";
+
+            final String queryString = qString;
+            logger.debug("--------------------------count query----------------------------------");
+            logger.debug(queryString);
+            logger.debug("---------------------------------------------------------------------------");
+
+            try (Session session = dbFactory.getSession()) {
+                session.executeWrite(tx -> {
+                    tx.run(queryString, params);
+                    return null;
+                });
+
+            }
+
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            throw new DatabaseException(ex.getMessage());
+        }
+    }
+     @Override
+    public boolean isStaffTaskLabelStaffId(String id) throws CustomException {
+        try {
+            String queryString = "MATCH (s:StaffTaskLabel ) WHERE s.staffId = '" + id + "' RETURN  s";
+            try (Session session = dbFactory.getSession()) {
+                return session.executeRead(tx -> {
+                    Result result = (Result) tx.run(queryString);
+                    while (result.hasNext()) {
+                        return true;
+                    }
+                    return false;
+                });
+            }
+        } catch (CustomException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new DatabaseException(ex.getMessage());
+        }
     }
 
 }

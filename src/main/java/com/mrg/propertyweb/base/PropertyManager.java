@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 import com.mrg.propertyweb.dataaccess.IDAOProperty;
 import com.mrg.propertyweb.dataaccess.IDAOSeller;
+import com.mrg.propertyweb.dataaccess.IDAOStaff;
 import com.mrg.propertyweb.dataobject.DOAgent;
 import com.mrg.propertyweb.dataobject.DOApartmentProject;
 import com.mrg.propertyweb.dataobject.DOApartmentUnit;
@@ -40,6 +41,7 @@ import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOPromotionPlan;
 import com.mrg.propertyweb.dataobject.DOProperty;
 import com.mrg.propertyweb.dataobject.DOSeller;
+import com.mrg.propertyweb.dataobject.DOStaffTaskLabel;
 import com.mrg.propertyweb.dataobject.DOStatus;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dataobject.DOTask;
@@ -1959,13 +1961,13 @@ public class PropertyManager implements IPropertyManager {
             if (!daoProperty.isExistsById(pid)) {
                 throw new DoesNotExistException("Pid does not exist. pid : " + pid);
             }
-            if(task.getParentTaskId()!=null && !task.getParentTaskId().isEmpty() ){
+            if (task.getParentTaskId() != null && !task.getParentTaskId().isEmpty()) {
                 if (!daoProperty.isTaskExistsById(task.getParentTaskId())) {
-                throw new DoesNotExistException("Parent Task Id does not exist. taskId : " + task.getParentTaskId());
+                    throw new DoesNotExistException("Parent Task Id does not exist. taskId : " + task.getParentTaskId());
+                }
+
             }
-                
-            }
-           
+
             task.setPid(pid);
             String taskName = InputValidatorUtil.validateStringProperty("Task Name", task.getTaskName());
             task.setTaskName(taskName);
@@ -2052,6 +2054,7 @@ public class PropertyManager implements IPropertyManager {
             throw new UnknownException(ex.getMessage());
         }
     }
+
     @Override
     public void deleteTask(String id) throws CustomException {
         daoProperty = daoFactory.getPropertyDAO();
@@ -2072,12 +2075,11 @@ public class PropertyManager implements IPropertyManager {
             throw new UnknownException(ex.getMessage());
         }
     }
-  
- 
+
     @Override
     public ArrayList<DOTask> taskList(int skip, int limit, List<DOPropertyFilter> filterData, ArrayList<String> orderFields, boolean isDescending) throws CustomException {
 
-         daoProperty = daoFactory.getPropertyDAO();
+        daoProperty = daoFactory.getPropertyDAO();
         try {
 
             if (skip <= 0) {
@@ -2098,7 +2100,6 @@ public class PropertyManager implements IPropertyManager {
         }
     }
 
-
     @Override
     public DOListCountResult taskCount(List<DOPropertyFilter> filterData) throws CustomException {
 
@@ -2107,7 +2108,6 @@ public class PropertyManager implements IPropertyManager {
         try {
 
             countResult.setCount(daoProperty.getTaskCount(filterData));
-            
 
             return countResult;
 
@@ -2120,4 +2120,163 @@ public class PropertyManager implements IPropertyManager {
         }
     }
 
+    public DOStaffTaskLabel createTaskLabel(DOStaffTaskLabel staffTaskLabel) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        IDAOStaff daoStaff = daoFactory.getStaffDAO();
+
+        try {
+
+            if (staffTaskLabel == null) {
+                throw new InvalidInputException("Invalid input request");
+            }
+
+            String staffId = InputValidatorUtil.validateStringProperty("Staff Id", staffTaskLabel.getStaffId());
+            if (!daoStaff.isExistsById(staffId)) {
+                throw new DoesNotExistException("Staff ID does not exist. staffId : " + staffId);
+            }
+            if (daoProperty.isStaffTaskLabelStaffId(staffId)) {
+                throw new AlreadyExistException(" Staff Lables alredy exist by Staff ID. staffId : " + staffId);
+            }
+
+            staffTaskLabel.setStaffId(staffId);
+
+            String id = daoProperty.addStaffTaskLabel(staffTaskLabel);
+
+            return daoProperty.getStaffTaskLabel(id);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    public DOStaffTaskLabel updateTaskLabel(DOStaffTaskLabel staffTaskLabel) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        IDAOStaff daoStaff = daoFactory.getStaffDAO();
+
+        try {
+
+            if (staffTaskLabel == null) {
+                throw new InvalidInputException("Invalid input request");
+            }
+
+            String staffId = InputValidatorUtil.validateStringProperty("Staff Id", staffTaskLabel.getStaffId());
+            if (!daoStaff.isExistsById(staffId)) {
+                throw new DoesNotExistException("Staff ID does not exist. staffId : " + staffId);
+            }
+
+            staffTaskLabel.setStaffId(staffId);
+            String id = "";
+
+            if (daoProperty.isStaffTaskLabelStaffId(staffId)) {
+                id = daoProperty.updateStaffTaskLabel(staffTaskLabel);
+
+            } else {
+                id = daoProperty.addStaffTaskLabel(staffTaskLabel);
+
+            }
+            return daoProperty.getStaffTaskLabel(id);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    public DOStaffTaskLabel getTaskLabel(String id) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        IDAOStaff daoStaff = daoFactory.getStaffDAO();
+
+        try {
+
+            String staffId = InputValidatorUtil.validateStringProperty("Staff Id", id);
+            if (!daoStaff.isExistsById(staffId)) {
+                throw new DoesNotExistException("Staff ID does not exist. staffId : " + staffId);
+            }
+            if (!daoProperty.isStaffTaskLabelStaffId(staffId)) {
+                throw new DoesNotExistException(" Staff Lables does not by Staff ID. staffId : " + staffId);
+            }
+
+            return daoProperty.getStaffTaskLabel(staffId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    public void deleteTaskLabel(String id) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        IDAOStaff daoStaff = daoFactory.getStaffDAO();
+
+        try {
+
+            String staffId = InputValidatorUtil.validateStringProperty("Staff Id", id);
+            if (!daoStaff.isExistsById(staffId)) {
+                throw new DoesNotExistException("Staff ID does not exist. staffId : " + staffId);
+            }
+            if (!daoProperty.isStaffTaskLabelStaffId(staffId)) {
+                throw new DoesNotExistException(" Staff Lables does not by Staff ID. staffId : " + staffId);
+            }
+
+            daoProperty.deleteStaffTaskLabel(staffId);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+
+    }
+
+    public DOListCountResult taskLabelCount(ArrayList<DOPropertyFilter> filterData) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        DOListCountResult countResult = new DOListCountResult();
+        try {
+
+            countResult.setCount(daoProperty.getStaffTaskLabelCount());
+
+            return countResult;
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
+
+    public ArrayList<DOStaffTaskLabel> taskLabelList(int skip, int limit) throws CustomException {
+        daoProperty = daoFactory.getPropertyDAO();
+        try {
+
+            if (skip <= 0) {
+                skip = 0;
+            }
+            if (limit <= 0) {
+                limit = 20;
+            }
+
+            return daoProperty.getStaffTaskLabelList(skip, limit);
+
+        } catch (CustomException ex) {
+            logger.error(ex.getMessage());
+            throw ex;
+        } catch (Exception ex) {
+            logger.error(ex.getMessage());
+            throw new UnknownException(ex.getMessage());
+        }
+    }
 }

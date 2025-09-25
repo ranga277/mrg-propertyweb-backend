@@ -276,7 +276,7 @@ public class DAODataFillUtil {
         houseShare.setCreatedBy(getAsString(vProperty.get("createdBy")));
         houseShare.setUpdatedAt(getAsLong(vProperty.get("updatedAt")));
         houseShare.setCommissionAgreementStatus(getAsString(vProperty.get("commissionAgreementStatus")));
-         houseShare.setCaStatusType(getAsString(vProperty.get("caStatusType")));
+        houseShare.setCaStatusType(getAsString(vProperty.get("caStatusType")));
         houseShare.setPropertyInspectionStatus(getAsString(vProperty.get("propertyInspectionStatus")));
         houseShare.setCommissionAgreementInformedMethod(getAsString(vProperty.get("propertyInspectionInformedMethod")));
         houseShare.setPropertyGrade(getAsString(vProperty.get("propertyGrade")));
@@ -292,7 +292,7 @@ public class DAODataFillUtil {
         houseShare.setSourceType(getAsString(vProperty.get("sourceType")));
         houseShare.setSourceData(getAsJsonObject(vProperty.get("sourceData")));
         houseShare.setCaRequired(getAsBoolean(vProperty.get("caRequired")));
-         houseShare.setCaType(getAsString(vProperty.get("caType")));
+        houseShare.setCaType(getAsString(vProperty.get("caType")));
         houseShare.setInspectionUser(getAsString(vProperty.get("inspectionUser")));
         houseShare.setPromotionUser(getAsString(vProperty.get("promotionUser")));
 
@@ -1635,32 +1635,43 @@ public class DAODataFillUtil {
         appointment.setSellerMsg(getAsString(vData.get("sellerMsg")));
         return appointment;
     }
+
     public static DOTask getTask(Value vData) {
-    DOTask task = new DOTask();
-    task.setTaskId(getAsString(vData.get("taskId")));
-    task.setPid(getAsString(vData.get("pid")));
-    task.setTaskName(getAsString(vData.get("taskName")));
-    task.setTaskAssignee(getAsString(vData.get("taskAssignee")));
-    task.setTaskAssignor(getAsString(vData.get("taskAssignor")));
-    task.setTaskAssignDate(getAsLong(vData.get("taskAssignDate")));
-    task.setTaskEndDate(getAsLong(vData.get("taskEndDate")));
-    task.setTaskAction(getAsString(vData.get("taskAction")));
-    task.setTaskComment(getAsString(vData.get("taskComment")));
-    task.setCreateEvent(getAsBoolean(vData.get("createEvent")));
-    task.setCalendar(getAsString(vData.get("calendar")));
-    task.setEventStartAt(getAsLong(vData.get("eventStartAt")));
-    task.setParentTaskId(getAsString(vData.get("parentTaskId"))); 
-    task.setCreatedAt(getAsLong(vData.get("createdAt")));
-    task.setUpdatedAt(getAsLong(vData.get("updatedAt")));
-    
-    return task;
-}
-public static DOTaskLabel getLabel(Value vData) {
-    DOTaskLabel label= new DOTaskLabel();
-    label.setLabel(getAsString(vData.get("label")));
-    label.setColor(getAsString(vData.get("color")));
-    
-    
-    return label;
-}
+        DOTask task = new DOTask();
+        task.setTaskId(getAsString(vData.get("taskId")));
+        task.setPid(getAsString(vData.get("pid")));
+        task.setTaskName(getAsString(vData.get("taskName")));
+        task.setTaskAssignee(getAsString(vData.get("taskAssignee")));
+        task.setTaskAssignor(getAsString(vData.get("taskAssignor")));
+        task.setTaskAssignDate(getAsLong(vData.get("taskAssignDate")));
+        task.setTaskEndDate(getAsLong(vData.get("taskEndDate")));
+        task.setTaskAction(getAsString(vData.get("taskAction")));
+        task.setTaskComment(getAsString(vData.get("taskComment")));
+        task.setCreateEvent(getAsBoolean(vData.get("createEvent")));
+        task.setCalendar(getAsString(vData.get("calendar")));
+        task.setEventStartAt(getAsLong(vData.get("eventStartAt")));
+        task.setParentTaskId(getAsString(vData.get("parentTaskId")));
+        task.setCreatedAt(getAsLong(vData.get("createdAt")));
+        task.setUpdatedAt(getAsLong(vData.get("updatedAt")));
+
+        return task;
+    }
+
+    public static DOTaskLabel getLabel(Value vData) {
+        DOTaskLabel label = new DOTaskLabel();
+        label.setLabel(getAsString(vData.get("label")));
+        label.setColor(getAsString(vData.get("color")));
+
+        return label;
+    }
+
+    public static DOStaffTaskLabel getstaffTaskLabel(Value vData) {
+        DOStaffTaskLabel staffTaskLabel = new DOStaffTaskLabel();
+        staffTaskLabel.setStaffId(getAsString(vData.get("staffId")));
+        staffTaskLabel.setLabels(getAsArrayList(vData.get("labels")));
+        staffTaskLabel.setCreatedAt(getAsLong(vData.get("createdAt")));
+        staffTaskLabel.setUpdatedAt(getAsLong(vData.get("updatedAt")));
+
+        return staffTaskLabel;
+    }
 }
