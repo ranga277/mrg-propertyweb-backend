@@ -39,6 +39,7 @@ public class DOStaff {
     private boolean fieldOfficer;
     private long createdAt;
     private long updatedAt;
+    private ArrayList<String> taskLabels = new ArrayList<>();
 
     public String getStaffId() {
         return staffId;
@@ -226,6 +227,14 @@ public class DOStaff {
 
     public long getCreatedAt() {
         return createdAt;
+    }
+
+    public ArrayList<String> getTaskLabels() {
+        return taskLabels;
+    }
+
+    public void setTaskLabels(ArrayList<String> taskLabels) {
+        this.taskLabels = taskLabels;
     }
 
     public void setCreatedAt(long createdAt) {

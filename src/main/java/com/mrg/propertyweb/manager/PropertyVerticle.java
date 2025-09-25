@@ -18,6 +18,7 @@ import com.mrg.propertyweb.dataobject.DOCountRequest;
 import com.mrg.propertyweb.dataobject.DOListCountResult;
 import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.dataobject.DOPromotionPlan;
+import com.mrg.propertyweb.dataobject.DOStaffTaskLabel;
 import com.mrg.propertyweb.dataobject.DOStatusDetail;
 import com.mrg.propertyweb.dataobject.DOTask;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
@@ -55,7 +56,7 @@ public class PropertyVerticle extends AbstractVerticle {
                 JsonObject rest = new JsonObject()
                         .put("success", true)
                         .put("data", result);
-               
+
                 message.reply(rest);
             } catch (CustomException ex) {
                 logger.error(ex.getMessage());
@@ -186,6 +187,24 @@ public class PropertyVerticle extends AbstractVerticle {
                     break;
                 case "property.task_delete":
                     result = deleteTask(req.getJsonObject("data"));
+                    break;
+                case "property.create_task_label":
+                    result = createTaskLabel(req.getJsonObject("data"));
+                    break;
+                case "property.update_task_label":
+                    result = updateTaskLabel(req.getJsonObject("data"));
+                    break;
+                case "property.task_label_list":
+                    result = taskLabelList(req.getJsonObject("data"));
+                    break;
+                case "property.task_label_count":
+                    result = taskLabelCount(req.getJsonObject("data"));
+                    break;
+                case "property.task_label_get":
+                    result = getTaskLabel(req.getJsonObject("data"));
+                    break;
+                case "property.task_label_delete":
+                    result = deleteTaskLabel(req.getJsonObject("data"));
                     break;
 
                 default:
@@ -363,33 +382,68 @@ public class PropertyVerticle extends AbstractVerticle {
         return new JsonObject(gson.toJson(result));
     }
 
-    
-    
-    
     private JsonObject updateTask(JsonObject request) throws CustomException {
         DOTask task = gson.fromJson(request.encode(), DOTask.class);
         DOTask result = propertyManager.updateTask(task);
         return new JsonObject(gson.toJson(result));
     }
-     private JsonObject deleteTask(JsonObject request) throws CustomException {
-       propertyManager.deleteTask(request.getString("taskId"));
+
+    private JsonObject deleteTask(JsonObject request) throws CustomException {
+        propertyManager.deleteTask(request.getString("taskId"));
         return new JsonObject();
     }
-      private JsonObject getTask(JsonObject request) throws CustomException {
-         DOTask task = propertyManager.getTask(request.getString("taskId"));
+
+    private JsonObject getTask(JsonObject request) throws CustomException {
+        DOTask task = propertyManager.getTask(request.getString("taskId"));
         JsonObject result = new JsonObject(gson.toJson(task));
         return result;
     }
-       private JsonArray taskList(JsonObject request) throws CustomException {
+
+    private JsonArray taskList(JsonObject request) throws CustomException {
         DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
-        ArrayList<DOTask> result =  propertyManager.taskList(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
+        ArrayList<DOTask> result = propertyManager.taskList(listRequest.getSkip(), listRequest.getLimit(), listRequest.getFilterData(), listRequest.getOrderFields(), listRequest.isDescending());
         return new JsonArray(gson.toJson(result));
     }
 
-        private JsonObject taskCount(JsonObject request) throws CustomException {
+    private JsonObject taskCount(JsonObject request) throws CustomException {
         DOCountRequest countRequest = gson.fromJson(request.encode(), DOCountRequest.class);
-        DOListCountResult result =  propertyManager.taskCount(countRequest.getFilterData());
-          
+        DOListCountResult result = propertyManager.taskCount(countRequest.getFilterData());
+
+        return new JsonObject(gson.toJson(result));
+    }
+        private JsonObject createTaskLabel(JsonObject request) throws CustomException {
+        DOStaffTaskLabel staffTaskLabel= gson.fromJson(request.encode(), DOStaffTaskLabel.class);
+        DOStaffTaskLabel result = propertyManager.createTaskLabel(staffTaskLabel);
+        return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonObject updateTaskLabel(JsonObject request) throws CustomException {
+        DOStaffTaskLabel staffTaskLabel= gson.fromJson(request.encode(), DOStaffTaskLabel.class);
+          DOStaffTaskLabel result = propertyManager.updateTaskLabel(staffTaskLabel);
+        return new JsonObject(gson.toJson(result));
+    }
+
+    private JsonObject deleteTaskLabel(JsonObject request) throws CustomException {
+        propertyManager.deleteTaskLabel(request.getString("staffId"));
+        return new JsonObject();
+    }
+
+    private JsonObject getTaskLabel(JsonObject request) throws CustomException {
+        DOStaffTaskLabel staffTaskLabel = propertyManager.getTaskLabel(request.getString("staffId"));
+        JsonObject result = new JsonObject(gson.toJson(staffTaskLabel));
+        return result;
+    }
+
+    private JsonArray taskLabelList(JsonObject request) throws CustomException {
+        DOListRequest listRequest = gson.fromJson(request.encode(), DOListRequest.class);
+        ArrayList<DOStaffTaskLabel> result = propertyManager.taskLabelList(listRequest.getSkip(), listRequest.getLimit());
+        return new JsonArray(gson.toJson(result));
+    }
+
+    private JsonObject taskLabelCount(JsonObject request) throws CustomException {
+        DOCountRequest countRequest = gson.fromJson(request.encode(), DOCountRequest.class);
+        DOListCountResult result = propertyManager.taskLabelCount(countRequest.getFilterData());
+
         return new JsonObject(gson.toJson(result));
     }
 

@@ -12,6 +12,7 @@ import com.mrg.propertyweb.dataobject.DOPredefinedDocument;
 import com.mrg.propertyweb.filters.DOPropertyFilter;
 import com.mrg.propertyweb.exceptions.CustomException;
 import com.mrg.propertyweb.dataobject.DOProperty;
+import com.mrg.propertyweb.dataobject.DOStaffTaskLabel;
 import com.mrg.propertyweb.dataobject.DOTask;
 import com.mrg.propertyweb.dataobject.DOWorkflow;
 import java.util.ArrayList;
@@ -89,4 +90,18 @@ public interface IDAOProperty {
             ArrayList<String> orderFields, boolean isDescending) throws CustomException;
 
     public int getTaskCount(List<DOPropertyFilter> filterData) throws CustomException;
+
+    public String addStaffTaskLabel(DOStaffTaskLabel staffTaskLabel) throws CustomException;
+
+    public String updateStaffTaskLabel(DOStaffTaskLabel staffTaskLabel) throws CustomException;
+
+    public DOStaffTaskLabel getStaffTaskLabel(String id) throws CustomException;
+
+    public void deleteStaffTaskLabel(String id) throws CustomException;
+
+    public ArrayList<DOStaffTaskLabel> getStaffTaskLabelList(int skip, int limit) throws CustomException;
+
+    public int getStaffTaskLabelCount() throws CustomException;
+
+    public boolean isStaffTaskLabelStaffId(String id) throws CustomException;
 }
