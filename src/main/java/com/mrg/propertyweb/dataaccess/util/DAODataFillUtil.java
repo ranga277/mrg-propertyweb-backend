@@ -1668,7 +1668,7 @@ public class DAODataFillUtil {
     public static DOStaffTaskLabel getstaffTaskLabel(Value vData) {
         DOStaffTaskLabel staffTaskLabel = new DOStaffTaskLabel();
         staffTaskLabel.setStaffId(getAsString(vData.get("staffId")));
-        staffTaskLabel.setLabels(getAsArrayList(vData.get("labels")));
+        staffTaskLabel.setLabels(getAsJsonArray(vData.get("labels")));
         staffTaskLabel.setCreatedAt(getAsLong(vData.get("createdAt")));
         staffTaskLabel.setUpdatedAt(getAsLong(vData.get("updatedAt")));
 

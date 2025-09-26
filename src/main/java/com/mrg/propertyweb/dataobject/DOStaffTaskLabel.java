@@ -5,7 +5,7 @@
  */
 package com.mrg.propertyweb.dataobject;
 
-import java.util.ArrayList;
+import com.google.gson.JsonArray;
 
 /**
  *
@@ -14,7 +14,7 @@ import java.util.ArrayList;
 public class DOStaffTaskLabel {
 
     private String staffId;
-    private ArrayList<String> labels = new ArrayList<>();
+    private JsonArray labels ;
     private long createdAt;
     private long updatedAt;
 
@@ -22,7 +22,7 @@ public class DOStaffTaskLabel {
         return staffId;
     }
 
-    public ArrayList<String> getLabels() {
+    public JsonArray getLabels() {
         return labels;
     }
 
@@ -30,7 +30,7 @@ public class DOStaffTaskLabel {
         this.staffId = id;
     }
 
-    public void setLabels(ArrayList<String> labels) {
+    public void setLabels(JsonArray labels) {
         this.labels = labels;
     }
 

@@ -1328,7 +1328,7 @@ public class DAOProperty implements IDAOProperty {
             Map<String, Object> params = new HashMap<>();
 
             params.put("staffId", staffTaskLabel.getStaffId());
-            params.put("labels", staffTaskLabel.getLabels());
+            params.put("labels", gson.toJson(staffTaskLabel.getLabels()));
              params.put("createdAt", currentTime);
             params.put("updatedAt", currentTime);
 
@@ -1358,7 +1358,7 @@ public class DAOProperty implements IDAOProperty {
             Map<String, Object> params = new HashMap<>();
         long currentTime = Instant.now().getEpochSecond();
             params.put("staffId", staffTaskLabel.getStaffId());
-            params.put("labels", staffTaskLabel.getLabels());           
+            params.put("labels", gson.toJson(staffTaskLabel.getLabels()));           
             params.put("updatedAt", currentTime);
 
             String qString = "MATCH (s:StaffTaskLabel {staffId: $staffId}) SET s.labels = $labels, s.updatedAt=$updatedAt  RETURN s";
