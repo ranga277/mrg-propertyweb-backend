@@ -8,6 +8,7 @@ package com.mrg.propertyweb.base;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
+import com.mrg.propertyweb.dataaccess.IDAOAgent;
 import com.mrg.propertyweb.dataaccess.IDAOApartmentProject;
 import com.mrg.propertyweb.dataaccess.IDAOApartmentUnit;
 import com.mrg.propertyweb.dataaccess.IDAOBuyer;
@@ -2123,6 +2124,7 @@ public class PropertyManager implements IPropertyManager {
     public DOStaffTaskLabel createTaskLabel(DOStaffTaskLabel staffTaskLabel) throws CustomException {
         daoProperty = daoFactory.getPropertyDAO();
         IDAOStaff daoStaff = daoFactory.getStaffDAO();
+        IDAOAgent daoAgent = daoFactory.getAgentDAO();
 
         try {
 
@@ -2131,7 +2133,7 @@ public class PropertyManager implements IPropertyManager {
             }
 
             String staffId = InputValidatorUtil.validateStringProperty("Staff Id", staffTaskLabel.getStaffId());
-            if (!daoStaff.isExistsById(staffId)) {
+            if (!daoStaff.isExistsById(staffId) || !daoAgent.isExistsById(staffId)) {
                 throw new DoesNotExistException("Staff ID does not exist. staffId : " + staffId);
             }
             if (daoProperty.isStaffTaskLabelStaffId(staffId)) {
@@ -2156,6 +2158,7 @@ public class PropertyManager implements IPropertyManager {
     public DOStaffTaskLabel updateTaskLabel(DOStaffTaskLabel staffTaskLabel) throws CustomException {
         daoProperty = daoFactory.getPropertyDAO();
         IDAOStaff daoStaff = daoFactory.getStaffDAO();
+        IDAOAgent daoAgent = daoFactory.getAgentDAO();
 
         try {
 
@@ -2164,7 +2167,7 @@ public class PropertyManager implements IPropertyManager {
             }
 
             String staffId = InputValidatorUtil.validateStringProperty("Staff Id", staffTaskLabel.getStaffId());
-            if (!daoStaff.isExistsById(staffId)) {
+            if (!daoStaff.isExistsById(staffId) || !daoAgent.isExistsById(staffId)) {
                 throw new DoesNotExistException("Staff ID does not exist. staffId : " + staffId);
             }
 
@@ -2192,15 +2195,16 @@ public class PropertyManager implements IPropertyManager {
     public DOStaffTaskLabel getTaskLabel(String id) throws CustomException {
         daoProperty = daoFactory.getPropertyDAO();
         IDAOStaff daoStaff = daoFactory.getStaffDAO();
+        IDAOAgent daoAgent = daoFactory.getAgentDAO();
 
         try {
 
             String staffId = InputValidatorUtil.validateStringProperty("Staff Id", id);
-            if (!daoStaff.isExistsById(staffId)) {
+            if (!daoStaff.isExistsById(staffId) || !daoAgent.isExistsById(staffId)) {
                 throw new DoesNotExistException("Staff ID does not exist. staffId : " + staffId);
             }
             if (!daoProperty.isStaffTaskLabelStaffId(staffId)) {
-                throw new DoesNotExistException(" Staff Lables does not by Staff ID. staffId : " + staffId);
+                throw new DoesNotExistException(" Staff Lables does not exist by Staff ID. staffId : " + staffId);
             }
 
             return daoProperty.getStaffTaskLabel(staffId);
@@ -2217,15 +2221,16 @@ public class PropertyManager implements IPropertyManager {
     public void deleteTaskLabel(String id) throws CustomException {
         daoProperty = daoFactory.getPropertyDAO();
         IDAOStaff daoStaff = daoFactory.getStaffDAO();
+        IDAOAgent daoAgent = daoFactory.getAgentDAO();
 
         try {
 
             String staffId = InputValidatorUtil.validateStringProperty("Staff Id", id);
-            if (!daoStaff.isExistsById(staffId)) {
+            if (!daoStaff.isExistsById(staffId) || !daoAgent.isExistsById(staffId)) {
                 throw new DoesNotExistException("Staff ID does not exist. staffId : " + staffId);
             }
             if (!daoProperty.isStaffTaskLabelStaffId(staffId)) {
-                throw new DoesNotExistException(" Staff Lables does not by Staff ID. staffId : " + staffId);
+                throw new DoesNotExistException(" Staff Lables does not exist by Staff ID. staffId : " + staffId);
             }
 
             daoProperty.deleteStaffTaskLabel(staffId);
