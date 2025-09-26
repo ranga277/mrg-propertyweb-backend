@@ -78,7 +78,9 @@ public class CommonManager implements ICommonManager {
                 case "PROMOTION_EFLYER_CARRIER":
                 case "PROMOTION_WEB_PROMOTION_ADSIZES":
                 case "PROMOTION_WEB_PROMOTION_SITE_NAMES":
-                case "ADDITIONAL_DOCUMENTS":
+                case "HOUSE_ADDITIONAL_DOCUMENTS":
+                case "LAND_ADDITIONAL_DOCUMENTS":
+                case "APARTMENT_ADDITIONAL_DOCUMENTS":
                 case "CA_TYPE_LIST":
                 case "SIGNED_CA_TYPE_LIST":
                 case "TASK_LABELS":
@@ -198,7 +200,9 @@ public class CommonManager implements ICommonManager {
                 case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
                 case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
                 case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
-                case "ADDITIONAL_DOCUMENTS":
+                case "HOUSE_ADDITIONAL_DOCUMENTS":
+                case "LAND_ADDITIONAL_DOCUMENTS":
+                case "APARTMENT_ADDITIONAL_DOCUMENTS":
                 case "CA_TYPE_LIST":
                 case "SIGNED_CA_TYPE_LIST":
                 case "TASK_LABELS":
