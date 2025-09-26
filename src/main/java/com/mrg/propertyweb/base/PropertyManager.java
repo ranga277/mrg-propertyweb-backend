@@ -2167,7 +2167,7 @@ public class PropertyManager implements IPropertyManager {
             }
 
             String staffId = InputValidatorUtil.validateStringProperty("Staff Id", staffTaskLabel.getStaffId());
-            if (!daoStaff.isExistsById(staffId) || !daoAgent.isExistsById(staffId)) {
+            if (!daoStaff.isExistsById(staffId) && !daoAgent.isExistsById(staffId)) {
                 throw new DoesNotExistException("Staff ID does not exist. staffId : " + staffId);
             }
 
@@ -2200,7 +2200,7 @@ public class PropertyManager implements IPropertyManager {
         try {
 
             String staffId = InputValidatorUtil.validateStringProperty("Staff Id", id);
-            if (!daoStaff.isExistsById(staffId) || !daoAgent.isExistsById(staffId)) {
+            if (!daoStaff.isExistsById(staffId) && !daoAgent.isExistsById(staffId)) {
                 throw new DoesNotExistException("Staff ID does not exist. staffId : " + staffId);
             }
             if (!daoProperty.isStaffTaskLabelStaffId(staffId)) {
@@ -2226,7 +2226,7 @@ public class PropertyManager implements IPropertyManager {
         try {
 
             String staffId = InputValidatorUtil.validateStringProperty("Staff Id", id);
-            if (!daoStaff.isExistsById(staffId) || !daoAgent.isExistsById(staffId)) {
+            if (!daoStaff.isExistsById(staffId) && !daoAgent.isExistsById(staffId)) {
                 throw new DoesNotExistException("Staff ID does not exist. staffId : " + staffId);
             }
             if (!daoProperty.isStaffTaskLabelStaffId(staffId)) {
