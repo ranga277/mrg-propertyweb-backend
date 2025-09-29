@@ -118,6 +118,7 @@ public class DataUtil {
 
     public final static String PREFIX_LAND_SELL = "SL";
     public final static String PREFIX_LAND_RENT = "RL";
+   public final static String PREFIX_TASK = "T";
 
     public final static String APPLICATION_HOUSE_LAND = "House @ Land Value";
 

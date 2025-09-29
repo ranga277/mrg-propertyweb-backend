@@ -15,6 +15,7 @@ import java.util.List;
 public class DOTask {
 
     private String taskId;
+    private String tid;
     private String pid;
     private String taskName;
     private String taskAssignor;
@@ -39,6 +40,14 @@ public class DOTask {
 
     public String getPid() {
         return pid;
+    }
+
+    public String getTid() {
+        return tid;
+    }
+
+    public void setTid(String tid) {
+        this.tid = tid;
     }
 
     public String getTaskName() {

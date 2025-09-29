@@ -901,6 +901,7 @@ public class DAOProperty implements IDAOProperty {
             Map<String, Object> params = new HashMap<>();
             params.put("taskId", id);
             params.put("pid", task.getPid());
+            params.put("tid", task.getTid());
             params.put("taskName", task.getTaskName());
             params.put("taskAssignee", task.getTaskAssignee());
             params.put("taskAssignor", task.getTaskAssignor());
@@ -919,6 +920,7 @@ public class DAOProperty implements IDAOProperty {
             // Create task node
             String qString = "CREATE (t:Task {"
                     + "taskId:$taskId, "
+                    + "tid:$tid, "
                     + "pid:$pid, "
                     + "taskName:$taskName, "
                     + "taskAssignee:$taskAssignee, "
@@ -1329,7 +1331,7 @@ public class DAOProperty implements IDAOProperty {
 
             params.put("staffId", staffTaskLabel.getStaffId());
             params.put("labels", gson.toJson(staffTaskLabel.getLabels()));
-             params.put("createdAt", currentTime);
+            params.put("createdAt", currentTime);
             params.put("updatedAt", currentTime);
 
             String queryString = "CREATE (s:StaffTaskLabel {staffId: $staffId, labels: $labels, createdAt: $createdAt, updatedAt: $updatedAt }) RETURN s";
@@ -1356,9 +1358,9 @@ public class DAOProperty implements IDAOProperty {
     public String updateStaffTaskLabel(DOStaffTaskLabel staffTaskLabel) throws CustomException {
         try {
             Map<String, Object> params = new HashMap<>();
-        long currentTime = Instant.now().getEpochSecond();
+            long currentTime = Instant.now().getEpochSecond();
             params.put("staffId", staffTaskLabel.getStaffId());
-            params.put("labels", gson.toJson(staffTaskLabel.getLabels()));           
+            params.put("labels", gson.toJson(staffTaskLabel.getLabels()));
             params.put("updatedAt", currentTime);
 
             String qString = "MATCH (s:StaffTaskLabel {staffId: $staffId}) SET s.labels = $labels, s.updatedAt=$updatedAt  RETURN s";
@@ -1375,7 +1377,7 @@ public class DAOProperty implements IDAOProperty {
                     return null;
                 });
             }
-             return staffTaskLabel.getStaffId();
+            return staffTaskLabel.getStaffId();
 
         } catch (CustomException ex) {
             throw ex;
@@ -1420,14 +1422,11 @@ public class DAOProperty implements IDAOProperty {
 
             String queryString = "MATCH (s:StaffTaskLabel) RETURN  s";
 
-            queryString = queryString +  " ORDER BY s.createdAt " + " SKIP " + skip + " LIMIT " + limit ;
-        
-            
+            queryString = queryString + " ORDER BY s.createdAt " + " SKIP " + skip + " LIMIT " + limit;
 
             logger.debug("--------------------------query-----------------------------------------");
             logger.debug(queryString);
             logger.debug("---------------------------------------------------------------------------");
-            
 
             try (Session session = dbFactory.getSession()) {
                 final String sql = queryString;
@@ -1515,7 +1514,8 @@ public class DAOProperty implements IDAOProperty {
             throw new DatabaseException(ex.getMessage());
         }
     }
-     @Override
+
+    @Override
     public boolean isStaffTaskLabelStaffId(String id) throws CustomException {
         try {
             String queryString = "MATCH (s:StaffTaskLabel ) WHERE s.staffId = '" + id + "' RETURN  s";
