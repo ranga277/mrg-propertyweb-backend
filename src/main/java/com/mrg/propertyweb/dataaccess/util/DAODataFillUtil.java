@@ -1639,6 +1639,7 @@ public class DAODataFillUtil {
     public static DOTask getTask(Value vData) {
         DOTask task = new DOTask();
         task.setTaskId(getAsString(vData.get("taskId")));
+        task.setTid(getAsString(vData.get("tid")));
         task.setPid(getAsString(vData.get("pid")));
         task.setTaskName(getAsString(vData.get("taskName")));
         task.setTaskAssignee(getAsString(vData.get("taskAssignee")));
