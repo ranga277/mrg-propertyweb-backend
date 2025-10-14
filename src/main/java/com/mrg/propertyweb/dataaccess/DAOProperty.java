@@ -940,7 +940,7 @@ public class DAOProperty implements IDAOProperty {
                     + "parentTaskId:$parentTaskId, "
                     + "isAllDay:$isAllDay, "
                     + "location:$location, "
-                    + "locationLatitudet:$locationLatitude, "
+                    + "locationLatitude:$locationLatitude, "
                     + "locationLongitude:$locationLongitude, "
                     + "eventNote:$eventNote, "
                     + "deleted:$deleted, "
@@ -1109,7 +1109,7 @@ public class DAOProperty implements IDAOProperty {
                     + "t.eventStartAt=$eventStartAt, "
                     + "t.isAllDay=$isAllDay, "
                     + "t.location=$location, "
-                    + "t.locationLatitudet=$locationLatitude, "
+                    + "t.locationLatitude=$locationLatitude, "
                     + "t.locationLongitude=$locationLongitude, "
                     + "t.eventNote=$eventNote, "
                     + "t.updatedAt=$updatedAt ";
