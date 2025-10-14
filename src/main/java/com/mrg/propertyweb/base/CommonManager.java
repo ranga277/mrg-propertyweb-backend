@@ -194,12 +194,8 @@ public class CommonManager implements ICommonManager {
                 case "SELL_CA_WITHIN_THE_AREA":
                 case "SELL_CA_OUTSTATION":
                 case "SELL_POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
-                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
-                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
-                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
-                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
-                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
-                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+                case "SELL_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "SELL_AGREEMENT_CLAUSE_SECTION_TWO":
                 case "HOUSE_ADDITIONAL_DOCUMENTS":
                 case "LAND_ADDITIONAL_DOCUMENTS":
                 case "APARTMENT_ADDITIONAL_DOCUMENTS":
@@ -260,12 +256,8 @@ public class CommonManager implements ICommonManager {
                 case "SELL_CA_WITHIN_THE_AREA":
                 case "SELL_CA_OUTSTATION":
                 case "SELL_POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
-                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
-                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
-                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
-                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
-                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
-                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+                case "SELL_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "SELL_AGREEMENT_CLAUSE_SECTION_TWO":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -322,12 +314,8 @@ public class CommonManager implements ICommonManager {
                 case "SELL_CA_WITHIN_THE_AREA":
                 case "SELL_CA_OUTSTATION":
                 case "SELL_POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
-                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
-                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
-                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
-                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
-                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
-                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+                case "SELL_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "SELL_AGREEMENT_CLAUSE_SECTION_TWO":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
@@ -403,12 +391,8 @@ public class CommonManager implements ICommonManager {
                 case "SELL_CA_WITHIN_THE_AREA":
                 case "SELL_CA_OUTSTATION":
                 case "SELL_POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE":
-                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
-                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
-                case "SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
-                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE":
-                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO":
-                case "SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE":
+                case "SELL_AGREEMENT_CLAUSE_SECTION_ONE":
+                case "SELL_AGREEMENT_CLAUSE_SECTION_TWO":
                     break;
                 default:
                     throw new InvalidInputException("Invalid type . type : " + type);
