@@ -912,6 +912,11 @@ public class DAOProperty implements IDAOProperty {
             params.put("createEvent", task.isCreateEvent());
             params.put("calendar", task.getCalendar());
             params.put("eventStartAt", task.getEventStartAt());
+            params.put("isAllDay", task.isIsAllDay());
+            params.put("location", task.getLocation());
+            params.put("locationLatitude", task.getLocationLatitude());
+            params.put("locationLongitude", task.getLocationLongitude());
+            params.put("eventNote", task.getEventNote());
             params.put("createdAt", currentTime);
             params.put("updatedAt", currentTime);
             params.put("deleted", false);
@@ -933,6 +938,11 @@ public class DAOProperty implements IDAOProperty {
                     + "calendar:$calendar, "
                     + "eventStartAt:$eventStartAt, "
                     + "parentTaskId:$parentTaskId, "
+                    + "isAllDay:$isAllDay, "
+                    + "location:$location, "
+                    + "locationLatitudet:$locationLatitude, "
+                    + "locationLongitude:$locationLongitude, "
+                    + "eventNote:$eventNote, "
                     + "deleted:$deleted, "
                     + "createdAt:$createdAt, "
                     + "updatedAt:$updatedAt "
@@ -1076,6 +1086,11 @@ public class DAOProperty implements IDAOProperty {
             params.put("eventStartAt", task.getEventStartAt());
             params.put("updatedAt", currentTime);
             params.put("parentTaskId", task.getParentTaskId());
+            params.put("isAllDay", task.isIsAllDay());
+            params.put("location", task.getLocation());
+            params.put("locationLatitude", task.getLocationLatitude());
+            params.put("locationLongitude", task.getLocationLongitude());
+            params.put("eventNote", task.getEventNote());
 
             String deleteQString = "MATCH (t:Task {taskId:$taskId}) OPTIONAL MATCH (t) -[r:HAS_LABEL]->(l:Label) DELETE r ";
 
@@ -1092,6 +1107,11 @@ public class DAOProperty implements IDAOProperty {
                     + "t.calendar=$calendar, "
                     + "t.parentTaskId=$parentTaskId, "
                     + "t.eventStartAt=$eventStartAt, "
+                    + "t.isAllDay=$isAllDay, "
+                    + "t.location=$location, "
+                    + "t.locationLatitudet=$locationLatitude, "
+                    + "t.locationLongitude=$locationLongitude, "
+                    + "t.eventNote=$eventNote, "
                     + "t.updatedAt=$updatedAt ";
 
             if (task.getLabelList() != null && !task.getLabelList().isEmpty()) {

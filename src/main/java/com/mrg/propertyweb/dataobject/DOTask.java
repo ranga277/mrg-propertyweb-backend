@@ -31,6 +31,11 @@ public class DOTask {
     private String parentTaskId;
     private List<DOTask> subTasks = new ArrayList<>();
     private String propertyClass;
+    private double locationLatitude;
+    private double locationLongitude;
+    private String eventNote;
+    private String location;
+    private boolean isAllDay;
     private long createdAt;
     private long updatedAt;
 
@@ -176,6 +181,46 @@ public class DOTask {
 
     public void setPropertyClass(String propertyClass) {
         this.propertyClass = propertyClass;
+    }
+
+    public double getLocationLatitude() {
+        return locationLatitude;
+    }
+
+    public double getLocationLongitude() {
+        return locationLongitude;
+    }
+
+    public String getEventNote() {
+        return eventNote;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public boolean isIsAllDay() {
+        return isAllDay;
+    }
+
+    public void setLocationLatitude(double locationLatitude) {
+        this.locationLatitude = locationLatitude;
+    }
+
+    public void setLocationLongitude(double locationLongitude) {
+        this.locationLongitude = locationLongitude;
+    }
+
+    public void setEventNote(String eventNote) {
+        this.eventNote = eventNote;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public void setIsAllDay(boolean isAllDay) {
+        this.isAllDay = isAllDay;
     }
 
     public void setCreatedAt(long createdAt) {

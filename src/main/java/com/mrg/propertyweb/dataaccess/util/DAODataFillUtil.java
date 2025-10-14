@@ -1653,6 +1653,12 @@ public class DAODataFillUtil {
         task.setEventStartAt(getAsLong(vData.get("eventStartAt")));
         task.setParentTaskId(getAsString(vData.get("parentTaskId")));
         task.setCreatedAt(getAsLong(vData.get("createdAt")));
+        task.setIsAllDay(getAsBoolean(vData.get("isAllDay")));
+        task.setLocationLatitude(getAsDouble(vData.get("locationLatitude")));
+        task.setLocationLongitude(getAsDouble(vData.get("locationLongitude")));
+        task.setLocation(getAsString(vData.get("location")));
+        task.setEventNote(getAsString(vData.get("eventNote")));
+        task.setCreatedAt(getAsLong(vData.get("createdAt")));
         task.setUpdatedAt(getAsLong(vData.get("updatedAt")));
 
         return task;
