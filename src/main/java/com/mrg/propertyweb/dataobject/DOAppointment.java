@@ -129,7 +129,7 @@ public class DOAppointment {
         this.isAllDay = isAllDay;
     }
 
-    public boolean isIsAllDay() {
+    public boolean isAllDay() {
         return isAllDay;
     }
 

@@ -58,7 +58,7 @@ public class DAOAppointment implements IDAOAppointment {
             params.put("calendarId", appointment.getCalendarId());
             params.put("propertyId", appointment.getPropertyId());
             params.put("summary", appointment.getSummary());
-             params.put("iaAllDay", appointment.isIsAllDay());
+             params.put("iaAllDay", appointment.isAllDay());
             params.put("description", appointment.getDescription());
             params.put("timeZone", appointment.getTimeZone());
             params.put("startDateTime", appointment.getStartDateTime());
