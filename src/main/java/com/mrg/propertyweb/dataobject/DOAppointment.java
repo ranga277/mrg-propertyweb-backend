@@ -21,6 +21,7 @@ public class DOAppointment {
     private String timeZone;
     private long startDateTime;
     private long endDateTime;
+    private boolean isAllDay;
     private String location;
     private JsonArray attendees;
     private String eventType;
@@ -122,6 +123,14 @@ public class DOAppointment {
 
     public String getCreator() {
         return creator;
+    }
+
+    public void setIsAllDay(boolean isAllDay) {
+        this.isAllDay = isAllDay;
+    }
+
+    public boolean isAllDay() {
+        return isAllDay;
     }
 
     public void setCreator(String creator) {
