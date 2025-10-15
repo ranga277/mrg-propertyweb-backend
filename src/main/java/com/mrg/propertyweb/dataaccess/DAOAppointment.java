@@ -58,6 +58,7 @@ public class DAOAppointment implements IDAOAppointment {
             params.put("calendarId", appointment.getCalendarId());
             params.put("propertyId", appointment.getPropertyId());
             params.put("summary", appointment.getSummary());
+             params.put("iaAllDay", appointment.isIsAllDay());
             params.put("description", appointment.getDescription());
             params.put("timeZone", appointment.getTimeZone());
             params.put("startDateTime", appointment.getStartDateTime());
@@ -78,6 +79,7 @@ public class DAOAppointment implements IDAOAppointment {
                     + "calendarId:$calendarId,"
                     + "propertyId:$propertyId,"
                     + "summary:$summary,"
+                     + "isAllDay:$isAllDay,"
                     + "description:$description,"
                     + "timeZone:$timeZone,"
                     + "startDateTime:$startDateTime,"
@@ -125,6 +127,7 @@ public class DAOAppointment implements IDAOAppointment {
             params.put("appointmentId", appointment.getAppointmentId());
             params.put("calendarId", appointment.getCalendarId());
             params.put("summary", appointment.getSummary());
+            params.put("iaAllDay", appointment.isAllDay());
             params.put("description", appointment.getDescription());
             params.put("timeZone", appointment.getTimeZone());
             params.put("startDateTime", appointment.getStartDateTime());
@@ -142,6 +145,7 @@ public class DAOAppointment implements IDAOAppointment {
             String queryString = "MATCH (a:Appointment {appointmentId:$appointmentId}) SET "
                     + "a.calendarId = $calendarId,"
                     + "a.summary = $summary,"
+                    + "a.isAllDay = $isAllDay,"
                     + "a.description = $description,"
                     + "a.timeZone = $timeZone,"
                     + "a.startDateTime = $startDateTime,"
