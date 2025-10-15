@@ -48,6 +48,7 @@ public class DAOAppointment implements IDAOAppointment {
      */
     @Override
     public String create(DOAppointment appointment) throws CustomException {
+        
 
         try {
             String id = UUID.randomUUID().toString();
@@ -58,7 +59,7 @@ public class DAOAppointment implements IDAOAppointment {
             params.put("calendarId", appointment.getCalendarId());
             params.put("propertyId", appointment.getPropertyId());
             params.put("summary", appointment.getSummary());
-             params.put("iaAllDay", appointment.isAllDay());
+            params.put("isAllDay", appointment.isAllDay());
             params.put("description", appointment.getDescription());
             params.put("timeZone", appointment.getTimeZone());
             params.put("startDateTime", appointment.getStartDateTime());
@@ -79,7 +80,7 @@ public class DAOAppointment implements IDAOAppointment {
                     + "calendarId:$calendarId,"
                     + "propertyId:$propertyId,"
                     + "summary:$summary,"
-                     + "isAllDay:$isAllDay,"
+                    + "isAllDay:$isAllDay,"
                     + "description:$description,"
                     + "timeZone:$timeZone,"
                     + "startDateTime:$startDateTime,"
@@ -127,7 +128,7 @@ public class DAOAppointment implements IDAOAppointment {
             params.put("appointmentId", appointment.getAppointmentId());
             params.put("calendarId", appointment.getCalendarId());
             params.put("summary", appointment.getSummary());
-            params.put("iaAllDay", appointment.isAllDay());
+            params.put("isAllDay", appointment.isAllDay());
             params.put("description", appointment.getDescription());
             params.put("timeZone", appointment.getTimeZone());
             params.put("startDateTime", appointment.getStartDateTime());
