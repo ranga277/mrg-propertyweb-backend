@@ -1620,7 +1620,7 @@ public class DAODataFillUtil {
         appointment.setCalendarId(getAsString(vData.get("calendarId")));
         appointment.setPropertyId(getAsString(vData.get("propertyId")));
         appointment.setSummary(getAsString(vData.get("summary")));
-         appointment.setIsAllDay(getAsBoolean(vData.get("isAllDay")));
+        appointment.setIsAllDay(getAsBoolean(vData.get("isAllDay")));
         appointment.setDescription(getAsString(vData.get("description")));
         appointment.setTimeZone(getAsString(vData.get("timeZone")));
         appointment.setStartDateTime(getAsLong(vData.get("startDateTime")));
