@@ -1106,7 +1106,7 @@ public class DAOProperty implements IDAOProperty {
                     + "t.taskEndDate=$taskEndDate, "
                     + "t.taskAction=$taskAction, "
                     + "t.taskComment=$taskComment, "
-                     + "taskAssigneeComment:$taskAssigneeComment, "
+                    + "t.taskAssigneeComment=$taskAssigneeComment, "
                     + "t.createEvent=$createEvent, "
                     + "t.calendar=$calendar, "
                     + "t.parentTaskId=$parentTaskId, "
