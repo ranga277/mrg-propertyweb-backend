@@ -19,11 +19,12 @@ public class DOTask {
     private String pid;
     private String taskName;
     private String taskAssignor;
-    private String taskAssignee;
+    private String taskAssignee;    
     private long taskAssignDate;
     private long taskEndDate;
     private String taskAction;
     private String taskComment;
+    private String taskAssigneeComment;
     private boolean createEvent;
     private String calendar;
     private long eventStartAt;
@@ -81,6 +82,10 @@ public class DOTask {
 
     public String getTaskComment() {
         return taskComment;
+    }
+
+    public String getTaskAssigneeComment() {
+        return taskAssigneeComment;
     }
 
     public boolean isCreateEvent() {
@@ -145,6 +150,10 @@ public class DOTask {
 
     public void setCreateEvent(boolean createEvent) {
         this.createEvent = createEvent;
+    }
+
+    public void setTaskAssigneeComment(String taskAssigneeComment) {
+        this.taskAssigneeComment = taskAssigneeComment;
     }
 
     public void setCalendar(String calendar) {

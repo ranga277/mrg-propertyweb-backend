@@ -909,6 +909,7 @@ public class DAOProperty implements IDAOProperty {
             params.put("taskEndDate", task.getTaskEndDate());
             params.put("taskAction", task.getTaskAction());
             params.put("taskComment", task.getTaskComment());
+            params.put("taskAssigneeComment", task.getTaskAssigneeComment());
             params.put("createEvent", task.isCreateEvent());
             params.put("calendar", task.getCalendar());
             params.put("eventStartAt", task.getEventStartAt());
@@ -934,6 +935,7 @@ public class DAOProperty implements IDAOProperty {
                     + "taskEndDate:$taskEndDate, "
                     + "taskAction:$taskAction, "
                     + "taskComment:$taskComment, "
+                     + "taskAssigneeComment:$taskAssigneeComment, "
                     + "createEvent:$createEvent, "
                     + "calendar:$calendar, "
                     + "eventStartAt:$eventStartAt, "
@@ -1081,6 +1083,7 @@ public class DAOProperty implements IDAOProperty {
             params.put("taskEndDate", task.getTaskEndDate());
             params.put("taskAction", task.getTaskAction());
             params.put("taskComment", task.getTaskComment());
+            params.put("taskAssigneeComment", task.getTaskAssigneeComment());
             params.put("createEvent", task.isCreateEvent());
             params.put("calendar", task.getCalendar());
             params.put("eventStartAt", task.getEventStartAt());
@@ -1103,6 +1106,7 @@ public class DAOProperty implements IDAOProperty {
                     + "t.taskEndDate=$taskEndDate, "
                     + "t.taskAction=$taskAction, "
                     + "t.taskComment=$taskComment, "
+                    + "t.taskAssigneeComment=$taskAssigneeComment, "
                     + "t.createEvent=$createEvent, "
                     + "t.calendar=$calendar, "
                     + "t.parentTaskId=$parentTaskId, "
