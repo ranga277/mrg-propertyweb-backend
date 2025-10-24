@@ -935,7 +935,7 @@ public class DAOProperty implements IDAOProperty {
                     + "taskEndDate:$taskEndDate, "
                     + "taskAction:$taskAction, "
                     + "taskComment:$taskComment, "
-                     + "taskAssigneeComment:$taskAssigneeComment, "
+                    + "taskAssigneeComment:$taskAssigneeComment, "
                     + "createEvent:$createEvent, "
                     + "calendar:$calendar, "
                     + "eventStartAt:$eventStartAt, "
@@ -953,41 +953,57 @@ public class DAOProperty implements IDAOProperty {
             // Labels
             if (task.getLabelList() != null && !task.getLabelList().isEmpty()) {
                 for (DOTaskLabel label : task.getLabelList()) {
-                    qString += ",(t)-[:HAS_LABEL]->(:Label {label:'" + label.getLabel()
-                            + "', color:'" + label.getColor() + "'})";
+                    String labelValue = label.getLabel();
+                    String colorValue = label.getColor();
+
+
+                    String cleanedLabel = labelValue.trim();
+                    String cleanedColor = colorValue.trim();
+
+                    qString += " CREATE (t)-[:HAS_LABEL]->(:Label {label:'" + cleanedLabel.replace("'", "\\'")
+                            + "', color:'" + cleanedColor + "'})";
                 }
-            }
-
-            final String createTaskQuery = qString;
-
-            try (Session session = dbFactory.getSession()) {
-                session.executeWrite(tx -> {
-                    tx.run(createTaskQuery, params);
-                    String linkToPropertyQuery = " MATCH (p:Property {pid: $pid})  MATCH (t:Task {taskId: $taskId})  CREATE (p)-[:HAS_TASK]->(t) ;";
-                    tx.run(linkToPropertyQuery, params);
-
-                    // If it is a subtask, link it to parent
-                    if (task.getParentTaskId() != null && !task.getParentTaskId().isEmpty()) {
-                        String relationQuery = "MATCH (p:Task {taskId:$parentTaskId}), (t:Task {taskId:$taskId}) "
-                                + "CREATE (p)-[:HAS_SUBTASK]->(t)";
-                        tx.run(relationQuery, params);
-                    }
-
-                    return null;
-                });
-            }
-
-            return id;
-        } catch (CustomException ex) {
-            throw ex;
-        } catch (Exception ex) {
-            logger.error(ex.getMessage(), ex);
-            throw new DatabaseException(ex.getMessage());
+            
         }
-    }
 
-    @Override
-    public DOTask getTask(String id) throws CustomException {
+        final String createTaskQuery = qString;
+
+        try (Session session = dbFactory.getSession()) {
+            session.executeWrite(tx -> {
+                tx.run(createTaskQuery, params);
+                String linkToPropertyQuery = " MATCH (p:Property {pid: $pid})  MATCH (t:Task {taskId: $taskId})  CREATE (p)-[:HAS_TASK]->(t) ;";
+                tx.run(linkToPropertyQuery, params);
+
+                // If it is a subtask, link it to parent
+                if (task.getParentTaskId() != null && !task.getParentTaskId().isEmpty()) {
+                    String relationQuery = "MATCH (p:Task {taskId:$parentTaskId}), (t:Task {taskId:$taskId}) "
+                            + "CREATE (p)-[:HAS_SUBTASK]->(t)";
+                    tx.run(relationQuery, params);
+                }
+
+                return null;
+            });
+        }
+
+        return id;
+    }
+    catch (CustomException ex
+
+    
+        ) {
+            throw ex;
+    }
+    catch (Exception ex
+
+    
+        ) {
+            logger.error(ex.getMessage(), ex);
+        throw new DatabaseException(ex.getMessage());
+    }
+}
+
+@Override
+        public DOTask getTask(String id) throws CustomException {
         try {
 
             Map<String, Object> params = new HashMap<>();
@@ -1048,7 +1064,7 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public boolean isTaskExistsById(String id) throws CustomException {
+        public boolean isTaskExistsById(String id) throws CustomException {
         try {
             String queryString = "MATCH (t:Task ) WHERE t.taskId = '" + id + "' AND coalesce(t.deleted, false)= false RETURN t";
             try (Session session = dbFactory.getSession()) {
@@ -1069,7 +1085,7 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public String updateTask(DOTask task) throws CustomException {
+        public String updateTask(DOTask task) throws CustomException {
         try {
             long currentTime = Instant.now().getEpochSecond();
 
@@ -1119,9 +1135,18 @@ public class DAOProperty implements IDAOProperty {
                     + "t.updatedAt=$updatedAt ";
 
             if (task.getLabelList() != null && !task.getLabelList().isEmpty()) {
+                // Original, raw input
+
                 for (DOTaskLabel label : task.getLabelList()) {
-                    qString += "CREATE (t)-[:HAS_LABEL]->(:Label {label:'" + label.getLabel()
-                            + "', color:'" + label.getColor() + "'})";
+                    String labelValue = label.getLabel();
+                    String colorValue = label.getColor();
+
+
+                    String cleanedLabel = labelValue.trim();
+                    String cleanedColor = colorValue.trim();
+
+                    qString += " CREATE (t)-[:HAS_LABEL]->(:Label {label:'" + cleanedLabel.replace("'", "\\'")
+                            + "', color:'" + cleanedColor + "'})";
                 }
             }
 
@@ -1152,7 +1177,7 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public ArrayList<DOTask> getTaskList(int skip, int limit, List<DOPropertyFilter> filterData,
+        public ArrayList<DOTask> getTaskList(int skip, int limit, List<DOPropertyFilter> filterData,
             ArrayList<String> orderFields, boolean isDescending) throws CustomException {
         try {
 //            String label = "Task";
@@ -1252,7 +1277,7 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public int getTaskCount(List<DOPropertyFilter> filterData) throws CustomException {
+        public int getTaskCount(List<DOPropertyFilter> filterData) throws CustomException {
         try {
 //            String label = "Task";
 //            String queryString = "MATCH (t:" + label + ")";
@@ -1323,7 +1348,7 @@ public class DAOProperty implements IDAOProperty {
 //        return isDeleted;
 //    }
     @Override
-    public boolean deleteTask(String taskId) throws CustomException {
+        public boolean deleteTask(String taskId) throws CustomException {
         boolean isDeleted = false;
 
         try {
@@ -1348,7 +1373,7 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public String addStaffTaskLabel(DOStaffTaskLabel staffTaskLabel) throws CustomException {
+        public String addStaffTaskLabel(DOStaffTaskLabel staffTaskLabel) throws CustomException {
         try {
             long currentTime = Instant.now().getEpochSecond();
             Map<String, Object> params = new HashMap<>();
@@ -1379,7 +1404,7 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public String updateStaffTaskLabel(DOStaffTaskLabel staffTaskLabel) throws CustomException {
+        public String updateStaffTaskLabel(DOStaffTaskLabel staffTaskLabel) throws CustomException {
         try {
             Map<String, Object> params = new HashMap<>();
             long currentTime = Instant.now().getEpochSecond();
@@ -1412,7 +1437,7 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public DOStaffTaskLabel getStaffTaskLabel(String id) throws CustomException {
+        public DOStaffTaskLabel getStaffTaskLabel(String id) throws CustomException {
         try {
 
             Map<String, Object> params = new HashMap<>();
@@ -1441,7 +1466,7 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public ArrayList<DOStaffTaskLabel> getStaffTaskLabelList(int skip, int limit) throws CustomException {
+        public ArrayList<DOStaffTaskLabel> getStaffTaskLabelList(int skip, int limit) throws CustomException {
         try {
 
             String queryString = "MATCH (s:StaffTaskLabel) RETURN  s";
@@ -1477,7 +1502,7 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public int getStaffTaskLabelCount() throws CustomException {
+        public int getStaffTaskLabelCount() throws CustomException {
         try {
 
             String queryString = "MATCH (s:StaffTaskLabel) RETURN count(DISTINCT s) as count";
@@ -1510,7 +1535,7 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public void deleteStaffTaskLabel(String id) throws CustomException {
+        public void deleteStaffTaskLabel(String id) throws CustomException {
         try {
             Map<String, Object> params = new HashMap<>();
 
@@ -1540,7 +1565,7 @@ public class DAOProperty implements IDAOProperty {
     }
 
     @Override
-    public boolean isStaffTaskLabelStaffId(String id) throws CustomException {
+        public boolean isStaffTaskLabelStaffId(String id) throws CustomException {
         try {
             String queryString = "MATCH (s:StaffTaskLabel ) WHERE s.staffId = '" + id + "' RETURN  s";
             try (Session session = dbFactory.getSession()) {
