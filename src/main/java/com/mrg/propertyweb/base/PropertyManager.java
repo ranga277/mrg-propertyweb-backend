@@ -392,6 +392,7 @@ public class PropertyManager implements IPropertyManager {
         IDAOSeller daoSeller = daoFactory.getSellerDAO();
         IDAOHouse daoHouse = daoFactory.getHouseDAO();
         IDAOCommunicationTrail daoCommunicationTrail = daoFactory.getCommunicationTrailDAO();
+       
         try {
             
             if (!daoProperty.isExistsById(pid)) {
@@ -436,7 +437,7 @@ public class PropertyManager implements IPropertyManager {
 //                if (propertyGrade.isEmpty()) {
 //                    throw new CustomException(522, "Action not allowed. Property Grade is empty.", "ValidationFailed", "propertyGrade");
 //                }
-                if (!property.isLocationVerified()) {
+                if (!property.getPropertyClass().equals(DataUtil.PROPERTY_CLASS_APARTMENT) && !property.isLocationVerified() ) {
                     throw new CustomException(522, "Action not allowed.  Location is not verified.", "ValidationFailed", "LocationVerified");
                 }
 
